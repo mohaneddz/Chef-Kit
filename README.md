@@ -1,3 +1,5 @@
+![Chef Kit](screenshots/cover.avif)
+
 <h1 style="font-family: Arial, sans-serif; font-size: 34px; color: #ed534c; display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #ed534c; padding-bottom: 8px;">
   <img src="assets/images/icon/bg.webp" alt="ChefKit Home" style="height: 55px; width: 55px; object-fit: cover; border-radius: 50%;">
     ChefKit - Your Cooking Companion
