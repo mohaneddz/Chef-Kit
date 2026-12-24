@@ -5,6 +5,8 @@
     ChefKit - Your Cooking Companion
 </h1>
 
+**Documentation:** [docs.mohaned.space/chefkit](https://docs.mohaned.space/chefkit)
+
 ChefKit is a modern, multilingual cooking app built with Flutter and Flask.
 It combines recipe discovery, chef profiles, inventory management, favorites, and push notifications in one mobile experience.
 
