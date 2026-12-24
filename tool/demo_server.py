@@ -1,7 +1,7 @@
 """Local stand-in for the ChefKit backend, for demos and usability tests.
 
 It implements the endpoints the mobile app calls, serving assets/data/recipes.json.
-The two chefs and the notifications are fixtures. Nothing is stored after it stops.
+The 20 chefs (invented people) and the notifications are fixtures. Nothing is stored after it stops.
 
     python tool/demo_server.py [--delay SECONDS] [--fail] [--port 5000]
     adb reverse tcp:5000 tcp:5000
@@ -25,26 +25,51 @@ followed = set()
 read_notifications = set()
 
 
-def chef(index, name, bio):
+CHEF_PROFILES = """\
+Amel Benyahia:Algiers home cooking and Friday couscous
+Yacine Haddad:Street food from Oran
+Lina Cherif:Quick weeknight dinners
+Karim Meziane:Grills and marinades
+Sara Boudiaf:Pastry and Eid sweets
+Nabil Ferhat:Seafood from the coast
+Imene Saadi:Vegetarian everyday meals
+Walid Amrani:Breads and doughs
+Nour Belkacem:Soups for Ramadan
+Riad Khelifi:Italian classics at home
+Meriem Ouali:Healthy lunch boxes
+Sofiane Taleb:Spice blends and sauces
+Hana Mansouri:Breakfast and brunch
+Adel Brahimi:Slow cooked stews
+Yasmine Kaci:Cakes and desserts
+Mourad Zerrouki:Southern Algerian dishes
+Feriel Daoud:Salads and mezze
+Ilyes Guerfi:Student cooking on a budget
+Samira Lounis:Family recipes from Tlemcen
+Anis Rahmani:Asian flavours
+""".splitlines()
+
+
+def chef(index, profile):
+    name, bio = profile.split(":")
     return {
         "user_id": f"demo-chef-{index}",
         "user_full_name": name,
-        "user_avatar": f"http://localhost:{{port}}/assets/images/chefs/chef_{index}.png",
+        "user_avatar": f"http://localhost:{{port}}/tool/demo_avatars/chef_{index}.png",
         "user_bio": bio,
         "user_is_chef": True,
-        "user_is_on_fire": True,
+        "user_is_on_fire": index <= 8,
         "user_followers_count": 0,
-        "user_recipes_count": 10,
+        "user_recipes_count": len(RECIPES[index - 1 :: len(CHEF_PROFILES)]),
     }
 
 
-CHEFS = [chef(1, "Demo Chef One", "Fixture chef"), chef(2, "Demo Chef Two", "Fixture chef")]
+CHEFS = [chef(index, profile) for index, profile in enumerate(CHEF_PROFILES, 1)]
 
 
 def with_flags(index, recipe):
     return {
         **recipe,
-        "recipe_owner": f"demo-chef-{index % 2 + 1}",
+        "recipe_owner": f"demo-chef-{index % len(CHEFS) + 1}",
         "recipe_is_trending": index % 4 == 0,
         "recipe_is_seasonal": index % 9 == 0,
     }
@@ -74,7 +99,7 @@ def notifications():
             "notification_id": "demo-notification-1",
             "notification_title": "New recipe",
             "notification_type": "new_recipe",
-            "notification_message": f"Demo Chef One posted {CATALOGUE[0]['recipe_name']}",
+            "notification_message": f"{CHEFS[0]['user_full_name']} posted {CATALOGUE[0]['recipe_name']}",
             "notification_created_at": created.isoformat(),
             "notification_is_read": "demo-notification-1" in read_notifications,
         }
@@ -95,7 +120,7 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         length = int(self.headers.get("Content-Length") or 0)
         payload = json.loads(self.rfile.read(length) or b"{}") if length else {}
-        if path.startswith("/assets/images/chefs/") and ".." not in path:
+        if path.startswith("/tool/demo_avatars/") and ".." not in path:
             self.send_response(200)
             self.send_header("Content-Type", "image/png")
             self.end_headers()
@@ -126,7 +151,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/recipes": CATALOGUE,
             "/api/recipes/trending": [recipe for recipe in CATALOGUE if recipe["recipe_is_trending"]],
             "/api/recipes/seasonal": [recipe for recipe in CATALOGUE if recipe["recipe_is_seasonal"]],
-            "/api/chefs/on-fire": CHEFS,
+            "/api/chefs/on-fire": [entry for entry in CHEFS if entry["user_is_on_fire"]],
             "/api/users": CHEFS,
             f"/api/users/{USER_ID}": profile,
             "/api/favorites": [recipe for recipe in CATALOGUE if recipe["recipe_id"] in favorites],

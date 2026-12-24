@@ -3679,5 +3679,2358 @@
    "Kosher",
    "Hard"
   ]
+ },
+ {
+  "recipe_id": "c68e82f0-75d4-5459-b154-3e66112abc72",
+  "recipe_name": "Chorba Frik",
+  "title_fr": "Chorba frik",
+  "title_ar": "شوربة فريك",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 60,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "300 g lamb",
+   "1 onion",
+   "2 tomatoes",
+   "1 tbsp tomato paste",
+   "100 g freekeh",
+   "50 g chickpeas",
+   "1 bunch coriander"
+  ],
+  "recipe_instructions": [
+   "Brown the lamb with the onion.",
+   "Add tomatoes, paste, spices and water and simmer.",
+   "Add chickpeas and freekeh and cook until tender.",
+   "Finish with coriander."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Soup"
+  ]
+ },
+ {
+  "recipe_id": "d88a774c-793d-5c34-9e28-06ff944f938c",
+  "recipe_name": "Rechta with Chicken",
+  "title_fr": "Rechta au poulet",
+  "title_ar": "رشتة بالدجاج",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 50,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g rechta noodles",
+   "4 chicken thighs",
+   "1 onion",
+   "2 turnips",
+   "100 g chickpeas",
+   "1 tsp cinnamon"
+  ],
+  "recipe_instructions": [
+   "Simmer chicken with onion and cinnamon.",
+   "Add turnips and chickpeas.",
+   "Steam the rechta.",
+   "Ladle the sauce over the noodles."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "777ea075-70a9-548f-a78e-e61eaa9a44dc",
+  "recipe_name": "Chakhchoukha",
+  "title_fr": "Chakhchoukha",
+  "title_ar": "شخشوخة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 40,
+  "recipe_cook_time": 60,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g flatbread",
+   "500 g lamb",
+   "1 onion",
+   "3 tomatoes",
+   "100 g chickpeas",
+   "1 tbsp ras el hanout"
+  ],
+  "recipe_instructions": [
+   "Stew lamb, onion, tomatoes and spices.",
+   "Add chickpeas.",
+   "Tear the flatbread into small pieces.",
+   "Soak the bread in the sauce and top with the meat."
+  ],
+  "recipe_tags": [
+   "Algerian"
+  ]
+ },
+ {
+  "recipe_id": "2d6adeba-03df-58b3-aef0-b872fdc2e299",
+  "recipe_name": "Mtewem",
+  "title_fr": "Mtewem",
+  "title_ar": "مثوم",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 25,
+  "recipe_cook_time": 45,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g ground beef",
+   "6 garlic cloves",
+   "100 g almonds",
+   "1 onion",
+   "50 g chickpeas",
+   "1 tsp cumin"
+  ],
+  "recipe_instructions": [
+   "Roll seasoned meat into balls.",
+   "Make a garlic and onion sauce.",
+   "Poach the meatballs in the sauce.",
+   "Top with fried almonds."
+  ],
+  "recipe_tags": [
+   "Algerian"
+  ]
+ },
+ {
+  "recipe_id": "e0a65571-9b2a-533d-b092-eb8ec2f11a0a",
+  "recipe_name": "Dolma",
+  "title_fr": "Dolma",
+  "title_ar": "دولمة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 35,
+  "recipe_cook_time": 50,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "4 zucchini",
+   "2 potatoes",
+   "300 g ground beef",
+   "50 g rice",
+   "1 onion",
+   "1 tbsp tomato paste"
+  ],
+  "recipe_instructions": [
+   "Hollow the vegetables.",
+   "Mix meat with rice and spices and stuff them.",
+   "Simmer in tomato sauce until tender."
+  ],
+  "recipe_tags": [
+   "Algerian"
+  ]
+ },
+ {
+  "recipe_id": "762b3997-3e6c-51e8-8c5c-1cc4e79787e5",
+  "recipe_name": "Lham Lahlou",
+  "title_fr": "Lham lahlou",
+  "title_ar": "لحم لحلو",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 60,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g lamb",
+   "200 g prunes",
+   "100 g apricots",
+   "80 g sugar",
+   "1 cinnamon stick",
+   "50 g almonds"
+  ],
+  "recipe_instructions": [
+   "Brown the lamb.",
+   "Add water, sugar and cinnamon and simmer.",
+   "Add dried fruit near the end.",
+   "Sprinkle with almonds."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Dessert"
+  ]
+ },
+ {
+  "recipe_id": "6bba60a5-4d58-5f26-bd30-aca6593562c8",
+  "recipe_name": "Shakshuka",
+  "title_fr": "Chakchouka",
+  "title_ar": "شكشوكة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 20,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "4 eggs",
+   "3 tomatoes",
+   "2 bell peppers",
+   "1 onion",
+   "2 garlic cloves",
+   "1 tsp paprika",
+   "2 tbsp olive oil"
+  ],
+  "recipe_instructions": [
+   "Soften onion and peppers in oil.",
+   "Add garlic, tomatoes and paprika and reduce.",
+   "Crack in the eggs and cover until set."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Vegetarian",
+   "Breakfast"
+  ]
+ },
+ {
+  "recipe_id": "122d3eb8-9326-53c5-8c61-c60ff4ff400b",
+  "recipe_name": "Hmiss",
+  "title_fr": "Hmiss",
+  "title_ar": "حميس",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 25,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "4 bell peppers",
+   "3 tomatoes",
+   "3 garlic cloves",
+   "3 tbsp olive oil",
+   "1 pinch salt"
+  ],
+  "recipe_instructions": [
+   "Char the peppers and tomatoes.",
+   "Peel and chop them.",
+   "Mix with garlic and oil."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Salad",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "f2905035-9dec-59ae-b30a-38dab7be3f3e",
+  "recipe_name": "Loubia",
+  "title_fr": "Loubia",
+  "title_ar": "لوبيا",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 60,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "300 g white beans",
+   "1 onion",
+   "3 garlic cloves",
+   "2 tbsp tomato paste",
+   "1 tsp cumin",
+   "1 tsp paprika"
+  ],
+  "recipe_instructions": [
+   "Soak the beans overnight.",
+   "Cook with onion, garlic and spices.",
+   "Add tomato paste and simmer until creamy."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Vegan",
+   "Soup"
+  ]
+ },
+ {
+  "recipe_id": "ff646318-82fb-57f4-89fb-064328c8e658",
+  "recipe_name": "Adas Lentil Stew",
+  "title_fr": "Ragoût de lentilles",
+  "title_ar": "عدس",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 35,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "250 g lentils",
+   "1 onion",
+   "2 carrots",
+   "2 garlic cloves",
+   "1 tsp cumin",
+   "1 tbsp tomato paste"
+  ],
+  "recipe_instructions": [
+   "Fry onion and garlic.",
+   "Add lentils, carrots, spices and water.",
+   "Simmer until soft."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "589893d1-b34f-5906-945d-2d91c6bcf336",
+  "recipe_name": "Berkoukes",
+  "title_fr": "Berkoukes",
+  "title_ar": "بركوكس",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 40,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "200 g berkoukes pasta",
+   "300 g chicken",
+   "1 zucchini",
+   "2 carrots",
+   "1 onion",
+   "1 tbsp tomato paste"
+  ],
+  "recipe_instructions": [
+   "Brown the chicken with onion.",
+   "Add vegetables, paste and water.",
+   "Add the berkoukes and cook until tender."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Soup"
+  ]
+ },
+ {
+  "recipe_id": "0459c259-0144-518b-ac34-d7f535b1df88",
+  "recipe_name": "Bourek",
+  "title_fr": "Bourek",
+  "title_ar": "بوراك",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 25,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "10 dioul sheets",
+   "250 g ground beef",
+   "1 onion",
+   "2 eggs",
+   "1 bunch parsley",
+   "oil for frying"
+  ],
+  "recipe_instructions": [
+   "Cook the meat with onion and parsley.",
+   "Fill and roll the sheets.",
+   "Fry until golden."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Snack"
+  ]
+ },
+ {
+  "recipe_id": "100788b0-9288-56d6-8344-ab7e26752110",
+  "recipe_name": "Maakouda",
+  "title_fr": "Maakouda",
+  "title_ar": "معقودة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 20,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "600 g potatoes",
+   "2 eggs",
+   "2 garlic cloves",
+   "1 bunch parsley",
+   "2 tbsp flour",
+   "oil for frying"
+  ],
+  "recipe_instructions": [
+   "Boil and mash the potatoes.",
+   "Mix in eggs, garlic and parsley.",
+   "Shape patties, flour and fry them."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Snack",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "7fd2e6ca-26c6-57be-b6b0-00db4c00f466",
+  "recipe_name": "Kesra",
+  "title_fr": "Kesra",
+  "title_ar": "كسرة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 20,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g semolina",
+   "5 tbsp olive oil",
+   "1 tsp salt",
+   "250 ml water"
+  ],
+  "recipe_instructions": [
+   "Rub oil into the semolina.",
+   "Add salt and water and form a dough.",
+   "Flatten and cook on a griddle on both sides."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Bread",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "ad2cef5e-88ac-5b64-8bf3-87affda030b7",
+  "recipe_name": "Matlouh",
+  "title_fr": "Matlouh",
+  "title_ar": "مطلوع",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 90,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "300 g semolina",
+   "200 g flour",
+   "1 tbsp yeast",
+   "1 tsp salt",
+   "300 ml water"
+  ],
+  "recipe_instructions": [
+   "Knead a soft dough.",
+   "Let it rise, shape discs and rest.",
+   "Bake on a hot griddle."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Bread",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "8fc7718e-1bdf-531c-ba06-bd18cf9a365c",
+  "recipe_name": "Msemen",
+  "title_fr": "Msemen",
+  "title_ar": "مسمن",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 40,
+  "recipe_cook_time": 20,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g flour",
+   "100 g semolina",
+   "1 tsp salt",
+   "100 g butter",
+   "3 tbsp oil"
+  ],
+  "recipe_instructions": [
+   "Knead a smooth dough.",
+   "Stretch thin, butter and fold into squares.",
+   "Cook on a griddle."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Breakfast"
+  ]
+ },
+ {
+  "recipe_id": "71966284-e221-5b51-9eca-4d538d9892a3",
+  "recipe_name": "Baghrir",
+  "title_fr": "Baghrir",
+  "title_ar": "بغرير",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 30,
+  "recipe_cook_time": 20,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "250 g semolina",
+   "50 g flour",
+   "1 tsp yeast",
+   "1 tsp baking powder",
+   "500 ml water",
+   "3 tbsp honey",
+   "50 g butter"
+  ],
+  "recipe_instructions": [
+   "Blend the batter and rest it.",
+   "Cook one side only until full of holes.",
+   "Serve with melted butter and honey."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Breakfast"
+  ]
+ },
+ {
+  "recipe_id": "7eb6067e-fce8-5329-8192-2f4d39947e47",
+  "recipe_name": "Sfenj",
+  "title_fr": "Sfenj",
+  "title_ar": "سفنج",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 90,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g flour",
+   "1 tbsp yeast",
+   "1 tsp salt",
+   "400 ml water",
+   "oil for frying",
+   "sugar"
+  ],
+  "recipe_instructions": [
+   "Make a wet dough and let it rise.",
+   "Stretch rings with wet hands.",
+   "Fry and dust with sugar."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Dessert"
+  ]
+ },
+ {
+  "recipe_id": "6da1ad7a-2dac-5f4c-a086-76ff28564b07",
+  "recipe_name": "Tamina",
+  "title_fr": "Tamina",
+  "title_ar": "طمينة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 5,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "250 g semolina",
+   "120 g butter",
+   "150 g honey",
+   "1 tsp cinnamon"
+  ],
+  "recipe_instructions": [
+   "Toast the semolina.",
+   "Stir in butter and honey.",
+   "Press into a plate and decorate with cinnamon."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Dessert"
+  ]
+ },
+ {
+  "recipe_id": "6222ba24-5b64-5d69-9af7-cab304b4a918",
+  "recipe_name": "Makrout",
+  "title_fr": "Makrout",
+  "title_ar": "مقروط",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 45,
+  "recipe_cook_time": 30,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g semolina",
+   "150 g butter",
+   "250 g date paste",
+   "1 tsp cinnamon",
+   "300 g honey"
+  ],
+  "recipe_instructions": [
+   "Make the semolina dough.",
+   "Fill with spiced date paste and cut diamonds.",
+   "Fry or bake, then dip in honey."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Dessert"
+  ]
+ },
+ {
+  "recipe_id": "55bf24ca-f51f-5c2a-b604-6ba3b5e74201",
+  "recipe_name": "Mhalbi",
+  "title_fr": "Mhalbi",
+  "title_ar": "محلبي",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 5,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 L milk",
+   "80 g rice flour",
+   "100 g sugar",
+   "2 tbsp orange blossom water",
+   "pistachios"
+  ],
+  "recipe_instructions": [
+   "Whisk flour and sugar into cold milk.",
+   "Stir over low heat until thick.",
+   "Add blossom water, chill and top with pistachios."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Dessert"
+  ]
+ },
+ {
+  "recipe_id": "5285634b-8773-5f95-bea2-f135c0edc7c6",
+  "recipe_name": "Zviti",
+  "title_fr": "Zviti",
+  "title_ar": "زفيطي",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 10,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "200 g flatbread",
+   "3 tomatoes",
+   "3 green chilies",
+   "3 garlic cloves",
+   "3 tbsp olive oil"
+  ],
+  "recipe_instructions": [
+   "Pound garlic and chilies.",
+   "Add grilled tomatoes.",
+   "Toss with torn bread and oil."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "d4a891c9-ffd3-5344-97f2-332a2d78757e",
+  "recipe_name": "Sardines Chermoula",
+  "title_fr": "Sardines à la chermoula",
+  "title_ar": "سردين بالشرمولة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 10,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "600 g sardine",
+   "4 garlic cloves",
+   "1 bunch coriander",
+   "1 tsp cumin",
+   "1 tsp paprika",
+   "1 lemon",
+   "oil for frying"
+  ],
+  "recipe_instructions": [
+   "Clean the sardines.",
+   "Marinate with the chermoula.",
+   "Flour and fry until crisp."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Seafood"
+  ]
+ },
+ {
+  "recipe_id": "a3a92f4a-9df5-5ec3-aa7b-f6a8b3f26314",
+  "recipe_name": "Chicken Tagine with Olives",
+  "title_fr": "Tajine de poulet aux olives",
+  "title_ar": "طاجين دجاج بالزيتون",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 45,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "4 chicken thighs",
+   "200 g olives",
+   "2 carrots",
+   "1 onion",
+   "100 g mushrooms",
+   "1 lemon"
+  ],
+  "recipe_instructions": [
+   "Brown the chicken with onion.",
+   "Add carrots, mushrooms and water.",
+   "Add blanched olives and simmer.",
+   "Finish with lemon juice."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "f11022f8-fee2-51f7-a5ce-47990c895c3d",
+  "recipe_name": "Tagine Zitoune Meatballs",
+  "title_fr": "Boulettes aux olives",
+  "title_ar": "كويرات بالزيتون",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 40,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g ground beef",
+   "200 g olives",
+   "1 onion",
+   "2 carrots",
+   "1 egg",
+   "1 tbsp tomato paste"
+  ],
+  "recipe_instructions": [
+   "Shape the meatballs.",
+   "Simmer onion, carrots and paste.",
+   "Add meatballs and olives."
+  ],
+  "recipe_tags": [
+   "Algerian"
+  ]
+ },
+ {
+  "recipe_id": "5e52d53c-38b0-56bd-bc01-8d596ef001b8",
+  "recipe_name": "Lamb Couscous",
+  "title_fr": "Couscous à l'agneau",
+  "title_ar": "كسكس باللحم",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 30,
+  "recipe_cook_time": 75,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g couscous",
+   "600 g lamb",
+   "3 carrots",
+   "2 zucchini",
+   "2 turnips",
+   "100 g chickpeas",
+   "1 onion"
+  ],
+  "recipe_instructions": [
+   "Stew lamb with onion and spices.",
+   "Add the vegetables and chickpeas.",
+   "Steam the couscous twice.",
+   "Serve the broth over the grain."
+  ],
+  "recipe_tags": [
+   "Algerian"
+  ]
+ },
+ {
+  "recipe_id": "acc7555f-7915-5031-bca5-6e86dfd551dd",
+  "recipe_name": "Mesfouf",
+  "title_fr": "Mesfouf",
+  "title_ar": "مسفوف",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 30,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g couscous",
+   "80 g butter",
+   "150 g peas",
+   "80 g raisins",
+   "3 tbsp sugar"
+  ],
+  "recipe_instructions": [
+   "Steam the couscous.",
+   "Steam the peas.",
+   "Fold in butter, raisins and sugar."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Dessert"
+  ]
+ },
+ {
+  "recipe_id": "cbfbdaae-e907-5cba-b2fa-b6411162eb36",
+  "recipe_name": "Hummus",
+  "title_fr": "Houmous",
+  "title_ar": "حمص",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 0,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g chickpeas",
+   "3 tbsp tahini",
+   "1 lemon",
+   "1 garlic clove",
+   "3 tbsp olive oil"
+  ],
+  "recipe_instructions": [
+   "Blend chickpeas with tahini.",
+   "Add lemon and garlic.",
+   "Loosen with water and top with oil."
+  ],
+  "recipe_tags": [
+   "Mediterranean",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "98e0d4f8-a240-5558-9d31-c0350ebbe1d7",
+  "recipe_name": "Falafel",
+  "title_fr": "Falafel",
+  "title_ar": "فلافل",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 30,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "300 g chickpeas",
+   "1 onion",
+   "3 garlic cloves",
+   "1 bunch parsley",
+   "1 tsp cumin",
+   "oil for frying"
+  ],
+  "recipe_instructions": [
+   "Soak chickpeas overnight, do not boil.",
+   "Grind with herbs and spices.",
+   "Shape and fry."
+  ],
+  "recipe_tags": [
+   "Mediterranean",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "74bce9bd-81d8-5320-839b-87e7f162b2e0",
+  "recipe_name": "Tabbouleh",
+  "title_fr": "Taboulé",
+  "title_ar": "تبولة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 25,
+  "recipe_cook_time": 0,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "100 g bulgur",
+   "2 bunches parsley",
+   "3 tomatoes",
+   "1 cucumber",
+   "1 lemon",
+   "3 tbsp olive oil",
+   "mint"
+  ],
+  "recipe_instructions": [
+   "Soak the bulgur.",
+   "Chop herbs and vegetables finely.",
+   "Dress with lemon and oil."
+  ],
+  "recipe_tags": [
+   "Mediterranean",
+   "Salad",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "007963b1-3149-57ee-a042-2ddeb584b4c2",
+  "recipe_name": "Greek Salad",
+  "title_fr": "Salade grecque",
+  "title_ar": "سلطة يونانية",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 0,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "3 tomatoes",
+   "1 cucumber",
+   "1 onion",
+   "100 g feta cheese",
+   "80 g olives",
+   "3 tbsp olive oil",
+   "oregano"
+  ],
+  "recipe_instructions": [
+   "Cut the vegetables.",
+   "Add olives and feta.",
+   "Dress with oil and oregano."
+  ],
+  "recipe_tags": [
+   "Mediterranean",
+   "Salad",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "9e636fb4-66bb-5d22-af1d-b7247cdcc65d",
+  "recipe_name": "Fattoush",
+  "title_fr": "Fattouche",
+  "title_ar": "فتوش",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 5,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 lettuce",
+   "2 tomatoes",
+   "1 cucumber",
+   "1 bread",
+   "2 tbsp olive oil",
+   "1 lemon",
+   "sumac"
+  ],
+  "recipe_instructions": [
+   "Toast the bread pieces.",
+   "Chop the salad.",
+   "Toss with lemon, oil and sumac."
+  ],
+  "recipe_tags": [
+   "Mediterranean",
+   "Salad",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "81a362ed-f2d6-5278-b7de-a05944b98c3a",
+  "recipe_name": "Carrot Cumin Salad",
+  "title_fr": "Salade de carottes au cumin",
+  "title_ar": "سلطة جزر بالكمون",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g carrots",
+   "2 garlic cloves",
+   "1 tsp cumin",
+   "1 tbsp vinegar",
+   "2 tbsp olive oil"
+  ],
+  "recipe_instructions": [
+   "Boil sliced carrots.",
+   "Warm garlic and cumin in oil.",
+   "Toss with vinegar."
+  ],
+  "recipe_tags": [
+   "Salad",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "36ecac61-ad72-5b29-9df8-346eb0ede9d6",
+  "recipe_name": "Lentil Salad",
+  "title_fr": "Salade de lentilles",
+  "title_ar": "سلطة عدس",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 25,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "200 g lentils",
+   "1 onion",
+   "1 tomato",
+   "1 bell pepper",
+   "2 tbsp olive oil",
+   "1 lemon"
+  ],
+  "recipe_instructions": [
+   "Cook the lentils and drain.",
+   "Dice the vegetables.",
+   "Dress and chill."
+  ],
+  "recipe_tags": [
+   "Salad",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "620ca3fb-d5f8-5c68-aea6-7447afdf740f",
+  "recipe_name": "Tuna Salad",
+  "title_fr": "Salade au thon",
+  "title_ar": "سلطة تونة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 10,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 can tuna",
+   "2 eggs",
+   "2 potatoes",
+   "1 tomato",
+   "olives",
+   "2 tbsp olive oil"
+  ],
+  "recipe_instructions": [
+   "Boil eggs and potatoes.",
+   "Slice everything.",
+   "Combine with tuna and oil."
+  ],
+  "recipe_tags": [
+   "Salad",
+   "Seafood"
+  ]
+ },
+ {
+  "recipe_id": "dc8c0af6-7b78-5bad-8fc7-c08c0a130a87",
+  "recipe_name": "Vegetable Soup",
+  "title_fr": "Soupe de légumes",
+  "title_ar": "شوربة خضر",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 30,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "2 carrots",
+   "2 potatoes",
+   "1 zucchini",
+   "1 onion",
+   "1 celery stalk",
+   "1 L water"
+  ],
+  "recipe_instructions": [
+   "Chop the vegetables.",
+   "Simmer until soft.",
+   "Blend or leave chunky."
+  ],
+  "recipe_tags": [
+   "Soup",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "0355ef8a-5bdb-5008-9cc3-f59eca03286c",
+  "recipe_name": "Pumpkin Soup",
+  "title_fr": "Velouté de courge",
+  "title_ar": "شوربة قرع",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 30,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "800 g pumpkin",
+   "1 onion",
+   "1 potato",
+   "20 g butter",
+   "200 ml milk"
+  ],
+  "recipe_instructions": [
+   "Soften the onion in butter.",
+   "Add pumpkin, potato and water.",
+   "Blend with milk."
+  ],
+  "recipe_tags": [
+   "Soup",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "1c20b59a-ac0c-5058-90c5-6372c7ffaea5",
+  "recipe_name": "Tomato Basil Soup",
+  "title_fr": "Soupe tomate basilic",
+  "title_ar": "شوربة طماطم",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 25,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 kg tomatoes",
+   "1 onion",
+   "2 garlic cloves",
+   "basil",
+   "2 tbsp olive oil"
+  ],
+  "recipe_instructions": [
+   "Cook onion and garlic.",
+   "Add tomatoes and simmer.",
+   "Blend with basil."
+  ],
+  "recipe_tags": [
+   "Soup",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "7f9b464d-bbaa-5501-bb70-2829387efbd7",
+  "recipe_name": "Chicken Noodle Soup",
+  "title_fr": "Soupe de poulet aux vermicelles",
+  "title_ar": "شوربة دجاج",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 35,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "300 g chicken breast",
+   "2 carrots",
+   "1 onion",
+   "100 g vermicelli",
+   "parsley"
+  ],
+  "recipe_instructions": [
+   "Poach the chicken.",
+   "Add vegetables.",
+   "Add vermicelli and shredded chicken."
+  ],
+  "recipe_tags": [
+   "Soup",
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "a765557a-4d26-56f4-bab1-9e91ecb45d8f",
+  "recipe_name": "Spaghetti Aglio e Olio",
+  "title_fr": "Spaghetti à l'ail",
+  "title_ar": "سباغيتي بالثوم",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 5,
+  "recipe_cook_time": 12,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g spaghetti",
+   "4 garlic cloves",
+   "5 tbsp olive oil",
+   "1 chili",
+   "parsley"
+  ],
+  "recipe_instructions": [
+   "Boil the pasta.",
+   "Gently fry garlic and chili.",
+   "Toss together with parsley."
+  ],
+  "recipe_tags": [
+   "Italian",
+   "Pasta",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "4fc3d7df-9996-554f-9e37-951773569089",
+  "recipe_name": "Penne Arrabbiata",
+  "title_fr": "Penne arrabbiata",
+  "title_ar": "بيني حارة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 20,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g penne pasta",
+   "4 tomatoes",
+   "2 garlic cloves",
+   "1 chili",
+   "2 tbsp olive oil"
+  ],
+  "recipe_instructions": [
+   "Make a spicy tomato sauce.",
+   "Boil the pasta.",
+   "Toss in the sauce."
+  ],
+  "recipe_tags": [
+   "Italian",
+   "Pasta",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "a388bec8-22e3-5260-868c-61c69dd7a1a4",
+  "recipe_name": "Creamy Mushroom Pasta",
+  "title_fr": "Pâtes crémeuses aux champignons",
+  "title_ar": "معكرونة بالفطر",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 20,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "350 g pasta",
+   "250 g mushrooms",
+   "200 ml heavy cream",
+   "1 onion",
+   "parmesan cheese"
+  ],
+  "recipe_instructions": [
+   "Brown mushrooms and onion.",
+   "Add cream.",
+   "Toss with pasta and cheese."
+  ],
+  "recipe_tags": [
+   "Italian",
+   "Pasta",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "b3503f27-dc2d-50f9-b190-425d829a3c2d",
+  "recipe_name": "Chicken Alfredo",
+  "title_fr": "Poulet Alfredo",
+  "title_ar": "دجاج ألفريدو",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 25,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "350 g pasta",
+   "2 chicken breast",
+   "250 ml heavy cream",
+   "50 g butter",
+   "80 g parmesan cheese",
+   "2 garlic cloves"
+  ],
+  "recipe_instructions": [
+   "Sear the chicken.",
+   "Simmer butter, garlic and cream.",
+   "Toss with pasta, cheese and chicken."
+  ],
+  "recipe_tags": [
+   "Italian",
+   "Pasta",
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "33c81bdb-fd27-5078-a2c3-ca639e1d29d8",
+  "recipe_name": "Beef Lasagna",
+  "title_fr": "Lasagnes au bœuf",
+  "title_ar": "لازانيا باللحم",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 30,
+  "recipe_cook_time": 45,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "12 lasagna sheets",
+   "500 g ground beef",
+   "500 g tomato sauce",
+   "500 ml milk",
+   "50 g butter",
+   "50 g flour",
+   "150 g mozzarella cheese"
+  ],
+  "recipe_instructions": [
+   "Make the meat sauce.",
+   "Make a white sauce.",
+   "Layer and bake until golden."
+  ],
+  "recipe_tags": [
+   "Italian",
+   "Pasta",
+   "Beef"
+  ]
+ },
+ {
+  "recipe_id": "bef10c32-0f94-5b2a-95eb-2dd83205db75",
+  "recipe_name": "Margherita Pizza",
+  "title_fr": "Pizza margherita",
+  "title_ar": "بيتزا مارغريتا",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 90,
+  "recipe_cook_time": 12,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "300 g flour",
+   "1 tsp yeast",
+   "200 ml water",
+   "150 g tomato sauce",
+   "150 g mozzarella cheese",
+   "basil"
+  ],
+  "recipe_instructions": [
+   "Knead and proof the dough.",
+   "Stretch and top.",
+   "Bake very hot."
+  ],
+  "recipe_tags": [
+   "Italian",
+   "Pizza",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "466f2cff-d842-5194-b50a-37ee70b46965",
+  "recipe_name": "Vegetable Risotto",
+  "title_fr": "Risotto aux légumes",
+  "title_ar": "ريزوتو بالخضر",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 30,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "300 g rice",
+   "1 zucchini",
+   "1 onion",
+   "1 L vegetable broth",
+   "40 g butter",
+   "parmesan cheese"
+  ],
+  "recipe_instructions": [
+   "Fry onion and rice.",
+   "Add broth a ladle at a time.",
+   "Stir in vegetables, butter and cheese."
+  ],
+  "recipe_tags": [
+   "Italian",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "547d46ff-4a6f-5808-9036-fc2f9624253e",
+  "recipe_name": "Chicken Fried Rice",
+  "title_fr": "Riz sauté au poulet",
+  "title_ar": "أرز مقلي بالدجاج",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g cooked rice",
+   "1 chicken breast",
+   "2 eggs",
+   "100 g peas",
+   "1 carrot",
+   "3 tbsp soy sauce"
+  ],
+  "recipe_instructions": [
+   "Stir fry the chicken.",
+   "Scramble the eggs.",
+   "Add rice, vegetables and soy sauce."
+  ],
+  "recipe_tags": [
+   "Asian",
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "1698957e-b240-5c7c-bba8-a82500f893ad",
+  "recipe_name": "Vegetable Stir Fry",
+  "title_fr": "Sauté de légumes",
+  "title_ar": "خضر مقلية",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 10,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 broccoli",
+   "1 bell pepper",
+   "2 carrots",
+   "200 g mushrooms",
+   "3 tbsp soy sauce",
+   "1 tsp ginger",
+   "2 garlic cloves"
+  ],
+  "recipe_instructions": [
+   "Cut evenly.",
+   "Stir fry on high heat.",
+   "Add sauce, ginger and garlic."
+  ],
+  "recipe_tags": [
+   "Asian",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "498eb6f3-18e2-5ae2-8c37-cde30e29a117",
+  "recipe_name": "Beef and Broccoli",
+  "title_fr": "Bœuf au brocoli",
+  "title_ar": "لحم بالبروكلي",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g beef",
+   "1 broccoli",
+   "4 tbsp soy sauce",
+   "1 tbsp honey",
+   "1 tsp cornstarch",
+   "2 garlic cloves"
+  ],
+  "recipe_instructions": [
+   "Sear sliced beef.",
+   "Cook broccoli.",
+   "Glaze with the sauce."
+  ],
+  "recipe_tags": [
+   "Asian",
+   "Beef"
+  ]
+ },
+ {
+  "recipe_id": "cce6e471-0b95-52df-aa37-6c22d4d61f77",
+  "recipe_name": "Peanut Noodles",
+  "title_fr": "Nouilles aux cacahuètes",
+  "title_ar": "نودلز بالفول السوداني",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 10,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "250 g noodles",
+   "4 tbsp peanut butter",
+   "3 tbsp soy sauce",
+   "1 lime",
+   "1 cucumber"
+  ],
+  "recipe_instructions": [
+   "Cook the noodles.",
+   "Whisk the sauce.",
+   "Toss with cucumber."
+  ],
+  "recipe_tags": [
+   "Asian",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "a7be2564-0298-5c4f-bb4f-c22a2f5a52fb",
+  "recipe_name": "Chicken Curry",
+  "title_fr": "Curry de poulet",
+  "title_ar": "دجاج بالكاري",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 35,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "600 g chicken",
+   "1 onion",
+   "2 tomatoes",
+   "150 g yogurt",
+   "2 tbsp curry powder",
+   "1 tsp ginger"
+  ],
+  "recipe_instructions": [
+   "Brown onion and spices.",
+   "Add chicken and tomatoes.",
+   "Finish with yogurt."
+  ],
+  "recipe_tags": [
+   "Indian",
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "ee035cc6-bbac-5145-9156-7e0c00015173",
+  "recipe_name": "Chickpea Spinach Curry",
+  "title_fr": "Curry pois chiches épinards",
+  "title_ar": "كاري الحمص بالسبانخ",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 25,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "400 g chickpeas",
+   "200 g spinach",
+   "1 onion",
+   "200 ml coconut milk",
+   "2 tbsp curry powder"
+  ],
+  "recipe_instructions": [
+   "Fry onion with curry.",
+   "Add chickpeas and coconut milk.",
+   "Wilt in spinach."
+  ],
+  "recipe_tags": [
+   "Indian",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "8d6637f9-e2b2-568a-93ff-5e09c737e25a",
+  "recipe_name": "Chicken Shawarma",
+  "title_fr": "Chawarma au poulet",
+  "title_ar": "شاورما دجاج",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 20,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g chicken thighs",
+   "3 tbsp yogurt",
+   "1 tsp cumin",
+   "1 tsp paprika",
+   "2 garlic cloves",
+   "4 pita bread"
+  ],
+  "recipe_instructions": [
+   "Marinate the chicken.",
+   "Roast or pan sear.",
+   "Slice into pita."
+  ],
+  "recipe_tags": [
+   "Middle Eastern",
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "716c9da0-c6ad-577e-b55a-787168029614",
+  "recipe_name": "Kofta Kebab",
+  "title_fr": "Brochettes de kefta",
+  "title_ar": "كفتة مشوية",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 12,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g ground beef",
+   "1 onion",
+   "1 bunch parsley",
+   "1 tsp cumin",
+   "1 tsp paprika"
+  ],
+  "recipe_instructions": [
+   "Knead meat with herbs.",
+   "Shape on skewers.",
+   "Grill."
+  ],
+  "recipe_tags": [
+   "Middle Eastern",
+   "Beef"
+  ]
+ },
+ {
+  "recipe_id": "41403688-d383-572f-95eb-0f76e99a1053",
+  "recipe_name": "Mujadara",
+  "title_fr": "Moujadara",
+  "title_ar": "مجدرة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 40,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "200 g lentils",
+   "150 g rice",
+   "3 onion",
+   "3 tbsp olive oil",
+   "1 tsp cumin"
+  ],
+  "recipe_instructions": [
+   "Half cook the lentils.",
+   "Add rice and cumin.",
+   "Top with deeply fried onions."
+  ],
+  "recipe_tags": [
+   "Middle Eastern",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "5eefd8df-57f7-5369-8bc3-ef4ef6e58872",
+  "recipe_name": "Chicken Tacos",
+  "title_fr": "Tacos au poulet",
+  "title_ar": "تاكوس بالدجاج",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "8 tortilla",
+   "500 g chicken breast",
+   "1 tbsp chili powder",
+   "1 avocado",
+   "1 tomato",
+   "1 lime"
+  ],
+  "recipe_instructions": [
+   "Season and cook the chicken.",
+   "Warm the tortillas.",
+   "Fill and add lime."
+  ],
+  "recipe_tags": [
+   "Mexican",
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "acd72a14-4372-5399-96de-0f016b555ee9",
+  "recipe_name": "Black Bean Quesadillas",
+  "title_fr": "Quesadillas aux haricots noirs",
+  "title_ar": "كيساديا بالفاصوليا",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 10,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "4 tortilla",
+   "200 g black beans",
+   "150 g cheddar cheese",
+   "1 bell pepper"
+  ],
+  "recipe_instructions": [
+   "Fill tortillas.",
+   "Toast both sides.",
+   "Cut into wedges."
+  ],
+  "recipe_tags": [
+   "Mexican",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "54a1cab6-eca7-5e15-88f9-0d8751127e0d",
+  "recipe_name": "Beef Chili",
+  "title_fr": "Chili con carne",
+  "title_ar": "تشيلي باللحم",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 45,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g ground beef",
+   "400 g kidney beans",
+   "1 onion",
+   "500 g tomato sauce",
+   "2 tbsp chili powder"
+  ],
+  "recipe_instructions": [
+   "Brown beef and onion.",
+   "Add the rest.",
+   "Simmer."
+  ],
+  "recipe_tags": [
+   "Mexican",
+   "Beef"
+  ]
+ },
+ {
+  "recipe_id": "eb36a690-83e4-58a7-b01a-14b58f499479",
+  "recipe_name": "Classic Beef Burger",
+  "title_fr": "Burger classique",
+  "title_ar": "برغر لحم",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 10,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g ground beef",
+   "4 bread buns",
+   "4 slices cheddar cheese",
+   "lettuce",
+   "1 tomato",
+   "1 onion"
+  ],
+  "recipe_instructions": [
+   "Shape patties.",
+   "Sear and melt cheese.",
+   "Assemble."
+  ],
+  "recipe_tags": [
+   "American",
+   "Beef"
+  ]
+ },
+ {
+  "recipe_id": "3a21d9a5-96a0-51e2-b25f-125d7de9fa66",
+  "recipe_name": "Crispy Chicken Wings",
+  "title_fr": "Ailes de poulet croustillantes",
+  "title_ar": "أجنحة دجاج مقرمشة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 45,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 kg chicken wing",
+   "1 tbsp baking powder",
+   "1 tsp paprika",
+   "3 tbsp hot sauce",
+   "30 g butter"
+  ],
+  "recipe_instructions": [
+   "Dry and coat the wings.",
+   "Bake until crisp.",
+   "Toss in sauce."
+  ],
+  "recipe_tags": [
+   "American",
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "191403be-cf39-5745-bc97-0474f9374ac5",
+  "recipe_name": "Mac and Cheese",
+  "title_fr": "Gratin de macaronis",
+  "title_ar": "معكرونة بالجبن",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 25,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "300 g macaroni pasta",
+   "40 g butter",
+   "40 g flour",
+   "500 ml milk",
+   "200 g cheddar cheese"
+  ],
+  "recipe_instructions": [
+   "Boil the pasta.",
+   "Make the cheese sauce.",
+   "Combine and bake."
+  ],
+  "recipe_tags": [
+   "American",
+   "Pasta",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "1d702c75-d6bb-5147-977f-75b0263613aa",
+  "recipe_name": "Roast Chicken and Potatoes",
+  "title_fr": "Poulet rôti et pommes de terre",
+  "title_ar": "دجاج محمر بالبطاطا",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 75,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 chicken",
+   "800 g potatoes",
+   "3 tbsp olive oil",
+   "4 garlic cloves",
+   "1 lemon",
+   "thyme"
+  ],
+  "recipe_instructions": [
+   "Rub the chicken.",
+   "Surround with potatoes.",
+   "Roast until juices run clear."
+  ],
+  "recipe_tags": [
+   "Chicken"
+  ]
+ },
+ {
+  "recipe_id": "f24fb3db-804e-5401-b934-ce2a7ce8e8b4",
+  "recipe_name": "Lemon Garlic Salmon",
+  "title_fr": "Saumon citron et ail",
+  "title_ar": "سلمون بالليمون",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "4 salmon fillet",
+   "3 garlic cloves",
+   "1 lemon",
+   "30 g butter",
+   "parsley"
+  ],
+  "recipe_instructions": [
+   "Sear the salmon.",
+   "Add butter and garlic.",
+   "Finish with lemon."
+  ],
+  "recipe_tags": [
+   "Seafood"
+  ]
+ },
+ {
+  "recipe_id": "541b0959-7538-57f9-8976-e145339065d3",
+  "recipe_name": "Garlic Shrimp",
+  "title_fr": "Crevettes à l'ail",
+  "title_ar": "جمبري بالثوم",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 8,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "500 g shrimp",
+   "5 garlic cloves",
+   "3 tbsp olive oil",
+   "1 chili",
+   "parsley"
+  ],
+  "recipe_instructions": [
+   "Warm garlic and chili.",
+   "Add shrimp until pink.",
+   "Scatter parsley."
+  ],
+  "recipe_tags": [
+   "Seafood"
+  ]
+ },
+ {
+  "recipe_id": "6cf74e7e-d52d-52bf-8080-174394de0346",
+  "recipe_name": "Baked White Fish",
+  "title_fr": "Poisson blanc au four",
+  "title_ar": "سمك في الفرن",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 25,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "600 g fish",
+   "3 tomatoes",
+   "1 onion",
+   "1 lemon",
+   "olives",
+   "3 tbsp olive oil"
+  ],
+  "recipe_instructions": [
+   "Layer vegetables.",
+   "Top with fish.",
+   "Bake."
+  ],
+  "recipe_tags": [
+   "Seafood"
+  ]
+ },
+ {
+  "recipe_id": "b36ebc1d-7fe2-5f50-8d90-7d2147a8d903",
+  "recipe_name": "Potato Gratin",
+  "title_fr": "Gratin dauphinois",
+  "title_ar": "غراتان البطاطا",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 60,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 kg potatoes",
+   "300 ml heavy cream",
+   "200 ml milk",
+   "2 garlic cloves",
+   "100 g cheese"
+  ],
+  "recipe_instructions": [
+   "Slice thinly.",
+   "Layer with cream.",
+   "Bake until tender."
+  ],
+  "recipe_tags": [
+   "French",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "0798ed61-4ac1-5f94-bbf6-fcb1ca579a79",
+  "recipe_name": "Ratatouille",
+  "title_fr": "Ratatouille",
+  "title_ar": "راتاتوي",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 45,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 eggplant",
+   "2 zucchini",
+   "2 bell peppers",
+   "4 tomatoes",
+   "1 onion",
+   "3 tbsp olive oil"
+  ],
+  "recipe_instructions": [
+   "Brown each vegetable.",
+   "Combine.",
+   "Stew gently."
+  ],
+  "recipe_tags": [
+   "French",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "70523a79-79ce-58be-98ad-0932f0d1582f",
+  "recipe_name": "French Omelette",
+  "title_fr": "Omelette",
+  "title_ar": "أومليت",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 5,
+  "recipe_cook_time": 5,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "3 eggs",
+   "15 g butter",
+   "1 pinch salt",
+   "chives"
+  ],
+  "recipe_instructions": [
+   "Beat the eggs.",
+   "Cook gently in butter.",
+   "Fold."
+  ],
+  "recipe_tags": [
+   "French",
+   "Breakfast",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "380df1ee-07b7-5030-9e3b-d136eae79cdd",
+  "recipe_name": "Crepes",
+  "title_fr": "Crêpes",
+  "title_ar": "كريب",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 20,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "250 g flour",
+   "3 eggs",
+   "500 ml milk",
+   "30 g butter",
+   "2 tbsp sugar"
+  ],
+  "recipe_instructions": [
+   "Whisk a smooth batter.",
+   "Rest it.",
+   "Cook thin crepes."
+  ],
+  "recipe_tags": [
+   "French",
+   "Dessert",
+   "Breakfast"
+  ]
+ },
+ {
+  "recipe_id": "91df97c9-3836-57d8-b324-97c361d24791",
+  "recipe_name": "Pancakes",
+  "title_fr": "Pancakes",
+  "title_ar": "بان كيك",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 15,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "200 g flour",
+   "2 eggs",
+   "250 ml milk",
+   "2 tsp baking powder",
+   "2 tbsp sugar",
+   "30 g butter"
+  ],
+  "recipe_instructions": [
+   "Mix lightly.",
+   "Ladle onto a hot pan.",
+   "Flip when bubbles appear."
+  ],
+  "recipe_tags": [
+   "Breakfast",
+   "Dessert"
+  ]
+ },
+ {
+  "recipe_id": "a6b4d1c8-9c26-5b99-ab5d-1058d5e71ea8",
+  "recipe_name": "Overnight Oats",
+  "title_fr": "Porridge du matin",
+  "title_ar": "شوفان منقوع",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 0,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "100 g oats",
+   "200 ml milk",
+   "100 g yogurt",
+   "1 tbsp honey",
+   "1 banana"
+  ],
+  "recipe_instructions": [
+   "Mix in a jar.",
+   "Chill overnight.",
+   "Top with banana."
+  ],
+  "recipe_tags": [
+   "Breakfast",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "de592a07-422a-5a6b-a6a3-4c65f36b33e2",
+  "recipe_name": "Avocado Toast",
+  "title_fr": "Tartine à l'avocat",
+  "title_ar": "توست بالأفوكادو",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 5,
+  "recipe_cook_time": 5,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "2 slices bread",
+   "1 avocado",
+   "2 eggs",
+   "1 lemon",
+   "chili flakes"
+  ],
+  "recipe_instructions": [
+   "Toast the bread.",
+   "Mash avocado with lemon.",
+   "Top with eggs."
+  ],
+  "recipe_tags": [
+   "Breakfast",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "24f5bb38-b110-534f-aabe-43116214b7b0",
+  "recipe_name": "Banana Bread",
+  "title_fr": "Cake à la banane",
+  "title_ar": "كيك الموز",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 55,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "3 banana",
+   "250 g flour",
+   "150 g sugar",
+   "2 eggs",
+   "100 g butter",
+   "1 tsp baking soda"
+  ],
+  "recipe_instructions": [
+   "Mash the bananas.",
+   "Fold everything together.",
+   "Bake in a loaf tin."
+  ],
+  "recipe_tags": [
+   "Dessert"
+  ]
+ },
+ {
+  "recipe_id": "84655a9d-ac20-5fff-872c-7b97ed862634",
+  "recipe_name": "Chocolate Mousse",
+  "title_fr": "Mousse au chocolat",
+  "title_ar": "موس الشوكولاتة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 20,
+  "recipe_cook_time": 5,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "200 g dark chocolate",
+   "4 eggs",
+   "2 tbsp sugar",
+   "1 pinch salt"
+  ],
+  "recipe_instructions": [
+   "Melt the chocolate.",
+   "Add yolks.",
+   "Fold in whipped whites and chill."
+  ],
+  "recipe_tags": [
+   "French",
+   "Dessert"
+  ]
+ },
+ {
+  "recipe_id": "4a4d8c39-2cec-5fe5-996e-6fa82e60acee",
+  "recipe_name": "Date Energy Balls",
+  "title_fr": "Boules de dattes",
+  "title_ar": "كرات التمر",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 0,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "250 g dates",
+   "100 g almonds",
+   "2 tbsp cocoa powder",
+   "coconut"
+  ],
+  "recipe_instructions": [
+   "Blend dates and nuts.",
+   "Roll into balls.",
+   "Coat in coconut."
+  ],
+  "recipe_tags": [
+   "Dessert",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "73745840-eea5-5acb-b6a5-48a952e28516",
+  "recipe_name": "Fruit Salad",
+  "title_fr": "Salade de fruits",
+  "title_ar": "سلطة فواكه",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 15,
+  "recipe_cook_time": 0,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "2 banana",
+   "2 apples",
+   "2 orange",
+   "200 g strawberries",
+   "1 lemon",
+   "mint"
+  ],
+  "recipe_instructions": [
+   "Cut the fruit.",
+   "Dress with lemon.",
+   "Chill."
+  ],
+  "recipe_tags": [
+   "Dessert",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "a22e2403-c5a5-5fd0-ab78-fadcd085a91a",
+  "recipe_name": "Strawberry Smoothie",
+  "title_fr": "Smoothie à la fraise",
+  "title_ar": "عصير الفراولة",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 5,
+  "recipe_cook_time": 0,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "250 g strawberries",
+   "1 banana",
+   "200 ml milk",
+   "100 g yogurt",
+   "1 tbsp honey"
+  ],
+  "recipe_instructions": [
+   "Add everything to a blender.",
+   "Blend until smooth.",
+   "Serve cold."
+  ],
+  "recipe_tags": [
+   "Drink",
+   "Vegetarian"
+  ]
+ },
+ {
+  "recipe_id": "5e0f580f-97a9-541c-9044-431320dbc7c3",
+  "recipe_name": "Cherbet",
+  "title_fr": "Cherbet",
+  "title_ar": "شربات",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 10,
+  "recipe_cook_time": 0,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "3 lemon",
+   "150 g sugar",
+   "1 L water",
+   "2 tbsp orange blossom water",
+   "mint"
+  ],
+  "recipe_instructions": [
+   "Steep lemon zest with sugar.",
+   "Add juice and water.",
+   "Strain and chill."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Drink",
+   "Vegan"
+  ]
+ },
+ {
+  "recipe_id": "088270f7-0cd9-5c2a-8b25-f2174b5d432c",
+  "recipe_name": "Mint Tea",
+  "title_fr": "Thé à la menthe",
+  "title_ar": "أتاي بالنعناع",
+  "recipe_description": "",
+  "recipe_image_url": "",
+  "recipe_owner": "",
+  "recipe_servings_count": 4,
+  "recipe_prep_time": 5,
+  "recipe_cook_time": 5,
+  "recipe_calories": 0,
+  "recipe_ingredients": [
+   "1 tbsp green tea",
+   "1 bunch mint",
+   "4 tbsp sugar",
+   "500 ml water"
+  ],
+  "recipe_instructions": [
+   "Rinse the tea.",
+   "Add mint, sugar and boiling water.",
+   "Steep and pour from high."
+  ],
+  "recipe_tags": [
+   "Algerian",
+   "Drink",
+   "Vegan"
+  ]
  }
 ]
