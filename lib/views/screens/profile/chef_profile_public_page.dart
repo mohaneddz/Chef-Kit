@@ -7,6 +7,7 @@ import '../../../blocs/chef_profile/chef_profile_events.dart';
 import '../../../blocs/auth/auth_cubit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../widgets/login_required_modal.dart';
+import '../../widgets/recipe/recipe_card_widget.dart';
 import '../recipe/recipe_details_page.dart';
 
 class ChefProfilePublicPage extends StatefulWidget {
@@ -323,17 +324,22 @@ class _ChefProfilePublicPageState extends State<ChefProfilePublicPage>
                       child: GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              mainAxisSpacing: 16,
-                              crossAxisSpacing: 16,
-                              childAspectRatio: 0.75,
-                            ),
+                        gridDelegate: recipeGridDelegate(context),
                         itemCount: state.recipes.length,
                         itemBuilder: (context, index) {
                           final recipe = state.recipes[index];
-                          return _buildPremiumRecipeCard(recipe);
+                          return RecipeCardWidget(
+                            recipe: recipe,
+                            onFavoritePressed: () => context
+                                .read<ChefProfileBloc>()
+                                .add(ToggleChefRecipeFavoriteEvent(recipe.id)),
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    RecipeDetailsPage(recipe: recipe),
+                              ),
+                            ),
+                          );
                         },
                       ),
                     ),
@@ -456,137 +462,6 @@ class _ChefProfilePublicPageState extends State<ChefProfilePublicPage>
           color: isDark ? Colors.grey[200] : Colors.grey[800],
           fontSize: 12,
           fontFamily: 'Poppins',
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPremiumRecipeCard(dynamic recipe) {
-    // recipe expected to be a Recipe model with fields
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    return GestureDetector(
-      onTap: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => RecipeDetailsPage(recipe: recipe)),
-        );
-      },
-      child: Container(
-        decoration: BoxDecoration(
-          color: isDark ? Color(0xFF2A2A2A) : Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Stack(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(20),
-                      ),
-                      image: DecorationImage(
-                        image: recipe.imageUrl.startsWith('http')
-                            ? NetworkImage(recipe.imageUrl) as ImageProvider
-                            : AssetImage(recipe.imageUrl),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: GestureDetector(
-                      onTap: () => context.read<ChefProfileBloc>().add(
-                        ToggleChefRecipeFavoriteEvent(recipe.id),
-                      ),
-                      child: Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? Color(0xFF2A2A2A).withOpacity(0.9)
-                              : Colors.white.withOpacity(0.9),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          recipe.isFavorite
-                              ? Icons.favorite
-                              : Icons.favorite_border,
-                          size: 16,
-                          color: recipe.isFavorite
-                              ? const Color(0xFFFF6B6B)
-                              : Colors.black,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    recipe.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      fontFamily: 'Poppins',
-                      color: theme.textTheme.titleSmall?.color,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.star,
-                        size: 14,
-                        color: Color(0xFFFFC107),
-                      ),
-                      const SizedBox(width: 4),
-                      const Text(
-                        '4.9',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          fontFamily: 'Poppins',
-                        ),
-                      ),
-                      const Spacer(),
-                      Icon(
-                        Icons.access_time_filled,
-                        size: 14,
-                        color: theme.textTheme.bodySmall?.color,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${recipe.prepTime + recipe.cookTime} min',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: theme.textTheme.bodySmall?.color,
-                          fontFamily: 'Poppins',
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
         ),
       ),
     );

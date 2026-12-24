@@ -1,7 +1,7 @@
 """Local stand-in for the ChefKit backend, for demos and usability tests.
 
 It implements the endpoints the mobile app calls, serving assets/data/recipes.json.
-The 20 chefs (invented people) and the notifications are fixtures. Nothing is stored after it stops.
+The 20 chefs (invented people, AI generated faces) and the notifications are fixtures. Nothing is stored after it stops.
 
     python tool/demo_server.py [--delay SECONDS] [--fail] [--port 5000]
     adb reverse tcp:5000 tcp:5000
@@ -11,6 +11,7 @@ Any email and password (6+ characters) signs in.
 """
 import argparse
 import json
+import random
 import re
 import time
 from datetime import datetime, timedelta
@@ -49,17 +50,26 @@ Anis Rahmani:Asian flavours
 """.splitlines()
 
 
+# How many recipes each chef has published, and their followers.
+PUBLISHED = [25, 4, 17, 9, 19, 2, 13, 7, 15, 3, 11, 2, 12, 5, 10, 2, 8, 6, 4, 2]
+FOLLOWERS = [4210, 380, 2630, 940, 3150, 57, 1720, 610, 2290, 145,
+             1310, 88, 1490, 420, 1105, 34, 760, 505, 265, 71]
+OWNERS = [index for index, count in enumerate(PUBLISHED, 1) for _ in range(count)]
+# Spread each chef's recipes across the catalogue, the same way on every run.
+random.Random(7).shuffle(OWNERS)
+
+
 def chef(index, profile):
     name, bio = profile.split(":")
     return {
         "user_id": f"demo-chef-{index}",
         "user_full_name": name,
-        "user_avatar": f"http://localhost:{{port}}/tool/demo_avatars/chef_{index}.png",
+        "user_avatar": f"http://localhost:{{port}}/tool/demo_avatars/chef_{index}.jpg",
         "user_bio": bio,
         "user_is_chef": True,
         "user_is_on_fire": index <= 8,
-        "user_followers_count": 0,
-        "user_recipes_count": len(RECIPES[index - 1 :: len(CHEF_PROFILES)]),
+        "user_followers_count": FOLLOWERS[index - 1],
+        "user_recipes_count": PUBLISHED[index - 1],
     }
 
 
@@ -69,7 +79,7 @@ CHEFS = [chef(index, profile) for index, profile in enumerate(CHEF_PROFILES, 1)]
 def with_flags(index, recipe):
     return {
         **recipe,
-        "recipe_owner": f"demo-chef-{index % len(CHEFS) + 1}",
+        "recipe_owner": f"demo-chef-{OWNERS[index % len(OWNERS)]}",
         "recipe_is_trending": index % 4 == 0,
         "recipe_is_seasonal": index % 9 == 0,
     }
@@ -122,7 +132,7 @@ class Handler(BaseHTTPRequestHandler):
         payload = json.loads(self.rfile.read(length) or b"{}") if length else {}
         if path.startswith("/tool/demo_avatars/") and ".." not in path:
             self.send_response(200)
-            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Type", "image/jpeg")
             self.end_headers()
             self.wfile.write((ROOT / path.lstrip("/")).read_bytes())
             return
@@ -171,10 +181,10 @@ class Handler(BaseHTTPRequestHandler):
         elif found := re.fullmatch(r"/api/recipes/([^/]+)", path):
             self.reply_first([recipe for recipe in CATALOGUE if recipe["recipe_id"] == found[1]])
         elif found := re.fullmatch(r"/api/chefs/([^/]+)/recipes", path):
-            self.reply([recipe for recipe in CATALOGUE if recipe["recipe_owner"] == found[1]][:10])
+            self.reply([recipe for recipe in CATALOGUE if recipe["recipe_owner"] == found[1]])
         elif found := re.fullmatch(r"/api/chefs/([^/]+)/follow", path):
             followed.symmetric_difference_update({found[1]})
-            self.reply({"is_following": found[1] in followed, "followers_count": int(found[1] in followed)})
+            self.reply({"is_following": found[1] in followed, "followers_count": FOLLOWERS[int(found[1].rsplit("-", 1)[1]) - 1] + (found[1] in followed)})
         elif found := re.fullmatch(r"/api/chefs/([^/]+)", path):
             self.reply_first([{**entry, "is_followed": found[1] in followed} for entry in CHEFS if entry["user_id"] == found[1]])
         else:
