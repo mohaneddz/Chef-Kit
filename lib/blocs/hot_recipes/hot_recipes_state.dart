@@ -11,6 +11,9 @@ class HotRecipesState {
   /// Non-blocking error for like sync failures - shows snackbar, doesn't revert UI
   final String? syncError;
 
+  /// True while the recipes shown come from the copy bundled with the app.
+  final bool isOffline;
+
   const HotRecipesState({
     this.loading = false,
     this.allRecipes = const [],
@@ -19,6 +22,7 @@ class HotRecipesState {
     this.selectedTag = 'All',
     this.error,
     this.syncError,
+    this.isOffline = false,
   });
 
   /// Helper getters for stats
@@ -34,6 +38,7 @@ class HotRecipesState {
     String? selectedTag,
     String? error,
     String? syncError,
+    bool? isOffline,
   }) {
     return HotRecipesState(
       loading: loading ?? this.loading,
@@ -43,6 +48,7 @@ class HotRecipesState {
       selectedTag: selectedTag ?? this.selectedTag,
       error: error,
       syncError: syncError,
+      isOffline: isOffline ?? this.isOffline,
     );
   }
 }

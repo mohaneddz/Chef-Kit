@@ -1,5 +1,8 @@
-import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../common/recipe_text.dart';
+import '../../domain/local_recipe_catalogue.dart';
+import '../../domain/models/chef.dart';
+import '../../domain/models/recipe.dart';
 import '../../domain/repositories/chef_repository.dart';
 import '../../domain/repositories/recipe_repository.dart';
 import 'search_events.dart';
@@ -8,71 +11,99 @@ import 'search_state.dart';
 class SearchBloc extends Bloc<SearchEvent, SearchState> {
   final ChefRepository chefRepository;
   final RecipeRepository recipeRepository;
+  final LocalRecipeCatalogue catalogue;
 
-  Timer? _debounce;
+  Future<List<Chef>>? _chefs;
+  Future<List<Recipe>>? _recipes;
 
-  SearchBloc({required this.chefRepository, required this.recipeRepository})
-    : super(const SearchState()) {
+  SearchBloc({
+    required this.chefRepository,
+    required this.recipeRepository,
+    this.catalogue = const LocalRecipeCatalogue(),
+  }) : super(const SearchState()) {
     on<SearchQueryChanged>(_onQueryChanged);
+    on<SearchTimeLimitChanged>(_onTimeLimitChanged);
     on<ClearSearch>(_onClear);
+  }
+
+  Future<List<Chef>> _loadChefs() async {
+    try {
+      return await chefRepository.fetchAllChefs();
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  Future<List<Recipe>> _loadRecipes() async {
+    try {
+      return await recipeRepository.fetchAllRecipes();
+    } catch (_) {
+      return catalogue.load();
+    }
   }
 
   Future<void> _onQueryChanged(
     SearchQueryChanged event,
     Emitter<SearchState> emit,
   ) async {
-    final query = event.query.trim().toLowerCase();
+    emit(state.copyWith(query: event.query.trim()));
+    await _search(emit, debounce: true);
+  }
 
-    // Cancel previous debounce timer
-    _debounce?.cancel();
+  Future<void> _onTimeLimitChanged(
+    SearchTimeLimitChanged event,
+    Emitter<SearchState> emit,
+  ) async {
+    emit(state.withTimeLimit(event.minutes));
+    await _search(emit);
+  }
 
-    if (query.isEmpty) {
-      emit(const SearchState());
+  Future<void> _search(
+    Emitter<SearchState> emit, {
+    bool debounce = false,
+  }) async {
+    final query = state.query;
+    final limit = state.maxMinutes;
+    if (!state.isActive) {
+      emit(state.copyWith(loading: false, chefs: [], recipes: []));
       return;
     }
 
-    emit(state.copyWith(query: event.query, loading: true));
-
-    // Debounce for 300ms
-    await Future.delayed(const Duration(milliseconds: 300));
+    emit(state.copyWith(loading: true));
+    if (debounce) await Future.delayed(const Duration(milliseconds: 300));
+    bool isStale() => query != state.query || limit != state.maxMinutes;
+    if (isStale()) return;
 
     try {
-      // Always fetch fresh data (no caching) to ensure new recipes are found
-      final allChefs = await chefRepository.fetchAllChefs();
-      final allRecipes = await recipeRepository.fetchAllRecipes();
-
-      // Filter chefs by name
-      final filteredChefs = allChefs.where((chef) {
-        return chef.name.toLowerCase().contains(query);
-      }).toList();
-
-      // Filter recipes by name
-      final filteredRecipes = allRecipes.where((recipe) {
-        return recipe.name.toLowerCase().contains(query) ||
-            recipe.tags.any((tag) => tag.toLowerCase().contains(query));
-      }).toList();
-
+      final recipes = await (_recipes ??= _loadRecipes());
+      final chefs = await (_chefs ??= _loadChefs());
+      if (isStale()) return;
+      final needle = query.toLowerCase();
       emit(
         state.copyWith(
           loading: false,
-          chefs: filteredChefs,
-          recipes: filteredRecipes,
+          chefs: [
+            if (query.isNotEmpty)
+              for (final chef in chefs)
+                if (chef.name.toLowerCase().contains(needle)) chef,
+          ],
+          recipes: [
+            for (final recipe in recipes)
+              if (recipe.matchesQuery(query) &&
+                  (limit == null ||
+                      (recipe.totalMinutes > 0 &&
+                          recipe.totalMinutes <= limit)))
+                recipe,
+          ],
         ),
       );
     } catch (e) {
-      emit(
-        state.copyWith(loading: false, error: 'Search failed: ${e.toString()}'),
-      );
+      _recipes = null;
+      emit(state.copyWith(loading: false, error: e.toString()));
     }
   }
 
   void _onClear(ClearSearch event, Emitter<SearchState> emit) {
     emit(const SearchState());
-  }
-
-  @override
-  Future<void> close() {
-    _debounce?.cancel();
-    return super.close();
   }
 }
