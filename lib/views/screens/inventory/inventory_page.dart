@@ -3,12 +3,14 @@ import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/blocs/inventory/inventory_bloc.dart';
 import 'package:chefkit/blocs/inventory/inventory_event.dart';
 import 'package:chefkit/blocs/inventory/inventory_state.dart';
+import 'package:chefkit/views/screens/inventory/fridge_scanner_page.dart';
 import 'package:chefkit/views/widgets/inventory/ingredient_card.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
 import 'package:chefkit/views/widgets/top_navbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 
 class InventoryPage extends StatefulWidget {
   const InventoryPage({super.key});
@@ -390,9 +392,83 @@ class _InventoryPageState extends State<InventoryPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 15),
-                      SearchBarWidget(
-                        hintText: l10n.searchIngredient,
-                        onChanged: _onSearchChanged,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: SearchBarWidget(
+                              hintText: l10n.searchIngredient,
+                              onChanged: _onSearchChanged,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Semantics(
+                            button: true,
+                            label: 'Scan Fridge with AI',
+                            child: Tooltip(
+                              message: 'Scan Fridge',
+                              child: Material(
+                                color: Colors.transparent,
+                                child: InkWell(
+                                  key: const Key('open_fridge_scanner_btn'),
+                                  borderRadius: BorderRadius.circular(16),
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            const FridgeScannerPage(),
+                                      ),
+                                    );
+                                  },
+                                  child: Ink(
+                                    height: 50,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          AppColors.red600,
+                                          AppColors.orange,
+                                        ],
+                                      ),
+                                      borderRadius: BorderRadius.circular(16),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: AppColors.red600.withOpacity(
+                                            0.28,
+                                          ),
+                                          blurRadius: 10,
+                                          offset: const Offset(0, 4),
+                                        ),
+                                      ],
+                                    ),
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          LucideIcons.scanLine,
+                                          color: Colors.white,
+                                          size: 20,
+                                        ),
+                                        SizedBox(width: 6),
+                                        Text(
+                                          'Scan',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 13,
+                                            fontFamily: 'Poppins',
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 25),
                     ],
