@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../common/constants.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../locale/locale_cubit.dart';
 
 class LanguagePopup extends StatefulWidget {
@@ -68,7 +69,7 @@ class _LanguagePopupState extends State<LanguagePopup> {
                 const SizedBox(width: 16),
                 Expanded(
                   child: Text(
-                    'Select Language',
+                    AppLocalizations.of(context)!.language,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -78,6 +79,7 @@ class _LanguagePopupState extends State<LanguagePopup> {
                   ),
                 ),
                 IconButton(
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => Navigator.pop(context),
                   icon: Icon(
                     Icons.close,
@@ -109,7 +111,7 @@ class _LanguagePopupState extends State<LanguagePopup> {
                       );
                       // Close after selection with a small delay
                       Future.delayed(const Duration(milliseconds: 300), () {
-                        Navigator.pop(context);
+                        if (context.mounted) Navigator.pop(context);
                       });
                     },
                     borderRadius: BorderRadius.circular(16),
