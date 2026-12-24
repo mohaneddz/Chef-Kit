@@ -84,3 +84,9 @@ wake-render-backend.zip
 wake-render-backend/
 
 plan.md
+# HCI project
+!docs/hci/*.md
+!docs/hci/**/*.md
+!README.md
+docs/hci/apk/
+*.apk
