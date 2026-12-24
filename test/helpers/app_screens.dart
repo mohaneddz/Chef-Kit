@@ -464,7 +464,14 @@ Future<void> openScreen(
           BlocProvider<FavouritesBloc>.value(
             value: stub(
               _Favourites(),
-              FavouritesState(displayRecipes: _recipes.take(3).toList()),
+              FavouritesState(
+                displayRecipes: _recipes.take(3).toList(),
+                categories: [
+                  {'title': 'All Saved', 'recipes': _recipes.take(3).toList()},
+                  {'title': 'Dessert', 'recipes': _recipes.take(2).toList()},
+                  {'title': 'Easy', 'recipes': _recipes.take(1).toList()},
+                ],
+              ),
             ),
           ),
           BlocProvider<NotificationsBloc>.value(

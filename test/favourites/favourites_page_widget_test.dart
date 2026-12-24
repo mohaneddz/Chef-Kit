@@ -258,15 +258,12 @@ void main() {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
-    final categoryCards = find.byType(GestureDetector);
-    if (categoryCards.evaluate().isNotEmpty) {
-      await tester.tap(find.text('Italian').first);
-      await tester.pump();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Italian (1)'));
+    await tester.pump();
 
-      verify(
-        () => mockFavouritesBloc.add(any(that: isA<SelectCategory>())),
-      ).called(greaterThan(0));
-    }
+    verify(
+      () => mockFavouritesBloc.add(any(that: isA<SelectCategory>())),
+    ).called(1);
   });
 
   testWidgets('pull to refresh dispatches RefreshFavourites event', (
@@ -275,7 +272,8 @@ void main() {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
-    await tester.drag(find.byType(RefreshIndicator), const Offset(0, 300));
+    final list = find.byType(RefreshIndicator);
+    await tester.drag(list, Offset(0, tester.getSize(list).height * 0.3));
     await tester.pump();
     await tester.pumpAndSettle();
 
