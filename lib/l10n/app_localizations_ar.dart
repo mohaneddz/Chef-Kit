@@ -942,4 +942,183 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get otherCategory => 'أخرى';
+
+  @override
+  String get scanFridge => 'مسح';
+
+  @override
+  String get scannerTitle => 'ماسح الثلاجة';
+
+  @override
+  String get scannerPreparing => 'جارٍ تشغيل الكاميرا';
+
+  @override
+  String get scannerIntroTitle => 'امسح ثلاجتك';
+
+  @override
+  String get scannerIntroMessage =>
+      'اختر صورة لثلاجتك. سنضع أسماء على الأطعمة التي نتعرف عليها، وأنت تقرر ما تضيفه.';
+
+  @override
+  String get cameraAccessTitle => 'الكاميرا غير مسموح بها';
+
+  @override
+  String get cameraAccessMessage =>
+      'اسمح باستخدام الكاميرا لتصوير ثلاجتك، أو اختر صورة موجودة لديك.';
+
+  @override
+  String get allowCamera => 'السماح بالكاميرا';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String get choosePhoto => 'اختيار صورة';
+
+  @override
+  String get trySamplePhoto => 'تجربة صورة نموذجية';
+
+  @override
+  String get samplePhoto => 'نموذج';
+
+  @override
+  String get photos => 'الصور';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get scannerFrameHint => 'ضع رفًا أو رفين داخل الإطار';
+
+  @override
+  String get scannerAnalyzing => 'جارٍ البحث عن المكونات';
+
+  @override
+  String get scannerAnalyzingHint => 'قد يستغرق ذلك نصف دقيقة.';
+
+  @override
+  String get scannerReviewHint => 'أزل التحديد عن أي خطأ. قرّب الصورة بإصبعين.';
+
+  @override
+  String get scannerSampleNotice =>
+      'صورة نموذجية بأسماء وضعناها يدويًا. لم يتم إجراء أي مسح.';
+
+  @override
+  String get scannerSeen => 'تم التعرف عليه';
+
+  @override
+  String get scannerCheck => 'غير مؤكد، يرجى التحقق';
+
+  @override
+  String get scannerOwned => 'موجود في مطبخك';
+
+  @override
+  String get scannerUnknown => 'ليس في قائمتنا. اضغط للاختيار';
+
+  @override
+  String get scannerAddedByYou => 'أضفته أنت';
+
+  @override
+  String get scannerAddMissing => 'إضافة ما فاتنا';
+
+  @override
+  String get scannerRetake => 'صورة جديدة';
+
+  @override
+  String get scannerNothingSelected => 'لم يتم تحديد شيء';
+
+  @override
+  String get scannerEmptyTitle => 'لم يتم العثور على مكونات';
+
+  @override
+  String get scannerEmptyMessage => 'جرّب رفًا واحدًا في كل مرة مع إضاءة أفضل.';
+
+  @override
+  String get scannerDoneMessage => 'هل تريد معرفة ما يمكنك طبخه بها؟';
+
+  @override
+  String get backToKitchen => 'العودة إلى مطبخي';
+
+  @override
+  String get scannerPickTitle => 'ما هو هذا المكون؟';
+
+  @override
+  String get scannerFailedTitle => 'لم ينجح المسح';
+
+  @override
+  String get scannerErrorNetwork => 'تعذر الوصول إلى الماسح. تحقق من اتصالك.';
+
+  @override
+  String get scannerErrorTimeout =>
+      'استغرق وقتًا طويلًا. حاول مجددًا أو صوّر رفًا واحدًا.';
+
+  @override
+  String get scannerErrorBusy => 'الماسح مشغول. انتظر دقيقة وحاول مجددًا.';
+
+  @override
+  String get scannerErrorResponse =>
+      'تعذر على الماسح قراءة هذه الصورة. جرّب صورة أخرى.';
+
+  @override
+  String get scannerKeyTitle => 'إعداد الماسح';
+
+  @override
+  String get scannerKeyMessage =>
+      'يحتاج المسح إلى مفتاح Gemini API مجاني من aistudio.google.com. يبقى المفتاح على هذا الهاتف.';
+
+  @override
+  String get scannerKeyRejected =>
+      'لم تقبل Google هذا المفتاح. تحقق منه وحاول مجددًا.';
+
+  @override
+  String get scannerKeyLabel => 'مفتاح Gemini API';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get scannerConsentTitle => 'ستغادر صورتك الهاتف';
+
+  @override
+  String get scannerConsentMessage =>
+      'للتعرف على الطعام، تُرسل الصورة إلى Google Gemini. في الخطة المجانية قد تستخدمها Google لتحسين منتجاتها، لذا تجنب ظهور الأشخاص أو الوثائق.';
+
+  @override
+  String get agreeAndScan => 'إرسال الصورة';
+
+  @override
+  String scannerFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم العثور على $count مكونًا',
+      few: 'تم العثور على $count مكونات',
+      two: 'تم العثور على مكونين',
+      one: 'تم العثور على مكون واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerAddCount(int count) {
+    return 'إضافة $count إلى مطبخي';
+  }
+
+  @override
+  String scannerDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت إضافة $count مكونًا',
+      few: 'تمت إضافة $count مكونات',
+      two: 'تمت إضافة مكونين',
+      one: 'تمت إضافة مكون واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerChange(String name) {
+    return 'تغيير $name';
+  }
 }

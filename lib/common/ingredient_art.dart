@@ -13,7 +13,7 @@ class IngredientArt {
     _pictures = [
       for (final row in rows)
         if ('${row['image_path']}'.startsWith('assets/'))
-        (name: '${row['name_en']}', imagePath: '${row['image_path']}'),
+          (name: '${row['name_en']}', imagePath: '${row['image_path']}'),
     ]..sort((a, b) => b.name.length.compareTo(a.name.length));
   }
 

@@ -271,5 +271,82 @@
   "onboardingCookMessage": "Cochez chaque étape pour ne jamais perdre le fil.",
   "signInFailed": "Connexion impossible. Réessayez dans un instant.",
   "favouritesLoadFailed": "Impossible de charger vos favoris",
-  "otherCategory": "Autres"
+  "otherCategory": "Autres",
+  "scanFridge": "Scanner",
+  "scannerTitle": "Scanner de frigo",
+  "scannerPreparing": "Démarrage de la caméra",
+  "scannerIntroTitle": "Scannez votre frigo",
+  "scannerIntroMessage": "Choisissez une photo de votre frigo. Nous repérons les aliments reconnus, et vous décidez quoi ajouter.",
+  "cameraAccessTitle": "La caméra est désactivée",
+  "cameraAccessMessage": "Autorisez la caméra pour photographier votre frigo, ou choisissez une photo existante.",
+  "allowCamera": "Autoriser la caméra",
+  "openSettings": "Ouvrir les réglages",
+  "choosePhoto": "Choisir une photo",
+  "trySamplePhoto": "Essayer une photo exemple",
+  "samplePhoto": "Exemple",
+  "photos": "Photos",
+  "takePhoto": "Prendre une photo",
+  "scannerFrameHint": "Cadrez une ou deux étagères",
+  "scannerAnalyzing": "Recherche des ingrédients",
+  "scannerAnalyzingHint": "Cela peut prendre jusqu'à une demi-minute.",
+  "scannerReviewHint": "Décochez ce qui est faux. Pincez la photo pour zoomer.",
+  "scannerSampleNotice": "Photo exemple avec des étiquettes placées à la main. Aucune analyse n'a été faite.",
+  "scannerSeen": "Reconnu",
+  "scannerCheck": "Incertain, à vérifier",
+  "scannerOwned": "Déjà dans votre cuisine",
+  "scannerUnknown": "Absent de notre liste. Touchez pour choisir",
+  "scannerAddedByYou": "Ajouté par vous",
+  "scannerAddMissing": "Ajouter un oubli",
+  "scannerRetake": "Nouvelle photo",
+  "scannerNothingSelected": "Rien de sélectionné",
+  "scannerEmptyTitle": "Aucun ingrédient trouvé",
+  "scannerEmptyMessage": "Essayez une étagère à la fois, avec plus de lumière.",
+  "scannerDoneMessage": "Voir ce que vous pouvez cuisiner avec ?",
+  "backToKitchen": "Retour à ma cuisine",
+  "scannerPickTitle": "Quel est cet ingrédient ?",
+  "scannerFailedTitle": "Le scan n'a pas fonctionné",
+  "scannerErrorNetwork": "Scanner injoignable. Vérifiez votre connexion.",
+  "scannerErrorTimeout": "C'était trop long. Réessayez, ou photographiez une seule étagère.",
+  "scannerErrorBusy": "Le scanner est occupé. Attendez une minute et réessayez.",
+  "scannerErrorResponse": "Le scanner n'a pas pu lire cette photo. Essayez-en une autre.",
+  "scannerKeyTitle": "Configurer le scanner",
+  "scannerKeyMessage": "Le scan nécessite une clé API Gemini, gratuite sur aistudio.google.com. Elle reste sur ce téléphone.",
+  "scannerKeyRejected": "Google n'a pas accepté cette clé. Vérifiez-la et réessayez.",
+  "scannerKeyLabel": "Clé API Gemini",
+  "save": "Enregistrer",
+  "scannerConsentTitle": "Votre photo quitte le téléphone",
+  "scannerConsentMessage": "Pour reconnaître les aliments, la photo est envoyée à Google Gemini. Avec l'offre gratuite, Google peut l'utiliser pour améliorer ses produits : évitez d'y montrer des personnes ou des documents.",
+  "agreeAndScan": "Envoyer la photo",
+  "scannerFound": "{count, plural, =1{1 ingrédient trouvé} other{{count} ingrédients trouvés}}",
+  "@scannerFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerAddCount": "Ajouter {count} à ma cuisine",
+  "@scannerAddCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerDoneTitle": "{count, plural, =1{1 ingrédient ajouté} other{{count} ingrédients ajoutés}}",
+  "@scannerDoneTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerChange": "Modifier {name}",
+  "@scannerChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

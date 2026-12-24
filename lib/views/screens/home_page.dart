@@ -1,8 +1,6 @@
 import 'package:chefkit/views/screens/favourite/favourites_page.dart';
-import 'package:chefkit/views/screens/recipe/recipe_loading_page.dart';
 import 'package:chefkit/views/screens/inventory/inventory_page.dart';
 import 'package:chefkit/views/screens/profile/profile_page.dart';
-import 'package:chefkit/blocs/inventory/inventory_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'discovery/discovery_page.dart';
 import 'package:chefkit/views/layout/custom_bottom_navbar.dart';
@@ -10,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:chefkit/blocs/favourites/favourites_bloc.dart';
 import 'package:chefkit/blocs/favourites/favourites_events.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
-import 'package:chefkit/views/widgets/recipe_generation_modal.dart';
+import 'package:chefkit/views/widgets/cook_sheet.dart';
 
 class HomePage extends StatefulWidget {
   final int initialIndex;
@@ -40,7 +38,7 @@ class _HomePageState extends State<HomePage> {
 
   void _selectTab(int index) {
     if (index == 2) {
-      _openCookSheet();
+      showCookSheet(context, onChooseIngredients: () => _selectTab(1));
       return;
     }
     if (index == 3) {
@@ -57,36 +55,6 @@ class _HomePageState extends State<HomePage> {
     }
     ScaffoldMessenger.of(context).clearSnackBars();
     setState(() => _selectedIndex = index);
-  }
-
-  void _openCookSheet() {
-    final inventory = context.read<InventoryBloc>().state;
-    final lang = inventory.currentLang;
-    // Display name to the English name the backend expects.
-    final names = {
-      for (final item in inventory.available)
-        item['name_$lang'] ?? item['name_en']!: item['key']!,
-    };
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => RecipeGenerationModal(
-        availableIngredients: names.keys.toList(),
-        onChooseIngredients: () => _selectTab(1),
-        onProceed: (maxMinutes, selected) => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => RecipeLoadingPage(
-              selectedIngredients: [for (final name in selected) names[name]!],
-              displayIngredients: selected,
-              maxMinutes: maxMinutes,
-              language: Localizations.localeOf(context).languageCode,
-            ),
-          ),
-        ),
-      ),
-    );
   }
 
   @override

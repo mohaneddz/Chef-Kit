@@ -10,6 +10,9 @@ class StateMessage extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
+  /// Quieter alternatives, shown under the main action.
+  final Map<String, VoidCallback> otherActions;
+
   const StateMessage({
     super.key,
     required this.icon,
@@ -17,6 +20,7 @@ class StateMessage extends StatelessWidget {
     this.message,
     this.actionLabel,
     this.onAction,
+    this.otherActions = const {},
   });
 
   @override
@@ -68,6 +72,19 @@ class StateMessage extends StatelessWidget {
                 child: Text(actionLabel!),
               ),
             ],
+            for (final MapEntry(key: label, value: onPressed)
+                in otherActions.entries)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: TextButton(
+                  onPressed: onPressed,
+                  style: TextButton.styleFrom(
+                    foregroundColor: context.brandText,
+                    minimumSize: const Size(160, 48),
+                  ),
+                  child: Text(label),
+                ),
+              ),
           ],
         ),
       ),

@@ -1737,6 +1737,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get otherCategory;
+
+  /// No description provided for @scanFridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scanFridge;
+
+  /// No description provided for @scannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fridge scanner'**
+  String get scannerTitle;
+
+  /// No description provided for @scannerPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the camera'**
+  String get scannerPreparing;
+
+  /// No description provided for @scannerIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your fridge'**
+  String get scannerIntroTitle;
+
+  /// No description provided for @scannerIntroMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo of your fridge. We\'ll label the food we recognise, and you decide what to add.'**
+  String get scannerIntroMessage;
+
+  /// No description provided for @cameraAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off'**
+  String get cameraAccessTitle;
+
+  /// No description provided for @cameraAccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera to photograph your fridge, or choose a photo you already have.'**
+  String get cameraAccessMessage;
+
+  /// No description provided for @allowCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera'**
+  String get allowCamera;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get choosePhoto;
+
+  /// No description provided for @trySamplePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a sample photo'**
+  String get trySamplePhoto;
+
+  /// No description provided for @samplePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample'**
+  String get samplePhoto;
+
+  /// No description provided for @photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photos;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get takePhoto;
+
+  /// No description provided for @scannerFrameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit one or two shelves in the frame'**
+  String get scannerFrameHint;
+
+  /// No description provided for @scannerAnalyzing.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for ingredients'**
+  String get scannerAnalyzing;
+
+  /// No description provided for @scannerAnalyzingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take up to half a minute.'**
+  String get scannerAnalyzingHint;
+
+  /// No description provided for @scannerReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick anything that is wrong. Pinch the photo to zoom.'**
+  String get scannerReviewHint;
+
+  /// No description provided for @scannerSampleNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample photo with labels we placed by hand. No scan was run.'**
+  String get scannerSampleNotice;
+
+  /// No description provided for @scannerSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognised'**
+  String get scannerSeen;
+
+  /// No description provided for @scannerCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure, please check'**
+  String get scannerCheck;
+
+  /// No description provided for @scannerOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your kitchen'**
+  String get scannerOwned;
+
+  /// No description provided for @scannerUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in our list. Tap to choose'**
+  String get scannerUnknown;
+
+  /// No description provided for @scannerAddedByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by you'**
+  String get scannerAddedByYou;
+
+  /// No description provided for @scannerAddMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something we missed'**
+  String get scannerAddMissing;
+
+  /// No description provided for @scannerRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'New photo'**
+  String get scannerRetake;
+
+  /// No description provided for @scannerNothingSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing selected'**
+  String get scannerNothingSelected;
+
+  /// No description provided for @scannerEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients found'**
+  String get scannerEmptyTitle;
+
+  /// No description provided for @scannerEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try one shelf at a time, with more light.'**
+  String get scannerEmptyMessage;
+
+  /// No description provided for @scannerDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to see what you can cook with them?'**
+  String get scannerDoneMessage;
+
+  /// No description provided for @backToKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my kitchen'**
+  String get backToKitchen;
+
+  /// No description provided for @scannerPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which ingredient is it?'**
+  String get scannerPickTitle;
+
+  /// No description provided for @scannerFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan didn\'t work'**
+  String get scannerFailedTitle;
+
+  /// No description provided for @scannerErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the scanner. Check your connection.'**
+  String get scannerErrorNetwork;
+
+  /// No description provided for @scannerErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'It took too long. Try again, or use a photo of a single shelf.'**
+  String get scannerErrorTimeout;
+
+  /// No description provided for @scannerErrorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanner is busy. Wait a minute and try again.'**
+  String get scannerErrorBusy;
+
+  /// No description provided for @scannerErrorResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanner couldn\'t read this photo. Try another one.'**
+  String get scannerErrorResponse;
+
+  /// No description provided for @scannerKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up the scanner'**
+  String get scannerKeyTitle;
+
+  /// No description provided for @scannerKeyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning needs a Gemini API key, free from aistudio.google.com. It stays on this phone.'**
+  String get scannerKeyMessage;
+
+  /// No description provided for @scannerKeyRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Google did not accept this key. Check it and try again.'**
+  String get scannerKeyRejected;
+
+  /// No description provided for @scannerKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini API key'**
+  String get scannerKeyLabel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @scannerConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo leaves the phone'**
+  String get scannerConsentTitle;
+
+  /// No description provided for @scannerConsentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'To recognise food, the photo is sent to Google Gemini. On its free plan Google may use it to improve its products, so keep people and documents out of the picture.'**
+  String get scannerConsentMessage;
+
+  /// No description provided for @agreeAndScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Send photo'**
+  String get agreeAndScan;
+
+  /// No description provided for @scannerFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ingredient found} other{{count} ingredients found}}'**
+  String scannerFound(int count);
+
+  /// No description provided for @scannerAddCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} to my kitchen'**
+  String scannerAddCount(int count);
+
+  /// No description provided for @scannerDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ingredient added} other{{count} ingredients added}}'**
+  String scannerDoneTitle(int count);
+
+  /// No description provided for @scannerChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {name}'**
+  String scannerChange(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -946,4 +946,182 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get otherCategory => 'Other';
+
+  @override
+  String get scanFridge => 'Scan';
+
+  @override
+  String get scannerTitle => 'Fridge scanner';
+
+  @override
+  String get scannerPreparing => 'Starting the camera';
+
+  @override
+  String get scannerIntroTitle => 'Scan your fridge';
+
+  @override
+  String get scannerIntroMessage =>
+      'Choose a photo of your fridge. We\'ll label the food we recognise, and you decide what to add.';
+
+  @override
+  String get cameraAccessTitle => 'Camera access is off';
+
+  @override
+  String get cameraAccessMessage =>
+      'Allow the camera to photograph your fridge, or choose a photo you already have.';
+
+  @override
+  String get allowCamera => 'Allow camera';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get choosePhoto => 'Choose a photo';
+
+  @override
+  String get trySamplePhoto => 'Try a sample photo';
+
+  @override
+  String get samplePhoto => 'Sample';
+
+  @override
+  String get photos => 'Photos';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get scannerFrameHint => 'Fit one or two shelves in the frame';
+
+  @override
+  String get scannerAnalyzing => 'Looking for ingredients';
+
+  @override
+  String get scannerAnalyzingHint => 'This can take up to half a minute.';
+
+  @override
+  String get scannerReviewHint =>
+      'Untick anything that is wrong. Pinch the photo to zoom.';
+
+  @override
+  String get scannerSampleNotice =>
+      'Sample photo with labels we placed by hand. No scan was run.';
+
+  @override
+  String get scannerSeen => 'Recognised';
+
+  @override
+  String get scannerCheck => 'Not sure, please check';
+
+  @override
+  String get scannerOwned => 'Already in your kitchen';
+
+  @override
+  String get scannerUnknown => 'Not in our list. Tap to choose';
+
+  @override
+  String get scannerAddedByYou => 'Added by you';
+
+  @override
+  String get scannerAddMissing => 'Add something we missed';
+
+  @override
+  String get scannerRetake => 'New photo';
+
+  @override
+  String get scannerNothingSelected => 'Nothing selected';
+
+  @override
+  String get scannerEmptyTitle => 'No ingredients found';
+
+  @override
+  String get scannerEmptyMessage => 'Try one shelf at a time, with more light.';
+
+  @override
+  String get scannerDoneMessage => 'Want to see what you can cook with them?';
+
+  @override
+  String get backToKitchen => 'Back to my kitchen';
+
+  @override
+  String get scannerPickTitle => 'Which ingredient is it?';
+
+  @override
+  String get scannerFailedTitle => 'The scan didn\'t work';
+
+  @override
+  String get scannerErrorNetwork =>
+      'Couldn\'t reach the scanner. Check your connection.';
+
+  @override
+  String get scannerErrorTimeout =>
+      'It took too long. Try again, or use a photo of a single shelf.';
+
+  @override
+  String get scannerErrorBusy =>
+      'The scanner is busy. Wait a minute and try again.';
+
+  @override
+  String get scannerErrorResponse =>
+      'The scanner couldn\'t read this photo. Try another one.';
+
+  @override
+  String get scannerKeyTitle => 'Set up the scanner';
+
+  @override
+  String get scannerKeyMessage =>
+      'Scanning needs a Gemini API key, free from aistudio.google.com. It stays on this phone.';
+
+  @override
+  String get scannerKeyRejected =>
+      'Google did not accept this key. Check it and try again.';
+
+  @override
+  String get scannerKeyLabel => 'Gemini API key';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get scannerConsentTitle => 'Your photo leaves the phone';
+
+  @override
+  String get scannerConsentMessage =>
+      'To recognise food, the photo is sent to Google Gemini. On its free plan Google may use it to improve its products, so keep people and documents out of the picture.';
+
+  @override
+  String get agreeAndScan => 'Send photo';
+
+  @override
+  String scannerFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingredients found',
+      one: '1 ingredient found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerAddCount(int count) {
+    return 'Add $count to my kitchen';
+  }
+
+  @override
+  String scannerDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingredients added',
+      one: '1 ingredient added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerChange(String name) {
+    return 'Change $name';
+  }
 }

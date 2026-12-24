@@ -547,5 +547,82 @@
   "onboardingCookMessage": "Tick off each step so you never lose your place.",
   "signInFailed": "Couldn't sign you in. Try again in a moment.",
   "favouritesLoadFailed": "Couldn't load your favourites",
-  "otherCategory": "Other"
+  "otherCategory": "Other",
+  "scanFridge": "Scan",
+  "scannerTitle": "Fridge scanner",
+  "scannerPreparing": "Starting the camera",
+  "scannerIntroTitle": "Scan your fridge",
+  "scannerIntroMessage": "Choose a photo of your fridge. We'll label the food we recognise, and you decide what to add.",
+  "cameraAccessTitle": "Camera access is off",
+  "cameraAccessMessage": "Allow the camera to photograph your fridge, or choose a photo you already have.",
+  "allowCamera": "Allow camera",
+  "openSettings": "Open settings",
+  "choosePhoto": "Choose a photo",
+  "trySamplePhoto": "Try a sample photo",
+  "samplePhoto": "Sample",
+  "photos": "Photos",
+  "takePhoto": "Take photo",
+  "scannerFrameHint": "Fit one or two shelves in the frame",
+  "scannerAnalyzing": "Looking for ingredients",
+  "scannerAnalyzingHint": "This can take up to half a minute.",
+  "scannerReviewHint": "Untick anything that is wrong. Pinch the photo to zoom.",
+  "scannerSampleNotice": "Sample photo with labels we placed by hand. No scan was run.",
+  "scannerSeen": "Recognised",
+  "scannerCheck": "Not sure, please check",
+  "scannerOwned": "Already in your kitchen",
+  "scannerUnknown": "Not in our list. Tap to choose",
+  "scannerAddedByYou": "Added by you",
+  "scannerAddMissing": "Add something we missed",
+  "scannerRetake": "New photo",
+  "scannerNothingSelected": "Nothing selected",
+  "scannerEmptyTitle": "No ingredients found",
+  "scannerEmptyMessage": "Try one shelf at a time, with more light.",
+  "scannerDoneMessage": "Want to see what you can cook with them?",
+  "backToKitchen": "Back to my kitchen",
+  "scannerPickTitle": "Which ingredient is it?",
+  "scannerFailedTitle": "The scan didn't work",
+  "scannerErrorNetwork": "Couldn't reach the scanner. Check your connection.",
+  "scannerErrorTimeout": "It took too long. Try again, or use a photo of a single shelf.",
+  "scannerErrorBusy": "The scanner is busy. Wait a minute and try again.",
+  "scannerErrorResponse": "The scanner couldn't read this photo. Try another one.",
+  "scannerKeyTitle": "Set up the scanner",
+  "scannerKeyMessage": "Scanning needs a Gemini API key, free from aistudio.google.com. It stays on this phone.",
+  "scannerKeyRejected": "Google did not accept this key. Check it and try again.",
+  "scannerKeyLabel": "Gemini API key",
+  "save": "Save",
+  "scannerConsentTitle": "Your photo leaves the phone",
+  "scannerConsentMessage": "To recognise food, the photo is sent to Google Gemini. On its free plan Google may use it to improve its products, so keep people and documents out of the picture.",
+  "agreeAndScan": "Send photo",
+  "scannerFound": "{count, plural, =1{1 ingredient found} other{{count} ingredients found}}",
+  "@scannerFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerAddCount": "Add {count} to my kitchen",
+  "@scannerAddCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerDoneTitle": "{count, plural, =1{1 ingredient added} other{{count} ingredients added}}",
+  "@scannerDoneTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerChange": "Change {name}",
+  "@scannerChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

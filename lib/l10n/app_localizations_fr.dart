@@ -956,4 +956,184 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get otherCategory => 'Autres';
+
+  @override
+  String get scanFridge => 'Scanner';
+
+  @override
+  String get scannerTitle => 'Scanner de frigo';
+
+  @override
+  String get scannerPreparing => 'Démarrage de la caméra';
+
+  @override
+  String get scannerIntroTitle => 'Scannez votre frigo';
+
+  @override
+  String get scannerIntroMessage =>
+      'Choisissez une photo de votre frigo. Nous repérons les aliments reconnus, et vous décidez quoi ajouter.';
+
+  @override
+  String get cameraAccessTitle => 'La caméra est désactivée';
+
+  @override
+  String get cameraAccessMessage =>
+      'Autorisez la caméra pour photographier votre frigo, ou choisissez une photo existante.';
+
+  @override
+  String get allowCamera => 'Autoriser la caméra';
+
+  @override
+  String get openSettings => 'Ouvrir les réglages';
+
+  @override
+  String get choosePhoto => 'Choisir une photo';
+
+  @override
+  String get trySamplePhoto => 'Essayer une photo exemple';
+
+  @override
+  String get samplePhoto => 'Exemple';
+
+  @override
+  String get photos => 'Photos';
+
+  @override
+  String get takePhoto => 'Prendre une photo';
+
+  @override
+  String get scannerFrameHint => 'Cadrez une ou deux étagères';
+
+  @override
+  String get scannerAnalyzing => 'Recherche des ingrédients';
+
+  @override
+  String get scannerAnalyzingHint =>
+      'Cela peut prendre jusqu\'à une demi-minute.';
+
+  @override
+  String get scannerReviewHint =>
+      'Décochez ce qui est faux. Pincez la photo pour zoomer.';
+
+  @override
+  String get scannerSampleNotice =>
+      'Photo exemple avec des étiquettes placées à la main. Aucune analyse n\'a été faite.';
+
+  @override
+  String get scannerSeen => 'Reconnu';
+
+  @override
+  String get scannerCheck => 'Incertain, à vérifier';
+
+  @override
+  String get scannerOwned => 'Déjà dans votre cuisine';
+
+  @override
+  String get scannerUnknown => 'Absent de notre liste. Touchez pour choisir';
+
+  @override
+  String get scannerAddedByYou => 'Ajouté par vous';
+
+  @override
+  String get scannerAddMissing => 'Ajouter un oubli';
+
+  @override
+  String get scannerRetake => 'Nouvelle photo';
+
+  @override
+  String get scannerNothingSelected => 'Rien de sélectionné';
+
+  @override
+  String get scannerEmptyTitle => 'Aucun ingrédient trouvé';
+
+  @override
+  String get scannerEmptyMessage =>
+      'Essayez une étagère à la fois, avec plus de lumière.';
+
+  @override
+  String get scannerDoneMessage => 'Voir ce que vous pouvez cuisiner avec ?';
+
+  @override
+  String get backToKitchen => 'Retour à ma cuisine';
+
+  @override
+  String get scannerPickTitle => 'Quel est cet ingrédient ?';
+
+  @override
+  String get scannerFailedTitle => 'Le scan n\'a pas fonctionné';
+
+  @override
+  String get scannerErrorNetwork =>
+      'Scanner injoignable. Vérifiez votre connexion.';
+
+  @override
+  String get scannerErrorTimeout =>
+      'C\'était trop long. Réessayez, ou photographiez une seule étagère.';
+
+  @override
+  String get scannerErrorBusy =>
+      'Le scanner est occupé. Attendez une minute et réessayez.';
+
+  @override
+  String get scannerErrorResponse =>
+      'Le scanner n\'a pas pu lire cette photo. Essayez-en une autre.';
+
+  @override
+  String get scannerKeyTitle => 'Configurer le scanner';
+
+  @override
+  String get scannerKeyMessage =>
+      'Le scan nécessite une clé API Gemini, gratuite sur aistudio.google.com. Elle reste sur ce téléphone.';
+
+  @override
+  String get scannerKeyRejected =>
+      'Google n\'a pas accepté cette clé. Vérifiez-la et réessayez.';
+
+  @override
+  String get scannerKeyLabel => 'Clé API Gemini';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get scannerConsentTitle => 'Votre photo quitte le téléphone';
+
+  @override
+  String get scannerConsentMessage =>
+      'Pour reconnaître les aliments, la photo est envoyée à Google Gemini. Avec l\'offre gratuite, Google peut l\'utiliser pour améliorer ses produits : évitez d\'y montrer des personnes ou des documents.';
+
+  @override
+  String get agreeAndScan => 'Envoyer la photo';
+
+  @override
+  String scannerFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingrédients trouvés',
+      one: '1 ingrédient trouvé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerAddCount(int count) {
+    return 'Ajouter $count à ma cuisine';
+  }
+
+  @override
+  String scannerDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingrédients ajoutés',
+      one: '1 ingrédient ajouté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerChange(String name) {
+    return 'Modifier $name';
+  }
 }
