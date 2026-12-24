@@ -12,6 +12,7 @@ from pathlib import Path
 
 OUTPUT = Path(__file__).resolve().parent.parent / "assets" / "data" / "recipes.json"
 EXTRA = Path(__file__).resolve().parent / "extra_recipes.txt"
+IMPORTED = Path(__file__).resolve().parent / "foodcom_recipes.json"
 
 # The app targets Algerian users, so recipes that need pork or alcohol are left out.
 EXCLUDED = re.compile(
@@ -79,6 +80,10 @@ def main():
                 }
             )
     catalogue.extend(written_recipes(seen))
+    for recipe in json.loads(IMPORTED.read_text(encoding="utf-8")):
+        if recipe["recipe_name"] not in seen:
+            seen.add(recipe["recipe_name"])
+            catalogue.append(recipe)
     OUTPUT.write_text(json.dumps(catalogue, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(catalogue)} recipes written, excluded: {excluded}")
 

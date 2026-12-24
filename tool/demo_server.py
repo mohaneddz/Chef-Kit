@@ -79,7 +79,7 @@ CHEFS = [chef(index, profile) for index, profile in enumerate(CHEF_PROFILES, 1)]
 def with_flags(index, recipe):
     return {
         **recipe,
-        "recipe_owner": f"demo-chef-{OWNERS[index % len(OWNERS)]}",
+        "recipe_owner": f"demo-chef-{OWNERS[index]}" if index < len(OWNERS) else "",
         "recipe_is_trending": index % 4 == 0,
         "recipe_is_seasonal": index % 9 == 0,
     }
