@@ -1,6 +1,4 @@
 import 'dart:convert';
-// unused import removed
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -12,6 +10,8 @@ import '../../../blocs/my_recipes/my_recipes_bloc.dart';
 import '../../../blocs/my_recipes/my_recipes_events.dart';
 import '../../../blocs/my_recipes/my_recipes_state.dart';
 import '../../../domain/models/recipe.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../widgets/outlined_field.dart';
 
 class AddEditRecipePage extends StatefulWidget {
   final Recipe? recipe; // null = add mode, non-null = edit mode
@@ -39,6 +39,7 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
   final TextEditingController _tagController = TextEditingController();
 
   bool _isUploadingImage = false;
+  bool _hasChanges = false;
 
   bool get isEditMode => widget.recipe != null;
 
@@ -79,10 +80,6 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
         _instructionControllers.add(TextEditingController(text: instruction));
       }
       _tags.addAll(widget.recipe!.tags);
-      // print(
-        // '[initState] Edit mode - loaded tags from recipe: ${widget.recipe!.tags}',
-      // );
-      // print('[initState] _tags after loading: $_tags');
     } else {
       // Start with one ingredient and instruction field
       _ingredientControllers.add(TextEditingController());
@@ -108,6 +105,14 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
     }
     super.dispose();
   }
+
+  void _markChanged() {
+    if (!_hasChanges) setState(() => _hasChanges = true);
+  }
+
+  void _say(String message) => ScaffoldMessenger.of(context)
+    ..clearSnackBars()
+    ..showSnackBar(SnackBar(content: Text(message)));
 
   void _addIngredientField() {
     setState(() {
@@ -137,16 +142,11 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
 
   void _addTag() {
     final tag = _tagController.text.trim();
-    // print('[addTag] Attempting to add tag: "$tag"');
-    // print('[addTag] Current tags before: $_tags');
     if (tag.isNotEmpty && !_tags.contains(tag)) {
       setState(() {
         _tags.add(tag);
         _tagController.clear();
       });
-      // print('[addTag] Tag added! Current tags after: $_tags');
-    } else {
-      // print('[addTag] Tag NOT added (empty or duplicate)');
     }
   }
 
@@ -158,7 +158,6 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
 
   Future<void> _pickAndUploadImage() async {
     try {
-      // print('[recipe-image] Opening image picker...');
       final picker = ImagePicker();
       final picked = await picker.pickImage(
         source: ImageSource.gallery,
@@ -168,7 +167,6 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
       );
 
       if (picked == null) {
-        // print('[recipe-image] User cancelled image selection');
         return;
       }
 
@@ -176,13 +174,11 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
         _isUploadingImage = true;
       });
 
-      // print('[recipe-image] Reading image bytes...');
       final bytes = await picked.readAsBytes();
-      // print('[recipe-image] Image size: ${bytes.length} bytes');
 
-      // print('[recipe-image] Encoding to base64...');
       final b64 = base64Encode(bytes);
 
+      if (!mounted) return;
       final authState = context.read<AuthCubit>().state;
       final accessToken = authState.accessToken;
       if (accessToken == null) {
@@ -191,7 +187,6 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
 
       final String baseUrl = AppConfig.baseUrl; // Use centralized config
 
-      // print('[recipe-image] Uploading to backend...');
       final resp = await http.post(
         Uri.parse('$baseUrl/api/recipes/upload-image'),
         headers: {
@@ -202,40 +197,22 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
       );
 
       if (resp.statusCode != 200) {
-        // print('[recipe-image] Upload failed: ${resp.statusCode} ${resp.body}');
         throw Exception('Upload failed: ${resp.body}');
       }
 
       final data = jsonDecode(resp.body);
       final imageUrl = data['image_url'];
-      // print('[recipe-image] Upload succeeded: $imageUrl');
 
+      if (!mounted) return;
       setState(() {
         _imageUrlController.text = imageUrl;
         _isUploadingImage = false;
+        _hasChanges = true;
       });
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Image uploaded successfully!'),
-            backgroundColor: Colors.green,
-          ),
-        );
-      }
-    } catch (e) {
-      // print('[recipe-image] Error: $e');
-      setState(() {
-        _isUploadingImage = false;
-      });
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to upload image: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isUploadingImage = false);
+      _say(AppLocalizations.of(context)!.photoUploadFailed);
     }
   }
 
@@ -243,15 +220,6 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
     if (!_formKey.currentState!.validate()) {
       return;
     }
-
-    // print('[save-recipe] === SAVE RECIPE START ===');
-    // print('[save-recipe] Is edit mode: $isEditMode');
-    // print(
-      // '[save-recipe] Image URL controller text: "${_imageUrlController.text}"',
-    // );
-    // print(
-      // '[save-recipe] Image URL controller isEmpty: ${_imageUrlController.text.isEmpty}',
-    // );
 
     // Collect ingredients and instructions
     final ingredients = _ingredientControllers
@@ -265,27 +233,18 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
         .toList();
 
     if (ingredients.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add at least one ingredient')),
-      );
+      _say(AppLocalizations.of(context)!.ingredientRequired);
       return;
     }
 
     if (instructions.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add at least one instruction')),
-      );
+      _say(AppLocalizations.of(context)!.stepRequired);
       return;
     }
 
     final imageUrl = _imageUrlController.text.trim().isEmpty
         ? null
         : _imageUrlController.text.trim();
-
-    // print('[save-recipe] Image URL being saved: $imageUrl');
-    // print('[save-recipe] Image URL is null: ${imageUrl == null}');
-    // print('[save-recipe] Tags being saved: $_tags');
-    // print('[save-recipe] Tags count: ${_tags.length}');
 
     final event = isEditMode
         ? UpdateRecipeEvent(
@@ -317,229 +276,185 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
     context.read<MyRecipesBloc>().add(event);
   }
 
+  void _onSaved(BuildContext context, MyRecipesState state) {
+    final l10n = AppLocalizations.of(context)!;
+    if (state.error != null) {
+      _say(l10n.recipeActionFailed);
+      return;
+    }
+    _say(isEditMode ? l10n.recipeUpdated : l10n.recipePublished);
+    Navigator.pop(context, true);
+  }
+
+  Future<void> _confirmLeaving() async {
+    final l10n = AppLocalizations.of(context)!;
+    final isLeaving = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.discardChangesTitle),
+        content: Text(l10n.discardChangesMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l10n.discard),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(l10n.keepEditing),
+          ),
+        ],
+      ),
+    );
+    if (isLeaving == true && mounted) Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          isEditMode ? "Edit Recipe" : "Add New Recipe",
-          style: const TextStyle(
-            color: Colors.black,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            fontFamily: "Poppins",
-          ),
-        ),
-        centerTitle: true,
-      ),
-      body: BlocListener<MyRecipesBloc, MyRecipesState>(
-        listener: (context, state) {
-          if (state.isAdding == false &&
-              state.isUpdating == false &&
-              state.error == null) {
-            // Successfully added/updated
-            if (!state.loading) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    isEditMode ? 'Recipe updated!' : 'Recipe added!',
-                  ),
-                  backgroundColor: Colors.green,
-                ),
-              );
-              Navigator.pop(context, true);
-            }
-          } else if (state.error != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.error!),
-                backgroundColor: Colors.red,
-              ),
-            );
-          }
-        },
-        child: BlocBuilder<MyRecipesBloc, MyRecipesState>(
-          builder: (context, state) {
-            final isLoading = state.isAdding || state.isUpdating;
+    final l10n = AppLocalizations.of(context)!;
+    String? wholeNumber(String? value) =>
+        int.tryParse(value?.trim() ?? '') == null
+        ? l10n.wholeNumberRequired
+        : null;
+    String? Function(String?) required(String message) =>
+        (value) => (value?.trim() ?? '').isEmpty ? message : null;
 
+    return PopScope(
+      canPop: !_hasChanges,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeaving();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(isEditMode ? l10n.editRecipe : l10n.addRecipe),
+          centerTitle: true,
+        ),
+        body: BlocConsumer<MyRecipesBloc, MyRecipesState>(
+          listenWhen: (previous, current) =>
+              (previous.isAdding || previous.isUpdating) &&
+              !current.isAdding &&
+              !current.isUpdating,
+          listener: _onSaved,
+          builder: (context, state) {
+            final isSaving = state.isAdding || state.isUpdating;
             return Form(
               key: _formKey,
+              onChanged: _markChanged,
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 12,
                   children: [
-                    _buildSectionTitle('Basic Information'),
-                    const SizedBox(height: 16),
-                    _buildTextField(
-                      controller: _nameController,
-                      label: 'Recipe Name',
-                      hint: 'e.g., Classic Margherita Pizza',
-                      validator: (value) =>
-                          value?.isEmpty ?? true ? 'Please enter a name' : null,
+                    _SectionTitle(l10n.recipeBasics),
+                    _field(
+                      _nameController,
+                      label: l10n.recipeName,
+                      hint: l10n.recipeNameHint,
+                      validator: required(l10n.recipeNameRequired),
                     ),
-                    const SizedBox(height: 16),
-                    _buildTextField(
-                      controller: _descriptionController,
-                      label: 'Description',
-                      hint: 'Brief description of your recipe',
+                    _field(
+                      _descriptionController,
+                      label: l10n.recipeDescription,
+                      hint: l10n.recipeDescriptionHint,
                       maxLines: 3,
-                      validator: (value) => value?.isEmpty ?? true
-                          ? 'Please enter a description'
-                          : null,
+                      validator: required(l10n.recipeDescriptionRequired),
                     ),
-                    const SizedBox(height: 16),
-                    _buildImageSection(),
-                    const SizedBox(height: 32),
-
-                    _buildSectionTitle('Details'),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildTextField(
-                            controller: _servingsController,
-                            label: 'Servings',
-                            hint: '4',
-                            keyboardType: TextInputType.number,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _buildTextField(
-                            controller: _prepTimeController,
-                            label: 'Prep Time (min)',
-                            hint: '15',
-                            keyboardType: TextInputType.number,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildTextField(
-                            controller: _cookTimeController,
-                            label: 'Cook Time (min)',
-                            hint: '30',
-                            keyboardType: TextInputType.number,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _buildTextField(
-                            controller: _caloriesController,
-                            label: 'Calories',
-                            hint: '500',
-                            keyboardType: TextInputType.number,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 32),
-
-                    _buildSectionTitle('Ingredients'),
-                    const SizedBox(height: 16),
-                    ..._buildIngredientFields(),
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      onPressed: _addIngredientField,
-                      icon: const Icon(Icons.add),
-                      label: const Text('Add Ingredient'),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.red600,
-                        side: BorderSide(color: AppColors.red600),
+                    _SectionTitle(l10n.recipePhotoOptional),
+                    _photo(l10n),
+                    _SectionTitle(l10n.recipeTimeAndServings),
+                    _pair(
+                      _field(
+                        _prepTimeController,
+                        label: l10n.prepMinutes,
+                        isNumber: true,
+                        validator: wholeNumber,
+                      ),
+                      _field(
+                        _cookTimeController,
+                        label: l10n.cookMinutes,
+                        isNumber: true,
+                        validator: wholeNumber,
                       ),
                     ),
-                    const SizedBox(height: 32),
-
-                    _buildSectionTitle('Instructions'),
-                    const SizedBox(height: 16),
-                    ..._buildInstructionFields(),
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      onPressed: _addInstructionField,
-                      icon: const Icon(Icons.add),
-                      label: const Text('Add Instruction'),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.red600,
-                        side: BorderSide(color: AppColors.red600),
+                    _pair(
+                      _field(
+                        _servingsController,
+                        label: l10n.servingsLabel,
+                        isNumber: true,
+                        validator: wholeNumber,
+                      ),
+                      _field(
+                        _caloriesController,
+                        label: l10n.caloriesLabel,
+                        isNumber: true,
+                        validator: wholeNumber,
                       ),
                     ),
-                    const SizedBox(height: 32),
-
-                    _buildSectionTitle('Tags'),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: _tagController,
-                            decoration: InputDecoration(
-                              hintText: 'e.g., Italian, Vegetarian',
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 12,
-                              ),
-                            ),
-                            onSubmitted: (_) => _addTag(),
-                          ),
+                    _SectionTitle(l10n.ingredients),
+                    for (final (index, controller)
+                        in _ingredientControllers.indexed)
+                      _removableRow(
+                        _field(controller, hint: l10n.ingredientRowHint),
+                        tooltip: l10n.removeIngredientRow(index + 1),
+                        onRemove: _ingredientControllers.length > 1
+                            ? () => _removeIngredientField(index)
+                            : null,
+                      ),
+                    _addButton(l10n.addIngredientRow, _addIngredientField),
+                    _SectionTitle(l10n.instructions),
+                    for (final (index, controller)
+                        in _instructionControllers.indexed)
+                      _removableRow(
+                        _field(
+                          controller,
+                          label: l10n.stepNumber(index + 1),
+                          hint: l10n.stepHint,
+                          maxLines: 2,
                         ),
-                        const SizedBox(width: 8),
-                        IconButton(
-                          onPressed: _addTag,
-                          icon: const Icon(Icons.add_circle),
-                          color: AppColors.red600,
-                        ),
-                      ],
+                        tooltip: l10n.removeStep(index + 1),
+                        onRemove: _instructionControllers.length > 1
+                            ? () => _removeInstructionField(index)
+                            : null,
+                      ),
+                    _addButton(l10n.addStep, _addInstructionField),
+                    _SectionTitle(l10n.tagsOptional),
+                    _removableRow(
+                      _field(
+                        _tagController,
+                        hint: l10n.tagHint,
+                        onSubmitted: (_) => _addTag(),
+                      ),
+                      tooltip: l10n.addTag,
+                      icon: Icons.add_circle_outline,
+                      onRemove: _addTag,
                     ),
-                    const SizedBox(height: 16),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
-                      children: _tags.map((tag) => _buildTagChip(tag)).toList(),
+                      children: [
+                        for (final tag in _tags)
+                          InputChip(
+                            label: Text(tag),
+                            onDeleted: () => _removeTag(tag),
+                          ),
+                      ],
                     ),
-                    const SizedBox(height: 32),
-
                     ElevatedButton(
-                      onPressed: isLoading ? null : _saveRecipe,
+                      onPressed: isSaving ? null : _saveRecipe,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.red600,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                        minimumSize: const Size.fromHeight(54),
                       ),
-                      child: isLoading
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
-                                strokeWidth: 2,
-                              ),
+                      child: isSaving
+                          ? const SizedBox.square(
+                              dimension: 22,
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : Text(
-                              isEditMode ? 'Update Recipe' : 'Create Recipe',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: 'Poppins',
-                              ),
+                              isEditMode
+                                  ? l10n.saveChanges
+                                  : l10n.publishRecipe,
                             ),
                     ),
-                    const SizedBox(height: 32),
                   ],
                 ),
               ),
@@ -550,240 +465,136 @@ class _AddEditRecipePageState extends State<AddEditRecipePage> {
     );
   }
 
-  Widget _buildImageSection() {
-    final hasImage = _imageUrlController.text.isNotEmpty;
-
+  Widget _photo(AppLocalizations l10n) {
+    final hasPhoto = _imageUrlController.text.isNotEmpty;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
       children: [
-        Row(
-          children: [
-            const Text(
-              'Recipe Image',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                fontFamily: 'Poppins',
-              ),
-            ),
-            const Text(
-              ' (optional)',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-                fontFamily: 'Poppins',
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        if (hasImage) ...[
-          Container(
-            height: 200,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.grey[300]!),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                _imageUrlController.text,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  color: Colors.grey[200],
-                  child: Center(
-                    child: Icon(
-                      Icons.broken_image,
-                      size: 48,
-                      color: Colors.grey[400],
-                    ),
-                  ),
+        if (hasPhoto)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.network(
+              _imageUrlController.text,
+              height: 200,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => ColoredBox(
+                color: context.brandTint,
+                child: Icon(
+                  Icons.broken_image_outlined,
+                  size: 48,
+                  color: context.brandText,
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 12),
-        ],
-        Row(
-          children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: _isUploadingImage ? null : _pickAndUploadImage,
-                icon: _isUploadingImage
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.upload),
-                label: Text(
-                  _isUploadingImage ? 'Uploading...' : 'Upload Image',
-                ),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.red600,
-                  side: BorderSide(color: AppColors.red600),
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                ),
-              ),
-            ),
-            if (hasImage) ...[
-              const SizedBox(width: 8),
-              OutlinedButton(
-                onPressed: () {
-                  setState(() {
-                    _imageUrlController.clear();
-                  });
-                },
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.red,
-                  side: const BorderSide(color: Colors.red),
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 12,
-                    horizontal: 16,
-                  ),
-                ),
-                child: const Icon(Icons.delete),
-              ),
-            ],
-          ],
+        OutlinedButton.icon(
+          onPressed: _isUploadingImage ? null : _pickAndUploadImage,
+          icon: _isUploadingImage
+              ? const SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.add_photo_alternate_outlined),
+          label: Text(
+            _isUploadingImage
+                ? l10n.uploadingPhoto
+                : hasPhoto
+                ? l10n.changePhoto
+                : l10n.choosePhoto,
+          ),
         ),
+        if (hasPhoto)
+          TextButton.icon(
+            onPressed: () => setState(() {
+              _imageUrlController.clear();
+              _hasChanges = true;
+            }),
+            icon: const Icon(Icons.delete_outline),
+            label: Text(l10n.removePhoto),
+          ),
       ],
     );
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
-        fontFamily: 'Poppins',
-      ),
+  /// Side by side while the labels fit, stacked once the text is enlarged.
+  Widget _pair(Widget first, Widget second) {
+    if (MediaQuery.textScalerOf(context).scale(1) > 1.3) {
+      return Column(spacing: 12, children: [first, second]);
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 12,
+      children: [
+        Expanded(child: first),
+        Expanded(child: second),
+      ],
     );
   }
 
-  Widget _buildTextField({
-    required TextEditingController controller,
-    required String label,
+  Widget _addButton(String label, VoidCallback onPressed) =>
+      OutlinedButton.icon(
+        onPressed: onPressed,
+        icon: const Icon(Icons.add),
+        label: Text(label),
+      );
+
+  Widget _removableRow(
+    Widget field, {
+    required String tooltip,
+    required VoidCallback? onRemove,
+    IconData icon = Icons.remove_circle_outline,
+  }) => Row(
+    children: [
+      Expanded(child: field),
+      if (onRemove != null)
+        IconButton(
+          tooltip: tooltip,
+          onPressed: onRemove,
+          color: context.brandText,
+          icon: Icon(icon),
+        ),
+    ],
+  );
+
+  Widget _field(
+    TextEditingController controller, {
+    String? label,
     String? hint,
     int maxLines = 1,
-    TextInputType? keyboardType,
+    bool isNumber = false,
     String? Function(String?)? validator,
+    ValueChanged<String>? onSubmitted,
   }) {
     return TextFormField(
       controller: controller,
-      decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 12,
+      maxLines: maxLines,
+      keyboardType: isNumber ? TextInputType.number : null,
+      validator: validator,
+      onFieldSubmitted: onSubmitted,
+      decoration: outlinedField(context, label: label, hint: hint),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  final String text;
+
+  const _SectionTitle(this.text);
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Semantics(
+      header: true,
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: Theme.of(context).textTheme.titleLarge?.color,
         ),
       ),
-      maxLines: maxLines,
-      keyboardType: keyboardType,
-      validator: validator,
-    );
-  }
-
-  List<Widget> _buildIngredientFields() {
-    return List.generate(_ingredientControllers.length, (index) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: TextField(
-                controller: _ingredientControllers[index],
-                decoration: InputDecoration(
-                  hintText: 'e.g., 2 cups flour',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                ),
-              ),
-            ),
-            if (_ingredientControllers.length > 1) ...[
-              const SizedBox(width: 8),
-              IconButton(
-                onPressed: () => _removeIngredientField(index),
-                icon: const Icon(Icons.remove_circle),
-                color: Colors.red,
-              ),
-            ],
-          ],
-        ),
-      );
-    });
-  }
-
-  List<Widget> _buildInstructionFields() {
-    return List.generate(_instructionControllers.length, (index) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              margin: const EdgeInsets.only(top: 12, right: 8),
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: AppColors.red600,
-                shape: BoxShape.circle,
-              ),
-              child: Text(
-                '${index + 1}',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'Poppins',
-                ),
-              ),
-            ),
-            Expanded(
-              child: TextField(
-                controller: _instructionControllers[index],
-                decoration: InputDecoration(
-                  hintText: 'Describe this step',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                ),
-                maxLines: 2,
-              ),
-            ),
-            if (_instructionControllers.length > 1) ...[
-              const SizedBox(width: 8),
-              IconButton(
-                onPressed: () => _removeInstructionField(index),
-                icon: const Icon(Icons.remove_circle),
-                color: Colors.red,
-              ),
-            ],
-          ],
-        ),
-      );
-    });
-  }
-
-  Widget _buildTagChip(String tag) {
-    return Chip(
-      label: Text(tag, style: const TextStyle(fontFamily: 'Poppins')),
-      deleteIcon: const Icon(Icons.close, size: 18),
-      onDeleted: () => _removeTag(tag),
-      backgroundColor: AppColors.red600.withOpacity(0.1),
-      deleteIconColor: AppColors.red600,
-    );
-  }
+    ),
+  );
 }
