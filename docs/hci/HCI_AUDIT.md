@@ -18,6 +18,11 @@ Heuristic review of the baseline by reading the code and running the app. No use
 | 12 | Onboarding | English only, "thousands of recipes", images need network | Match, honesty | 2 | Localised, accurate, offline |
 | 13 | Login | "Forgot password" does nothing; guest "Sign Up" opens Login | Consistency | 2 | Remove dead link, correct label |
 | 14 | Whole app | No `Semantics` or semantic labels, 1 tooltip | WCAG 4.1.2 | 3 | Label controls |
+| 15 | Recipe editor, My recipes, email verification | English only and unreadable in dark mode | Consistency, WCAG 1.4.3 | 3 | Translate, use theme colours |
+| 16 | Recipe editor | Back discards everything without asking | Error prevention | 3 | Confirm first |
+| 17 | Chef page | Blue "verified" badge on every chef | Match with the real world | 2 | Remove |
+| 18 | All chefs | Names cut off, 8 px label, unnamed arrows | Recognition, WCAG 4.1.2 | 2 | Grid, larger text, names |
+| 19 | Account screens | Raw exceptions shown | Error recovery | 3 | Plain message and retry |
 
 ## Hypotheses that need user testing
 
