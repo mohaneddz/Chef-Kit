@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chefkit/blocs/notifications/notifications_bloc.dart';
 import 'package:chefkit/blocs/notifications/notifications_state.dart';
+import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/notifications_page.dart';
 
 class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
@@ -21,7 +23,6 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return AppBar(
       backgroundColor: theme.appBarTheme.backgroundColor,
@@ -60,56 +61,23 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: centerTitle,
       actions: [
         ...(additionalActions ?? []),
-        Padding(
-          padding: const EdgeInsets.only(right: 25.0, top: 10),
-          child: GestureDetector(
-            onTap: () => Navigator.push(
+        BlocBuilder<NotificationsBloc, NotificationsState>(
+          builder: (context, state) => IconButton(
+            tooltip: AppLocalizations.of(context)!.notificationsTitle,
+            onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => NotificationsPage()),
+              MaterialPageRoute(builder: (_) => const NotificationsPage()),
             ),
-            child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: isDark ? Color(0xFF2A2A2A) : Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: isDark
-                      ? Color(0xFF3A3A3A)
-                      : Colors.grey.withOpacity(0.1),
-                ),
-              ),
-              child: Stack(
-                children: [
-                  Icon(
-                    Icons.notifications_outlined,
-                    size: 24,
-                    color: isDark ? Colors.white : Colors.black,
-                  ),
-                  BlocBuilder<NotificationsBloc, NotificationsState>(
-                    builder: (context, state) {
-                      if (state is NotificationsLoaded &&
-                          state.unreadCount > 0) {
-                        return Positioned(
-                          right: 0,
-                          top: 0,
-                          child: Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              color: Colors.red,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        );
-                      }
-                      return const SizedBox.shrink();
-                    },
-                  ),
-                ],
-              ),
+            icon: Badge(
+              isLabelVisible:
+                  state is NotificationsLoaded && state.unreadCount > 0,
+              smallSize: 10,
+              backgroundColor: AppColors.brandDeep,
+              child: const Icon(Icons.notifications_outlined),
             ),
           ),
         ),
+        const SizedBox(width: 8),
       ],
     );
   }
