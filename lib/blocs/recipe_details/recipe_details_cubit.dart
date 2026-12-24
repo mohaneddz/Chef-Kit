@@ -37,6 +37,7 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
         translations[ingredient] = translation;
       }
     }
+    if (isClosed) return;
     emit(state.copyWith(ingredientTranslations: translations));
   }
 
