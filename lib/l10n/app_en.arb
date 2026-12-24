@@ -352,5 +352,200 @@
   "confirmPassword": "Confirm Password",
   "alreadyHaveAccount": "Already have an account? ",
   "addIngredient": "Add",
-  "deleteIngredient": "Delete"
+  "deleteIngredient": "Delete",
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "navCook": "Cook",
+  "clearSearch": "Clear search",
+  "back": "Back",
+  "offlineRecipesTitle": "Showing recipes saved in the app",
+  "offlineRecipesMessage": "The ChefKit server can't be reached, so chefs and new recipes are missing.",
+  "quickRecipes": "Quick Recipes",
+  "allRecipes": "All Recipes",
+  "recipesSection": "Recipes",
+  "saveRecipe": "Save {name}",
+  "@saveRecipe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unsaveRecipe": "Remove {name} from favourites",
+  "@unsaveRecipe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteSyncFailed": "Couldn't update your favourites. Check your connection and try again.",
+  "ownedOfTotal": "You have {owned} of {total}",
+  "@ownedOfTotal": {
+    "placeholders": {
+      "owned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allIngredientsTab": "All ({count})",
+  "@allIngredientsTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pantryTab": "In my kitchen ({count})",
+  "@pantryTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pantryEmptyTitle": "Nothing in your kitchen yet",
+  "pantryEmptyMessage": "Tap the ingredients you have at home. ChefKit uses them to find recipes.",
+  "chooseIngredients": "Choose ingredients",
+  "ingredientRemoved": "{name} removed",
+  "@ingredientRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "addIngredientNamed": "Add {name}",
+  "@addIngredientNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeIngredientNamed": "Remove {name}",
+  "@removeIngredientNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noResultsFor": "No results for \"{query}\"",
+  "@noResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "ingredientNotFoundHint": "Check the spelling, or look through all categories.",
+  "showAll": "Show all",
+  "cookTitle": "What can I cook?",
+  "timeAvailable": "Time you have",
+  "anyTime": "Any",
+  "ingredientsToUse": "Ingredients to use ({selected} of {total})",
+  "@ingredientsToUse": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAll": "Select all",
+  "clearAll": "Clear all",
+  "findRecipes": "Find recipes",
+  "selectIngredientHint": "Select at least one ingredient.",
+  "comparingRecipes": "{count, plural, =1{Comparing recipes with your ingredient} other{Comparing recipes with your {count} ingredients}}",
+  "@comparingRecipes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stillSearching": "Still searching. The server is slow to answer.",
+  "noMatchesTitle": "No recipe fits yet",
+  "noMatchesMessage": "Allow more time, or add more ingredients.",
+  "changeSearch": "Change my search",
+  "bestMatchesFirst": "Best matches first",
+  "withinTime": "Up to {time}",
+  "@withinTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ingredientsUsed": "{count, plural, =1{Using 1 ingredient} other{Using {count} ingredients}}",
+  "@ingredientsUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trySearching": "Popular searches",
+  "cookingTimeFilter": "Total time",
+  "clearFilters": "Clear filters",
+  "prepTimeLabel": "Prep",
+  "cookTimeLabel": "Cook",
+  "inYourKitchen": "In your kitchen",
+  "notInYourKitchen": "Not in your kitchen",
+  "stepsDone": "{done} of {total} done",
+  "@stepsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stepTapHint": "Tap a step when it's done to keep your place.",
+  "stepNumber": "Step {number}",
+  "@stepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get started",
+  "onboardingPantryTitle": "Start with your kitchen",
+  "onboardingPantryMessage": "Tick the ingredients you already have at home.",
+  "onboardingMatchTitle": "Find a recipe that fits",
+  "onboardingMatchMessage": "Set the time you have and see which ingredients are missing.",
+  "onboardingCookTitle": "Cook step by step",
+  "onboardingCookMessage": "Tick off each step so you never lose your place.",
+  "signInFailed": "Couldn't sign you in. Try again in a moment.",
+  "favouritesLoadFailed": "Couldn't load your favourites",
+  "otherCategory": "Other"
 }

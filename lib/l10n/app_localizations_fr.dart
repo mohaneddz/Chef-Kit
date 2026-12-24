@@ -709,4 +709,251 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteIngredient => 'Supprimer';
+
+  @override
+  String durationHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get navCook => 'Cuisiner';
+
+  @override
+  String get clearSearch => 'Effacer la recherche';
+
+  @override
+  String get back => 'Retour';
+
+  @override
+  String get offlineRecipesTitle => 'Recettes enregistrées dans l\'application';
+
+  @override
+  String get offlineRecipesMessage =>
+      'Le serveur ChefKit est injoignable : les chefs et les nouvelles recettes ne sont pas affichés.';
+
+  @override
+  String get quickRecipes => 'Recettes rapides';
+
+  @override
+  String get allRecipes => 'Toutes les recettes';
+
+  @override
+  String get recipesSection => 'Recettes';
+
+  @override
+  String saveRecipe(String name) {
+    return 'Enregistrer $name';
+  }
+
+  @override
+  String unsaveRecipe(String name) {
+    return 'Retirer $name des favoris';
+  }
+
+  @override
+  String get favoriteSyncFailed =>
+      'Impossible de mettre à jour vos favoris. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String ownedOfTotal(int owned, int total) {
+    return 'Vous avez $owned sur $total';
+  }
+
+  @override
+  String allIngredientsTab(int count) {
+    return 'Tous ($count)';
+  }
+
+  @override
+  String pantryTab(int count) {
+    return 'Dans ma cuisine ($count)';
+  }
+
+  @override
+  String get pantryEmptyTitle => 'Votre cuisine est vide';
+
+  @override
+  String get pantryEmptyMessage =>
+      'Touchez les ingrédients que vous avez chez vous. ChefKit s\'en sert pour trouver des recettes.';
+
+  @override
+  String get chooseIngredients => 'Choisir des ingrédients';
+
+  @override
+  String ingredientRemoved(String name) {
+    return '$name retiré';
+  }
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String addIngredientNamed(String name) {
+    return 'Ajouter $name';
+  }
+
+  @override
+  String removeIngredientNamed(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
+  String noResultsFor(String query) {
+    return 'Aucun résultat pour « $query »';
+  }
+
+  @override
+  String get ingredientNotFoundHint =>
+      'Vérifiez l\'orthographe ou parcourez toutes les catégories.';
+
+  @override
+  String get showAll => 'Tout afficher';
+
+  @override
+  String get cookTitle => 'Que puis-je cuisiner ?';
+
+  @override
+  String get timeAvailable => 'Temps disponible';
+
+  @override
+  String get anyTime => 'Tous';
+
+  @override
+  String ingredientsToUse(int selected, int total) {
+    return 'Ingrédients à utiliser ($selected sur $total)';
+  }
+
+  @override
+  String get selectAll => 'Tout sélectionner';
+
+  @override
+  String get clearAll => 'Tout désélectionner';
+
+  @override
+  String get findRecipes => 'Trouver des recettes';
+
+  @override
+  String get selectIngredientHint => 'Sélectionnez au moins un ingrédient.';
+
+  @override
+  String comparingRecipes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Comparaison des recettes avec vos $count ingrédients',
+      one: 'Comparaison des recettes avec votre ingrédient',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stillSearching =>
+      'Recherche en cours. Le serveur met du temps à répondre.';
+
+  @override
+  String get noMatchesTitle => 'Aucune recette ne convient';
+
+  @override
+  String get noMatchesMessage =>
+      'Prévoyez plus de temps ou ajoutez des ingrédients.';
+
+  @override
+  String get changeSearch => 'Modifier ma recherche';
+
+  @override
+  String get bestMatchesFirst => 'Meilleures correspondances d\'abord';
+
+  @override
+  String withinTime(String time) {
+    return 'Jusqu\'à $time';
+  }
+
+  @override
+  String ingredientsUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Avec $count ingrédients',
+      one: 'Avec 1 ingrédient',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trySearching => 'Recherches populaires';
+
+  @override
+  String get cookingTimeFilter => 'Temps total';
+
+  @override
+  String get clearFilters => 'Effacer les filtres';
+
+  @override
+  String get prepTimeLabel => 'Préparation';
+
+  @override
+  String get cookTimeLabel => 'Cuisson';
+
+  @override
+  String get inYourKitchen => 'Dans votre cuisine';
+
+  @override
+  String get notInYourKitchen => 'Pas dans votre cuisine';
+
+  @override
+  String stepsDone(int done, int total) {
+    return '$done sur $total terminées';
+  }
+
+  @override
+  String get stepTapHint => 'Touchez une étape terminée pour garder le fil.';
+
+  @override
+  String stepNumber(int number) {
+    return 'Étape $number';
+  }
+
+  @override
+  String get skip => 'Passer';
+
+  @override
+  String get next => 'Suivant';
+
+  @override
+  String get getStarted => 'Commencer';
+
+  @override
+  String get onboardingPantryTitle => 'Partez de votre cuisine';
+
+  @override
+  String get onboardingPantryMessage =>
+      'Cochez les ingrédients que vous avez déjà.';
+
+  @override
+  String get onboardingMatchTitle => 'Trouvez la recette adaptée';
+
+  @override
+  String get onboardingMatchMessage =>
+      'Indiquez votre temps et voyez ce qu\'il vous manque.';
+
+  @override
+  String get onboardingCookTitle => 'Cuisinez étape par étape';
+
+  @override
+  String get onboardingCookMessage =>
+      'Cochez chaque étape pour ne jamais perdre le fil.';
+
+  @override
+  String get signInFailed => 'Connexion impossible. Réessayez dans un instant.';
+
+  @override
+  String get favouritesLoadFailed => 'Impossible de charger vos favoris';
+
+  @override
+  String get otherCategory => 'Autres';
 }

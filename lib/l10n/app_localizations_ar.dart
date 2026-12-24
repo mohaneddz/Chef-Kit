@@ -699,4 +699,247 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteIngredient => 'حذف';
+
+  @override
+  String durationHours(int hours) {
+    return '$hours س';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours س $minutes د';
+  }
+
+  @override
+  String get navCook => 'اطبخ';
+
+  @override
+  String get clearSearch => 'مسح البحث';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get offlineRecipesTitle => 'تُعرض الوصفات المحفوظة في التطبيق';
+
+  @override
+  String get offlineRecipesMessage =>
+      'تعذر الاتصال بخادم ChefKit، لذلك لا يظهر الطهاة ولا الوصفات الجديدة.';
+
+  @override
+  String get quickRecipes => 'وصفات سريعة';
+
+  @override
+  String get allRecipes => 'كل الوصفات';
+
+  @override
+  String get recipesSection => 'الوصفات';
+
+  @override
+  String saveRecipe(String name) {
+    return 'حفظ $name';
+  }
+
+  @override
+  String unsaveRecipe(String name) {
+    return 'إزالة $name من المفضلة';
+  }
+
+  @override
+  String get favoriteSyncFailed =>
+      'تعذر تحديث المفضلة. تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String ownedOfTotal(int owned, int total) {
+    return 'لديك $owned من $total';
+  }
+
+  @override
+  String allIngredientsTab(int count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String pantryTab(int count) {
+    return 'في مطبخي ($count)';
+  }
+
+  @override
+  String get pantryEmptyTitle => 'مطبخك فارغ حاليًا';
+
+  @override
+  String get pantryEmptyMessage =>
+      'اضغط على المكونات المتوفرة لديك، وسيستخدمها ChefKit للعثور على وصفات.';
+
+  @override
+  String get chooseIngredients => 'اختيار المكونات';
+
+  @override
+  String ingredientRemoved(String name) {
+    return 'تمت إزالة $name';
+  }
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String addIngredientNamed(String name) {
+    return 'إضافة $name';
+  }
+
+  @override
+  String removeIngredientNamed(String name) {
+    return 'إزالة $name';
+  }
+
+  @override
+  String noResultsFor(String query) {
+    return 'لا توجد نتائج لـ \"$query\"';
+  }
+
+  @override
+  String get ingredientNotFoundHint => 'تحقق من الإملاء أو تصفح كل الفئات.';
+
+  @override
+  String get showAll => 'عرض الكل';
+
+  @override
+  String get cookTitle => 'ماذا يمكنني أن أطبخ؟';
+
+  @override
+  String get timeAvailable => 'الوقت المتاح';
+
+  @override
+  String get anyTime => 'أي مدة';
+
+  @override
+  String ingredientsToUse(int selected, int total) {
+    return 'المكونات المستخدمة ($selected من $total)';
+  }
+
+  @override
+  String get selectAll => 'تحديد الكل';
+
+  @override
+  String get clearAll => 'إلغاء الكل';
+
+  @override
+  String get findRecipes => 'ابحث عن وصفات';
+
+  @override
+  String get selectIngredientHint => 'اختر مكونًا واحدًا على الأقل.';
+
+  @override
+  String comparingRecipes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'نقارن الوصفات مع مكوناتك ($count)',
+      one: 'نقارن الوصفات مع مكوّنك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stillSearching => 'ما زال البحث جاريًا. الخادم بطيء في الرد.';
+
+  @override
+  String get noMatchesTitle => 'لا توجد وصفة مناسبة بعد';
+
+  @override
+  String get noMatchesMessage => 'امنح وقتًا أطول أو أضف مكونات أخرى.';
+
+  @override
+  String get changeSearch => 'تعديل البحث';
+
+  @override
+  String get bestMatchesFirst => 'الأكثر تطابقًا أولًا';
+
+  @override
+  String withinTime(String time) {
+    return 'حتى $time';
+  }
+
+  @override
+  String ingredientsUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'باستخدام $count مكونات',
+      one: 'باستخدام مكون واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trySearching => 'اقتراحات للبحث';
+
+  @override
+  String get cookingTimeFilter => 'الوقت الإجمالي';
+
+  @override
+  String get clearFilters => 'مسح عوامل التصفية';
+
+  @override
+  String get prepTimeLabel => 'التحضير';
+
+  @override
+  String get cookTimeLabel => 'الطهي';
+
+  @override
+  String get inYourKitchen => 'متوفر في مطبخك';
+
+  @override
+  String get notInYourKitchen => 'غير متوفر في مطبخك';
+
+  @override
+  String stepsDone(int done, int total) {
+    return 'تم $done من $total';
+  }
+
+  @override
+  String get stepTapHint => 'اضغط على الخطوة عند إتمامها لتتابع تقدمك.';
+
+  @override
+  String stepNumber(int number) {
+    return 'الخطوة $number';
+  }
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ';
+
+  @override
+  String get onboardingPantryTitle => 'ابدأ من مطبخك';
+
+  @override
+  String get onboardingPantryMessage =>
+      'حدّد المكونات المتوفرة لديك في المنزل.';
+
+  @override
+  String get onboardingMatchTitle => 'اعثر على وصفة تناسبك';
+
+  @override
+  String get onboardingMatchMessage =>
+      'حدد الوقت المتاح واعرف المكونات الناقصة.';
+
+  @override
+  String get onboardingCookTitle => 'اطبخ خطوة بخطوة';
+
+  @override
+  String get onboardingCookMessage => 'ضع علامة على كل خطوة حتى لا تفقد مكانك.';
+
+  @override
+  String get signInFailed => 'تعذر تسجيل الدخول. حاول مجددًا بعد قليل.';
+
+  @override
+  String get favouritesLoadFailed => 'تعذر تحميل المفضلة';
+
+  @override
+  String get otherCategory => 'أخرى';
 }

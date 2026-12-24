@@ -3,6 +3,16 @@ import 'package:flutter/material.dart';
 class AppColors {
   // Primary brand color
   static const red600 = Color(0xFFFF4C5A);
+
+  /// Darker brand red for white-on-red buttons and red text on light surfaces.
+  /// 5.2:1 against white, where [red600] only reaches 3.3:1.
+  static const brandDeep = Color(0xFFCE2C3D);
+
+  /// Lighter brand red for text on dark surfaces (5.6:1 on [darkCard]).
+  static const brandSoft = Color(0xFFFF6B76);
+
+  static const textMuted = Color(0xFF6B5E5B);
+  static const creamTint = Color(0xFFFFF1E9);
   static const orange = Color(0xFFFF914D);
   static const white = Color(0xFFFFFDF9);
   static const success1 = Color(0xFF00C950);
@@ -31,7 +41,7 @@ class AppColors {
   // Dark text colors
   static const darkTextPrimary = Color(0xFFFFFFFF);
   static const darkTextSecondary = Color(0xFFB3B3B3);
-  static const darkTextHint = Color(0xFF757575);
+  static const darkTextHint = Color(0xFFA8A8A8);
 
   // Dark dividers and borders
   static const darkDivider = Color(0xFF2C2C2C);
@@ -40,6 +50,25 @@ class AppColors {
   // Dark input fields
   static const darkInputFill = Color(0xFF2A2A2A);
   static const darkInputBorder = Color(0xFF3D3D3D);
+}
+
+/// Brand colours that stay readable in both themes.
+extension BrandColors on BuildContext {
+  bool get isDarkTheme => Theme.of(this).brightness == Brightness.dark;
+
+  Color get brandText =>
+      isDarkTheme ? AppColors.brandSoft : AppColors.brandDeep;
+
+  Color get brandTint =>
+      isDarkTheme ? const Color(0xFF3A2326) : const Color(0xFFFFEDEE);
+
+  Color get mutedText =>
+      isDarkTheme ? AppColors.darkTextHint : AppColors.textMuted;
+
+  Color get cardSurface => isDarkTheme ? AppColors.darkCard : Colors.white;
+
+  Color get ownedText =>
+      isDarkTheme ? const Color(0xFF4ADE80) : const Color(0xFF00702F);
 }
 
 /// Light Theme
@@ -85,7 +114,7 @@ final ThemeData lightTheme = ThemeData(
     titleSmall: TextStyle(color: Colors.black87, fontFamily: 'Poppins'),
     bodyLarge: TextStyle(color: Colors.black87, fontFamily: 'Poppins'),
     bodyMedium: TextStyle(color: Colors.black87, fontFamily: 'Poppins'),
-    bodySmall: TextStyle(color: Colors.grey, fontFamily: 'Poppins'),
+    bodySmall: TextStyle(color: AppColors.textMuted, fontFamily: 'Poppins'),
     labelLarge: TextStyle(color: Colors.black87, fontFamily: 'Poppins'),
   ),
 
@@ -104,12 +133,12 @@ final ThemeData lightTheme = ThemeData(
       borderRadius: BorderRadius.circular(30),
       borderSide: BorderSide.none,
     ),
-    hintStyle: TextStyle(color: Colors.grey[500]),
+    hintStyle: const TextStyle(color: AppColors.textMuted),
   ),
 
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: AppColors.red600,
+      backgroundColor: AppColors.brandDeep,
       foregroundColor: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
@@ -118,7 +147,7 @@ final ThemeData lightTheme = ThemeData(
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
     backgroundColor: Colors.white,
     selectedItemColor: AppColors.red600,
-    unselectedItemColor: Colors.grey,
+    unselectedItemColor: AppColors.textMuted,
   ),
 );
 
@@ -216,7 +245,7 @@ final ThemeData darkTheme = ThemeData(
 
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: AppColors.red600,
+      backgroundColor: AppColors.brandDeep,
       foregroundColor: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
