@@ -66,6 +66,7 @@ Backend:
 - Recipe discovery with trending and seasonal content
 - Smart search and recommendations
 - Ingredient inventory tracking
+- Fridge scanner: labels the food in a photo, and you choose what to add
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)
@@ -109,6 +110,10 @@ python tool/demo_server.py
 adb reverse tcp:5000 tcp:5000
 flutter run --dart-define=BASE_URL=http://localhost:5000
 ```
+
+## Fridge scanner
+
+Inventory, Scan. The sample photo works without any setup. Real photos need a free Gemini API key from aistudio.google.com: enter it with the key button in the scanner. It is stored on the phone. Photos are sent to Google only after you agree.
 
 The UI/UX work for the HCI course is documented in [docs/hci](docs/hci/HCI_CHANGES.md).
 
@@ -207,6 +212,12 @@ chefkit/
 flutter test
 flutter test integration_test/
 flutter test test/authentication/auth_cubit_test.dart
+
+# contrast, tap size, labels and Arabic at 200% text on every screen
+flutter test test/accessibility
+
+# draw every screen into build/screens, no device needed
+flutter test test/helpers/render_screens.dart --update-goldens
 ```
 
 ---
