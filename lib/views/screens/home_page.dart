@@ -99,6 +99,12 @@ class _HomePageState extends State<HomePage> {
       },
       child: Scaffold(
         body: IndexedStack(index: _selectedIndex, children: _screens),
+        // Hidden while typing so it does not float over the keyboard.
+        floatingActionButton: MediaQuery.viewInsetsOf(context).bottom > 0
+            ? null
+            : CookButton(onPressed: () => _selectTab(2)),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        floatingActionButtonAnimator: FloatingActionButtonAnimator.noAnimation,
         bottomNavigationBar: CustomBottomNavigationBar(
           selectedIndex: _selectedIndex,
           onItemTapped: _selectTab,

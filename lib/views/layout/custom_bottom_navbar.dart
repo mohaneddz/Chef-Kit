@@ -31,7 +31,10 @@ class CustomBottomNavigationBar extends StatelessWidget {
       color: context.cardSurface,
       elevation: 12,
       shadowColor: const Color(0x551D1617),
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+        side: BorderSide(color: Theme.of(context).dividerColor),
+      ),
       child: SafeArea(
         top: false,
         child: Padding(
@@ -134,6 +137,7 @@ class _NavItem extends StatelessWidget {
   }
 }
 
+/// The label under [CookButton], which sits docked above this slot.
 class _CookAction extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
@@ -142,34 +146,73 @@ class _CookAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      child: InkResponse(
-        onTap: onTap,
-        radius: 44,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [AppColors.red600, AppColors.orange],
-                ),
-              ),
-              child: const Icon(
-                Icons.local_fire_department,
-                color: Colors.white,
-                size: 30,
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      excludeFromSemantics: true,
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: SizedBox(
+          height: 56,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: _NavLabel(
+                label,
+                color: context.brandText,
+                weight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: 2),
-            _NavLabel(label, color: context.brandText, weight: FontWeight.w700),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The raised flame in the middle of the bar. Used as the scaffold's docked
+/// action so the part above the bar stays tappable.
+class CookButton extends StatelessWidget {
+  final VoidCallback onPressed;
+
+  const CookButton({super.key, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: AppLocalizations.of(context)!.navCook,
+      child: Container(
+        width: 64,
+        height: 64,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.red600, AppColors.red600, Color(0xFFFFAA6B)],
+            stops: [0, 0.4, 1],
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0x80FF6B6B),
+              blurRadius: 20,
+              spreadRadius: 3,
+              offset: Offset(0, 5),
+            ),
           ],
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onPressed,
+            child: const Icon(
+              Icons.local_fire_department,
+              color: Colors.white,
+              size: 34,
+            ),
+          ),
         ),
       ),
     );
