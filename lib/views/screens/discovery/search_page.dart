@@ -1,15 +1,19 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chefkit/blocs/discovery/discovery_bloc.dart';
 import 'package:chefkit/blocs/search/search_bloc.dart';
 import 'package:chefkit/blocs/search/search_events.dart';
 import 'package:chefkit/blocs/search/search_state.dart';
+import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/common/recipe_text.dart';
 import 'package:chefkit/domain/repositories/chef_repository.dart';
 import 'package:chefkit/domain/repositories/recipe_repository.dart';
+import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/profile/chef_profile_public_page.dart';
 import 'package:chefkit/views/screens/recipe/recipe_details_page.dart';
 import 'package:chefkit/views/widgets/profile/chef_card_widget.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
-import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SearchPage extends StatelessWidget {
   const SearchPage({super.key});
@@ -34,216 +38,229 @@ class _SearchPageContent extends StatefulWidget {
 }
 
 class _SearchPageContentState extends State<_SearchPageContent> {
-  final TextEditingController _searchController = TextEditingController();
-  final FocusNode _focusNode = FocusNode();
+  static const _timeLimits = [null, 15, 30, 60];
 
-  @override
-  void initState() {
-    super.initState();
-    // Auto-focus the search field
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _focusNode.requestFocus();
-    });
-  }
+  final _controller = TextEditingController();
 
   @override
   void dispose() {
-    _searchController.dispose();
-    _focusNode.dispose();
+    _controller.dispose();
     super.dispose();
+  }
+
+  void _search(String query) {
+    context.read<SearchBloc>().add(SearchQueryChanged(query));
+    setState(() {});
+  }
+
+  void _clearEverything() {
+    _controller.clear();
+    context.read<SearchBloc>().add(ClearSearch());
+    setState(() {});
+  }
+
+  /// The tags used most often by the recipes already on screen.
+  List<String> _suggestions(String languageCode) {
+    final counts = <String, int>{};
+    for (final recipe in context.read<DiscoveryBloc>().state.hotRecipes) {
+      for (final tag in recipe.tagsFor(languageCode)) {
+        counts[tag] = (counts[tag] ?? 0) + 1;
+      }
+    }
+    final tags = counts.keys.toList()
+      ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+    return tags.take(8).toList();
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: theme.scaffoldBackgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: theme.iconTheme.color),
-          onPressed: () => Navigator.pop(context),
-        ),
+        titleSpacing: 0,
         title: TextField(
-          controller: _searchController,
-          focusNode: _focusNode,
-          onChanged: (value) {
-            context.read<SearchBloc>().add(SearchQueryChanged(value));
-          },
-          style: TextStyle(
-            color: theme.textTheme.bodyLarge?.color,
-            fontSize: 16,
-          ),
+          controller: _controller,
+          autofocus: true,
+          textInputAction: TextInputAction.search,
+          onChanged: _search,
+          style: const TextStyle(fontSize: 16),
           decoration: InputDecoration(
             hintText: l10n.searchRecipesOrChefs,
-            hintStyle: TextStyle(color: theme.textTheme.bodySmall?.color),
+            hintStyle: TextStyle(color: context.mutedText),
+            filled: false,
             border: InputBorder.none,
           ),
         ),
         actions: [
-          IconButton(
-            icon: Icon(Icons.clear, color: theme.iconTheme.color),
-            onPressed: () {
-              _searchController.clear();
-              context.read<SearchBloc>().add(ClearSearch());
-            },
-          ),
+          if (_controller.text.isNotEmpty)
+            IconButton(
+              tooltip: l10n.clearSearch,
+              icon: const Icon(Icons.close),
+              onPressed: () {
+                _controller.clear();
+                _search('');
+              },
+            ),
         ],
       ),
       body: BlocBuilder<SearchBloc, SearchState>(
-        builder: (context, state) {
-          if (state.query.isEmpty) {
-            return _buildEmptyPrompt(context, l10n);
-          }
-
-          if (state.loading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          if (state.error != null) {
-            return Center(
-              child: Text(
-                state.error!,
-                style: TextStyle(color: Colors.red[400]),
-              ),
-            );
-          }
-
-          if (state.isEmpty) {
-            return _buildNoResults(context, l10n, state.query);
-          }
-
-          return _buildResults(context, state, isDark);
-        },
-      ),
-    );
-  }
-
-  Widget _buildEmptyPrompt(BuildContext context, AppLocalizations l10n) {
-    final theme = Theme.of(context);
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.search, size: 64, color: theme.textTheme.bodySmall?.color),
-          const SizedBox(height: 16),
-          Text(
-            l10n.searchRecipesOrChefs,
-            style: TextStyle(
-              fontSize: 16,
-              color: theme.textTheme.bodySmall?.color,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildNoResults(
-    BuildContext context,
-    AppLocalizations l10n,
-    String query,
-  ) {
-    final theme = Theme.of(context);
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.search_off,
-            size: 64,
-            color: theme.textTheme.bodySmall?.color,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'No results for "$query"',
-            style: TextStyle(
-              fontSize: 16,
-              color: theme.textTheme.bodySmall?.color,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildResults(BuildContext context, SearchState state, bool isDark) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Chefs section
-          if (state.chefs.isNotEmpty) ...[
-            Text(
-              l10n.chefs,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: theme.textTheme.titleLarge?.color,
-              ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              height: 140,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: state.chefs.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 16),
-                itemBuilder: (context, index) {
-                  final chef = state.chefs[index];
-                  return ChefCardWidget(
-                    name: chef.name,
-                    imageUrl: chef.imageUrl,
-                    isOnFire: chef.isOnFire,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ChefProfilePublicPage(chefId: chef.id),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 24),
+        builder: (context, state) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _timeFilter(l10n, state.maxMinutes),
+            Expanded(child: _body(l10n, state)),
           ],
+        ),
+      ),
+    );
+  }
 
-          // Recipes section
-          if (state.recipes.isNotEmpty) ...[
-            Text(
-              l10n.hotRecipes,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: theme.textTheme.titleLarge?.color,
+  Widget _timeFilter(AppLocalizations l10n, int? selected) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: Row(
+        spacing: 8,
+        children: [
+          Text(
+            l10n.cookingTimeFilter,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          for (final minutes in _timeLimits)
+            ChoiceChip(
+              label: Text(
+                minutes == null
+                    ? l10n.anyTime
+                    : l10n.withinTime(formatDuration(l10n, minutes)),
+              ),
+              selected: selected == minutes,
+              selectedColor: context.brandTint,
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+              onSelected: (_) => context.read<SearchBloc>().add(
+                SearchTimeLimitChanged(minutes),
               ),
             ),
-            const SizedBox(height: 12),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.75,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
+        ],
+      ),
+    );
+  }
+
+  Widget _body(AppLocalizations l10n, SearchState state) {
+    if (!state.isActive) return _suggestionList(l10n);
+    if (state.loading && !state.hasResults) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (state.error != null) {
+      return StateMessage(
+        icon: Icons.wifi_off_rounded,
+        title: l10n.connectionIssue,
+        message: l10n.connectionIssueMessage,
+        actionLabel: l10n.retry,
+        onAction: () => _search(_controller.text),
+      );
+    }
+    if (state.isEmpty) {
+      return StateMessage(
+        icon: Icons.search_off,
+        title: state.query.isEmpty
+            ? l10n.noRecipesFound
+            : l10n.noResultsFor(state.query),
+        actionLabel: l10n.clearFilters,
+        onAction: _clearEverything,
+      );
+    }
+    return _results(l10n, state);
+  }
+
+  Widget _suggestionList(AppLocalizations l10n) {
+    final suggestions = _suggestions(
+      Localizations.localeOf(context).languageCode,
+    );
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        if (suggestions.isNotEmpty) ...[
+          Text(
+            l10n.trySearching,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final suggestion in suggestions)
+                ActionChip(
+                  label: Text(suggestion),
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  onPressed: () {
+                    _controller.text = suggestion;
+                    _search(suggestion);
+                  },
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _results(AppLocalizations l10n, SearchState state) {
+    const heading = TextStyle(fontSize: 18, fontWeight: FontWeight.w700);
+    return CustomScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      slivers: [
+        if (state.chefs.isNotEmpty)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            sliver: SliverList.list(
+              children: [
+                Text(l10n.chefs, style: heading),
+                const SizedBox(height: 12),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 16,
+                    children: [
+                      for (final chef in state.chefs)
+                        ChefCardWidget(
+                          name: chef.name,
+                          imageUrl: chef.imageUrl,
+                          isOnFire: chef.isOnFire,
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  ChefProfilePublicPage(chefId: chef.id),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (state.recipes.isNotEmpty) ...[
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            sliver: SliverToBoxAdapter(
+              child: Text(
+                '${l10n.recipesSection} (${state.recipes.length})',
+                style: heading,
               ),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            sliver: SliverGrid.builder(
+              gridDelegate: recipeGridDelegate(context),
               itemCount: state.recipes.length,
               itemBuilder: (context, index) {
                 final recipe = state.recipes[index];
                 return RecipeCardWidget(
-                  title: recipe.name,
-                  subtitle: recipe.description,
-                  imageUrl: recipe.imageUrl,
-                  isFavorite: recipe.isFavorite,
+                  recipe: recipe,
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -253,9 +270,9 @@ class _SearchPageContentState extends State<_SearchPageContent> {
                 );
               },
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 }

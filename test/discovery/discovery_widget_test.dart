@@ -64,7 +64,7 @@ void main() {
       );
       await tester.pump();
       expect(find.byIcon(Icons.wifi_off_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.refresh), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
     });
   });
 }

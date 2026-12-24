@@ -128,7 +128,7 @@ class _GuestProfilePage extends StatelessWidget {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.red600,
+                    backgroundColor: AppColors.brandDeep,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
@@ -137,7 +137,7 @@ class _GuestProfilePage extends StatelessWidget {
                     elevation: 0,
                   ),
                   child: Text(
-                    loc.signUp,
+                    loc.signIn,
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
