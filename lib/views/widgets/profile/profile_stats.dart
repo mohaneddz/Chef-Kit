@@ -15,29 +15,29 @@ class ProfileStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Wrap(
+      alignment: WrapAlignment.spaceEvenly,
+      spacing: 24,
+      runSpacing: 12,
       children: [
         for (final MapEntry(key: label, value: count) in counts.entries)
-          Expanded(
-            child: MergeSemantics(
-              child: Column(
-                children: [
-                  Text(
-                    _short(count),
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      color: Theme.of(context).textTheme.titleLarge?.color,
-                    ),
+          MergeSemantics(
+            child: Column(
+              children: [
+                Text(
+                  _short(count),
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).textTheme.titleLarge?.color,
                   ),
-                  Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 13, color: context.mutedText),
-                  ),
-                ],
-              ),
+                ),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 13, color: context.mutedText),
+                ),
+              ],
             ),
           ),
       ],

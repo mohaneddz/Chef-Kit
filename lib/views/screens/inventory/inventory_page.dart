@@ -200,7 +200,9 @@ class _InventoryPageState extends State<InventoryPage> {
                               ScrollViewKeyboardDismissBehavior.onDrag,
                           gridDelegate:
                               SliverGridDelegateWithMaxCrossAxisExtent(
-                                maxCrossAxisExtent: 140,
+                                maxCrossAxisExtent: MediaQuery.textScalerOf(
+                                  context,
+                                ).scale(140),
                                 crossAxisSpacing: 12,
                                 mainAxisSpacing: 12,
                                 mainAxisExtent:

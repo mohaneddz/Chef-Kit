@@ -4,6 +4,7 @@ import 'package:chefkit/blocs/my_recipes/my_recipes_events.dart';
 import 'package:chefkit/blocs/my_recipes/my_recipes_state.dart';
 import 'package:chefkit/common/config.dart';
 import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/common/recipe_text.dart';
 import 'package:chefkit/domain/models/recipe.dart';
 import 'package:chefkit/domain/repositories/my_recipes_repository.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
@@ -204,7 +205,7 @@ class _OwnRecipe extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          l10n.minutes('${recipe.prepTime + recipe.cookTime}'),
+                          formatDuration(l10n, recipe.totalMinutes),
                           style: TextStyle(
                             fontSize: 13,
                             color: context.mutedText,
