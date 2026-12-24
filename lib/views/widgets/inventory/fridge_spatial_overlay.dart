@@ -151,12 +151,14 @@ class _FridgeSpatialOverlayState extends State<FridgeSpatialOverlay>
           ),
     ];
 
-    final style = const TextStyle(
-      color: Colors.white,
-      fontSize: 12,
-      height: 1.2,
-      fontWeight: FontWeight.w600,
-      fontFamily: 'Poppins',
+    final style = DefaultTextStyle.of(context).style.merge(
+      const TextStyle(
+        color: Colors.white,
+        fontSize: 12,
+        height: 1.2,
+        fontWeight: FontWeight.w600,
+        fontFamily: 'Poppins',
+      ),
     );
     final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
     final direction = Directionality.of(context);
@@ -258,7 +260,8 @@ class _FridgeSpatialOverlayState extends State<FridgeSpatialOverlay>
   }
 }
 
-/// Finds a spot for each label near its box without covering another label.
+/// Finds a spot for each label near its box. Labels never cover each other, and
+/// avoid the food itself while there is free space, such as beside the photo.
 @visibleForTesting
 List<Rect> placeLabels({
   required List<Rect> anchors,
@@ -282,6 +285,8 @@ List<Rect> placeLabels({
       clampX(anchor.right - size.width),
       clampX(anchor.right + 12),
       clampX(anchor.left - size.width - 12),
+      margin,
+      clampX(area.width),
     };
     final preferredY = anchor.top - size.height - margin;
 
@@ -292,7 +297,11 @@ List<Rect> placeLabels({
       for (final x in columns) {
         final spot = Offset(x, y) & size;
         if (placed.values.any(spot.inflate(2).overlaps)) continue;
-        final distance = (y - preferredY).abs() + (x - anchor.left).abs() * 0.5;
+        var distance = (y - preferredY).abs() + (x - anchor.left).abs() * 0.5;
+        for (final box in anchors) {
+          final hidden = spot.intersect(box);
+          if (hidden.width > 0 && hidden.height > 0) distance += 200;
+        }
         if (distance < bestDistance) {
           bestDistance = distance;
           best = spot;
