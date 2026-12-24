@@ -1,7 +1,13 @@
 # AI usage
 
-Claude Code (Anthropic) was used to read the code, list usability issues, implement the changes, write tests and draft these documents. No participant data, feedback or measurements were generated. Team members should review the audit and changes before submitting them.
+| Tool | Purpose | Output | Human verification | Adaptation | Final use |
+|---|---|---|---|---|---|
+| Claude Code (Anthropic) | Read the code, list usability issues, implement changes, write tests and draft documents | Code, tests, these documents | **To do:** each member reviews what they present | Navigation bar restored to the original centre flame and rounded corners at the team's request | Mobile app and `docs/hci` |
+| Antigravity agent (Gemini, Claude) | Scanner research, benchmark, first version | `ar/` documents, first scanner code | **To do:** check ground truth labels, licences and prices | Scanner interface, privacy steps and translations rewritten afterwards | Fridge scanner |
+| Gemini 3.8 Flash | Recognise food in a photo inside the app | Names and boxes | The user confirms every item before it is added | Names matched to the app's ingredient list | Fridge scanner, not yet tried with a real key |
+| NLLB 200 (1.3B) on Kaggle | Translate Food.com recipes | French and Arabic titles and steps | **To do:** not proofread | None | Bundled recipes |
+| thispersondoesnotexist.com | Portraits for invented chefs | Pictures | Looked at when chosen | Cropped by the app | Test server only |
 
-The demo chefs are invented. Their portraits are AI-generated (thispersondoesnotexist.com) and appear only on the test server.
+No participant data, feedback or measurements were generated.
 
-Some recipes come from Food.com (huggingface.co/datasets/AkashPS11/recipes_data_food.com). Their French and Arabic titles and steps are machine translated with the NLLB 200 model (facebook/nllb-200-distilled-1.3B) on Kaggle and have not been proofread. Pork and alcohol are filtered by ingredient words, which is not a halal certification.
+Recipes: huggingface.co/datasets/AkashPS11/recipes_data_food.com. Pork and alcohol are filtered by ingredient words, which is not a halal certification.

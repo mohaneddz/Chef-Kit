@@ -4,6 +4,7 @@ import 'package:chefkit/blocs/inventory/inventory_state.dart';
 import 'package:chefkit/blocs/locale/locale_cubit.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:chefkit/views/screens/inventory/fridge_scanner_page.dart';
 import 'package:chefkit/views/widgets/inventory/ingredient_card.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
@@ -103,10 +104,34 @@ class _InventoryPageState extends State<InventoryPage> {
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
                   child: Column(
                     children: [
-                      SearchBarWidget(
-                        key: ValueKey(_searchReset),
-                        hintText: l10n.searchIngredient,
-                        onChanged: _search,
+                      Row(
+                        spacing: 10,
+                        children: [
+                          Expanded(
+                            child: SearchBarWidget(
+                              key: ValueKey(_searchReset),
+                              hintText: l10n.searchIngredient,
+                              onChanged: _search,
+                            ),
+                          ),
+                          ElevatedButton.icon(
+                            key: const Key('openFridgeScanner'),
+                            style: ElevatedButton.styleFrom(
+                              minimumSize: const Size(0, 52),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                              ),
+                            ),
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const FridgeScannerPage(),
+                              ),
+                            ),
+                            icon: const Icon(Icons.document_scanner_outlined),
+                            label: Text(l10n.scanFridge),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 12),
                       SizedBox(
@@ -175,7 +200,9 @@ class _InventoryPageState extends State<InventoryPage> {
                               ScrollViewKeyboardDismissBehavior.onDrag,
                           gridDelegate:
                               SliverGridDelegateWithMaxCrossAxisExtent(
-                                maxCrossAxisExtent: 140,
+                                maxCrossAxisExtent: MediaQuery.textScalerOf(
+                                  context,
+                                ).scale(140),
                                 crossAxisSpacing: 12,
                                 mainAxisSpacing: 12,
                                 mainAxisExtent:

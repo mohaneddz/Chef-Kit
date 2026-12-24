@@ -1,5 +1,4 @@
 import 'dart:convert';
-// unused import removed
 
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/profile/profile_bloc.dart';
@@ -13,6 +12,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:chefkit/views/widgets/outlined_field.dart';
+import 'package:chefkit/views/widgets/profile/user_avatar.dart';
 
 import '../../../domain/models/user_profile.dart';
 
@@ -106,9 +107,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
             state.error != _lastError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(
-                AppLocalizations.of(context)!.profileUpdateError(state.error!),
-              ),
+              content: Text(AppLocalizations.of(context)!.recipeActionFailed),
             ),
           );
           _lastError = state.error;
@@ -140,13 +139,6 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
           appBar: AppBar(
             backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
             elevation: 0,
-            leading: IconButton(
-              icon: Icon(
-                Icons.arrow_back,
-                color: Theme.of(context).iconTheme.color,
-              ),
-              onPressed: () => Navigator.pop(context),
-            ),
             title: Text(
               AppLocalizations.of(context)!.personalInfoTitle,
               style: TextStyle(
@@ -165,57 +157,22 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
               children: [
                 Center(
                   child: Stack(
-                    alignment: Alignment.bottomRight,
+                    alignment: AlignmentDirectional.bottomEnd,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.red600.withOpacity(0.2),
-                            width: 2,
-                          ),
+                      UserAvatar(url: _avatarUrl, radius: 56),
+                      IconButton.filled(
+                        tooltip: AppLocalizations.of(context)!.changePhoto,
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppColors.brandDeep,
+                          foregroundColor: Colors.white,
                         ),
-                        child: CircleAvatar(
-                          radius: 55,
-                          backgroundColor: Colors.grey[200],
-                          backgroundImage:
-                              _avatarUrl.isNotEmpty &&
-                                  _avatarUrl.startsWith('http')
-                              ? NetworkImage(_avatarUrl)
-                              : null,
-                          child:
-                              (_avatarUrl.isEmpty ||
-                                  !_avatarUrl.startsWith('http'))
-                              ? const Icon(
-                                  Icons.person,
-                                  size: 50,
-                                  color: Colors.grey,
-                                )
-                              : null,
-                        ),
-                      ),
-                      GestureDetector(
-                        onTap: () {
+                        onPressed: () {
                           final userId = context.read<AuthCubit>().state.userId;
                           if (userId != null) {
                             _onEditAvatarPressed(context, userId);
                           }
                         },
-                        child: Container(
-                          margin: const EdgeInsets.all(4),
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: AppColors.red600,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 3),
-                          ),
-                          child: const Icon(
-                            Icons.edit,
-                            size: 14,
-                            color: Colors.white,
-                          ),
-                        ),
+                        icon: const Icon(Icons.edit, size: 18),
                       ),
                     ],
                   ),
@@ -223,6 +180,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                 const SizedBox(height: 32),
 
                 _buildLabeledField(
+                  context,
                   label: AppLocalizations.of(context)!.fullNameLabel,
                   controller: _fullNameController,
                   textInputAction: TextInputAction.next,
@@ -232,6 +190,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                 // Only show chef-specific fields if user is a chef
                 if (state.profile?.isChef ?? false) ...[
                   _buildLabeledField(
+                    context,
                     label: AppLocalizations.of(context)!.bioLabel,
                     controller: _bioController,
                     maxLines: 3,
@@ -239,6 +198,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                   const SizedBox(height: 20),
 
                   _buildLabeledField(
+                    context,
                     label: AppLocalizations.of(context)!.storyLabel,
                     controller: _storyController,
                     maxLines: 4,
@@ -249,7 +209,6 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                     AppLocalizations.of(context)!.specialtiesLabel,
                     style: const TextStyle(
                       fontSize: 14,
-                      color: Colors.black,
                       fontWeight: FontWeight.w600,
                       fontFamily: 'Poppins',
                     ),
@@ -280,20 +239,11 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                           controller: _specialtyInputController,
                           textInputAction: TextInputAction.done,
                           onSubmitted: (_) => _addSpecialty(),
-                          decoration: InputDecoration(
-                            hintText: AppLocalizations.of(
+                          decoration: outlinedField(
+                            context,
+                            hint: AppLocalizations.of(
                               context,
                             )!.addSpecialtyHint,
-                            filled: true,
-                            fillColor: Colors.grey[100],
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide.none,
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 14,
-                            ),
                           ),
                         ),
                       ),
@@ -301,7 +251,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                       ElevatedButton(
                         onPressed: _addSpecialty,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.red600,
+                          backgroundColor: AppColors.brandDeep,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 14,
@@ -310,7 +260,13 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Icon(Icons.add, color: Colors.white),
+                        child: Icon(
+                          Icons.add,
+                          color: Colors.white,
+                          semanticLabel: AppLocalizations.of(
+                            context,
+                          )!.addSpecialtyHint,
+                        ),
                       ),
                     ],
                   ),
@@ -324,7 +280,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                         ? null
                         : () => _onSavePressed(context, state.profile!.id),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.red600,
+                      backgroundColor: AppColors.brandDeep,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
@@ -400,7 +356,8 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
   }
 }
 
-Widget _buildLabeledField({
+Widget _buildLabeledField(
+  BuildContext context, {
   required String label,
   required TextEditingController controller,
   int maxLines = 1,
@@ -409,41 +366,11 @@ Widget _buildLabeledField({
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(
-        label,
-        style: TextStyle(
-          fontSize: 14,
-          color: Colors.grey[700],
-          fontWeight: FontWeight.w500,
-          fontFamily: 'Poppins',
-        ),
-      ),
-      const SizedBox(height: 8),
       TextField(
         controller: controller,
         maxLines: maxLines,
         textInputAction: textInputAction,
-        style: const TextStyle(
-          fontFamily: 'Poppins',
-          fontSize: 16,
-          color: Colors.black87,
-        ),
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: Colors.grey[100],
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(
-              color: AppColors.red600.withOpacity(0.5),
-              width: 1,
-            ),
-          ),
-          contentPadding: const EdgeInsets.all(16),
-        ),
+        decoration: outlinedField(context, label: label),
       ),
     ],
   );
@@ -451,9 +378,6 @@ Widget _buildLabeledField({
 
 Future<void> _onEditAvatarPressed(BuildContext context, String userId) async {
   try {
-    // print('=== _onEditAvatarPressed called ===');
-    // print('Opening image picker...');
-
     final picker = ImagePicker();
     final picked = await picker.pickImage(
       source: ImageSource.gallery,
@@ -462,34 +386,22 @@ Future<void> _onEditAvatarPressed(BuildContext context, String userId) async {
       imageQuality: 85,
     );
 
-    // print('Picked result: ${picked?.path ?? "null - user cancelled"}');
     if (picked == null) {
-      // print('User cancelled image selection');
       return;
     }
 
-    // print('Reading image bytes...');
     final bytes = await picked.readAsBytes();
-    // print('Image size: ${bytes.length} bytes');
 
-    // print('Encoding to base64...');
     final b64 = base64Encode(bytes);
-    // print('Base64 length: ${b64.length} characters');
 
+    if (!context.mounted) return;
     final authState = context.read<AuthCubit>().state;
     final accessToken = authState.accessToken;
-    // print('Access token present: ${accessToken != null}');
     // if (accessToken != null) {
-    //   final preview = accessToken.length > 16
-    //       ? '${accessToken.substring(0, 16)}...'
-    //       : accessToken;
-    //   // print('Access token preview: $preview');
     // }
 
     final String baseUrl = AppConfig.baseUrl; // Use centralized config
-    // print('Upload URL: $baseUrl/api/users/$userId/avatar');
 
-    // print('Uploading to backend...');
     final resp = await http.post(
       Uri.parse('$baseUrl/api/users/$userId/avatar'),
       headers: {
@@ -499,19 +411,15 @@ Future<void> _onEditAvatarPressed(BuildContext context, String userId) async {
       body: jsonEncode({'image_base64': b64}),
     );
 
-    // print('Upload response: ${resp.statusCode}');
-    // print('Response body: ${resp.body}');
-    // print('Response headers: ${resp.headers}');
-
+    if (!context.mounted) return;
     if (resp.statusCode == 200) {
-      // print('✅ Upload successful! Reloading profile...');
       context.read<ProfileBloc>().add(LoadProfile(userId: userId));
-    } else {
-      // print('❌ Upload failed: ${resp.statusCode} ${resp.body}');
-      // print('Avatar upload failed: ${resp.statusCode} ${resp.body}');
+      return;
     }
-  } catch (e) {
-    // print('❌ Error in _onEditAvatarPressed: $e');
-    // print('Avatar upload error: $e');
+  } on Exception {
+    if (!context.mounted) return;
   }
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(AppLocalizations.of(context)!.photoUploadFailed)),
+  );
 }

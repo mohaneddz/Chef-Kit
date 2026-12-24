@@ -1,7 +1,7 @@
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/common/constants.dart';
-import 'package:chefkit/views/widgets/button_widget.dart';
-import 'package:chefkit/views/widgets/text_field_widget.dart';
+import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:chefkit/views/widgets/outlined_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'dart:async';
@@ -54,153 +54,137 @@ class _OtpVerifyPageState extends State<OtpVerifyPage> {
   @override
   void dispose() {
     _timer?.cancel();
+    otpController.dispose();
     super.dispose();
+  }
+
+  void _say(String message) => ScaffoldMessenger.of(context)
+    ..clearSnackBars()
+    ..showSnackBar(SnackBar(content: Text(message)));
+
+  Future<void> _verify() async {
+    final l10n = AppLocalizations.of(context)!;
+    final auth = context.read<AuthCubit>();
+    final code = otpController.text.trim();
+    if (code.isEmpty) {
+      _say(l10n.codeRequired);
+      return;
+    }
+    await auth.verifyOtp(widget.email, code);
+    if (!mounted || auth.state.loading) return;
+    if (auth.state.error != null) {
+      _say(l10n.codeRejected);
+    } else if (!auth.state.needsOtp) {
+      _say(l10n.emailVerified);
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const LoginPage()),
+      );
+    }
+  }
+
+  Future<void> _resend() async {
+    final l10n = AppLocalizations.of(context)!;
+    var isSent = false;
+    try {
+      final response = await http.post(
+        Uri.parse('${context.read<AuthCubit>().baseUrl}/auth/resend'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'email': widget.email}),
+      );
+      isSent = response.statusCode == 200;
+    } on Exception {
+      isSent = false;
+    }
+    if (!mounted) return;
+    _say(isSent ? l10n.codeResent : l10n.codeResendFailed);
+    if (isSent) _startCooldown();
+  }
+
+  void _goBack() {
+    context.read<AuthCubit>().resetOtpAndSignupState();
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (_) =>
+            widget.fromSignup ? const SingupPage() : const LoginPage(),
+      ),
+      (route) => false,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<AuthCubit>().state;
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
+    final l10n = AppLocalizations.of(context)!;
+    final isLoading = context.watch<AuthCubit>().state.loading;
     return Scaffold(
-      backgroundColor: isDark
-          ? theme.scaffoldBackgroundColor
-          : AppColors.red600,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          tooltip: l10n.back,
+          onPressed: _goBack,
+          icon: const Icon(Icons.arrow_back),
+        ),
+      ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 40),
-              Text(
-                'Verify Email',
-                style: TextStyle(
-                  color: isDark
-                      ? theme.textTheme.titleLarge?.color
-                      : Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                'We sent an OTP to ${widget.email}. Enter it to verify your account.',
-                style: TextStyle(
-                  color: isDark
-                      ? theme.textTheme.bodySmall?.color
-                      : Colors.white70,
-                  fontSize: 14,
-                ),
-              ),
-              const SizedBox(height: 30),
-              TextFieldWidget(
-                controller: otpController,
-                hintText: 'Enter OTP code',
-                trailingIcon: Icons.lock_outline,
+              Icon(
+                Icons.mark_email_unread_outlined,
+                size: 56,
+                color: context.brandText,
               ),
               const SizedBox(height: 20),
-              ButtonWidget(
-                text: 'Verify',
-                isLoading: state.loading,
-                onTap: () async {
-                  final code = otpController.text.trim();
-                  if (code.isEmpty) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Please enter the OTP code'),
-                      ),
-                    );
-                    return;
-                  }
-                  await context.read<AuthCubit>().verifyOtp(widget.email, code);
-                  final newState = context.read<AuthCubit>().state;
-                  if (!newState.loading &&
-                      newState.error == null &&
-                      !newState.needsOtp) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Email verified! You can now login.'),
-                      ),
-                    );
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const LoginPage(),
-                      ),
-                    );
-                  } else if (newState.error != null) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Verification failed: ${newState.error}'),
-                      ),
-                    );
-                  }
-                },
-              ),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: (_cooldown > 0 || state.loading)
-                    ? null
-                    : () async {
-                        // Call resend endpoint
-                        try {
-                          final baseUrl = context.read<AuthCubit>().baseUrl;
-                          final resp = await http.post(
-                            Uri.parse('$baseUrl/auth/resend'),
-                            headers: {'Content-Type': 'application/json'},
-                            body: jsonEncode({'email': widget.email}),
-                          );
-                          if (resp.statusCode == 200) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Code resent. Check your email.'),
-                              ),
-                            );
-                            _startCooldown();
-                          } else {
-                            final msg = resp.body;
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('Resend failed: $msg')),
-                            );
-                          }
-                        } catch (e) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Resend error: $e')),
-                          );
-                        }
-                      },
-                child: Text(
-                  _cooldown > 0 ? 'Resend in $_cooldown s' : 'Resend code',
+              Text(
+                l10n.verifyEmailTitle,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w700,
+                  color: Theme.of(context).textTheme.titleLarge?.color,
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 8),
+              Text(
+                l10n.verifyEmailMessage(widget.email),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 15, color: context.mutedText),
+              ),
+              const SizedBox(height: 28),
+              TextField(
+                controller: otpController,
+                keyboardType: TextInputType.number,
+                autofillHints: const [AutofillHints.oneTimeCode],
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 22, letterSpacing: 6),
+                onSubmitted: (_) => _verify(),
+                decoration: outlinedField(
+                  context,
+                  label: l10n.verificationCode,
+                ),
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: isLoading ? null : _verify,
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(54),
+                ),
+                child: isLoading
+                    ? const SizedBox.square(
+                        dimension: 22,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.verifyAction),
+              ),
+              const SizedBox(height: 8),
               TextButton(
-                onPressed: () {
-                  // Clear any pending OTP state before navigating back
-                  context.read<AuthCubit>().resetOtpAndSignupState();
-
-                  // Navigate to origin page
-                  if (widget.fromSignup) {
-                    Navigator.of(context).pushAndRemoveUntil(
-                      MaterialPageRoute(
-                        builder: (context) => const SingupPage(),
-                      ),
-                      (route) => false,
-                    );
-                  } else {
-                    Navigator.of(context).pushAndRemoveUntil(
-                      MaterialPageRoute(
-                        builder: (context) => const LoginPage(),
-                      ),
-                      (route) => false,
-                    );
-                  }
-                },
-                child: const Text(
-                  'Back',
-                  style: TextStyle(color: Colors.white),
+                onPressed: _cooldown > 0 || isLoading ? null : _resend,
+                child: Text(
+                  _cooldown > 0
+                      ? l10n.resendCodeIn(_cooldown)
+                      : l10n.resendCode,
                 ),
               ),
             ],

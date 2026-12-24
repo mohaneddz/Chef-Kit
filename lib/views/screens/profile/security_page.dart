@@ -7,6 +7,7 @@ import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/common/config.dart';
 import 'package:chefkit/domain/repositories/security_repository.dart';
 // unused foundation import removed
+import 'package:chefkit/views/widgets/outlined_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
@@ -79,10 +80,6 @@ class _SecurityPageState extends State<SecurityPage> {
       appBar: AppBar(
         backgroundColor: theme.appBarTheme.backgroundColor,
         elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: theme.iconTheme.color),
-          onPressed: () => Navigator.pop(context),
-        ),
         title: Text(
           AppLocalizations.of(context)!.securityTitle,
           style: TextStyle(
@@ -162,22 +159,10 @@ class _SecurityPageState extends State<SecurityPage> {
           readOnly: _emailOtpSent,
           keyboardType: TextInputType.emailAddress,
           style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context)!.newEmailAddress,
-            labelStyle: TextStyle(color: theme.textTheme.bodySmall?.color),
-            hintText: 'you@example.com',
-            hintStyle: TextStyle(color: theme.textTheme.bodySmall?.color),
-            filled: true,
-            fillColor: isDark ? AppColors.darkInputFill : Colors.grey[100],
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.red600, width: 1),
-            ),
-            contentPadding: const EdgeInsets.all(16),
+          decoration: outlinedField(
+            context,
+            label: AppLocalizations.of(context)!.newEmailAddress,
+            hint: 'you@example.com',
           ),
         ),
         const SizedBox(height: 16),
@@ -187,21 +172,9 @@ class _SecurityPageState extends State<SecurityPage> {
             keyboardType: TextInputType.number,
             maxLength: 6,
             style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-            decoration: InputDecoration(
-              labelText: AppLocalizations.of(context)!.enterOtp,
-              labelStyle: TextStyle(color: theme.textTheme.bodySmall?.color),
-              counterText: '',
-              filled: true,
-              fillColor: isDark ? AppColors.darkInputFill : Colors.grey[100],
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.red600, width: 1),
-              ),
-              contentPadding: const EdgeInsets.all(16),
+            decoration: outlinedField(
+              context,
+              label: AppLocalizations.of(context)!.enterOtp,
             ),
           ),
           const SizedBox(height: 16),
@@ -214,7 +187,7 @@ class _SecurityPageState extends State<SecurityPage> {
                     ? null
                     : () => _requestEmailOtp(currentEmail),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.red600,
+                  backgroundColor: AppColors.brandDeep,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -248,7 +221,7 @@ class _SecurityPageState extends State<SecurityPage> {
                 child: ElevatedButton(
                   onPressed: _emailVerifyLoading ? null : _verifyEmailOtp,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black87,
+                    backgroundColor: AppColors.brandDeep,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -281,7 +254,7 @@ class _SecurityPageState extends State<SecurityPage> {
         ),
         if (_emailOtpSent)
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: _emailVerifyLoading
                   ? null
@@ -325,20 +298,9 @@ class _SecurityPageState extends State<SecurityPage> {
           readOnly: _passwordOtpSent,
           obscureText: true,
           style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context)!.currentPassword,
-            labelStyle: TextStyle(color: theme.textTheme.bodySmall?.color),
-            filled: true,
-            fillColor: isDark ? AppColors.darkInputFill : Colors.grey[100],
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.red600, width: 1),
-            ),
-            contentPadding: const EdgeInsets.all(16),
+          decoration: outlinedField(
+            context,
+            label: AppLocalizations.of(context)!.currentPassword,
           ),
         ),
         const SizedBox(height: 16),
@@ -347,22 +309,10 @@ class _SecurityPageState extends State<SecurityPage> {
           readOnly: _passwordOtpSent,
           obscureText: true,
           style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context)!.newPassword,
-            labelStyle: TextStyle(color: theme.textTheme.bodySmall?.color),
-            helperText: AppLocalizations.of(context)!.passwordHelperText,
-            helperStyle: TextStyle(color: theme.textTheme.bodySmall?.color),
-            filled: true,
-            fillColor: isDark ? AppColors.darkInputFill : Colors.grey[100],
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.red600, width: 1),
-            ),
-            contentPadding: const EdgeInsets.all(16),
+          decoration: outlinedField(
+            context,
+            label: AppLocalizations.of(context)!.newPassword,
+            helper: AppLocalizations.of(context)!.passwordHelperText,
           ),
         ),
         const SizedBox(height: 16),
@@ -371,20 +321,9 @@ class _SecurityPageState extends State<SecurityPage> {
           readOnly: _passwordOtpSent,
           obscureText: true,
           style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context)!.confirmNewPassword,
-            labelStyle: TextStyle(color: theme.textTheme.bodySmall?.color),
-            filled: true,
-            fillColor: isDark ? AppColors.darkInputFill : Colors.grey[100],
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.red600, width: 1),
-            ),
-            contentPadding: const EdgeInsets.all(16),
+          decoration: outlinedField(
+            context,
+            label: AppLocalizations.of(context)!.confirmNewPassword,
           ),
         ),
         const SizedBox(height: 16),
@@ -394,21 +333,9 @@ class _SecurityPageState extends State<SecurityPage> {
             keyboardType: TextInputType.number,
             maxLength: 6,
             style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-            decoration: InputDecoration(
-              labelText: AppLocalizations.of(context)!.enterOtp,
-              labelStyle: TextStyle(color: theme.textTheme.bodySmall?.color),
-              counterText: '',
-              filled: true,
-              fillColor: isDark ? AppColors.darkInputFill : Colors.grey[100],
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.red600, width: 1),
-              ),
-              contentPadding: const EdgeInsets.all(16),
+            decoration: outlinedField(
+              context,
+              label: AppLocalizations.of(context)!.enterOtp,
             ),
           ),
           const SizedBox(height: 16),
@@ -419,7 +346,7 @@ class _SecurityPageState extends State<SecurityPage> {
               child: ElevatedButton(
                 onPressed: _passwordOtpSent ? null : _requestPasswordOtp,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.red600,
+                  backgroundColor: AppColors.brandDeep,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -453,7 +380,7 @@ class _SecurityPageState extends State<SecurityPage> {
                 child: ElevatedButton(
                   onPressed: _passwordVerifyLoading ? null : _verifyPasswordOtp,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black87,
+                    backgroundColor: AppColors.brandDeep,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -486,7 +413,7 @@ class _SecurityPageState extends State<SecurityPage> {
         ),
         if (_passwordOtpSent)
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: _passwordVerifyLoading
                   ? null
@@ -521,13 +448,15 @@ class _SecurityPageState extends State<SecurityPage> {
         children: [
           Icon(Icons.alternate_email, color: theme.textTheme.bodyMedium?.color),
           const SizedBox(width: 10),
-          Text(
-            display,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-              fontFamily: 'Poppins',
-              color: theme.textTheme.bodyLarge?.color,
+          Flexible(
+            child: Text(
+              display,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w500,
+                fontFamily: 'Poppins',
+                color: theme.textTheme.bodyLarge?.color,
+              ),
             ),
           ),
         ],

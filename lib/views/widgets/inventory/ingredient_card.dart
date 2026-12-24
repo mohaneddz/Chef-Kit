@@ -56,16 +56,7 @@ class IngredientCard extends StatelessWidget {
                     color: accent,
                   ),
                 ),
-                Expanded(
-                  child: imageUrl.startsWith('emoji:')
-                      ? FittedBox(child: Text(imageUrl.substring(6)))
-                      : Image.asset(
-                          imageUrl,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, _, _) =>
-                              Icon(Icons.restaurant, size: 40, color: accent),
-                        ),
-                ),
+                Expanded(child: IngredientPicture(imageUrl)),
                 const SizedBox(height: 6),
                 Text(
                   ingredientName,
@@ -83,6 +74,27 @@ class IngredientCard extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// A bundled picture, or the emoji of an `emoji:` entry.
+class IngredientPicture extends StatelessWidget {
+  final String source;
+
+  const IngredientPicture(this.source, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (source.startsWith('emoji:')) {
+      return FittedBox(child: Text(source.substring(6)));
+    }
+    return Image.asset(
+      source,
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) => FittedBox(
+        child: Icon(Icons.restaurant, size: 40, color: context.mutedText),
       ),
     );
   }

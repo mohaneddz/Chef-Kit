@@ -1737,6 +1737,720 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get otherCategory;
+
+  /// No description provided for @scanFridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scanFridge;
+
+  /// No description provided for @scannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fridge scanner'**
+  String get scannerTitle;
+
+  /// No description provided for @scannerPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the camera'**
+  String get scannerPreparing;
+
+  /// No description provided for @scannerIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your fridge'**
+  String get scannerIntroTitle;
+
+  /// No description provided for @scannerIntroMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo of your fridge. We\'ll label the food we recognise, and you decide what to add.'**
+  String get scannerIntroMessage;
+
+  /// No description provided for @cameraAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off'**
+  String get cameraAccessTitle;
+
+  /// No description provided for @cameraAccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera to photograph your fridge, or choose a photo you already have.'**
+  String get cameraAccessMessage;
+
+  /// No description provided for @allowCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera'**
+  String get allowCamera;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get choosePhoto;
+
+  /// No description provided for @trySamplePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a sample photo'**
+  String get trySamplePhoto;
+
+  /// No description provided for @samplePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample'**
+  String get samplePhoto;
+
+  /// No description provided for @photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photos;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get takePhoto;
+
+  /// No description provided for @scannerFrameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit one or two shelves in the frame'**
+  String get scannerFrameHint;
+
+  /// No description provided for @scannerAnalyzing.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for ingredients'**
+  String get scannerAnalyzing;
+
+  /// No description provided for @scannerAnalyzingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take up to half a minute.'**
+  String get scannerAnalyzingHint;
+
+  /// No description provided for @scannerReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick anything that is wrong. Pinch the photo to zoom.'**
+  String get scannerReviewHint;
+
+  /// No description provided for @scannerSampleNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample photo with labels we placed by hand. No scan was run.'**
+  String get scannerSampleNotice;
+
+  /// No description provided for @scannerSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognised'**
+  String get scannerSeen;
+
+  /// No description provided for @scannerCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure, please check'**
+  String get scannerCheck;
+
+  /// No description provided for @scannerOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your kitchen'**
+  String get scannerOwned;
+
+  /// No description provided for @scannerUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in our list. Tap to choose'**
+  String get scannerUnknown;
+
+  /// No description provided for @scannerAddedByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by you'**
+  String get scannerAddedByYou;
+
+  /// No description provided for @scannerAddMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something we missed'**
+  String get scannerAddMissing;
+
+  /// No description provided for @scannerRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'New photo'**
+  String get scannerRetake;
+
+  /// No description provided for @scannerNothingSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing selected'**
+  String get scannerNothingSelected;
+
+  /// No description provided for @scannerEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients found'**
+  String get scannerEmptyTitle;
+
+  /// No description provided for @scannerEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try one shelf at a time, with more light.'**
+  String get scannerEmptyMessage;
+
+  /// No description provided for @scannerDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to see what you can cook with them?'**
+  String get scannerDoneMessage;
+
+  /// No description provided for @backToKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my kitchen'**
+  String get backToKitchen;
+
+  /// No description provided for @scannerPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which ingredient is it?'**
+  String get scannerPickTitle;
+
+  /// No description provided for @scannerFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan didn\'t work'**
+  String get scannerFailedTitle;
+
+  /// No description provided for @scannerErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the scanner. Check your connection.'**
+  String get scannerErrorNetwork;
+
+  /// No description provided for @scannerErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'It took too long. Try again, or use a photo of a single shelf.'**
+  String get scannerErrorTimeout;
+
+  /// No description provided for @scannerErrorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanner is busy. Wait a minute and try again.'**
+  String get scannerErrorBusy;
+
+  /// No description provided for @scannerErrorResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanner couldn\'t read this photo. Try another one.'**
+  String get scannerErrorResponse;
+
+  /// No description provided for @scannerKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up the scanner'**
+  String get scannerKeyTitle;
+
+  /// No description provided for @scannerKeyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning needs a Gemini API key, free from aistudio.google.com. It stays on this phone.'**
+  String get scannerKeyMessage;
+
+  /// No description provided for @scannerKeyRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Google did not accept this key. Check it and try again.'**
+  String get scannerKeyRejected;
+
+  /// No description provided for @scannerKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini API key'**
+  String get scannerKeyLabel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @scannerConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo leaves the phone'**
+  String get scannerConsentTitle;
+
+  /// No description provided for @scannerConsentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'To recognise food, the photo is sent to Google Gemini. On its free plan Google may use it to improve its products, so keep people and documents out of the picture.'**
+  String get scannerConsentMessage;
+
+  /// No description provided for @agreeAndScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Send photo'**
+  String get agreeAndScan;
+
+  /// No description provided for @scannerFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ingredient found} other{{count} ingredients found}}'**
+  String scannerFound(int count);
+
+  /// No description provided for @scannerAddCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} to my kitchen'**
+  String scannerAddCount(int count);
+
+  /// No description provided for @scannerDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ingredient added} other{{count} ingredients added}}'**
+  String scannerDoneTitle(int count);
+
+  /// No description provided for @scannerChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {name}'**
+  String scannerChange(String name);
+
+  /// No description provided for @chefNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This chef is no longer here'**
+  String get chefNotFound;
+
+  /// No description provided for @aboutTab.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTab;
+
+  /// No description provided for @followChef.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get followChef;
+
+  /// No description provided for @followingChef.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get followingChef;
+
+  /// No description provided for @yourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'This is you'**
+  String get yourProfile;
+
+  /// No description provided for @chefHasNoStory.
+  ///
+  /// In en, this message translates to:
+  /// **'This chef hasn\'t written about themselves yet.'**
+  String get chefHasNoStory;
+
+  /// No description provided for @chefHasNoRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'No recipes published yet'**
+  String get chefHasNoRecipes;
+
+  /// No description provided for @notificationsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New followers and likes on your recipes will show up here.'**
+  String get notificationsEmptyMessage;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get timeJustNow;
+
+  /// No description provided for @unreadNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get unreadNotification;
+
+  /// No description provided for @myRecipesSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to publish and manage your recipes'**
+  String get myRecipesSignIn;
+
+  /// No description provided for @addRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a recipe'**
+  String get addRecipe;
+
+  /// No description provided for @editRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recipe'**
+  String get editRecipe;
+
+  /// No description provided for @noOwnRecipesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t added a recipe'**
+  String get noOwnRecipesTitle;
+
+  /// No description provided for @noOwnRecipesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes you publish appear here, where you can edit or delete them.'**
+  String get noOwnRecipesMessage;
+
+  /// No description provided for @editRecipeNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String editRecipeNamed(String name);
+
+  /// No description provided for @deleteRecipeNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String deleteRecipeNamed(String name);
+
+  /// No description provided for @deleteRecipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteRecipeTitle(String name);
+
+  /// No description provided for @deleteRecipeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It will disappear for everyone. This can\'t be undone.'**
+  String get deleteRecipeMessage;
+
+  /// No description provided for @recipeActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Check your connection and try again.'**
+  String get recipeActionFailed;
+
+  /// No description provided for @recipeBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'About the recipe'**
+  String get recipeBasics;
+
+  /// No description provided for @recipeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe name'**
+  String get recipeName;
+
+  /// No description provided for @recipeNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken couscous'**
+  String get recipeNameHint;
+
+  /// No description provided for @recipeNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the recipe a name'**
+  String get recipeNameRequired;
+
+  /// No description provided for @recipeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get recipeDescription;
+
+  /// No description provided for @recipeDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What makes it good?'**
+  String get recipeDescriptionHint;
+
+  /// No description provided for @recipeDescriptionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the recipe in a sentence'**
+  String get recipeDescriptionRequired;
+
+  /// No description provided for @recipePhotoOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo (optional)'**
+  String get recipePhotoOptional;
+
+  /// No description provided for @uploadingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading'**
+  String get uploadingPhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @photoUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload the photo. Check your connection and try again.'**
+  String get photoUploadFailed;
+
+  /// No description provided for @recipeTimeAndServings.
+  ///
+  /// In en, this message translates to:
+  /// **'Time and servings'**
+  String get recipeTimeAndServings;
+
+  /// No description provided for @prepMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep (min)'**
+  String get prepMinutes;
+
+  /// No description provided for @cookMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking (min)'**
+  String get cookMinutes;
+
+  /// No description provided for @wholeNumberRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get wholeNumberRequired;
+
+  /// No description provided for @addIngredientRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ingredient'**
+  String get addIngredientRow;
+
+  /// No description provided for @ingredientRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'2 cups flour'**
+  String get ingredientRowHint;
+
+  /// No description provided for @removeIngredientRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ingredient {number}'**
+  String removeIngredientRow(int number);
+
+  /// No description provided for @addStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Add step'**
+  String get addStep;
+
+  /// No description provided for @stepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do in this step'**
+  String get stepHint;
+
+  /// No description provided for @removeStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove step {number}'**
+  String removeStep(int number);
+
+  /// No description provided for @tagsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags (optional)'**
+  String get tagsOptional;
+
+  /// No description provided for @tagHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get tagHint;
+
+  /// No description provided for @addTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get addTag;
+
+  /// No description provided for @ingredientRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one ingredient'**
+  String get ingredientRequired;
+
+  /// No description provided for @stepRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one step'**
+  String get stepRequired;
+
+  /// No description provided for @publishRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish recipe'**
+  String get publishRecipe;
+
+  /// No description provided for @recipePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe published'**
+  String get recipePublished;
+
+  /// No description provided for @recipeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get recipeUpdated;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardChangesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'What you typed will be lost.'**
+  String get discardChangesMessage;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get discard;
+
+  /// No description provided for @verifyEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get verifyEmailTitle;
+
+  /// No description provided for @verifyEmailMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we sent to {email}.'**
+  String verifyEmailMessage(String email);
+
+  /// No description provided for @verificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get verificationCode;
+
+  /// No description provided for @verifyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyAction;
+
+  /// No description provided for @codeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code from the email'**
+  String get codeRequired;
+
+  /// No description provided for @codeRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn\'t work. Check it, or ask for a new one.'**
+  String get codeRejected;
+
+  /// No description provided for @emailVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified. You can sign in now.'**
+  String get emailVerified;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get resendCode;
+
+  /// No description provided for @resendCodeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'New code in {seconds} s'**
+  String resendCodeIn(int seconds);
+
+  /// No description provided for @codeResent.
+  ///
+  /// In en, this message translates to:
+  /// **'New code sent'**
+  String get codeResent;
+
+  /// No description provided for @codeResendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send a new code. Try again in a moment.'**
+  String get codeResendFailed;
+
+  /// No description provided for @emailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email isn\'t verified yet. We sent a new code.'**
+  String get emailNotVerified;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPage;
 }
 
 class _AppLocalizationsDelegate

@@ -547,5 +547,201 @@
   "onboardingCookMessage": "Tick off each step so you never lose your place.",
   "signInFailed": "Couldn't sign you in. Try again in a moment.",
   "favouritesLoadFailed": "Couldn't load your favourites",
-  "otherCategory": "Other"
+  "otherCategory": "Other",
+  "scanFridge": "Scan",
+  "scannerTitle": "Fridge scanner",
+  "scannerPreparing": "Starting the camera",
+  "scannerIntroTitle": "Scan your fridge",
+  "scannerIntroMessage": "Choose a photo of your fridge. We'll label the food we recognise, and you decide what to add.",
+  "cameraAccessTitle": "Camera access is off",
+  "cameraAccessMessage": "Allow the camera to photograph your fridge, or choose a photo you already have.",
+  "allowCamera": "Allow camera",
+  "openSettings": "Open settings",
+  "choosePhoto": "Choose a photo",
+  "trySamplePhoto": "Try a sample photo",
+  "samplePhoto": "Sample",
+  "photos": "Photos",
+  "takePhoto": "Take photo",
+  "scannerFrameHint": "Fit one or two shelves in the frame",
+  "scannerAnalyzing": "Looking for ingredients",
+  "scannerAnalyzingHint": "This can take up to half a minute.",
+  "scannerReviewHint": "Untick anything that is wrong. Pinch the photo to zoom.",
+  "scannerSampleNotice": "Sample photo with labels we placed by hand. No scan was run.",
+  "scannerSeen": "Recognised",
+  "scannerCheck": "Not sure, please check",
+  "scannerOwned": "Already in your kitchen",
+  "scannerUnknown": "Not in our list. Tap to choose",
+  "scannerAddedByYou": "Added by you",
+  "scannerAddMissing": "Add something we missed",
+  "scannerRetake": "New photo",
+  "scannerNothingSelected": "Nothing selected",
+  "scannerEmptyTitle": "No ingredients found",
+  "scannerEmptyMessage": "Try one shelf at a time, with more light.",
+  "scannerDoneMessage": "Want to see what you can cook with them?",
+  "backToKitchen": "Back to my kitchen",
+  "scannerPickTitle": "Which ingredient is it?",
+  "scannerFailedTitle": "The scan didn't work",
+  "scannerErrorNetwork": "Couldn't reach the scanner. Check your connection.",
+  "scannerErrorTimeout": "It took too long. Try again, or use a photo of a single shelf.",
+  "scannerErrorBusy": "The scanner is busy. Wait a minute and try again.",
+  "scannerErrorResponse": "The scanner couldn't read this photo. Try another one.",
+  "scannerKeyTitle": "Set up the scanner",
+  "scannerKeyMessage": "Scanning needs a Gemini API key, free from aistudio.google.com. It stays on this phone.",
+  "scannerKeyRejected": "Google did not accept this key. Check it and try again.",
+  "scannerKeyLabel": "Gemini API key",
+  "save": "Save",
+  "scannerConsentTitle": "Your photo leaves the phone",
+  "scannerConsentMessage": "To recognise food, the photo is sent to Google Gemini. On its free plan Google may use it to improve its products, so keep people and documents out of the picture.",
+  "agreeAndScan": "Send photo",
+  "scannerFound": "{count, plural, =1{1 ingredient found} other{{count} ingredients found}}",
+  "@scannerFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerAddCount": "Add {count} to my kitchen",
+  "@scannerAddCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerDoneTitle": "{count, plural, =1{1 ingredient added} other{{count} ingredients added}}",
+  "@scannerDoneTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerChange": "Change {name}",
+  "@scannerChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chefNotFound": "This chef is no longer here",
+  "aboutTab": "About",
+  "followChef": "Follow",
+  "followingChef": "Following",
+  "yourProfile": "This is you",
+  "chefHasNoStory": "This chef hasn't written about themselves yet.",
+  "chefHasNoRecipes": "No recipes published yet",
+  "notificationsEmptyMessage": "New followers and likes on your recipes will show up here.",
+  "timeJustNow": "Just now",
+  "unreadNotification": "Unread",
+  "myRecipesSignIn": "Sign in to publish and manage your recipes",
+  "addRecipe": "Add a recipe",
+  "editRecipe": "Edit recipe",
+  "noOwnRecipesTitle": "You haven't added a recipe",
+  "noOwnRecipesMessage": "Recipes you publish appear here, where you can edit or delete them.",
+  "editRecipeNamed": "Edit {name}",
+  "@editRecipeNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecipeNamed": "Delete {name}",
+  "@deleteRecipeNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecipeTitle": "Delete {name}?",
+  "@deleteRecipeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecipeMessage": "It will disappear for everyone. This can't be undone.",
+  "recipeActionFailed": "That didn't work. Check your connection and try again.",
+  "recipeBasics": "About the recipe",
+  "recipeName": "Recipe name",
+  "recipeNameHint": "Chicken couscous",
+  "recipeNameRequired": "Give the recipe a name",
+  "recipeDescription": "Description",
+  "recipeDescriptionHint": "What makes it good?",
+  "recipeDescriptionRequired": "Describe the recipe in a sentence",
+  "recipePhotoOptional": "Photo (optional)",
+  "uploadingPhoto": "Uploading",
+  "removePhoto": "Remove photo",
+  "photoUploadFailed": "Couldn't upload the photo. Check your connection and try again.",
+  "recipeTimeAndServings": "Time and servings",
+  "prepMinutes": "Prep (min)",
+  "cookMinutes": "Cooking (min)",
+  "wholeNumberRequired": "Enter a number",
+  "addIngredientRow": "Add ingredient",
+  "ingredientRowHint": "2 cups flour",
+  "removeIngredientRow": "Remove ingredient {number}",
+  "@removeIngredientRow": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "addStep": "Add step",
+  "stepHint": "What to do in this step",
+  "removeStep": "Remove step {number}",
+  "@removeStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "tagsOptional": "Tags (optional)",
+  "tagHint": "Vegetarian",
+  "addTag": "Add tag",
+  "ingredientRequired": "Add at least one ingredient",
+  "stepRequired": "Add at least one step",
+  "publishRecipe": "Publish recipe",
+  "recipePublished": "Recipe published",
+  "recipeUpdated": "Changes saved",
+  "discardChangesTitle": "Leave without saving?",
+  "discardChangesMessage": "What you typed will be lost.",
+  "keepEditing": "Keep editing",
+  "discard": "Leave",
+  "verifyEmailTitle": "Check your email",
+  "verifyEmailMessage": "Enter the code we sent to {email}.",
+  "@verifyEmailMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationCode": "Verification code",
+  "verifyAction": "Verify",
+  "codeRequired": "Enter the code from the email",
+  "codeRejected": "That code didn't work. Check it, or ask for a new one.",
+  "emailVerified": "Email verified. You can sign in now.",
+  "resendCode": "Send a new code",
+  "resendCodeIn": "New code in {seconds} s",
+  "@resendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "codeResent": "New code sent",
+  "codeResendFailed": "Couldn't send a new code. Try again in a moment.",
+  "emailNotVerified": "Your email isn't verified yet. We sent a new code.",
+  "changePhoto": "Change photo",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "previousPage": "Previous page",
+  "nextPage": "Next page"
 }

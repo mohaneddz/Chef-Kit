@@ -942,4 +942,414 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get otherCategory => 'أخرى';
+
+  @override
+  String get scanFridge => 'مسح';
+
+  @override
+  String get scannerTitle => 'ماسح الثلاجة';
+
+  @override
+  String get scannerPreparing => 'جارٍ تشغيل الكاميرا';
+
+  @override
+  String get scannerIntroTitle => 'امسح ثلاجتك';
+
+  @override
+  String get scannerIntroMessage =>
+      'اختر صورة لثلاجتك. سنضع أسماء على الأطعمة التي نتعرف عليها، وأنت تقرر ما تضيفه.';
+
+  @override
+  String get cameraAccessTitle => 'الكاميرا غير مسموح بها';
+
+  @override
+  String get cameraAccessMessage =>
+      'اسمح باستخدام الكاميرا لتصوير ثلاجتك، أو اختر صورة موجودة لديك.';
+
+  @override
+  String get allowCamera => 'السماح بالكاميرا';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String get choosePhoto => 'اختيار صورة';
+
+  @override
+  String get trySamplePhoto => 'تجربة صورة نموذجية';
+
+  @override
+  String get samplePhoto => 'نموذج';
+
+  @override
+  String get photos => 'الصور';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get scannerFrameHint => 'ضع رفًا أو رفين داخل الإطار';
+
+  @override
+  String get scannerAnalyzing => 'جارٍ البحث عن المكونات';
+
+  @override
+  String get scannerAnalyzingHint => 'قد يستغرق ذلك نصف دقيقة.';
+
+  @override
+  String get scannerReviewHint => 'أزل التحديد عن أي خطأ. قرّب الصورة بإصبعين.';
+
+  @override
+  String get scannerSampleNotice =>
+      'صورة نموذجية بأسماء وضعناها يدويًا. لم يتم إجراء أي مسح.';
+
+  @override
+  String get scannerSeen => 'تم التعرف عليه';
+
+  @override
+  String get scannerCheck => 'غير مؤكد، يرجى التحقق';
+
+  @override
+  String get scannerOwned => 'موجود في مطبخك';
+
+  @override
+  String get scannerUnknown => 'ليس في قائمتنا. اضغط للاختيار';
+
+  @override
+  String get scannerAddedByYou => 'أضفته أنت';
+
+  @override
+  String get scannerAddMissing => 'إضافة ما فاتنا';
+
+  @override
+  String get scannerRetake => 'صورة جديدة';
+
+  @override
+  String get scannerNothingSelected => 'لم يتم تحديد شيء';
+
+  @override
+  String get scannerEmptyTitle => 'لم يتم العثور على مكونات';
+
+  @override
+  String get scannerEmptyMessage => 'جرّب رفًا واحدًا في كل مرة مع إضاءة أفضل.';
+
+  @override
+  String get scannerDoneMessage => 'هل تريد معرفة ما يمكنك طبخه بها؟';
+
+  @override
+  String get backToKitchen => 'العودة إلى مطبخي';
+
+  @override
+  String get scannerPickTitle => 'ما هو هذا المكون؟';
+
+  @override
+  String get scannerFailedTitle => 'لم ينجح المسح';
+
+  @override
+  String get scannerErrorNetwork => 'تعذر الوصول إلى الماسح. تحقق من اتصالك.';
+
+  @override
+  String get scannerErrorTimeout =>
+      'استغرق وقتًا طويلًا. حاول مجددًا أو صوّر رفًا واحدًا.';
+
+  @override
+  String get scannerErrorBusy => 'الماسح مشغول. انتظر دقيقة وحاول مجددًا.';
+
+  @override
+  String get scannerErrorResponse =>
+      'تعذر على الماسح قراءة هذه الصورة. جرّب صورة أخرى.';
+
+  @override
+  String get scannerKeyTitle => 'إعداد الماسح';
+
+  @override
+  String get scannerKeyMessage =>
+      'يحتاج المسح إلى مفتاح Gemini API مجاني من aistudio.google.com. يبقى المفتاح على هذا الهاتف.';
+
+  @override
+  String get scannerKeyRejected =>
+      'لم تقبل Google هذا المفتاح. تحقق منه وحاول مجددًا.';
+
+  @override
+  String get scannerKeyLabel => 'مفتاح Gemini API';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get scannerConsentTitle => 'ستغادر صورتك الهاتف';
+
+  @override
+  String get scannerConsentMessage =>
+      'للتعرف على الطعام، تُرسل الصورة إلى Google Gemini. في الخطة المجانية قد تستخدمها Google لتحسين منتجاتها، لذا تجنب ظهور الأشخاص أو الوثائق.';
+
+  @override
+  String get agreeAndScan => 'إرسال الصورة';
+
+  @override
+  String scannerFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم العثور على $count مكونًا',
+      few: 'تم العثور على $count مكونات',
+      two: 'تم العثور على مكونين',
+      one: 'تم العثور على مكون واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerAddCount(int count) {
+    return 'إضافة $count إلى مطبخي';
+  }
+
+  @override
+  String scannerDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت إضافة $count مكونًا',
+      few: 'تمت إضافة $count مكونات',
+      two: 'تمت إضافة مكونين',
+      one: 'تمت إضافة مكون واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerChange(String name) {
+    return 'تغيير $name';
+  }
+
+  @override
+  String get chefNotFound => 'هذا الطاهي لم يعد هنا';
+
+  @override
+  String get aboutTab => 'نبذة';
+
+  @override
+  String get followChef => 'متابعة';
+
+  @override
+  String get followingChef => 'تتم المتابعة';
+
+  @override
+  String get yourProfile => 'هذا أنت';
+
+  @override
+  String get chefHasNoStory => 'لم يكتب هذا الطاهي نبذة عن نفسه بعد.';
+
+  @override
+  String get chefHasNoRecipes => 'لم تُنشر أي وصفة بعد';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'سيظهر هنا المتابعون الجدد والإعجابات بوصفاتك.';
+
+  @override
+  String get timeJustNow => 'الآن';
+
+  @override
+  String get unreadNotification => 'غير مقروء';
+
+  @override
+  String get myRecipesSignIn => 'سجّل الدخول لنشر وصفاتك وإدارتها';
+
+  @override
+  String get addRecipe => 'إضافة وصفة';
+
+  @override
+  String get editRecipe => 'تعديل الوصفة';
+
+  @override
+  String get noOwnRecipesTitle => 'لم تضف أي وصفة بعد';
+
+  @override
+  String get noOwnRecipesMessage =>
+      'تظهر هنا الوصفات التي تنشرها، ويمكنك تعديلها أو حذفها.';
+
+  @override
+  String editRecipeNamed(String name) {
+    return 'تعديل $name';
+  }
+
+  @override
+  String deleteRecipeNamed(String name) {
+    return 'حذف $name';
+  }
+
+  @override
+  String deleteRecipeTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteRecipeMessage =>
+      'ستختفي لدى الجميع، ولا يمكن التراجع عن ذلك.';
+
+  @override
+  String get recipeActionFailed =>
+      'لم تنجح العملية. تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get recipeBasics => 'عن الوصفة';
+
+  @override
+  String get recipeName => 'اسم الوصفة';
+
+  @override
+  String get recipeNameHint => 'كسكسي بالدجاج';
+
+  @override
+  String get recipeNameRequired => 'أعط الوصفة اسمًا';
+
+  @override
+  String get recipeDescription => 'الوصف';
+
+  @override
+  String get recipeDescriptionHint => 'ما الذي يميزها؟';
+
+  @override
+  String get recipeDescriptionRequired => 'صف الوصفة في جملة';
+
+  @override
+  String get recipePhotoOptional => 'صورة (اختياري)';
+
+  @override
+  String get uploadingPhoto => 'جارٍ الرفع';
+
+  @override
+  String get removePhoto => 'إزالة الصورة';
+
+  @override
+  String get photoUploadFailed =>
+      'تعذر رفع الصورة. تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get recipeTimeAndServings => 'الوقت والحصص';
+
+  @override
+  String get prepMinutes => 'التحضير (دقيقة)';
+
+  @override
+  String get cookMinutes => 'الطهي (دقيقة)';
+
+  @override
+  String get wholeNumberRequired => 'أدخل رقمًا';
+
+  @override
+  String get addIngredientRow => 'إضافة مكون';
+
+  @override
+  String get ingredientRowHint => 'كوبان من الدقيق';
+
+  @override
+  String removeIngredientRow(int number) {
+    return 'إزالة المكون $number';
+  }
+
+  @override
+  String get addStep => 'إضافة خطوة';
+
+  @override
+  String get stepHint => 'ما الذي يجب فعله في هذه الخطوة';
+
+  @override
+  String removeStep(int number) {
+    return 'إزالة الخطوة $number';
+  }
+
+  @override
+  String get tagsOptional => 'وسوم (اختياري)';
+
+  @override
+  String get tagHint => 'نباتي';
+
+  @override
+  String get addTag => 'إضافة الوسم';
+
+  @override
+  String get ingredientRequired => 'أضف مكونًا واحدًا على الأقل';
+
+  @override
+  String get stepRequired => 'أضف خطوة واحدة على الأقل';
+
+  @override
+  String get publishRecipe => 'نشر الوصفة';
+
+  @override
+  String get recipePublished => 'تم نشر الوصفة';
+
+  @override
+  String get recipeUpdated => 'تم حفظ التغييرات';
+
+  @override
+  String get discardChangesTitle => 'الخروج دون حفظ؟';
+
+  @override
+  String get discardChangesMessage => 'ستفقد ما كتبته.';
+
+  @override
+  String get keepEditing => 'متابعة التعديل';
+
+  @override
+  String get discard => 'خروج';
+
+  @override
+  String get verifyEmailTitle => 'تحقق من بريدك';
+
+  @override
+  String verifyEmailMessage(String email) {
+    return 'أدخل الرمز الذي أرسلناه إلى $email.';
+  }
+
+  @override
+  String get verificationCode => 'رمز التحقق';
+
+  @override
+  String get verifyAction => 'تحقق';
+
+  @override
+  String get codeRequired => 'أدخل الرمز الموجود في الرسالة';
+
+  @override
+  String get codeRejected =>
+      'لم يعمل هذا الرمز. تحقق منه أو اطلب رمزًا جديدًا.';
+
+  @override
+  String get emailVerified => 'تم التحقق من البريد. يمكنك تسجيل الدخول الآن.';
+
+  @override
+  String get resendCode => 'إرسال رمز جديد';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'رمز جديد بعد $seconds ث';
+  }
+
+  @override
+  String get codeResent => 'تم إرسال رمز جديد';
+
+  @override
+  String get codeResendFailed => 'تعذر إرسال رمز جديد. حاول بعد قليل.';
+
+  @override
+  String get emailNotVerified =>
+      'لم يتم التحقق من بريدك بعد. أرسلنا رمزًا جديدًا.';
+
+  @override
+  String get changePhoto => 'تغيير الصورة';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get previousPage => 'الصفحة السابقة';
+
+  @override
+  String get nextPage => 'الصفحة التالية';
 }

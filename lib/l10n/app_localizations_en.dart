@@ -946,4 +946,415 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get otherCategory => 'Other';
+
+  @override
+  String get scanFridge => 'Scan';
+
+  @override
+  String get scannerTitle => 'Fridge scanner';
+
+  @override
+  String get scannerPreparing => 'Starting the camera';
+
+  @override
+  String get scannerIntroTitle => 'Scan your fridge';
+
+  @override
+  String get scannerIntroMessage =>
+      'Choose a photo of your fridge. We\'ll label the food we recognise, and you decide what to add.';
+
+  @override
+  String get cameraAccessTitle => 'Camera access is off';
+
+  @override
+  String get cameraAccessMessage =>
+      'Allow the camera to photograph your fridge, or choose a photo you already have.';
+
+  @override
+  String get allowCamera => 'Allow camera';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get choosePhoto => 'Choose a photo';
+
+  @override
+  String get trySamplePhoto => 'Try a sample photo';
+
+  @override
+  String get samplePhoto => 'Sample';
+
+  @override
+  String get photos => 'Photos';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get scannerFrameHint => 'Fit one or two shelves in the frame';
+
+  @override
+  String get scannerAnalyzing => 'Looking for ingredients';
+
+  @override
+  String get scannerAnalyzingHint => 'This can take up to half a minute.';
+
+  @override
+  String get scannerReviewHint =>
+      'Untick anything that is wrong. Pinch the photo to zoom.';
+
+  @override
+  String get scannerSampleNotice =>
+      'Sample photo with labels we placed by hand. No scan was run.';
+
+  @override
+  String get scannerSeen => 'Recognised';
+
+  @override
+  String get scannerCheck => 'Not sure, please check';
+
+  @override
+  String get scannerOwned => 'Already in your kitchen';
+
+  @override
+  String get scannerUnknown => 'Not in our list. Tap to choose';
+
+  @override
+  String get scannerAddedByYou => 'Added by you';
+
+  @override
+  String get scannerAddMissing => 'Add something we missed';
+
+  @override
+  String get scannerRetake => 'New photo';
+
+  @override
+  String get scannerNothingSelected => 'Nothing selected';
+
+  @override
+  String get scannerEmptyTitle => 'No ingredients found';
+
+  @override
+  String get scannerEmptyMessage => 'Try one shelf at a time, with more light.';
+
+  @override
+  String get scannerDoneMessage => 'Want to see what you can cook with them?';
+
+  @override
+  String get backToKitchen => 'Back to my kitchen';
+
+  @override
+  String get scannerPickTitle => 'Which ingredient is it?';
+
+  @override
+  String get scannerFailedTitle => 'The scan didn\'t work';
+
+  @override
+  String get scannerErrorNetwork =>
+      'Couldn\'t reach the scanner. Check your connection.';
+
+  @override
+  String get scannerErrorTimeout =>
+      'It took too long. Try again, or use a photo of a single shelf.';
+
+  @override
+  String get scannerErrorBusy =>
+      'The scanner is busy. Wait a minute and try again.';
+
+  @override
+  String get scannerErrorResponse =>
+      'The scanner couldn\'t read this photo. Try another one.';
+
+  @override
+  String get scannerKeyTitle => 'Set up the scanner';
+
+  @override
+  String get scannerKeyMessage =>
+      'Scanning needs a Gemini API key, free from aistudio.google.com. It stays on this phone.';
+
+  @override
+  String get scannerKeyRejected =>
+      'Google did not accept this key. Check it and try again.';
+
+  @override
+  String get scannerKeyLabel => 'Gemini API key';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get scannerConsentTitle => 'Your photo leaves the phone';
+
+  @override
+  String get scannerConsentMessage =>
+      'To recognise food, the photo is sent to Google Gemini. On its free plan Google may use it to improve its products, so keep people and documents out of the picture.';
+
+  @override
+  String get agreeAndScan => 'Send photo';
+
+  @override
+  String scannerFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingredients found',
+      one: '1 ingredient found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerAddCount(int count) {
+    return 'Add $count to my kitchen';
+  }
+
+  @override
+  String scannerDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingredients added',
+      one: '1 ingredient added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scannerChange(String name) {
+    return 'Change $name';
+  }
+
+  @override
+  String get chefNotFound => 'This chef is no longer here';
+
+  @override
+  String get aboutTab => 'About';
+
+  @override
+  String get followChef => 'Follow';
+
+  @override
+  String get followingChef => 'Following';
+
+  @override
+  String get yourProfile => 'This is you';
+
+  @override
+  String get chefHasNoStory =>
+      'This chef hasn\'t written about themselves yet.';
+
+  @override
+  String get chefHasNoRecipes => 'No recipes published yet';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'New followers and likes on your recipes will show up here.';
+
+  @override
+  String get timeJustNow => 'Just now';
+
+  @override
+  String get unreadNotification => 'Unread';
+
+  @override
+  String get myRecipesSignIn => 'Sign in to publish and manage your recipes';
+
+  @override
+  String get addRecipe => 'Add a recipe';
+
+  @override
+  String get editRecipe => 'Edit recipe';
+
+  @override
+  String get noOwnRecipesTitle => 'You haven\'t added a recipe';
+
+  @override
+  String get noOwnRecipesMessage =>
+      'Recipes you publish appear here, where you can edit or delete them.';
+
+  @override
+  String editRecipeNamed(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String deleteRecipeNamed(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String deleteRecipeTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteRecipeMessage =>
+      'It will disappear for everyone. This can\'t be undone.';
+
+  @override
+  String get recipeActionFailed =>
+      'That didn\'t work. Check your connection and try again.';
+
+  @override
+  String get recipeBasics => 'About the recipe';
+
+  @override
+  String get recipeName => 'Recipe name';
+
+  @override
+  String get recipeNameHint => 'Chicken couscous';
+
+  @override
+  String get recipeNameRequired => 'Give the recipe a name';
+
+  @override
+  String get recipeDescription => 'Description';
+
+  @override
+  String get recipeDescriptionHint => 'What makes it good?';
+
+  @override
+  String get recipeDescriptionRequired => 'Describe the recipe in a sentence';
+
+  @override
+  String get recipePhotoOptional => 'Photo (optional)';
+
+  @override
+  String get uploadingPhoto => 'Uploading';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get photoUploadFailed =>
+      'Couldn\'t upload the photo. Check your connection and try again.';
+
+  @override
+  String get recipeTimeAndServings => 'Time and servings';
+
+  @override
+  String get prepMinutes => 'Prep (min)';
+
+  @override
+  String get cookMinutes => 'Cooking (min)';
+
+  @override
+  String get wholeNumberRequired => 'Enter a number';
+
+  @override
+  String get addIngredientRow => 'Add ingredient';
+
+  @override
+  String get ingredientRowHint => '2 cups flour';
+
+  @override
+  String removeIngredientRow(int number) {
+    return 'Remove ingredient $number';
+  }
+
+  @override
+  String get addStep => 'Add step';
+
+  @override
+  String get stepHint => 'What to do in this step';
+
+  @override
+  String removeStep(int number) {
+    return 'Remove step $number';
+  }
+
+  @override
+  String get tagsOptional => 'Tags (optional)';
+
+  @override
+  String get tagHint => 'Vegetarian';
+
+  @override
+  String get addTag => 'Add tag';
+
+  @override
+  String get ingredientRequired => 'Add at least one ingredient';
+
+  @override
+  String get stepRequired => 'Add at least one step';
+
+  @override
+  String get publishRecipe => 'Publish recipe';
+
+  @override
+  String get recipePublished => 'Recipe published';
+
+  @override
+  String get recipeUpdated => 'Changes saved';
+
+  @override
+  String get discardChangesTitle => 'Leave without saving?';
+
+  @override
+  String get discardChangesMessage => 'What you typed will be lost.';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get discard => 'Leave';
+
+  @override
+  String get verifyEmailTitle => 'Check your email';
+
+  @override
+  String verifyEmailMessage(String email) {
+    return 'Enter the code we sent to $email.';
+  }
+
+  @override
+  String get verificationCode => 'Verification code';
+
+  @override
+  String get verifyAction => 'Verify';
+
+  @override
+  String get codeRequired => 'Enter the code from the email';
+
+  @override
+  String get codeRejected =>
+      'That code didn\'t work. Check it, or ask for a new one.';
+
+  @override
+  String get emailVerified => 'Email verified. You can sign in now.';
+
+  @override
+  String get resendCode => 'Send a new code';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'New code in $seconds s';
+  }
+
+  @override
+  String get codeResent => 'New code sent';
+
+  @override
+  String get codeResendFailed =>
+      'Couldn\'t send a new code. Try again in a moment.';
+
+  @override
+  String get emailNotVerified =>
+      'Your email isn\'t verified yet. We sent a new code.';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
 }

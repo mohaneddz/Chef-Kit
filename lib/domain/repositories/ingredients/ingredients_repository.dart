@@ -18,7 +18,7 @@ class IngredientsRepository {
     // We order by length descending to match the most specific ingredient (e.g. "cake flour" over "flour").
     final List<Map<String, dynamic>> maps = await db.query(
       'ingredients',
-      where: '? LIKE "%" || name_en || "%"',
+      where: "? LIKE '%' || name_en || '%'",
       whereArgs: [ingredientString],
       orderBy: 'LENGTH(name_en) DESC',
       limit: 1,
