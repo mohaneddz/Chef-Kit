@@ -1,15 +1,16 @@
+import 'package:chefkit/blocs/auth/auth_cubit.dart';
+import 'package:chefkit/blocs/notifications/notifications_bloc.dart';
+import 'package:chefkit/blocs/notifications/notifications_event.dart';
+import 'package:chefkit/blocs/notifications/notifications_state.dart';
+import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:chefkit/views/screens/authentication/singup_page.dart';
+import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../l10n/app_localizations.dart';
-import '../../common/constants.dart';
-import '../../blocs/notifications/notifications_bloc.dart';
-import '../../blocs/notifications/notifications_state.dart';
-import '../../blocs/notifications/notifications_event.dart';
-import '../../blocs/auth/auth_cubit.dart';
-import 'authentication/singup_page.dart';
 
 class NotificationsPage extends StatefulWidget {
-  const NotificationsPage({Key? key}) : super(key: key);
+  const NotificationsPage({super.key});
 
   @override
   State<NotificationsPage> createState() => _NotificationsPageState();
@@ -19,320 +20,146 @@ class _NotificationsPageState extends State<NotificationsPage> {
   @override
   void initState() {
     super.initState();
-    final authState = context.read<AuthCubit>().state;
-    if (authState.userId != null) {
+    if (context.read<AuthCubit>().state.userId != null) _load();
+  }
+
+  void _load() =>
       context.read<NotificationsBloc>().add(const LoadNotifications());
-    }
-  }
 
-  IconData _getIconForType(String type) {
-    switch (type) {
-      case 'follow':
-        return Icons.person_add;
-      case 'like':
-        return Icons.favorite;
-      case 'new_recipe':
-        return Icons.restaurant_menu;
-      case 'chef_trending':
-        return Icons.whatshot;
-      default:
-        return Icons.notifications;
-    }
-  }
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isGuest = context.watch<AuthCubit>().state.userId == null;
+    final state = context.watch<NotificationsBloc>().state;
 
-  Color _getColorForType(String type) {
-    switch (type) {
-      case 'follow':
-        return AppColors.success1;
-      case 'like':
-        return AppColors.orange;
-      case 'new_recipe':
-        return AppColors.red600;
-      case 'chef_trending':
-        return Colors.deepOrange;
-      default:
-        return Colors.grey;
-    }
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.notificationsTitle),
+        centerTitle: true,
+        actions: [
+          if (!isGuest && state is NotificationsLoaded && state.unreadCount > 0)
+            IconButton(
+              icon: const Icon(Icons.done_all),
+              tooltip: l10n.markAllRead,
+              onPressed: () => context.read<NotificationsBloc>().add(
+                const MarkAllNotificationsAsRead(),
+              ),
+            ),
+        ],
+      ),
+      body: isGuest
+          ? StateMessage(
+              icon: Icons.notifications_off_outlined,
+              title: l10n.loginRequiredNotifications,
+              actionLabel: l10n.signUp,
+              onAction: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SingupPage()),
+              ),
+            )
+          : switch (state) {
+              NotificationsError() => StateMessage(
+                icon: Icons.wifi_off,
+                title: l10n.connectionIssue,
+                message: l10n.connectionIssueMessage,
+                actionLabel: l10n.retry,
+                onAction: _load,
+              ),
+              NotificationsLoaded(notifications: final items)
+                  when items.isEmpty =>
+                StateMessage(
+                  icon: Icons.notifications_none,
+                  title: l10n.noNotifications,
+                  message: l10n.notificationsEmptyMessage,
+                ),
+              NotificationsLoaded(notifications: final items) =>
+                ListView.separated(
+                  padding: const EdgeInsets.all(20),
+                  itemCount: items.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (_, index) => _NotificationCard(items[index]),
+                ),
+              _ => const Center(child: CircularProgressIndicator()),
+            },
+    );
   }
+}
 
-  String _getTimeAgo(String? timestamp) {
-    if (timestamp == null) return '';
-    final date = DateTime.tryParse(timestamp);
+class _NotificationCard extends StatelessWidget {
+  final Map<String, dynamic> notification;
+
+  const _NotificationCard(this.notification);
+
+  static String _timeAgo(AppLocalizations l10n, String? timestamp) {
+    final date = DateTime.tryParse(timestamp ?? '');
     if (date == null) return '';
-    final now = DateTime.now();
-    final difference = now.difference(date);
-
-    if (difference.inMinutes < 60) {
-      return '${difference.inMinutes}m ago';
-    } else if (difference.inHours < 24) {
-      return '${difference.inHours}h ago';
-    } else {
-      return '${difference.inDays}d ago';
-    }
+    final age = DateTime.now().difference(date);
+    if (age.inMinutes < 1) return l10n.timeJustNow;
+    if (age.inHours < 1) return l10n.timeMinAgo(age.inMinutes);
+    if (age.inHours == 1) return l10n.timeHourAgo(1);
+    if (age.inDays < 1) return l10n.timeHoursAgo(age.inHours);
+    if (age.inDays == 1) return l10n.timeDayAgo(1);
+    return l10n.timeDaysAgo(age.inDays);
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // final isDark = theme.brightness == Brightness.dark;
-
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: theme.iconTheme.color),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          AppLocalizations.of(context)!.notificationsTitle,
-          style: TextStyle(
-            color: theme.textTheme.titleLarge?.color,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            fontFamily: 'Poppins',
-          ),
-        ),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: Icon(Icons.done_all, color: theme.iconTheme.color),
-            tooltip: 'Mark all as read',
-            onPressed: () {
-              context.read<NotificationsBloc>().add(
-                const MarkAllNotificationsAsRead(),
-              );
-            },
-          ),
-        ],
-      ),
-      body: Builder(
-        builder: (context) {
-          final authState = context.watch<AuthCubit>().state;
-          if (authState.userId == null) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.notifications_off_outlined,
-                    size: 80,
-                    color: Colors.grey[300],
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    AppLocalizations.of(context)!.loginRequiredNotifications,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.grey[600],
-                      fontFamily: 'Poppins',
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const SingupPage(),
-                        ),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.red600,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 32,
-                        vertical: 12,
-                      ),
-                    ),
-                    child: Text(
-                      AppLocalizations.of(context)!.signUp,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Poppins',
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }
-
-          return BlocBuilder<NotificationsBloc, NotificationsState>(
-            builder: (context, state) {
-              if (state is NotificationsLoading) {
-                return const Center(child: CircularProgressIndicator());
-              } else if (state is NotificationsError) {
-                return Center(child: Text('Error: ${state.message}'));
-              } else if (state is NotificationsLoaded) {
-                final notifications = state.notifications;
-
-                if (notifications.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.notifications_none,
-                          size: 80,
-                          color: Colors.grey[300],
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          AppLocalizations.of(context)!.noNotifications,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey[600],
-                            fontFamily: 'Poppins',
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-
-                return ListView.separated(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 20,
-                  ),
-                  itemCount: notifications.length,
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: 16),
-                  itemBuilder: (context, index) {
-                    return _buildNotificationCard(notifications[index]);
-                  },
-                );
-              }
-              return const SizedBox.shrink();
-            },
-          );
-        },
+    final l10n = AppLocalizations.of(context)!;
+    final isRead = notification['notification_is_read'] as bool? ?? false;
+    final icon = switch (notification['notification_type']) {
+      'follow' => Icons.person_add,
+      'like' => Icons.favorite,
+      'new_recipe' => Icons.restaurant_menu,
+      'chef_trending' => Icons.whatshot,
+      _ => Icons.notifications,
+    };
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: BorderSide(
+        color: isRead ? Theme.of(context).dividerColor : context.brandText,
       ),
     );
-  }
 
-  Widget _buildNotificationCard(Map<String, dynamic> notification) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final isRead = notification['notification_is_read'] as bool? ?? false;
-    final type = notification['notification_type'] as String? ?? 'general';
-    final title =
-        notification['notification_title'] as String? ?? 'Notification';
-    final message = notification['notification_message'] as String? ?? '';
-    final time = _getTimeAgo(notification['notification_created_at']);
-    final id = notification['notification_id'] as String;
-
-    return GestureDetector(
-      onTap: () {
-        if (!isRead) {
-          context.read<NotificationsBloc>().add(MarkNotificationAsRead(id));
-        }
-        // Handle navigation based on type if needed
-      },
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: isRead
-              ? (isDark ? Color(0xFF2A2A2A) : Colors.white)
-              : (isDark
-                    ? AppColors.red600.withOpacity(0.08)
-                    : AppColors.red600.withOpacity(0.03)),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isRead
-                ? (isDark ? Color(0xFF3A3A3A) : Colors.grey[200]!)
-                : AppColors.red600.withOpacity(0.1),
-            width: 1,
+    return MergeSemantics(
+      child: ListTile(
+        shape: shape,
+        tileColor: isRead ? context.cardSurface : context.brandTint,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        onTap: isRead
+            ? null
+            : () => context.read<NotificationsBloc>().add(
+                MarkNotificationAsRead(
+                  notification['notification_id'] as String,
+                ),
+              ),
+        leading: Icon(
+          icon,
+          color: isRead ? context.mutedText : context.brandText,
+        ),
+        title: Text(
+          notification['notification_title'] as String? ??
+              l10n.notificationsTitle,
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: isRead ? FontWeight.w500 : FontWeight.w700,
+            color: Theme.of(context).textTheme.titleLarge?.color,
           ),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Icon
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: isRead
-                    ? (isDark ? Color(0xFF3A3A3A) : Colors.grey[100])
-                    : (isDark ? Color(0xFF2A2A2A) : Colors.white),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                _getIconForType(type),
-                color: isRead
-                    ? (isDark ? Colors.grey[400] : Colors.grey[500])
-                    : _getColorForType(type),
-                size: 22,
-              ),
-            ),
-            const SizedBox(width: 16),
-            // Content
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          title,
-                          style: TextStyle(
-                            color: isDark ? Colors.white : Colors.black,
-                            fontSize: 15,
-                            fontWeight: isRead
-                                ? FontWeight.w500
-                                : FontWeight.w600,
-                            fontFamily: 'Poppins',
-                          ),
-                        ),
-                      ),
-                      if (!isRead)
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: const BoxDecoration(
-                            color: AppColors.red600,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    message,
-                    style: TextStyle(
-                      color: isDark ? Colors.grey[400] : Colors.grey[600],
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                      fontFamily: 'Poppins',
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    time,
-                    style: TextStyle(
-                      color: isDark ? Colors.grey[500] : Colors.grey[400],
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                      fontFamily: 'Poppins',
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+        subtitle: Text(
+          [
+            notification['notification_message'] as String? ?? '',
+            _timeAgo(l10n, notification['notification_created_at'] as String?),
+          ].where((line) => line.isNotEmpty).join('\n'),
+          style: TextStyle(fontSize: 13, color: context.mutedText),
         ),
+        trailing: isRead
+            ? null
+            : Icon(
+                Icons.circle,
+                size: 10,
+                color: context.brandText,
+                semanticLabel: l10n.unreadNotification,
+              ),
       ),
     );
   }
