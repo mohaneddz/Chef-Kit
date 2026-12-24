@@ -1,124 +1,130 @@
-import '../../common/constants.dart';
-import 'package:flutter/material.dart';
+import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
 
-class CustomBottomNavigationBar extends StatefulWidget {
+/// Four tabs around the raised "Cook" action. Index 2 opens the cook sheet.
+class CustomBottomNavigationBar extends StatelessWidget {
   final int selectedIndex;
-  final Function(int) onItemTapped;
+  final ValueChanged<int> onItemTapped;
 
   const CustomBottomNavigationBar({
-    Key? key,
+    super.key,
     required this.selectedIndex,
     required this.onItemTapped,
-  }) : super(key: key);
-
-  @override
-  State<CustomBottomNavigationBar> createState() =>
-      _CustomBottomNavigationBarState();
-}
-
-class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-  late Animation<double> _scaleAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
-      vsync: this,
-    )..repeat(reverse: true);
-
-    _scaleAnimation = Tween<double>(begin: 0.98, end: 1.02).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
+  });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : Colors.white,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-        border: Border(
-          top: BorderSide(
-            color: isDark
-                ? AppColors.darkBorder
-                : Colors.black.withOpacity(0.2),
+    Widget item(int index, IconData icon, IconData activeIcon, String label) =>
+        Expanded(
+          child: _NavItem(
+            icon: selectedIndex == index ? activeIcon : icon,
+            label: label,
+            isSelected: selectedIndex == index,
+            onTap: () => onItemTapped(index),
           ),
-          left: BorderSide(
-            color: isDark
-                ? AppColors.darkBorder
-                : Colors.black.withOpacity(0.2),
-          ),
-          right: BorderSide(
-            color: isDark
-                ? AppColors.darkBorder
-                : Colors.black.withOpacity(0.2),
+        );
+
+    return Material(
+      color: context.cardSurface,
+      elevation: 12,
+      shadowColor: const Color(0x551D1617),
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              item(0, Icons.explore_outlined, Icons.explore, l10n.navDiscovery),
+              item(1, Icons.kitchen_outlined, Icons.kitchen, l10n.navInventory),
+              Expanded(
+                child: _CookAction(
+                  label: l10n.navCook,
+                  onTap: () => onItemTapped(2),
+                ),
+              ),
+              item(3, Icons.favorite_border, Icons.favorite, l10n.navFavorite),
+              item(4, Icons.person_outline, Icons.person, l10n.navProfile),
+            ],
           ),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.3 : 0.1),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
-          ),
-        ],
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: SizedBox(
-          height: 68,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+    );
+  }
+}
+
+/// Labels keep a fixed size cap so five of them still fit at large text sizes.
+class _NavLabel extends StatelessWidget {
+  final String text;
+  final Color color;
+  final FontWeight weight;
+
+  const _NavLabel(this.text, {required this.color, required this.weight});
+
+  @override
+  Widget build(BuildContext context) {
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          text,
+          maxLines: 1,
+          style: TextStyle(fontSize: 12, fontWeight: weight, color: color),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isSelected ? context.brandText : context.mutedText;
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      child: InkResponse(
+        onTap: onTap,
+        radius: 40,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Expanded(
-                child: _buildNavItem(
-                  icon: Icons.explore_outlined,
-                  selectedIcon: Icons.explore,
-                  label: AppLocalizations.of(context)!.navDiscovery,
-                  index: 0,
-                  color: AppColors.red600,
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 3,
                 ),
+                decoration: BoxDecoration(
+                  color: isSelected ? context.brandTint : null,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Icon(icon, color: color, size: 26),
               ),
-              Expanded(
-                child: _buildNavItem(
-                  icon: Icons.shopping_bag_outlined,
-                  selectedIcon: Icons.shopping_bag,
-                  label: AppLocalizations.of(context)!.navInventory,
-                  index: 1,
-                  color: AppColors.red600,
-                ),
-              ),
-              // center button with fixed width so tap areas don't overlap
-              SizedBox(width: 80, child: Center(child: _buildCenterButton())),
-              Expanded(
-                child: _buildNavItem(
-                  icon: Icons.favorite_border,
-                  selectedIcon: Icons.favorite,
-                  label: AppLocalizations.of(context)!.navFavorite,
-                  index: 3,
-                  color: AppColors.red600,
-                ),
-              ),
-              Expanded(
-                child: _buildNavItem(
-                  icon: Icons.person_outline,
-                  selectedIcon: Icons.person,
-                  label: AppLocalizations.of(context)!.navProfile,
-                  index: 4,
-                  color: AppColors.red600,
-                ),
+              const SizedBox(height: 2),
+              _NavLabel(
+                label,
+                color: color,
+                weight: isSelected ? FontWeight.w700 : FontWeight.w500,
               ),
             ],
           ),
@@ -126,406 +132,46 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar>
       ),
     );
   }
+}
 
-  Widget _buildNavItem({
-    required IconData icon,
-    required IconData selectedIcon,
-    required String label,
-    required int index,
-    required Color color,
-  }) {
-    final isSelected = widget.selectedIndex == index;
+class _CookAction extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
 
-    return GestureDetector(
-      onTap: () => widget.onItemTapped(index),
-      child: Center(
+  const _CookAction({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      child: InkResponse(
+        onTap: onTap,
+        radius: 44,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              isSelected ? selectedIcon : icon,
-              color: isSelected ? color : Colors.grey[400],
-              size: 28,
-            ),
-            const SizedBox(height: 3),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2),
-              child: SizedBox(
-                width: double.infinity,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    style: TextStyle(
-                      color: isSelected ? color : Colors.grey[400],
-                      fontSize: isSelected ? 11 : 10,
-                      fontWeight: isSelected
-                          ? FontWeight.w700
-                          : FontWeight.w600,
-                      fontFamily: "Poppins",
-                    ),
-                  ),
+            Container(
+              width: 56,
+              height: 56,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppColors.red600, AppColors.orange],
                 ),
               ),
+              child: const Icon(
+                Icons.local_fire_department,
+                color: Colors.white,
+                size: 30,
+              ),
             ),
+            const SizedBox(height: 2),
+            _NavLabel(label, color: context.brandText, weight: FontWeight.w700),
           ],
         ),
       ),
     );
   }
-
-  Widget _buildCenterButton() {
-    return AnimatedBuilder(
-      animation: _animationController,
-      builder: (context, child) {
-        return Transform.translate(
-          offset: const Offset(0, -35),
-          child: Transform.scale(
-            scale: _scaleAnimation.value,
-            child: GestureDetector(
-              onTap: () => widget.onItemTapped(2),
-              behavior: HitTestBehavior.opaque,
-              child: Container(
-                width: 80,
-                height: 80,
-                alignment: Alignment.center,
-                child: Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        AppColors.red600,
-                        AppColors.red600,
-                        Color(0xFFFFAA6B),
-                      ],
-                      stops: [0, 0.4, 1],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFFFF6B6B).withOpacity(0.6),
-                        blurRadius: 20,
-                        spreadRadius: 5,
-                        offset: const Offset(0, 5),
-                      ),
-                      BoxShadow(
-                        color: const Color(0xFFFFAA6B).withOpacity(0.4),
-                        blurRadius: 15,
-                        spreadRadius: -2,
-                        offset: const Offset(0, 8),
-                      ),
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 5,
-                        spreadRadius: 2,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Animated pulsing circle effect
-                      AnimatedBuilder(
-                        animation: _animationController,
-                        builder: (context, child) {
-                          return Container(
-                            width: 60 * (1 + _animationController.value * 0.3),
-                            height: 60 * (1 + _animationController.value * 0.3),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: RadialGradient(
-                                colors: [
-                                  Color(0xFFFF6B6B).withOpacity(
-                                    0.3 * (1 - _animationController.value),
-                                  ),
-                                  Colors.transparent,
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                      // Button itself
-                      Container(
-                        width: 60,
-                        height: 60,
-                        alignment: Alignment.center,
-                        child: Icon(
-                          Icons.local_fire_department,
-                          color: Colors.white,
-                          size: 32,
-                          shadows: [
-                            Shadow(
-                              color: Colors.black.withOpacity(0.3),
-                              offset: Offset(0, 2),
-                              blurRadius: 4,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
 }
-
-// import 'package:chefkit/common/app_colors.dart';
-// import 'package:flutter/material.dart';
-
-// class CustomBottomNavigationBar extends StatefulWidget {
-//   final int selectedIndex;
-//   final Function(int) onItemTapped;
-
-//   const CustomBottomNavigationBar({
-//     Key? key,
-//     required this.selectedIndex,
-//     required this.onItemTapped,
-//   }) : super(key: key);
-
-//   @override
-//   State<CustomBottomNavigationBar> createState() =>
-//       _CustomBottomNavigationBarState();
-// }
-
-// class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar>
-//     with SingleTickerProviderStateMixin {
-//   late AnimationController _animationController;
-//   late Animation<double> _scaleAnimation;
-//   late Animation<double> _rotationAnimation;
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     _animationController = AnimationController(
-//       duration: const Duration(milliseconds: 2000),
-//       vsync: this,
-//     )..repeat(reverse: true);
-
-//     _scaleAnimation = Tween<double>(begin: 0.95, end: 1.05).animate(
-//       CurvedAnimation(
-//         parent: _animationController,
-//         curve: Curves.easeInOut,
-//       ),
-//     );
-
-//     _rotationAnimation = Tween<double>(begin: -0.05, end: 0.05).animate(
-//       CurvedAnimation(
-//         parent: _animationController,
-//         curve: Curves.easeInOut,
-//       ),
-//     );
-//   }
-
-//   @override
-//   void dispose() {
-//     _animationController.dispose();
-//     super.dispose();
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       decoration: BoxDecoration(
-//         color: Colors.white,
-//         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-//         boxShadow: [
-//           BoxShadow(
-//             color: Colors.black.withOpacity(0.1),
-//             blurRadius: 10,
-//             offset: const Offset(0, -2),
-//           ),
-//         ],
-//       ),
-//       child: SafeArea(
-//         child: Padding(
-//           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-//           child: SizedBox(
-//             height: 56,
-//             child: Row(
-//               mainAxisAlignment: MainAxisAlignment.spaceAround,
-//               children: [
-//                 Expanded(
-//                   child: _buildNavItem(
-//                     icon: Icons.explore_outlined,
-//                     selectedIcon: Icons.explore,
-//                     label: 'Discovery',
-//                     index: 0,
-//                     color: AppColors.red600,
-//                   ),
-//                 ),
-//                 Expanded(
-//                   child: _buildNavItem(
-//                     icon: Icons.shopping_bag_outlined,
-//                     selectedIcon: Icons.shopping_bag,
-//                     label: 'Inventory',
-//                     index: 1,
-//                     color: AppColors.red600,
-//                   ),
-//                 ),
-//                 Expanded(child: _buildCenterButton()),
-//                 Expanded(
-//                   child: _buildNavItem(
-//                     icon: Icons.favorite_border,
-//                     selectedIcon: Icons.favorite,
-//                     label: 'Favorite',
-//                     index: 3,
-//                     color: AppColors.red600,
-//                   ),
-//                 ),
-//                 Expanded(
-//                   child: _buildNavItem(
-//                     icon: Icons.person_outline,
-//                     selectedIcon: Icons.person,
-//                     label: 'Profile',
-//                     index: 4,
-//                     color: AppColors.red600,
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-
-//   Widget _buildNavItem({
-//     required IconData icon,
-//     required IconData selectedIcon,
-//     required String label,
-//     required int index,
-//     required Color color,
-//   }) {
-//     final isSelected = widget.selectedIndex == index;
-
-//     return GestureDetector(
-//       onTap: () => widget.onItemTapped(index),
-//       child: Center(
-//         child: Column(
-//           mainAxisSize: MainAxisSize.min,
-//           children: [
-//             Icon(
-//               isSelected ? selectedIcon : icon,
-//               color: isSelected ? color : Colors.grey[400],
-//               size: 26,
-//             ),
-//             const SizedBox(height: 4),
-//             Text(
-//               label,
-//               style: TextStyle(
-//                 color: isSelected ? color : Colors.grey[400],
-//                 fontSize: 12,
-//                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-
-//   Widget _buildCenterButton() {
-//     return AnimatedBuilder(
-//       animation: _animationController,
-//       builder: (context, child) {
-//         return Transform.translate(
-//           offset: const Offset(0, -35),
-//           child: Transform.scale(
-//             scale: _scaleAnimation.value,
-//             child: Transform.rotate(
-//               angle: _rotationAnimation.value,
-//               child: Container(
-//                 width: 60,
-//                 height: 60,
-//                 decoration: BoxDecoration(
-//                   gradient: LinearGradient(
-//                     colors: [
-//                       Color(0xFFFF6B6B),
-//                       Color(0xFFFF8E8E),
-//                       Color(0xFFFFAA6B),
-//                     ],
-//                     begin: Alignment.topLeft,
-//                     end: Alignment.bottomRight,
-//                   ),
-//                   shape: BoxShape.circle,
-//                   boxShadow: [
-//                     BoxShadow(
-//                       color: const Color(0xFFFF6B6B).withOpacity(0.6),
-//                       blurRadius: 20,
-//                       spreadRadius: 2,
-//                       offset: const Offset(0, 5),
-//                     ),
-//                     BoxShadow(
-//                       color: const Color(0xFFFFAA6B).withOpacity(0.4),
-//                       blurRadius: 15,
-//                       spreadRadius: -2,
-//                       offset: const Offset(0, 8),
-//                     ),
-//                   ],
-//                 ),
-//                 child: Stack(
-//                   alignment: Alignment.center,
-//                   children: [
-//                     // Animated pulsing circle effect
-//                     AnimatedBuilder(
-//                       animation: _animationController,
-//                       builder: (context, child) {
-//                         return Container(
-//                           width: 60 * (1 + _animationController.value * 0.3),
-//                           height: 60 * (1 + _animationController.value * 0.3),
-//                           decoration: BoxDecoration(
-//                             shape: BoxShape.circle,
-//                             gradient: RadialGradient(
-//                               colors: [
-//                                 Color(0xFFFF6B6B)
-//                                     .withOpacity(0.3 * (1 - _animationController.value)),
-//                                 Colors.transparent,
-//                               ],
-//                             ),
-//                           ),
-//                         );
-//                       },
-//                     ),
-//                     // Button itself
-//                     InkWell(
-//                       borderRadius: BorderRadius.circular(30),
-//                       onTap: () => widget.onItemTapped(2),
-//                       child: Container(
-//                         width: 60,
-//                         height: 60,
-//                         alignment: Alignment.center,
-//                         child: Icon(
-//                           Icons.local_fire_department,
-//                           color: Colors.white,
-//                           size: 32,
-//                           shadows: [
-//                             Shadow(
-//                               color: Colors.black.withOpacity(0.3),
-//                               offset: Offset(0, 2),
-//                               blurRadius: 4,
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                     ),
-//                   ],
-//                 ),
-//               ),
-//             ),
-//           ),
-//         );
-//       },
-//     );
-//   }
-// }

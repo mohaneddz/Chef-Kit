@@ -43,23 +43,11 @@ class RecipesGrid extends StatelessWidget {
               final double itemWidth =
                   (availableWidth - (crossAxisCount - 1) * 16) / crossAxisCount;
 
-              final locale = Localizations.localeOf(context).languageCode;
-              final title =
-                  locale == 'ar' && r.titleAr != null && r.titleAr!.isNotEmpty
-                  ? r.titleAr!
-                  : (locale == 'fr' &&
-                            r.titleFr != null &&
-                            r.titleFr!.isNotEmpty
-                        ? r.titleFr!
-                        : r.name);
               return SizedBox(
                 width: itemWidth,
-                height: itemWidth / 0.75,
+                height: 152 + MediaQuery.textScalerOf(context).scale(72),
                 child: RecipeCardWidget(
-                  title: title,
-                  subtitle: title,
-                  imageUrl: r.imageUrl,
-                  isFavorite: r.isFavorite,
+                  recipe: r,
                   onFavoritePressed: () => onFavoriteToggle(r),
                   onTap: () async {
                     await Navigator.push(
@@ -81,7 +69,9 @@ class RecipesGrid extends StatelessWidget {
                             context,
                           )!.recipePlural,
                           locale: Localizations.localeOf(context).languageCode,
-                          otherText: "Other",
+                          otherText: AppLocalizations.of(
+                            context,
+                          )!.otherCategory,
                         ),
                       );
                     }
