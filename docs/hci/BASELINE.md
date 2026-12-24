@@ -18,3 +18,7 @@ With the server down the original app cannot show recipes, sign in or load chefs
 ## Test conditions
 
 Both demo APKs talk to `tool/demo_server.py` through `adb reverse tcp:5000 tcp:5000`. It serves 97 recipes taken from the project's CSV, without photos. Chefs and notifications are made-up fixtures.
+
+## Evidence
+
+Screenshots are in `evidence/before` and `evidence/after`. The baseline cook sheet, results, loading and favourites screens were not captured.
