@@ -1,5 +1,7 @@
 # Phase 2 — Empirical Benchmarks on Realistic Refrigerator Images
 
+> Written before the scanner was rebuilt. Gemini 2.5 Flash was retired on 1 December 2026, so the app uses Gemini 3.8 Flash. Gemini itself was never benchmarked. See `IMPLEMENTATION.md` for what the app does now.
+
 ## 1. Experimental Setup
 
 ### 1.1 Hardware & Runtime Environment

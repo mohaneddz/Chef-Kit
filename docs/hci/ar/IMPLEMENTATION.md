@@ -1,46 +1,48 @@
-# Implementation — Smart Fridge Scanner
+# Fridge scanner: implementation
 
-Branch: `hci/fridge-scanner` (git worktree at `Chef-Kit-fridge-scanner`, branched from `main`, so it does not touch the `hci/ui-ux` work).
+## What it is
 
-## What it actually is (honest capability statement)
+The user takes or picks one photo. A vision model returns food names with 2D boxes, and the app draws tappable labels over the photo. It is augmented photo review, not tracked AR: there is no ARCore or ARKit, and no live detection.
 
-**Capture-then-review object detection with 2D spatial overlays.** It is *not* world-anchored AR (no ARCore/ARKit, no tracking, no live video detection). The user takes or imports one photo; a vision model returns labelled 2D boxes; the app draws them over the still photo. "AR-style" refers only to the overlaid, tappable boxes and labels. It is not image classification either: each detection carries a box.
+## Flow
 
-## Decision (from `BENCHMARKS.md`)
+1. Inventory, Scan. Camera, photo library, or a sample photo.
+2. First real scan only: the app says the photo goes to Google Gemini and asks for agreement.
+3. Review. Items the model is certain about are ticked. Uncertain ones are amber, dashed and unticked. Owned ones are marked.
+4. The user unticks, renames, or adds missed items. Nothing is saved before "Add to my kitchen".
+5. Then "What can I cook?".
 
-Local pretrained detectors failed on real fridges (best F1 0.32 for the lightweight ones; Grounding DINO 0.45 but 690 MB / 7 s CPU). A multimodal VLM with box output (Gemini 2.5 Flash) is the primary engine, behind an interface so an on-device model can be swapped in.
-
-> Gemini was **not benchmarked** here (no API key available in this session). It was chosen from the research and from the local benchmarks showing that semantic/packaging understanding is what the small detectors lack. Its real accuracy is unmeasured and must be measured (see `LIMITATIONS.md`).
-
-## Architecture
+## Files
 
 | File | Role |
 |---|---|
-| `lib/domain/fridge_scanner/detected_ingredient.dart` | `NormalizedBoundingBox`, `RawIngredientDetection`, `DetectedIngredient`, `FridgeScanResult` |
-| `lib/domain/fridge_scanner/ingredient_normalizer.dart` | label → ChefKit catalog (exact, alias dictionary, whole-word, fuzzy ≥0.78), grouping of multiple instances, duplicate-vs-inventory flagging |
-| `lib/domain/fridge_scanner/fridge_vision_service.dart` | `FridgeVisionService` interface; `GeminiFridgeVisionService` (REST, JSON `box_2d` 0–1000); `DemoFridgeVisionService` (offline sample) |
-| `lib/domain/fridge_scanner/fridge_scanner_config.dart` | API key lookup: `--dart-define`, `.env`, then user-entered (SharedPreferences) |
-| `lib/blocs/fridge_scanner/*` | `FridgeScannerCubit` state machine: permission → camera → analyzing → reviewing → confirmed / error |
-| `lib/views/screens/inventory/fridge_scanner_page.dart` | camera, gallery, all states, editable list |
-| `lib/views/widgets/inventory/fridge_spatial_overlay.dart` | box/pill painter aligned to the letterboxed image |
+| `lib/domain/fridge_scanner/fridge_vision_service.dart` | Gemini request, photo downsizing, sample photo |
+| `lib/domain/fridge_scanner/ingredient_normalizer.dart` | Matches model names to the app's ingredients, groups repeats, marks owned items |
+| `lib/domain/fridge_scanner/fridge_scanner_config.dart` | API key and photo agreement |
+| `lib/blocs/fridge_scanner/` | Scan states |
+| `lib/views/screens/inventory/fridge_scanner_page.dart` | Camera, consent, key and errors |
+| `lib/views/widgets/inventory/fridge_scan_review.dart`, `fridge_spatial_overlay.dart`, `fridge_camera_view.dart` | Review list, labels on the photo, viewfinder |
 
-Integration: a "Scan" button next to the Inventory search bar (`inventory_page.dart`); confirmed items go through the existing `AddIngredientEvent`; "Discover Recipes" reuses the existing `RecipeGenerationModal` → `RecipeLoadingPage`. `InventoryBloc.AddIngredientEvent` now ignores duplicates (small guard).
+## Decisions
 
-## Requirement mapping
+- **Model:** `gemini-3.8-flash`, then `gemini-3.5-flash-lite` if the first is busy or retired. The benchmark in `BENCHMARKS.md` ruled out the small local models. It named Gemini 2.5 Flash, which has since been retired.
+- **No percentages.** The model answers certain or not certain. "87%" would suggest a precision nobody has measured.
+- **Labels avoid each other** and stay off the food when there is room, with a line to the item.
 
-- Permissions/preview: `permission_handler` + `camera`; Android `CAMERA`, iOS `NSCameraUsageDescription`.
-- Captured-image recognition (no live detection, by design: stability over spectacle).
-- Normalization + duplicates: normalizer; "Already in inventory" rows are locked and never re-added.
-- Uncertain predictions: confidence < 0.65 or unmatched ⇒ dashed amber box, **unchecked by default**.
-- Editing: toggle, remap via searchable catalog, remove, add missing.
-- Confirmation: nothing is added until "Add N to Inventory".
-- Fallbacks: gallery, offline sample demo, manual entry; permission-denied (with Open Settings), no-camera, missing-key, network, rate-limit, timeout, empty-result states.
+## Privacy
 
-## Privacy / secrets
-Photos are downsized to 1024 px and sent to Google's Gemini API only when a key is configured. Free-tier data may be used by Google to improve products. No key is committed.
+- The photo is downsized to 1280 px and sent only after the user agrees.
+- On the free plan Google may use it to improve its products. The app says so.
+- The key is sent in a header, never in the address, and no key is in the repository. A key typed in the app is stored unencrypted on the phone.
 
-## Verification performed
-- `flutter test test/fridge_scanner`: 14 tests (normalizer, parsing, cubit, widget flow) pass.
-- Pre-existing `test/inventory` suite: 7 pass / 8 fail both before and after my changes (unrelated layout/teardown failures).
-- Screenshots: `docs/hci/ar/screenshots/` are rendered by a Flutter test using the offline demo (calibrated boxes, **not** a live model run).
-- **Not done:** run on a physical device/emulator camera; live Gemini call; screen recording; iOS build.
+## Setup
+
+Create a free key at aistudio.google.com and enter it with the key button in the scanner, or build with `--dart-define=GEMINI_API_KEY=...`. A key built into an APK can be extracted, so do not share that APK.
+
+## Checked
+
+- Automated tests in `test/fridge_scanner` cover name matching, model replies, errors, permission, consent and the review flow.
+- The screens pass the checks in `../ACCESSIBILITY.md`.
+- **Not done:** a scan with a real key, the camera on a phone, iOS.
+
+`screenshots/` shows the sample photo, whose labels were placed by hand. It is not a model result.

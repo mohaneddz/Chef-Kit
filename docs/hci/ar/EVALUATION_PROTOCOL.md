@@ -2,6 +2,8 @@
 
 > **Status:** Protocol prepared for upcoming participant evaluation (to be conducted by teammate). **No participant data has been collected or fabricated in this document.**
 
+Before testing: enter a Gemini key and try each fridge photo once. The sample photo has fixed labels, so do not use it to measure the scanner.
+
 ## 1. Evaluation Objective
 
 Evaluate whether ChefKit's AI/AR Smart Fridge Scanner reduces user effort, task completion time, interaction count, and cognitive load compared to ChefKit's existing manual ingredient entry workflow, while maintaining high inventory accuracy and perceived user control.
@@ -26,9 +28,9 @@ Evaluate whether ChefKit's AI/AR Smart Fridge Scanner reduces user effort, task 
 
 | Metric | Definition | Measurement Method |
 | :--- | :--- | :--- |
-| **Task Completion Time (s)** | Elapsed time from opening the Inventory screen to having all target ingredients confirmed in "Available Ingredients". | Stopwatch / screen-recording timestamps (seconds). |
-| **Correct Ingredients Added (Accuracy)** | True positives added to inventory vs. the standardized ground-truth list of 8 items ($\text{Precision}$, $\text{Recall}$, $F_1$). | Compare final `InventoryBloc.state.available` against ground truth. |
-| **Number of Interactions (Taps / Keystrokes)** | Total discrete user input actions (taps, search keystrokes, scroll gestures, confirm taps). | Screen recording / tap-counter overlay (`Show taps` in Android Developer Options). |
+| **Task Completion Time (s)** | Elapsed time from opening the Inventory screen to having all target ingredients shown in "In my kitchen". | Stopwatch / screen-recording timestamps (seconds). |
+| **Correct Ingredients Added (Accuracy)** | True positives added to inventory vs. the standardized ground-truth list of 8 items ($\text{Precision}$, $\text{Recall}$, $F_1$). | Compare final the In my kitchen tab against ground truth. |
+| **Number of Interactions (Taps / Keystrokes)** | Total discrete user input actions (taps, search keystrokes, scroll gestures, confirm taps). | Screen recording / counted by hand with `Show taps` on in Android Developer Options. |
 | **Errors & Corrections** | Count of: (a) misadded ingredients, (b) missed ingredients, (c) AI false positives removed by user, (d) AI mislabels corrected by user, (e) manual search typos/backtracks. | Structured observer tally sheet + screen recording review. |
 | **Perceived Ease of Use & Workload** | Subjective usability and cognitive load after each condition. | **SUS** (System Usability Scale, 0–100) + **Raw NASA-TLX** (Mental Demand, Effort, Frustration subscales, 1–7) + single-item **SEQ** (Single Ease Question, 1–7). |
 
@@ -53,7 +55,7 @@ Evaluate whether ChefKit's AI/AR Smart Fridge Scanner reduces user effort, task 
    - Complete comparative SUS questionnaire.
    - Ask structured open-ended questions:
      1. *"Which method felt faster, and which felt more trustworthy?"*
-     2. *"How did you react when the scanner showed a low-confidence or uncertain detection?"*
+     2. *"How did you react when the scanner showed an item marked "Not sure, please check"?"*
      3. *"Were the bounding boxes on the photo helpful for checking what the AI saw, or distracting?"*
      4. *"When would you still prefer manual entry over scanning?"*
 
