@@ -181,7 +181,7 @@ class _FridgeSpatialOverlayState extends State<FridgeSpatialOverlay>
       );
       final pillLeft = left.clamp(
         imgRect.left + 4,
-        (imgRect.right - 120).clamp(imgRect.left + 4, double.infinity),
+        (imgRect.right - 175).clamp(imgRect.left + 4, double.infinity),
       );
 
       final pct = (det.confidence * 100).round();

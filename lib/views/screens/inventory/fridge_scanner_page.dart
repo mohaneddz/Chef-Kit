@@ -923,7 +923,7 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
             child: SizedBox(
-              height: 245,
+              height: 300,
               width: double.infinity,
               child: FridgeSpatialOverlay(
                 imageBytes: state.capturedImageBytes!,
