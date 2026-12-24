@@ -35,6 +35,7 @@ import 'package:chefkit/common/constants.dart';
 
 import 'package:chefkit/views/screens/home_page.dart';
 import 'package:chefkit/domain/offline_provider.dart';
+import 'package:chefkit/common/ingredient_art.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:chefkit/views/screens/onboarding/onboarding_screen.dart';
@@ -82,6 +83,7 @@ Future<void> main() async {
 
   final repo = IngredientsRepo.getInstance();
   await repo.seedIngredients();
+  await IngredientArt.warmUp();
 
   const storage = FlutterSecureStorage(
     aOptions: AndroidOptions(encryptedSharedPreferences: true),
@@ -138,8 +140,7 @@ class MainApp extends StatelessWidget {
                 AuthCubit(baseUrl: baseUrl, offline: OfflineProvider()),
           ),
           BlocProvider(
-            create: (_) =>
-                FavouritesBloc(recipeRepository: recipeRepository),
+            create: (_) => FavouritesBloc(recipeRepository: recipeRepository),
           ),
           BlocProvider(
             create: (_) => NotificationsBloc()..add(const LoadNotifications()),
