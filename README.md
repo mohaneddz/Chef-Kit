@@ -100,6 +100,18 @@ Technical notes:
 
 ---
 
+## Running without the backend
+
+If the server is unreachable the app shows recipes bundled with it. To test with a local stand-in server (any email and a 6 character password sign in):
+
+```bash
+python tool/demo_server.py
+adb reverse tcp:5000 tcp:5000
+flutter run --dart-define=BASE_URL=http://localhost:5000
+```
+
+The UI/UX work for the HCI course is documented in [docs/hci](docs/hci/HCI_CHANGES.md).
+
 ## Quick Start
 
 Prerequisites:
