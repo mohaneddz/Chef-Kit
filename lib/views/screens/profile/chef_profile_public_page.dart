@@ -1,505 +1,311 @@
+import 'package:chefkit/blocs/auth/auth_cubit.dart';
+import 'package:chefkit/blocs/chef_profile/chef_profile_bloc.dart';
+import 'package:chefkit/blocs/chef_profile/chef_profile_events.dart';
+import 'package:chefkit/blocs/chef_profile/chef_profile_state.dart';
+import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/domain/models/chef.dart';
+import 'package:chefkit/domain/models/recipe.dart';
+import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:chefkit/views/screens/recipe/recipe_details_page.dart';
+import 'package:chefkit/views/widgets/login_required_modal.dart';
+import 'package:chefkit/views/widgets/profile/profile_stats.dart';
+import 'package:chefkit/views/widgets/profile/user_avatar.dart';
+import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
+import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../blocs/chef_profile/chef_profile_bloc.dart';
-import '../../../blocs/chef_profile/chef_profile_state.dart';
-import '../../../blocs/chef_profile/chef_profile_events.dart';
-import '../../../blocs/auth/auth_cubit.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../widgets/login_required_modal.dart';
-import '../../widgets/recipe/recipe_card_widget.dart';
-import '../recipe/recipe_details_page.dart';
 
 class ChefProfilePublicPage extends StatefulWidget {
   final String chefId;
-  const ChefProfilePublicPage({Key? key, required this.chefId})
-    : super(key: key);
+
+  const ChefProfilePublicPage({super.key, required this.chefId});
 
   @override
   State<ChefProfilePublicPage> createState() => _ChefProfilePublicPageState();
 }
 
-class _ChefProfilePublicPageState extends State<ChefProfilePublicPage>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
-
+class _ChefProfilePublicPageState extends State<ChefProfilePublicPage> {
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
-
-    // Get access token from AuthCubit and load chef profile
-    final accessToken = context.read<AuthCubit>().state.accessToken;
-    context.read<ChefProfileBloc>().add(
-      LoadChefProfileEvent(widget.chefId, accessToken: accessToken),
-    );
+    _load();
   }
 
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
+  void _load() => context.read<ChefProfileBloc>().add(
+    LoadChefProfileEvent(
+      widget.chefId,
+      accessToken: context.read<AuthCubit>().state.accessToken,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      body: NestedScrollView(
-        headerSliverBuilder: (context, innerBoxIsScrolled) {
-          return [
-            // 1. Simple clean App Bar
-            SliverAppBar(
-              backgroundColor: theme.scaffoldBackgroundColor,
-              elevation: 0,
-              pinned: true,
-              leading: Container(
-                margin: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: isDark ? Color(0xFF2A2A2A) : Colors.white,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.grey.withOpacity(0.2)),
-                ),
-                child: IconButton(
-                  icon: Icon(
-                    Icons.arrow_back,
-                    color: theme.iconTheme.color,
-                    size: 20,
-                  ),
-                  onPressed: () => Navigator.pop(context),
-                ),
+    final l10n = AppLocalizations.of(context)!;
+    final state = context.watch<ChefProfileBloc>().state;
+    final chef = state.chef;
+
+    if (state.loading || chef == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: state.loading
+            ? const Center(child: CircularProgressIndicator())
+            : state.error == null
+            ? StateMessage(icon: Icons.person_off, title: l10n.chefNotFound)
+            : StateMessage(
+                icon: Icons.wifi_off,
+                title: l10n.connectionIssue,
+                message: l10n.connectionIssueMessage,
+                actionLabel: l10n.retry,
+                onAction: _load,
               ),
-              actions: [],
-            ),
-
-            SliverToBoxAdapter(
-              child: BlocBuilder<ChefProfileBloc, ChefProfileState>(
-                builder: (context, state) {
-                  if (state.loading) {
-                    return const Padding(
-                      padding: EdgeInsets.all(24.0),
-                      child: Center(child: CircularProgressIndicator()),
-                    );
-                  }
-                  if (state.chef == null) {
-                    return const Padding(
-                      padding: EdgeInsets.all(24.0),
-                      child: Text('Chef not found'),
-                    );
-                  }
-                  final chef = state.chef!;
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 10),
-                        Stack(
-                          alignment: Alignment.bottomRight,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(4),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: chef.isOnFire
-                                    ? Border.all(
-                                        color: const Color(0xFFFF6B6B),
-                                        width: 2,
-                                      )
-                                    : Border.all(color: Colors.transparent),
-                              ),
-                              child: CircleAvatar(
-                                radius: 55,
-                                backgroundColor: isDark
-                                    ? Color(0xFF3A3A3A)
-                                    : Colors.grey[200],
-                                backgroundImage:
-                                    chef.imageUrl.startsWith('http')
-                                    ? NetworkImage(chef.imageUrl)
-                                          as ImageProvider
-                                    : AssetImage(chef.imageUrl),
-                              ),
-                            ),
-                            if (chef.isOnFire)
-                              Container(
-                                padding: const EdgeInsets.all(6),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFFF6B6B),
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: Colors.white,
-                                    width: 3,
-                                  ),
-                                ),
-                                child: const Icon(
-                                  Icons.local_fire_department,
-                                  color: Colors.white,
-                                  size: 20,
-                                ),
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              chef.name,
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w800,
-                                fontFamily: 'Poppins',
-                                color: theme.textTheme.titleLarge?.color,
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            const Icon(
-                              Icons.verified,
-                              color: Colors.blue,
-                              size: 20,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          chef.specialties.isNotEmpty
-                              ? chef.specialties.join(' • ')
-                              : "Professional Chef",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: theme.textTheme.bodySmall?.color,
-                            fontFamily: 'Poppins',
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            _buildStatItem(
-                              "Recipes",
-                              state.recipes.length.toString(),
-                            ),
-                            Container(
-                              height: 40,
-                              width: 1,
-                              color: Colors.grey.withOpacity(0.3),
-                            ),
-                            _buildStatItem(
-                              "Followers",
-                              _formatCount(chef.followersCount),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 24),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Builder(
-                                builder: (context) {
-                                  final authState = context
-                                      .watch<AuthCubit>()
-                                      .state;
-                                  final currentUserId = authState.userId;
-                                  final accessToken = authState.accessToken;
-                                  final isOwnProfile = currentUserId == chef.id;
-
-                                  return ElevatedButton(
-                                    onPressed: isOwnProfile
-                                        ? null
-                                        : () {
-                                            // Check if user is logged in
-                                            if (currentUserId == null) {
-                                              showLoginRequiredModal(
-                                                context,
-                                                customMessage:
-                                                    AppLocalizations.of(
-                                                      context,
-                                                    )!.loginRequiredFollow,
-                                              );
-                                              return;
-                                            }
-                                            context.read<ChefProfileBloc>().add(
-                                              ToggleChefFollowEvent(
-                                                chef.id,
-                                                accessToken: accessToken,
-                                              ),
-                                            );
-                                          },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: isOwnProfile
-                                          ? Colors.grey[300]
-                                          : (chef.isFollowed
-                                                ? Colors.white
-                                                : const Color(0xFFFF6B6B)),
-                                      foregroundColor: isOwnProfile
-                                          ? Colors.grey[600]
-                                          : (chef.isFollowed
-                                                ? Colors.black
-                                                : Colors.white),
-                                      elevation: 0,
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 16,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(16),
-                                        side: isOwnProfile
-                                            ? BorderSide.none
-                                            : (chef.isFollowed
-                                                  ? BorderSide(
-                                                      color: Colors.grey
-                                                          .withOpacity(0.3),
-                                                    )
-                                                  : BorderSide.none),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      isOwnProfile
-                                          ? "Your Profile"
-                                          : (chef.isFollowed
-                                                ? "Following"
-                                                : "Follow"),
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: 'Poppins',
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 24),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-
-            SliverPersistentHeader(
-              delegate: _SliverAppBarDelegate(
-                TabBar(
-                  controller: _tabController,
-                  labelColor: const Color(0xFFFF6B6B),
-                  unselectedLabelColor:
-                      theme.textTheme.bodySmall?.color ?? Colors.grey,
-                  indicatorColor: const Color(0xFFFF6B6B),
-                  indicatorSize: TabBarIndicatorSize.label,
-                  labelStyle: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'Poppins',
-                    fontSize: 15,
-                  ),
-                  unselectedLabelStyle: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontFamily: 'Poppins',
-                    fontSize: 15,
-                  ),
-                  tabs: const [
-                    Tab(text: "Recipes"),
-                    Tab(text: "About"),
-                  ],
-                ),
-              ),
-              pinned: true,
-            ),
-          ];
-        },
-
-        body: BlocBuilder<ChefProfileBloc, ChefProfileState>(
-          builder: (context, state) {
-            return TabBarView(
-              controller: _tabController,
-              children: [
-                ListView(
-                  padding: EdgeInsets.zero,
-                  physics: const ClampingScrollPhysics(),
-                  children: [
-                    const SizedBox(height: 16),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                      child: GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: recipeGridDelegate(context),
-                        itemCount: state.recipes.length,
-                        itemBuilder: (context, index) {
-                          final recipe = state.recipes[index];
-                          return RecipeCardWidget(
-                            recipe: recipe,
-                            onFavoritePressed: () => context
-                                .read<ChefProfileBloc>()
-                                .add(ToggleChefRecipeFavoriteEvent(recipe.id)),
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) =>
-                                    RecipeDetailsPage(recipe: recipe),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    const SizedBox(height: 50),
-                  ],
-                ),
-                SingleChildScrollView(
-                  padding: const EdgeInsets.all(24),
-                  physics: const ClampingScrollPhysics(),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (state.chef?.story != null &&
-                          state.chef!.story!.isNotEmpty) ...[
-                        const Text(
-                          "Story",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'Poppins',
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          state.chef!.story!,
-                          style: TextStyle(
-                            fontSize: 14,
-                            height: 1.6,
-                            color: theme.textTheme.bodyMedium?.color,
-                            fontFamily: 'Poppins',
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-                      ],
-                      if (state.chef?.specialties != null &&
-                          state.chef!.specialties.isNotEmpty) ...[
-                        const Text(
-                          "Specialties",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'Poppins',
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: state.chef!.specialties
-                              .map((specialty) => _buildChip(specialty))
-                              .toList(),
-                        ),
-                      ],
-                      if ((state.chef?.story == null ||
-                              state.chef!.story!.isEmpty) &&
-                          (state.chef?.specialties == null ||
-                              state.chef!.specialties.isEmpty))
-                        Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(32.0),
-                            child: Text(
-                              "No additional information available",
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey[500],
-                                fontFamily: 'Poppins',
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStatItem(String label, String value) {
-    final theme = Theme.of(context);
-    return Column(
-      children: [
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            fontFamily: 'Poppins',
-            color: theme.textTheme.titleLarge?.color,
-          ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: theme.textTheme.bodySmall?.color,
-            fontFamily: 'Poppins',
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildChip(String label) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: isDark ? Color(0xFF3A3A3A) : Colors.grey[100],
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: isDark ? Colors.grey[200] : Colors.grey[800],
-          fontSize: 12,
-          fontFamily: 'Poppins',
-        ),
-      ),
-    );
-  }
-
-  String _formatCount(int count) {
-    if (count >= 1000000) {
-      return '${(count / 1000000).toStringAsFixed(1)}M';
-    } else if (count >= 1000) {
-      return '${(count / 1000).toStringAsFixed(1)}k';
+      );
     }
-    return count.toString();
+
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        body: NestedScrollView(
+          headerSliverBuilder: (_, _) => [
+            const SliverAppBar(pinned: true),
+            SliverToBoxAdapter(
+              child: _ChefHeader(chef: chef, recipeCount: state.recipes.length),
+            ),
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: _PinnedTabs(
+                TabBar(
+                  labelColor: context.brandText,
+                  unselectedLabelColor: context.mutedText,
+                  indicatorColor: context.brandText,
+                  dividerColor: Theme.of(context).dividerColor,
+                  labelStyle: const TextStyle(
+                    fontFamily: 'Poppins',
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  tabs: [
+                    Tab(text: l10n.recipesSection),
+                    Tab(text: l10n.aboutTab),
+                  ],
+                ),
+                Theme.of(context).scaffoldBackgroundColor,
+              ),
+            ),
+          ],
+          body: TabBarView(
+            children: [_ChefRecipes(state.recipes), _ChefAbout(chef)],
+          ),
+        ),
+      ),
+    );
   }
 }
 
-// TabBar persistent header
-class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
-  _SliverAppBarDelegate(this._tabBar);
+class _ChefHeader extends StatelessWidget {
+  final Chef chef;
+  final int recipeCount;
 
-  final TabBar _tabBar;
-
-  @override
-  double get minExtent => _tabBar.preferredSize.height;
-  @override
-  double get maxExtent => _tabBar.preferredSize.height;
+  const _ChefHeader({required this.chef, required this.recipeCount});
 
   @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    final theme = Theme.of(context);
-    return Container(color: theme.scaffoldBackgroundColor, child: _tabBar);
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final auth = context.watch<AuthCubit>().state;
+    final isOwnProfile = auth.userId == chef.id;
+
+    void toggleFollow() {
+      if (auth.userId == null) {
+        showLoginRequiredModal(
+          context,
+          customMessage: l10n.loginRequiredFollow,
+        );
+        return;
+      }
+      context.read<ChefProfileBloc>().add(
+        ToggleChefFollowEvent(chef.id, accessToken: auth.accessToken),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+      child: Column(
+        children: [
+          Stack(
+            alignment: AlignmentDirectional.bottomEnd,
+            children: [
+              UserAvatar(url: chef.imageUrl, radius: 58),
+              if (chef.isOnFire)
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: AppColors.brandDeep,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: Theme.of(context).scaffoldBackgroundColor,
+                      width: 3,
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.local_fire_department,
+                    color: Colors.white,
+                    size: 20,
+                    semanticLabel: l10n.filterTrending,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            chef.name,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: Theme.of(context).textTheme.titleLarge?.color,
+            ),
+          ),
+          if (chef.specialties.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              chef.specialties.join(' • '),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 14, color: context.mutedText),
+            ),
+          ],
+          const SizedBox(height: 20),
+          ProfileStats({
+            l10n.recipesCount: recipeCount,
+            l10n.followersCount: chef.followersCount,
+          }),
+          const SizedBox(height: 20),
+          if (isOwnProfile)
+            Text(l10n.yourProfile, style: TextStyle(color: context.mutedText))
+          else
+            SizedBox(
+              width: double.infinity,
+              child: chef.isFollowed
+                  ? OutlinedButton.icon(
+                      onPressed: toggleFollow,
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(52),
+                      ),
+                      icon: const Icon(Icons.check),
+                      label: Text(l10n.followingChef),
+                    )
+                  : ElevatedButton(
+                      onPressed: toggleFollow,
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(52),
+                      ),
+                      child: Text(l10n.followChef),
+                    ),
+            ),
+        ],
+      ),
+    );
   }
+}
+
+class _ChefRecipes extends StatelessWidget {
+  final List<Recipe> recipes;
+
+  const _ChefRecipes(this.recipes);
 
   @override
-  bool shouldRebuild(_SliverAppBarDelegate oldDelegate) {
-    return false;
+  Widget build(BuildContext context) {
+    if (recipes.isEmpty) {
+      return StateMessage(
+        icon: Icons.menu_book_outlined,
+        title: AppLocalizations.of(context)!.chefHasNoRecipes,
+      );
+    }
+    return GridView.builder(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
+      gridDelegate: recipeGridDelegate(context),
+      itemCount: recipes.length,
+      itemBuilder: (context, index) => RecipeCardWidget(
+        recipe: recipes[index],
+        onFavoritePressed: () => context.read<ChefProfileBloc>().add(
+          ToggleChefRecipeFavoriteEvent(recipes[index].id),
+        ),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => RecipeDetailsPage(recipe: recipes[index]),
+          ),
+        ),
+      ),
+    );
   }
+}
+
+class _ChefAbout extends StatelessWidget {
+  final Chef chef;
+
+  const _ChefAbout(this.chef);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final story = chef.story ?? '';
+    if (story.isEmpty && chef.specialties.isEmpty) {
+      return StateMessage(
+        icon: Icons.person_outline,
+        title: l10n.chefHasNoStory,
+      );
+    }
+
+    Widget heading(String text) => Semantics(
+      header: true,
+      child: Text(
+        text,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+      ),
+    );
+
+    return ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        if (story.isNotEmpty) ...[
+          heading(l10n.storyLabel),
+          const SizedBox(height: 8),
+          Text(story, style: const TextStyle(fontSize: 15, height: 1.6)),
+          const SizedBox(height: 24),
+        ],
+        if (chef.specialties.isNotEmpty) ...[
+          heading(l10n.specialtiesLabel),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final specialty in chef.specialties)
+                Chip(label: Text(specialty)),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _PinnedTabs extends SliverPersistentHeaderDelegate {
+  final TabBar tabs;
+  final Color background;
+
+  _PinnedTabs(this.tabs, this.background);
+
+  @override
+  double get minExtent => tabs.preferredSize.height;
+
+  @override
+  double get maxExtent => tabs.preferredSize.height;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlaps) =>
+      Material(color: background, child: tabs);
+
+  @override
+  bool shouldRebuild(_PinnedTabs oldDelegate) =>
+      oldDelegate.background != background || oldDelegate.tabs != tabs;
 }
