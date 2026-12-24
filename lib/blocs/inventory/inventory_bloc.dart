@@ -15,6 +15,8 @@ class InventoryBloc extends Bloc<InventoryEvent, InventoryState> {
       ) {
     on<AddIngredientEvent>((event, emit) {
       final ing = event.ingredient;
+      final alreadyExists = state.available.any((i) => i["key"] == ing["key"]);
+      if (alreadyExists) return;
       emit(
         state.copyWith(
           available: [...state.available, ing],
