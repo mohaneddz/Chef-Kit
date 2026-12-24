@@ -1124,4 +1124,237 @@ class AppLocalizationsEn extends AppLocalizations {
   String scannerChange(String name) {
     return 'Change $name';
   }
+
+  @override
+  String get chefNotFound => 'This chef is no longer here';
+
+  @override
+  String get aboutTab => 'About';
+
+  @override
+  String get followChef => 'Follow';
+
+  @override
+  String get followingChef => 'Following';
+
+  @override
+  String get yourProfile => 'This is you';
+
+  @override
+  String get chefHasNoStory =>
+      'This chef hasn\'t written about themselves yet.';
+
+  @override
+  String get chefHasNoRecipes => 'No recipes published yet';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'New followers and likes on your recipes will show up here.';
+
+  @override
+  String get timeJustNow => 'Just now';
+
+  @override
+  String get unreadNotification => 'Unread';
+
+  @override
+  String get myRecipesSignIn => 'Sign in to publish and manage your recipes';
+
+  @override
+  String get addRecipe => 'Add a recipe';
+
+  @override
+  String get editRecipe => 'Edit recipe';
+
+  @override
+  String get noOwnRecipesTitle => 'You haven\'t added a recipe';
+
+  @override
+  String get noOwnRecipesMessage =>
+      'Recipes you publish appear here, where you can edit or delete them.';
+
+  @override
+  String editRecipeNamed(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String deleteRecipeNamed(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String deleteRecipeTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteRecipeMessage =>
+      'It will disappear for everyone. This can\'t be undone.';
+
+  @override
+  String get recipeActionFailed =>
+      'That didn\'t work. Check your connection and try again.';
+
+  @override
+  String get recipeBasics => 'About the recipe';
+
+  @override
+  String get recipeName => 'Recipe name';
+
+  @override
+  String get recipeNameHint => 'Chicken couscous';
+
+  @override
+  String get recipeNameRequired => 'Give the recipe a name';
+
+  @override
+  String get recipeDescription => 'Description';
+
+  @override
+  String get recipeDescriptionHint => 'What makes it good?';
+
+  @override
+  String get recipeDescriptionRequired => 'Describe the recipe in a sentence';
+
+  @override
+  String get recipePhotoOptional => 'Photo (optional)';
+
+  @override
+  String get uploadingPhoto => 'Uploading';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get photoUploadFailed =>
+      'Couldn\'t upload the photo. Check your connection and try again.';
+
+  @override
+  String get recipeTimeAndServings => 'Time and servings';
+
+  @override
+  String get prepMinutes => 'Prep (min)';
+
+  @override
+  String get cookMinutes => 'Cooking (min)';
+
+  @override
+  String get wholeNumberRequired => 'Enter a number';
+
+  @override
+  String get addIngredientRow => 'Add ingredient';
+
+  @override
+  String get ingredientRowHint => '2 cups flour';
+
+  @override
+  String removeIngredientRow(int number) {
+    return 'Remove ingredient $number';
+  }
+
+  @override
+  String get addStep => 'Add step';
+
+  @override
+  String get stepHint => 'What to do in this step';
+
+  @override
+  String removeStep(int number) {
+    return 'Remove step $number';
+  }
+
+  @override
+  String get tagsOptional => 'Tags (optional)';
+
+  @override
+  String get tagHint => 'Vegetarian';
+
+  @override
+  String get addTag => 'Add tag';
+
+  @override
+  String get ingredientRequired => 'Add at least one ingredient';
+
+  @override
+  String get stepRequired => 'Add at least one step';
+
+  @override
+  String get publishRecipe => 'Publish recipe';
+
+  @override
+  String get recipePublished => 'Recipe published';
+
+  @override
+  String get recipeUpdated => 'Changes saved';
+
+  @override
+  String get discardChangesTitle => 'Leave without saving?';
+
+  @override
+  String get discardChangesMessage => 'What you typed will be lost.';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get discard => 'Leave';
+
+  @override
+  String get verifyEmailTitle => 'Check your email';
+
+  @override
+  String verifyEmailMessage(String email) {
+    return 'Enter the code we sent to $email.';
+  }
+
+  @override
+  String get verificationCode => 'Verification code';
+
+  @override
+  String get verifyAction => 'Verify';
+
+  @override
+  String get codeRequired => 'Enter the code from the email';
+
+  @override
+  String get codeRejected =>
+      'That code didn\'t work. Check it, or ask for a new one.';
+
+  @override
+  String get emailVerified => 'Email verified. You can sign in now.';
+
+  @override
+  String get resendCode => 'Send a new code';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'New code in $seconds s';
+  }
+
+  @override
+  String get codeResent => 'New code sent';
+
+  @override
+  String get codeResendFailed =>
+      'Couldn\'t send a new code. Try again in a moment.';
+
+  @override
+  String get emailNotVerified =>
+      'Your email isn\'t verified yet. We sent a new code.';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
 }

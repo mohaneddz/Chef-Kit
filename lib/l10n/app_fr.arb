@@ -348,5 +348,124 @@
         "type": "String"
       }
     }
-  }
+  },
+  "chefNotFound": "Ce chef n'est plus là",
+  "aboutTab": "À propos",
+  "followChef": "Suivre",
+  "followingChef": "Suivi",
+  "yourProfile": "C'est vous",
+  "chefHasNoStory": "Ce chef n'a pas encore écrit de présentation.",
+  "chefHasNoRecipes": "Aucune recette publiée",
+  "notificationsEmptyMessage": "Vos nouveaux abonnés et les mentions « J'aime » apparaîtront ici.",
+  "timeJustNow": "À l'instant",
+  "unreadNotification": "Non lue",
+  "myRecipesSignIn": "Connectez-vous pour publier et gérer vos recettes",
+  "addRecipe": "Ajouter une recette",
+  "editRecipe": "Modifier la recette",
+  "noOwnRecipesTitle": "Vous n'avez pas encore de recette",
+  "noOwnRecipesMessage": "Vos recettes publiées apparaissent ici. Vous pourrez les modifier ou les supprimer.",
+  "editRecipeNamed": "Modifier {name}",
+  "@editRecipeNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecipeNamed": "Supprimer {name}",
+  "@deleteRecipeNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecipeTitle": "Supprimer {name} ?",
+  "@deleteRecipeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecipeMessage": "Elle disparaîtra pour tout le monde. Cette action est définitive.",
+  "recipeActionFailed": "L'opération a échoué. Vérifiez votre connexion et réessayez.",
+  "recipeBasics": "La recette",
+  "recipeName": "Nom de la recette",
+  "recipeNameHint": "Couscous au poulet",
+  "recipeNameRequired": "Donnez un nom à la recette",
+  "recipeDescription": "Description",
+  "recipeDescriptionHint": "Qu'est-ce qui la rend bonne ?",
+  "recipeDescriptionRequired": "Décrivez la recette en une phrase",
+  "recipePhotoOptional": "Photo (facultative)",
+  "uploadingPhoto": "Envoi en cours",
+  "removePhoto": "Retirer la photo",
+  "photoUploadFailed": "Impossible d'envoyer la photo. Vérifiez votre connexion et réessayez.",
+  "recipeTimeAndServings": "Temps et portions",
+  "prepMinutes": "Préparation (min)",
+  "cookMinutes": "Cuisson (min)",
+  "wholeNumberRequired": "Entrez un nombre",
+  "addIngredientRow": "Ajouter un ingrédient",
+  "ingredientRowHint": "2 tasses de farine",
+  "removeIngredientRow": "Retirer l'ingrédient {number}",
+  "@removeIngredientRow": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "addStep": "Ajouter une étape",
+  "stepHint": "Que faire à cette étape",
+  "removeStep": "Retirer l'étape {number}",
+  "@removeStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "tagsOptional": "Étiquettes (facultatif)",
+  "tagHint": "Végétarien",
+  "addTag": "Ajouter l'étiquette",
+  "ingredientRequired": "Ajoutez au moins un ingrédient",
+  "stepRequired": "Ajoutez au moins une étape",
+  "publishRecipe": "Publier la recette",
+  "recipePublished": "Recette publiée",
+  "recipeUpdated": "Modifications enregistrées",
+  "discardChangesTitle": "Quitter sans enregistrer ?",
+  "discardChangesMessage": "Votre saisie sera perdue.",
+  "keepEditing": "Continuer",
+  "discard": "Quitter",
+  "verifyEmailTitle": "Vérifiez vos e-mails",
+  "verifyEmailMessage": "Entrez le code envoyé à {email}.",
+  "@verifyEmailMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationCode": "Code de vérification",
+  "verifyAction": "Vérifier",
+  "codeRequired": "Entrez le code reçu par e-mail",
+  "codeRejected": "Ce code n'a pas fonctionné. Vérifiez-le ou demandez-en un autre.",
+  "emailVerified": "E-mail vérifié. Vous pouvez vous connecter.",
+  "resendCode": "Envoyer un nouveau code",
+  "resendCodeIn": "Nouveau code dans {seconds} s",
+  "@resendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "codeResent": "Nouveau code envoyé",
+  "codeResendFailed": "Impossible d'envoyer un nouveau code. Réessayez dans un instant.",
+  "emailNotVerified": "Votre e-mail n'est pas encore vérifié. Nous avons envoyé un nouveau code.",
+  "changePhoto": "Changer la photo",
+  "showPassword": "Afficher le mot de passe",
+  "hidePassword": "Masquer le mot de passe",
+  "previousPage": "Page précédente",
+  "nextPage": "Page suivante"
 }

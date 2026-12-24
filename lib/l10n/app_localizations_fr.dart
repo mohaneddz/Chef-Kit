@@ -1136,4 +1136,237 @@ class AppLocalizationsFr extends AppLocalizations {
   String scannerChange(String name) {
     return 'Modifier $name';
   }
+
+  @override
+  String get chefNotFound => 'Ce chef n\'est plus là';
+
+  @override
+  String get aboutTab => 'À propos';
+
+  @override
+  String get followChef => 'Suivre';
+
+  @override
+  String get followingChef => 'Suivi';
+
+  @override
+  String get yourProfile => 'C\'est vous';
+
+  @override
+  String get chefHasNoStory => 'Ce chef n\'a pas encore écrit de présentation.';
+
+  @override
+  String get chefHasNoRecipes => 'Aucune recette publiée';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'Vos nouveaux abonnés et les mentions « J\'aime » apparaîtront ici.';
+
+  @override
+  String get timeJustNow => 'À l\'instant';
+
+  @override
+  String get unreadNotification => 'Non lue';
+
+  @override
+  String get myRecipesSignIn =>
+      'Connectez-vous pour publier et gérer vos recettes';
+
+  @override
+  String get addRecipe => 'Ajouter une recette';
+
+  @override
+  String get editRecipe => 'Modifier la recette';
+
+  @override
+  String get noOwnRecipesTitle => 'Vous n\'avez pas encore de recette';
+
+  @override
+  String get noOwnRecipesMessage =>
+      'Vos recettes publiées apparaissent ici. Vous pourrez les modifier ou les supprimer.';
+
+  @override
+  String editRecipeNamed(String name) {
+    return 'Modifier $name';
+  }
+
+  @override
+  String deleteRecipeNamed(String name) {
+    return 'Supprimer $name';
+  }
+
+  @override
+  String deleteRecipeTitle(String name) {
+    return 'Supprimer $name ?';
+  }
+
+  @override
+  String get deleteRecipeMessage =>
+      'Elle disparaîtra pour tout le monde. Cette action est définitive.';
+
+  @override
+  String get recipeActionFailed =>
+      'L\'opération a échoué. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get recipeBasics => 'La recette';
+
+  @override
+  String get recipeName => 'Nom de la recette';
+
+  @override
+  String get recipeNameHint => 'Couscous au poulet';
+
+  @override
+  String get recipeNameRequired => 'Donnez un nom à la recette';
+
+  @override
+  String get recipeDescription => 'Description';
+
+  @override
+  String get recipeDescriptionHint => 'Qu\'est-ce qui la rend bonne ?';
+
+  @override
+  String get recipeDescriptionRequired => 'Décrivez la recette en une phrase';
+
+  @override
+  String get recipePhotoOptional => 'Photo (facultative)';
+
+  @override
+  String get uploadingPhoto => 'Envoi en cours';
+
+  @override
+  String get removePhoto => 'Retirer la photo';
+
+  @override
+  String get photoUploadFailed =>
+      'Impossible d\'envoyer la photo. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get recipeTimeAndServings => 'Temps et portions';
+
+  @override
+  String get prepMinutes => 'Préparation (min)';
+
+  @override
+  String get cookMinutes => 'Cuisson (min)';
+
+  @override
+  String get wholeNumberRequired => 'Entrez un nombre';
+
+  @override
+  String get addIngredientRow => 'Ajouter un ingrédient';
+
+  @override
+  String get ingredientRowHint => '2 tasses de farine';
+
+  @override
+  String removeIngredientRow(int number) {
+    return 'Retirer l\'ingrédient $number';
+  }
+
+  @override
+  String get addStep => 'Ajouter une étape';
+
+  @override
+  String get stepHint => 'Que faire à cette étape';
+
+  @override
+  String removeStep(int number) {
+    return 'Retirer l\'étape $number';
+  }
+
+  @override
+  String get tagsOptional => 'Étiquettes (facultatif)';
+
+  @override
+  String get tagHint => 'Végétarien';
+
+  @override
+  String get addTag => 'Ajouter l\'étiquette';
+
+  @override
+  String get ingredientRequired => 'Ajoutez au moins un ingrédient';
+
+  @override
+  String get stepRequired => 'Ajoutez au moins une étape';
+
+  @override
+  String get publishRecipe => 'Publier la recette';
+
+  @override
+  String get recipePublished => 'Recette publiée';
+
+  @override
+  String get recipeUpdated => 'Modifications enregistrées';
+
+  @override
+  String get discardChangesTitle => 'Quitter sans enregistrer ?';
+
+  @override
+  String get discardChangesMessage => 'Votre saisie sera perdue.';
+
+  @override
+  String get keepEditing => 'Continuer';
+
+  @override
+  String get discard => 'Quitter';
+
+  @override
+  String get verifyEmailTitle => 'Vérifiez vos e-mails';
+
+  @override
+  String verifyEmailMessage(String email) {
+    return 'Entrez le code envoyé à $email.';
+  }
+
+  @override
+  String get verificationCode => 'Code de vérification';
+
+  @override
+  String get verifyAction => 'Vérifier';
+
+  @override
+  String get codeRequired => 'Entrez le code reçu par e-mail';
+
+  @override
+  String get codeRejected =>
+      'Ce code n\'a pas fonctionné. Vérifiez-le ou demandez-en un autre.';
+
+  @override
+  String get emailVerified => 'E-mail vérifié. Vous pouvez vous connecter.';
+
+  @override
+  String get resendCode => 'Envoyer un nouveau code';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'Nouveau code dans $seconds s';
+  }
+
+  @override
+  String get codeResent => 'Nouveau code envoyé';
+
+  @override
+  String get codeResendFailed =>
+      'Impossible d\'envoyer un nouveau code. Réessayez dans un instant.';
+
+  @override
+  String get emailNotVerified =>
+      'Votre e-mail n\'est pas encore vérifié. Nous avons envoyé un nouveau code.';
+
+  @override
+  String get changePhoto => 'Changer la photo';
+
+  @override
+  String get showPassword => 'Afficher le mot de passe';
+
+  @override
+  String get hidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get previousPage => 'Page précédente';
+
+  @override
+  String get nextPage => 'Page suivante';
 }

@@ -348,5 +348,124 @@
         "type": "String"
       }
     }
-  }
+  },
+  "chefNotFound": "هذا الطاهي لم يعد هنا",
+  "aboutTab": "نبذة",
+  "followChef": "متابعة",
+  "followingChef": "تتم المتابعة",
+  "yourProfile": "هذا أنت",
+  "chefHasNoStory": "لم يكتب هذا الطاهي نبذة عن نفسه بعد.",
+  "chefHasNoRecipes": "لم تُنشر أي وصفة بعد",
+  "notificationsEmptyMessage": "سيظهر هنا المتابعون الجدد والإعجابات بوصفاتك.",
+  "timeJustNow": "الآن",
+  "unreadNotification": "غير مقروء",
+  "myRecipesSignIn": "سجّل الدخول لنشر وصفاتك وإدارتها",
+  "addRecipe": "إضافة وصفة",
+  "editRecipe": "تعديل الوصفة",
+  "noOwnRecipesTitle": "لم تضف أي وصفة بعد",
+  "noOwnRecipesMessage": "تظهر هنا الوصفات التي تنشرها، ويمكنك تعديلها أو حذفها.",
+  "editRecipeNamed": "تعديل {name}",
+  "@editRecipeNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecipeNamed": "حذف {name}",
+  "@deleteRecipeNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecipeTitle": "حذف {name}؟",
+  "@deleteRecipeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecipeMessage": "ستختفي لدى الجميع، ولا يمكن التراجع عن ذلك.",
+  "recipeActionFailed": "لم تنجح العملية. تحقق من اتصالك وحاول مجددًا.",
+  "recipeBasics": "عن الوصفة",
+  "recipeName": "اسم الوصفة",
+  "recipeNameHint": "كسكسي بالدجاج",
+  "recipeNameRequired": "أعط الوصفة اسمًا",
+  "recipeDescription": "الوصف",
+  "recipeDescriptionHint": "ما الذي يميزها؟",
+  "recipeDescriptionRequired": "صف الوصفة في جملة",
+  "recipePhotoOptional": "صورة (اختياري)",
+  "uploadingPhoto": "جارٍ الرفع",
+  "removePhoto": "إزالة الصورة",
+  "photoUploadFailed": "تعذر رفع الصورة. تحقق من اتصالك وحاول مجددًا.",
+  "recipeTimeAndServings": "الوقت والحصص",
+  "prepMinutes": "التحضير (دقيقة)",
+  "cookMinutes": "الطهي (دقيقة)",
+  "wholeNumberRequired": "أدخل رقمًا",
+  "addIngredientRow": "إضافة مكون",
+  "ingredientRowHint": "كوبان من الدقيق",
+  "removeIngredientRow": "إزالة المكون {number}",
+  "@removeIngredientRow": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "addStep": "إضافة خطوة",
+  "stepHint": "ما الذي يجب فعله في هذه الخطوة",
+  "removeStep": "إزالة الخطوة {number}",
+  "@removeStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "tagsOptional": "وسوم (اختياري)",
+  "tagHint": "نباتي",
+  "addTag": "إضافة الوسم",
+  "ingredientRequired": "أضف مكونًا واحدًا على الأقل",
+  "stepRequired": "أضف خطوة واحدة على الأقل",
+  "publishRecipe": "نشر الوصفة",
+  "recipePublished": "تم نشر الوصفة",
+  "recipeUpdated": "تم حفظ التغييرات",
+  "discardChangesTitle": "الخروج دون حفظ؟",
+  "discardChangesMessage": "ستفقد ما كتبته.",
+  "keepEditing": "متابعة التعديل",
+  "discard": "خروج",
+  "verifyEmailTitle": "تحقق من بريدك",
+  "verifyEmailMessage": "أدخل الرمز الذي أرسلناه إلى {email}.",
+  "@verifyEmailMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationCode": "رمز التحقق",
+  "verifyAction": "تحقق",
+  "codeRequired": "أدخل الرمز الموجود في الرسالة",
+  "codeRejected": "لم يعمل هذا الرمز. تحقق منه أو اطلب رمزًا جديدًا.",
+  "emailVerified": "تم التحقق من البريد. يمكنك تسجيل الدخول الآن.",
+  "resendCode": "إرسال رمز جديد",
+  "resendCodeIn": "رمز جديد بعد {seconds} ث",
+  "@resendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "codeResent": "تم إرسال رمز جديد",
+  "codeResendFailed": "تعذر إرسال رمز جديد. حاول بعد قليل.",
+  "emailNotVerified": "لم يتم التحقق من بريدك بعد. أرسلنا رمزًا جديدًا.",
+  "changePhoto": "تغيير الصورة",
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "previousPage": "الصفحة السابقة",
+  "nextPage": "الصفحة التالية"
 }

@@ -1121,4 +1121,235 @@ class AppLocalizationsAr extends AppLocalizations {
   String scannerChange(String name) {
     return 'تغيير $name';
   }
+
+  @override
+  String get chefNotFound => 'هذا الطاهي لم يعد هنا';
+
+  @override
+  String get aboutTab => 'نبذة';
+
+  @override
+  String get followChef => 'متابعة';
+
+  @override
+  String get followingChef => 'تتم المتابعة';
+
+  @override
+  String get yourProfile => 'هذا أنت';
+
+  @override
+  String get chefHasNoStory => 'لم يكتب هذا الطاهي نبذة عن نفسه بعد.';
+
+  @override
+  String get chefHasNoRecipes => 'لم تُنشر أي وصفة بعد';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'سيظهر هنا المتابعون الجدد والإعجابات بوصفاتك.';
+
+  @override
+  String get timeJustNow => 'الآن';
+
+  @override
+  String get unreadNotification => 'غير مقروء';
+
+  @override
+  String get myRecipesSignIn => 'سجّل الدخول لنشر وصفاتك وإدارتها';
+
+  @override
+  String get addRecipe => 'إضافة وصفة';
+
+  @override
+  String get editRecipe => 'تعديل الوصفة';
+
+  @override
+  String get noOwnRecipesTitle => 'لم تضف أي وصفة بعد';
+
+  @override
+  String get noOwnRecipesMessage =>
+      'تظهر هنا الوصفات التي تنشرها، ويمكنك تعديلها أو حذفها.';
+
+  @override
+  String editRecipeNamed(String name) {
+    return 'تعديل $name';
+  }
+
+  @override
+  String deleteRecipeNamed(String name) {
+    return 'حذف $name';
+  }
+
+  @override
+  String deleteRecipeTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteRecipeMessage =>
+      'ستختفي لدى الجميع، ولا يمكن التراجع عن ذلك.';
+
+  @override
+  String get recipeActionFailed =>
+      'لم تنجح العملية. تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get recipeBasics => 'عن الوصفة';
+
+  @override
+  String get recipeName => 'اسم الوصفة';
+
+  @override
+  String get recipeNameHint => 'كسكسي بالدجاج';
+
+  @override
+  String get recipeNameRequired => 'أعط الوصفة اسمًا';
+
+  @override
+  String get recipeDescription => 'الوصف';
+
+  @override
+  String get recipeDescriptionHint => 'ما الذي يميزها؟';
+
+  @override
+  String get recipeDescriptionRequired => 'صف الوصفة في جملة';
+
+  @override
+  String get recipePhotoOptional => 'صورة (اختياري)';
+
+  @override
+  String get uploadingPhoto => 'جارٍ الرفع';
+
+  @override
+  String get removePhoto => 'إزالة الصورة';
+
+  @override
+  String get photoUploadFailed =>
+      'تعذر رفع الصورة. تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get recipeTimeAndServings => 'الوقت والحصص';
+
+  @override
+  String get prepMinutes => 'التحضير (دقيقة)';
+
+  @override
+  String get cookMinutes => 'الطهي (دقيقة)';
+
+  @override
+  String get wholeNumberRequired => 'أدخل رقمًا';
+
+  @override
+  String get addIngredientRow => 'إضافة مكون';
+
+  @override
+  String get ingredientRowHint => 'كوبان من الدقيق';
+
+  @override
+  String removeIngredientRow(int number) {
+    return 'إزالة المكون $number';
+  }
+
+  @override
+  String get addStep => 'إضافة خطوة';
+
+  @override
+  String get stepHint => 'ما الذي يجب فعله في هذه الخطوة';
+
+  @override
+  String removeStep(int number) {
+    return 'إزالة الخطوة $number';
+  }
+
+  @override
+  String get tagsOptional => 'وسوم (اختياري)';
+
+  @override
+  String get tagHint => 'نباتي';
+
+  @override
+  String get addTag => 'إضافة الوسم';
+
+  @override
+  String get ingredientRequired => 'أضف مكونًا واحدًا على الأقل';
+
+  @override
+  String get stepRequired => 'أضف خطوة واحدة على الأقل';
+
+  @override
+  String get publishRecipe => 'نشر الوصفة';
+
+  @override
+  String get recipePublished => 'تم نشر الوصفة';
+
+  @override
+  String get recipeUpdated => 'تم حفظ التغييرات';
+
+  @override
+  String get discardChangesTitle => 'الخروج دون حفظ؟';
+
+  @override
+  String get discardChangesMessage => 'ستفقد ما كتبته.';
+
+  @override
+  String get keepEditing => 'متابعة التعديل';
+
+  @override
+  String get discard => 'خروج';
+
+  @override
+  String get verifyEmailTitle => 'تحقق من بريدك';
+
+  @override
+  String verifyEmailMessage(String email) {
+    return 'أدخل الرمز الذي أرسلناه إلى $email.';
+  }
+
+  @override
+  String get verificationCode => 'رمز التحقق';
+
+  @override
+  String get verifyAction => 'تحقق';
+
+  @override
+  String get codeRequired => 'أدخل الرمز الموجود في الرسالة';
+
+  @override
+  String get codeRejected =>
+      'لم يعمل هذا الرمز. تحقق منه أو اطلب رمزًا جديدًا.';
+
+  @override
+  String get emailVerified => 'تم التحقق من البريد. يمكنك تسجيل الدخول الآن.';
+
+  @override
+  String get resendCode => 'إرسال رمز جديد';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'رمز جديد بعد $seconds ث';
+  }
+
+  @override
+  String get codeResent => 'تم إرسال رمز جديد';
+
+  @override
+  String get codeResendFailed => 'تعذر إرسال رمز جديد. حاول بعد قليل.';
+
+  @override
+  String get emailNotVerified =>
+      'لم يتم التحقق من بريدك بعد. أرسلنا رمزًا جديدًا.';
+
+  @override
+  String get changePhoto => 'تغيير الصورة';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get previousPage => 'الصفحة السابقة';
+
+  @override
+  String get nextPage => 'الصفحة التالية';
 }
