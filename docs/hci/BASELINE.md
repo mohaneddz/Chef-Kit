@@ -22,3 +22,5 @@ Both demo APKs talk to `tool/demo_server.py` through `adb reverse tcp:5000 tcp:5
 ## Evidence
 
 Screenshots are in `evidence/before` and `evidence/after`. The baseline cook sheet, results, loading and favourites screens were not captured.
+
+After the baseline screenshots the test data grew (more recipes, ingredients and 20 invented chefs). Use the same test server for both builds when comparing them.

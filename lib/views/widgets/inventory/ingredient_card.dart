@@ -57,12 +57,14 @@ class IngredientCard extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: Image.asset(
-                    imageUrl,
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) =>
-                        Icon(Icons.restaurant, size: 40, color: accent),
-                  ),
+                  child: imageUrl.startsWith('emoji:')
+                      ? FittedBox(child: Text(imageUrl.substring(6)))
+                      : Image.asset(
+                          imageUrl,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) =>
+                              Icon(Icons.restaurant, size: 40, color: accent),
+                        ),
                 ),
                 const SizedBox(height: 6),
                 Text(

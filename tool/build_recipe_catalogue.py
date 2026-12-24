@@ -7,9 +7,11 @@ import csv
 import json
 import re
 import sys
+import uuid
 from pathlib import Path
 
 OUTPUT = Path(__file__).resolve().parent.parent / "assets" / "data" / "recipes.json"
+EXTRA = Path(__file__).resolve().parent / "extra_recipes.txt"
 
 # The app targets Algerian users, so recipes that need pork or alcohol are left out.
 EXCLUDED = re.compile(
@@ -21,6 +23,31 @@ EXCLUDED = re.compile(
 
 def parse_list(raw):
     return [str(entry) for entry in ast.literal_eval(raw)] if raw.startswith("[") else []
+
+
+def written_recipes(seen):
+    """Recipes written for the app: name|fr|ar|prep|cook|tags|ingredients|steps."""
+    for line in EXTRA.read_text(encoding="utf-8").splitlines():
+        name, fr, ar, prep, cook, tags, ingredients, steps = line.split("|")
+        if name in seen or EXCLUDED.search(f"{name} {ingredients}"):
+            continue
+        seen.add(name)
+        yield {
+            "recipe_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"chefkit/{name}")),
+            "recipe_name": name,
+            "title_fr": fr,
+            "title_ar": ar,
+            "recipe_description": "",
+            "recipe_image_url": "",
+            "recipe_owner": "",
+            "recipe_servings_count": 4,
+            "recipe_prep_time": int(prep),
+            "recipe_cook_time": int(cook),
+            "recipe_calories": 0,
+            "recipe_ingredients": ingredients.split(";"),
+            "recipe_instructions": steps.split(";"),
+            "recipe_tags": tags.split(";"),
+        }
 
 
 def main():
@@ -51,6 +78,7 @@ def main():
                     "recipe_tags": parse_list(row["recipe_tags"]),
                 }
             )
+    catalogue.extend(written_recipes(seen))
     OUTPUT.write_text(json.dumps(catalogue, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(catalogue)} recipes written, excluded: {excluded}")
 

@@ -1,3 +1,4 @@
+import 'package:chefkit/domain/repositories/ingredients/extra_ingredients.dart';
 import 'package:chefkit/domain/repositories/ingredients/ingredients_db.dart';
 
 abstract class IngredientsRepo {
@@ -11,10 +12,25 @@ abstract class IngredientsRepo {
     return _instance!;
   }
 
+  static Map<String, String> _extraRow(String line) {
+    final [en, fr, ar, type, emoji] = line.split('|');
+    final (typeFr, typeAr) = extraIngredientTypes[type]!;
+    return {
+      'name_en': en,
+      'name_fr': fr,
+      'name_ar': ar,
+      'type_en': type,
+      'type_fr': typeFr,
+      'type_ar': typeAr,
+      'image_path': 'emoji:$emoji',
+    };
+  }
+
   Future<void> seedIngredients() async {
     final repo = IngredientsRepo.getInstance();
     final existing = await repo.getAllIngredients();
-    if (existing.isNotEmpty) return;
+    // Only missing rows are added, so updates reach existing installs.
+    final known = {for (final row in existing) row['name_en']};
 
     final list = [
       // Protein
@@ -894,10 +910,11 @@ abstract class IngredientsRepo {
         "type_ar": "مواد غذائية أساسية",
         "image_path": "assets/images/ingredients/cranberries.webp",
       },
+      for (final line in extraIngredients.trim().split('\n')) _extraRow(line),
     ];
 
     for (var item in list) {
-      await repo.insertIngredient(item);
+      if (!known.contains(item['name_en'])) await repo.insertIngredient(item);
     }
   }
 }
