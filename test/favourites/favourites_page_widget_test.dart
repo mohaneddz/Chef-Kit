@@ -236,7 +236,7 @@ void main() {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
-    await tester.enterText(find.byType(TextFormField), 'curry');
+    await tester.enterText(find.byType(TextField), 'curry');
     await tester.pump();
 
     verify(
@@ -325,7 +325,8 @@ void main() {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
-    expect(find.textContaining('Error:'), findsOneWidget);
+    expect(find.text("Couldn't load your favourites"), findsOneWidget);
+    expect(find.text('Retry'), findsOneWidget);
   });
 
   testWidgets('shows empty search results message', (tester) async {
@@ -366,9 +367,7 @@ void main() {
   });
 
   testWidgets('shows snackbar on sync error', (tester) async {
-    final errorState = baseState.copyWith(
-      syncError: 'Failed to sync favorite. Will retry later.',
-    );
+    final errorState = baseState.copyWith(syncError: 'favoriteSyncFailed');
 
     when(() => mockFavouritesBloc.state).thenReturn(errorState);
     whenListen(
@@ -383,7 +382,7 @@ void main() {
 
     expect(find.byType(SnackBar), findsOneWidget);
     expect(
-      find.text('Failed to sync favorite. Will retry later.'),
+      find.textContaining("Couldn't update your favourites"),
       findsOneWidget,
     );
   });

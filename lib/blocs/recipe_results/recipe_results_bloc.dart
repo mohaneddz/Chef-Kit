@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../common/favorites_cache_service.dart';
+import '../../domain/models/recipe.dart';
 import '../../domain/repositories/recipe_repository.dart';
 import 'recipe_results_events.dart';
 import 'recipe_results_state.dart';
@@ -51,24 +52,28 @@ class RecipeResultsBloc extends Bloc<RecipeResultsEvent, RecipeResultsState> {
 
     emit(state.copyWith(matchedRecipes: updatedMatchedRecipes));
 
-    // Save to local cache immediately for persistence
-    await _cacheService.toggleFavorite(event.recipeId);
+    try {
+      await _cacheService.toggleFavorite(event.recipeId);
+    } catch (_) {
+      // The local copy is optional; the server result decides what is shown.
+    }
 
-    // Sync to server in background - don't revert on failure
     try {
       final updated = await recipeRepository.toggleFavorite(event.recipeId);
+      Recipe replace(Recipe r) => r.id == updated.id ? updated : r;
       emit(
         state.copyWith(
-          matchedRecipes: state.matchedRecipes
-              .map((r) => r.id == updated.id ? updated : r)
-              .toList(),
+          matchedRecipes: state.matchedRecipes.map(replace).toList(),
         ),
       );
-    } catch (e) {
-      // Don't revert - keep optimistic state, just show sync error via snackbar
-      // print('⚠️ Favorite sync failed: $e');
+    } catch (_) {
+      Recipe flip(Recipe r) =>
+          r.id == event.recipeId ? r.copyWith(isFavorite: !r.isFavorite) : r;
       emit(
-        state.copyWith(syncError: 'Failed to sync favorite. Will retry later.'),
+        state.copyWith(
+          matchedRecipes: state.matchedRecipes.map(flip).toList(),
+          syncError: 'favoriteSyncFailed',
+        ),
       );
     }
   }

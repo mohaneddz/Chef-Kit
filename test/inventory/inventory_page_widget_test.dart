@@ -6,6 +6,9 @@ import 'package:chefkit/blocs/inventory/inventory_bloc.dart';
 import 'package:chefkit/blocs/inventory/inventory_event.dart';
 import 'package:chefkit/blocs/inventory/inventory_state.dart';
 import 'package:chefkit/blocs/locale/locale_cubit.dart';
+import 'package:chefkit/blocs/notifications/notifications_bloc.dart';
+import 'package:chefkit/blocs/notifications/notifications_event.dart';
+import 'package:chefkit/blocs/notifications/notifications_state.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/inventory/inventory_page.dart';
 import 'package:flutter/material.dart';
@@ -14,10 +17,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
+final TestWidgetsFlutterBinding binding =
+    TestWidgetsFlutterBinding.ensureInitialized();
 
 class MockInventoryBloc extends MockBloc<InventoryEvent, InventoryState>
     implements InventoryBloc {}
+
+class MockNotificationsBloc
+    extends MockBloc<NotificationsEvent, NotificationsState>
+    implements NotificationsBloc {}
 
 class MockLocaleCubit extends MockCubit<Locale> implements LocaleCubit {}
 
@@ -31,11 +39,12 @@ class _TestAssetBundle extends CachingAssetBundle {
     0x63, 0x00, 0x01, 0x00, 0x00, 0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, //
     0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
   ]);
-  static final ByteData _emptyManifest =
-      const StandardMessageCodec().encodeMessage(<String, dynamic>{})!;
+  static final ByteData _emptyManifest = const StandardMessageCodec()
+      .encodeMessage(<String, dynamic>{})!;
 
   @override
-  Future<ByteData> load(String key) async => ByteData.view(_transparentImage.buffer);
+  Future<ByteData> load(String key) async =>
+      ByteData.view(_transparentImage.buffer);
 
   @override
   Future<T> loadStructuredBinaryData<T>(
@@ -71,7 +80,6 @@ void main() {
     registerFallbackValue(SearchInventoryEvent(''));
     registerFallbackValue(AddIngredientEvent(<String, String>{}));
     registerFallbackValue(RemoveIngredientEvent(<String, String>{}));
-    registerFallbackValue(ToggleShowMoreEvent());
   });
 
   setUp(() {
@@ -88,7 +96,6 @@ void main() {
         _ingredient('tomato', 'Tomato', 'Vegetables'),
         _ingredient('onion', 'Onion', 'Vegetables'),
       ],
-      showMore: false,
       searchTerm: '',
       currentLang: 'en',
     );
@@ -115,173 +122,129 @@ void main() {
   });
 
   Widget _buildPage() {
-    final mediaQueryData = MediaQueryData.fromWindow(binding.window).copyWith(
-      textScaleFactor: 0.8,
-    );
+    final mediaQueryData = MediaQueryData.fromWindow(
+      binding.window,
+    ).copyWith(textScaleFactor: 0.8);
 
     return MediaQuery(
       data: mediaQueryData,
       child: DefaultAssetBundle(
-      bundle: _TestAssetBundle(),
-      child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: MultiBlocProvider(
-          providers: [
-            BlocProvider<InventoryBloc>.value(value: mockInventoryBloc),
-            BlocProvider<LocaleCubit>.value(value: mockLocaleCubit),
-          ],
-          child: const InventoryPage(),
+        bundle: _TestAssetBundle(),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MultiBlocProvider(
+            providers: [
+              BlocProvider<InventoryBloc>.value(value: mockInventoryBloc),
+              BlocProvider<LocaleCubit>.value(value: mockLocaleCubit),
+              BlocProvider<NotificationsBloc>(
+                create: (_) {
+                  final bloc = MockNotificationsBloc();
+                  when(() => bloc.state).thenReturn(NotificationsInitial());
+                  return bloc;
+                },
+              ),
+            ],
+            child: const InventoryPage(),
           ),
         ),
       ),
     );
   }
 
-  testWidgets('loads inventory on init and renders available/browse items', (tester) async {
+  testWidgets('loads inventory on init and shows every ingredient once', (
+    tester,
+  ) async {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
     final events = verify(
       () => mockInventoryBloc.add(captureAny<InventoryEvent>()),
     ).captured;
-    final loadEvents = events.whereType<LoadInventoryEvent>().toList();
-
-    expect(loadEvents.any((e) => e.langCode == 'en'), isTrue);
-
+    expect(
+      events.whereType<LoadInventoryEvent>().any((e) => e.langCode == 'en'),
+      isTrue,
+    );
     expect(find.text('Broccoli'), findsOneWidget);
     expect(find.text('Tomato'), findsOneWidget);
     expect(find.text('Onion'), findsOneWidget);
+    expect(find.text('All (3)'), findsOneWidget);
+    expect(find.text('In my kitchen (1)'), findsOneWidget);
   });
 
-  testWidgets('search input dispatches SearchInventoryEvent', (tester) async {
-    final searchedState = baseState.copyWith(
-      searchTerm: 'tom',
-      browse: [
-        _ingredient('tomato', 'Tomato', 'Vegetables'),
-        _ingredient('onion', 'Onion', 'Vegetables'),
-      ],
-    );
-
-    when(() => mockInventoryBloc.state).thenReturn(searchedState);
-    whenListen(
-      mockInventoryBloc,
-      Stream<InventoryState>.fromIterable([baseState, searchedState]),
-      initialState: baseState,
-    );
-
-    await tester.pumpWidget(_buildPage());
-    await tester.enterText(find.byType(TextFormField), 'tom');
-    await tester.pump();
-
-    verify(
-      () => mockInventoryBloc.add(
-        any(that: isA<SearchInventoryEvent>().having((e) => e.searchTerm, 'term', 'tom')),
-      ),
-    ).called(1);
-
-    expect(find.text('Tomato'), findsOneWidget);
-    expect(find.text('Onion'), findsNothing);
-  });
-
-  testWidgets('tapping Add and Delete triggers bloc events', (tester) async {
+  testWidgets('the kitchen tab lists only owned ingredients', (tester) async {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
-    await tester.tap(find.text('Add').first);
+    await tester.tap(find.text('In my kitchen (1)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Broccoli'), findsOneWidget);
+    expect(find.text('Tomato'), findsNothing);
+  });
+
+  testWidgets('tapping a tile adds or removes, with undo', (tester) async {
+    await tester.pumpWidget(_buildPage());
     await tester.pump();
 
+    await tester.tap(find.text('Tomato'));
     verify(
-      () => mockInventoryBloc.add(
-        any(that: isA<AddIngredientEvent>()),
-      ),
+      () => mockInventoryBloc.add(any(that: isA<AddIngredientEvent>())),
     ).called(1);
 
-    await tester.tap(find.text('Delete'));
-    await tester.pump();
-
+    await tester.tap(find.text('Broccoli'));
     verify(
-      () => mockInventoryBloc.add(
-        any(that: isA<RemoveIngredientEvent>()),
-      ),
+      () => mockInventoryBloc.add(any(that: isA<RemoveIngredientEvent>())),
+    ).called(1);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Undo'));
+    verify(
+      () => mockInventoryBloc.add(any(that: isA<AddIngredientEvent>())),
     ).called(1);
   });
 
-  testWidgets('Show more button dispatches ToggleShowMoreEvent when available > 10', (tester) async {
-    final longListState = InventoryState(
-      available: List.generate(
-        11,
-        (i) => _ingredient('item_$i', 'Item $i', 'Vegetables'),
-      ),
-      browse: baseState.browse,
-      showMore: false,
-      searchTerm: '',
-      currentLang: 'en',
-    );
-
-    when(() => mockInventoryBloc.state).thenReturn(longListState);
+  testWidgets('a search with no match offers a way back', (tester) async {
+    final emptySearch = baseState.copyWith(searchTerm: 'zzz');
+    when(() => mockInventoryBloc.state).thenReturn(emptySearch);
     whenListen(
       mockInventoryBloc,
-      Stream<InventoryState>.fromIterable([longListState]),
-      initialState: longListState,
+      Stream<InventoryState>.empty(),
+      initialState: emptySearch,
     );
 
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
-    await tester.tap(find.text('Show more'));
-    await tester.pump();
-
-    verify(() => mockInventoryBloc.add(any(that: isA<ToggleShowMoreEvent>()))).called(1);
+    expect(find.text('No results for "zzz"'), findsOneWidget);
+    await tester.tap(find.text('Show all'));
+    verify(
+      () => mockInventoryBloc.add(any(that: isA<SearchInventoryEvent>())),
+    ).called(1);
   });
 
-  testWidgets('hides available section when searching', (tester) async {
-    final searchingState = baseState.copyWith(
-      searchTerm: 'tom',
-    );
-
-    when(() => mockInventoryBloc.state).thenReturn(searchingState);
-    whenListen(
-      mockInventoryBloc,
-      Stream<InventoryState>.fromIterable([baseState, searchingState]),
-      initialState: baseState,
-    );
-
-    await tester.pumpWidget(_buildPage());
-    await tester.enterText(find.byType(TextFormField), 'tom');
-    await tester.pump();
-
-    expect(find.text('Available Ingredients'), findsNothing);
-    expect(find.text('Broccoli'), findsNothing);
-    expect(find.text('Tomato'), findsOneWidget);
-    expect(find.text('Onion'), findsNothing);
-  });
-
-  testWidgets('filters browse grid by ingredient type selection', (tester) async {
+  testWidgets('filters the grid by ingredient type', (tester) async {
     final typedState = baseState.copyWith(
       browse: [
         _ingredient('tomato', 'Tomato', 'Vegetables'),
-        _ingredient('onion', 'Onion', 'Vegetables'),
         _ingredient('chicken', 'Chicken', 'Protein'),
       ],
     );
-
     when(() => mockInventoryBloc.state).thenReturn(typedState);
     whenListen(
       mockInventoryBloc,
-      Stream<InventoryState>.fromIterable([typedState]),
+      Stream<InventoryState>.empty(),
       initialState: typedState,
     );
 
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
-    await tester.tap(find.text('Protein').first);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Protein'));
     await tester.pump();
 
     expect(find.text('Chicken'), findsOneWidget);
     expect(find.text('Tomato'), findsNothing);
-    expect(find.text('Onion'), findsNothing);
   });
 
   testWidgets('reloads inventory when locale changes', (tester) async {
@@ -295,10 +258,7 @@ void main() {
     when(() => mockLocaleCubit.state).thenReturn(const Locale('en'));
     whenListen(
       mockLocaleCubit,
-      Stream<Locale>.fromIterable([
-        const Locale('en'),
-        const Locale('fr'),
-      ]),
+      Stream<Locale>.fromIterable([const Locale('en'), const Locale('fr')]),
       initialState: const Locale('en'),
     );
 

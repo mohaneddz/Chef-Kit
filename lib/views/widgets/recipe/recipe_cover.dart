@@ -1,0 +1,100 @@
+import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/common/ingredient_art.dart';
+import 'package:chefkit/domain/models/recipe.dart';
+import 'package:flutter/material.dart';
+
+/// The recipe's photo, or its main ingredients when it has none.
+class RecipeCover extends StatelessWidget {
+  final Recipe recipe;
+
+  const RecipeCover({super.key, required this.recipe});
+
+  @override
+  Widget build(BuildContext context) {
+    final url = recipe.imageUrl;
+    final fallback = _IngredientCover(recipe: recipe);
+    final hasPhoto =
+        url.startsWith('http') && !url.contains('via.placeholder.com');
+
+    if (url.startsWith('assets/')) {
+      return Image.asset(
+        url,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: double.infinity,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => fallback,
+      );
+    }
+    if (!hasPhoto) return fallback;
+    return Image.network(
+      url,
+      fit: BoxFit.cover,
+      width: double.infinity,
+      height: double.infinity,
+      excludeFromSemantics: true,
+      loadingBuilder: (_, child, progress) =>
+          progress == null ? child : fallback,
+      errorBuilder: (_, _, _) => fallback,
+    );
+  }
+}
+
+class _IngredientCover extends StatelessWidget {
+  final Recipe recipe;
+
+  const _IngredientCover({required this.recipe});
+
+  @override
+  Widget build(BuildContext context) {
+    final pictures = IngredientArt.forRecipe(recipe);
+    return ExcludeSemantics(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: context.isDarkTheme
+                ? const [Color(0xFF3A2A26), Color(0xFF3A2326)]
+                : const [Color(0xFFFFF1E4), Color(0xFFFFDDD3)],
+          ),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            if (pictures.isEmpty) {
+              return Center(
+                child: Icon(
+                  Icons.restaurant_menu,
+                  size: constraints.biggest.shortestSide * 0.4,
+                  color: context.brandText,
+                ),
+              );
+            }
+            final size = constraints.biggest.shortestSide * 0.62;
+            return Center(
+              child: SizedBox(
+                width: size * (1 + 0.55 * (pictures.length - 1)),
+                height: size,
+                child: Stack(
+                  children: [
+                    for (final (index, path) in pictures.indexed)
+                      PositionedDirectional(
+                        start: size * 0.55 * index,
+                        child: Image.asset(
+                          path,
+                          width: size,
+                          height: size,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

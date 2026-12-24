@@ -1353,6 +1353,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get deleteIngredient;
+
+  /// No description provided for @durationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String durationHours(int hours);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String durationHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @navCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook'**
+  String get navCook;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @offlineRecipesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing recipes saved in the app'**
+  String get offlineRecipesTitle;
+
+  /// No description provided for @offlineRecipesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The ChefKit server can\'t be reached, so chefs and new recipes are missing.'**
+  String get offlineRecipesMessage;
+
+  /// No description provided for @quickRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Recipes'**
+  String get quickRecipes;
+
+  /// No description provided for @allRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'All Recipes'**
+  String get allRecipes;
+
+  /// No description provided for @recipesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get recipesSection;
+
+  /// No description provided for @saveRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {name}'**
+  String saveRecipe(String name);
+
+  /// No description provided for @unsaveRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from favourites'**
+  String unsaveRecipe(String name);
+
+  /// No description provided for @favoriteSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update your favourites. Check your connection and try again.'**
+  String get favoriteSyncFailed;
+
+  /// No description provided for @ownedOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {owned} of {total}'**
+  String ownedOfTotal(int owned, int total);
+
+  /// No description provided for @allIngredientsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String allIngredientsTab(int count);
+
+  /// No description provided for @pantryTab.
+  ///
+  /// In en, this message translates to:
+  /// **'In my kitchen ({count})'**
+  String pantryTab(int count);
+
+  /// No description provided for @pantryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in your kitchen yet'**
+  String get pantryEmptyTitle;
+
+  /// No description provided for @pantryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the ingredients you have at home. ChefKit uses them to find recipes.'**
+  String get pantryEmptyMessage;
+
+  /// No description provided for @chooseIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose ingredients'**
+  String get chooseIngredients;
+
+  /// No description provided for @ingredientRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String ingredientRemoved(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @addIngredientNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String addIngredientNamed(String name);
+
+  /// No description provided for @removeIngredientNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String removeIngredientNamed(String name);
+
+  /// No description provided for @noResultsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'No results for \"{query}\"'**
+  String noResultsFor(String query);
+
+  /// No description provided for @ingredientNotFoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spelling, or look through all categories.'**
+  String get ingredientNotFoundHint;
+
+  /// No description provided for @showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get showAll;
+
+  /// No description provided for @cookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What can I cook?'**
+  String get cookTitle;
+
+  /// No description provided for @timeAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Time you have'**
+  String get timeAvailable;
+
+  /// No description provided for @anyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get anyTime;
+
+  /// No description provided for @ingredientsToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients to use ({selected} of {total})'**
+  String ingredientsToUse(int selected, int total);
+
+  /// No description provided for @selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get selectAll;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAll;
+
+  /// No description provided for @findRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Find recipes'**
+  String get findRecipes;
+
+  /// No description provided for @selectIngredientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one ingredient.'**
+  String get selectIngredientHint;
+
+  /// No description provided for @comparingRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Comparing recipes with your ingredient} other{Comparing recipes with your {count} ingredients}}'**
+  String comparingRecipes(int count);
+
+  /// No description provided for @stillSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Still searching. The server is slow to answer.'**
+  String get stillSearching;
+
+  /// No description provided for @noMatchesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No recipe fits yet'**
+  String get noMatchesTitle;
+
+  /// No description provided for @noMatchesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow more time, or add more ingredients.'**
+  String get noMatchesMessage;
+
+  /// No description provided for @changeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my search'**
+  String get changeSearch;
+
+  /// No description provided for @bestMatchesFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Best matches first'**
+  String get bestMatchesFirst;
+
+  /// No description provided for @withinTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {time}'**
+  String withinTime(String time);
+
+  /// No description provided for @ingredientsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Using 1 ingredient} other{Using {count} ingredients}}'**
+  String ingredientsUsed(int count);
+
+  /// No description provided for @trySearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular searches'**
+  String get trySearching;
+
+  /// No description provided for @cookingTimeFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Total time'**
+  String get cookingTimeFilter;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// No description provided for @prepTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep'**
+  String get prepTimeLabel;
+
+  /// No description provided for @cookTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook'**
+  String get cookTimeLabel;
+
+  /// No description provided for @inYourKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'In your kitchen'**
+  String get inYourKitchen;
+
+  /// No description provided for @notInYourKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in your kitchen'**
+  String get notInYourKitchen;
+
+  /// No description provided for @stepsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String stepsDone(int done, int total);
+
+  /// No description provided for @stepTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a step when it\'s done to keep your place.'**
+  String get stepTapHint;
+
+  /// No description provided for @stepNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}'**
+  String stepNumber(int number);
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @onboardingPantryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with your kitchen'**
+  String get onboardingPantryTitle;
+
+  /// No description provided for @onboardingPantryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the ingredients you already have at home.'**
+  String get onboardingPantryMessage;
+
+  /// No description provided for @onboardingMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a recipe that fits'**
+  String get onboardingMatchTitle;
+
+  /// No description provided for @onboardingMatchMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the time you have and see which ingredients are missing.'**
+  String get onboardingMatchMessage;
+
+  /// No description provided for @onboardingCookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook step by step'**
+  String get onboardingCookTitle;
+
+  /// No description provided for @onboardingCookMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick off each step so you never lose your place.'**
+  String get onboardingCookMessage;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign you in. Try again in a moment.'**
+  String get signInFailed;
+
+  /// No description provided for @favouritesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your favourites'**
+  String get favouritesLoadFailed;
+
+  /// No description provided for @otherCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get otherCategory;
 }
 
 class _AppLocalizationsDelegate

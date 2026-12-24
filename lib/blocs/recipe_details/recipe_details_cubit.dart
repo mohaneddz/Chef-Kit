@@ -55,7 +55,7 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
     // If the page was popped while awaiting, don't emit anything else.
     if (isClosed) return;
 
-    // Sync to server in background - don't revert on failure
+    // Revert if the server does not confirm the change.
     try {
       await _recipeRepository.toggleFavorite(recipeId);
       if (isClosed) return;
@@ -63,11 +63,11 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
       emit(state.copyWith(syncError: null));
     } catch (e) {
       if (isClosed) return;
-      // Don't revert UI, just show sync error via snackbar
-      // The favorite is already saved locally, so it will persist
-      // print('⚠️ Favorite sync failed: $e');
       emit(
-        state.copyWith(syncError: 'Failed to sync favorite. Will retry later.'),
+        state.copyWith(
+          isFavorite: !newFavoriteStatus,
+          syncError: 'favoriteSyncFailed',
+        ),
       );
     }
   }

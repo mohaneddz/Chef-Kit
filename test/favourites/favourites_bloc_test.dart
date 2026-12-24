@@ -155,7 +155,7 @@ void main() {
         final state = bloc.state;
         expect(state.categories.isNotEmpty, true);
 
-        final allSavedCategory = state.categories.last;
+        final allSavedCategory = state.categories.first;
         expect(allSavedCategory['title'], 'All Saved');
         expect((allSavedCategory['recipes'] as List).length, 3);
         final categoryTitles = state.categories
@@ -384,8 +384,9 @@ void main() {
       wait: const Duration(milliseconds: 100),
       verify: (bloc) {
         expect(bloc.state.syncError, isNotNull);
-        expect(bloc.state.syncError!.contains('Failed to sync'), true);
-        expect(bloc.state.displayRecipes.length, 0);
+        expect(bloc.state.syncError, 'favoriteSyncFailed');
+        // Nothing retries in the background, so the recipe must come back.
+        expect(bloc.state.displayRecipes.length, 1);
 
         verify(() => mockFavoritesCacheService.toggleFavorite('1')).called(1);
       },
@@ -505,11 +506,7 @@ void main() {
       expect: () => [
         isA<FavouritesState>()
             .having((s) => s.searchQuery, 'query', 'chicken')
-            .having(
-              (s) => s.displayRecipes.length,
-              'count',
-              0,
-            ),
+            .having((s) => s.displayRecipes.length, 'count', 0),
       ],
     );
   });

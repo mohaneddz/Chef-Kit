@@ -53,6 +53,8 @@ class Recipe {
     this.instructionsFr,
   });
 
+  int get totalMinutes => prepTime + cookTime;
+
   factory Recipe.fromJson(Map<String, dynamic> json) {
     try {
       final prepTime = json['recipe_prep_time'];

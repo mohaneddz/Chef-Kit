@@ -2,9 +2,11 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:chefkit/blocs/inventory/inventory_bloc.dart';
 import 'package:chefkit/blocs/inventory/inventory_event.dart';
 import 'package:chefkit/blocs/inventory/inventory_state.dart';
+import 'package:chefkit/common/pantry_store.dart';
 import 'package:chefkit/domain/db_helper.dart';
 import 'package:chefkit/domain/repositories/ingredients/ingredient_repo.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:mocktail/mocktail.dart';
@@ -16,7 +18,7 @@ void main() {
     "key": "tomato",
     "name_en": "Tomato",
     "type_en": "Vegetable",
-    "imageUrl": "path/to/tomato"
+    "imageUrl": "path/to/tomato",
   };
 
   setUpAll(() async {
@@ -27,10 +29,10 @@ void main() {
     registerFallbackValue(SearchInventoryEvent(''));
     registerFallbackValue(AddIngredientEvent(<String, String>{}));
     registerFallbackValue(RemoveIngredientEvent(<String, String>{}));
-    registerFallbackValue(ToggleShowMoreEvent());
   });
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     inventoryBloc = InventoryBloc();
   });
 
@@ -39,10 +41,20 @@ void main() {
   });
 
   group('InventoryBloc Tests', () {
+    blocTest<InventoryBloc, InventoryState>(
+      'saves the pantry so it survives a restart',
+      build: InventoryBloc.new,
+      seed: () => InventoryState(available: [], browse: [mockIngredient]),
+      act: (bloc) => bloc.add(AddIngredientEvent(mockIngredient)),
+      wait: const Duration(milliseconds: 50),
+      verify: (_) async {
+        expect(await const PantryStore().read(), ['tomato']);
+      },
+    );
+
     test('initial state is correct', () {
       expect(inventoryBloc.state.available, isEmpty);
       expect(inventoryBloc.state.browse, isEmpty);
-      expect(inventoryBloc.state.showMore, false);
       expect(inventoryBloc.state.searchTerm, '');
       expect(inventoryBloc.state.currentLang, 'en');
     });
@@ -52,27 +64,18 @@ void main() {
       build: () => InventoryBloc(),
       act: (bloc) => bloc.add(SearchInventoryEvent('Onion')),
       expect: () => [
-        isA<InventoryState>().having((s) => s.searchTerm, 'searchTerm', 'Onion'),
-      ],
-    );
-
-    blocTest<InventoryBloc, InventoryState>(
-      'toggles showMore when ToggleShowMoreEvent is added',
-      build: () => InventoryBloc(),
-      act: (bloc) => bloc.add(ToggleShowMoreEvent()),
-      expect: () => [
-        isA<InventoryState>().having((s) => s.showMore, 'showMore', true),
+        isA<InventoryState>().having(
+          (s) => s.searchTerm,
+          'searchTerm',
+          'Onion',
+        ),
       ],
     );
 
     blocTest<InventoryBloc, InventoryState>(
       'adds ingredient to available and removes from browse',
       build: () => InventoryBloc(),
-      seed: () => InventoryState(
-        available: [],
-        browse: [mockIngredient],
-        showMore: false,
-      ),
+      seed: () => InventoryState(available: [], browse: [mockIngredient]),
       act: (bloc) => bloc.add(AddIngredientEvent(mockIngredient)),
       expect: () => [
         isA<InventoryState>()
@@ -84,11 +87,7 @@ void main() {
     blocTest<InventoryBloc, InventoryState>(
       'removes ingredient from available and adds back to browse',
       build: () => InventoryBloc(),
-      seed: () => InventoryState(
-        available: [mockIngredient],
-        browse: [],
-        showMore: false,
-      ),
+      seed: () => InventoryState(available: [mockIngredient], browse: []),
       act: (bloc) => bloc.add(RemoveIngredientEvent(mockIngredient)),
       expect: () => [
         isA<InventoryState>()
@@ -170,7 +169,6 @@ void main() {
           },
         ],
         browse: const [],
-        showMore: false,
       ),
       act: (bloc) => bloc.add(LoadInventoryEvent('en')),
       wait: const Duration(milliseconds: 50),

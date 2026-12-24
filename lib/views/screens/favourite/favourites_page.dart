@@ -1,4 +1,6 @@
 import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/views/widgets/favorite_sync_error.dart';
+import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:chefkit/views/widgets/favourites/categories_carousel.dart';
 import 'package:chefkit/views/widgets/favourites/recipes_grid.dart';
 import 'package:chefkit/blocs/favourites/favourites_bloc.dart';
@@ -40,7 +42,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
           recipeText: AppLocalizations.of(context)!.recipeSingular,
           recipesText: AppLocalizations.of(context)!.recipePlural,
           locale: newLocale.languageCode,
-          otherText: "Other",
+          otherText: AppLocalizations.of(context)!.otherCategory,
         ),
       );
     }
@@ -70,27 +72,27 @@ class _FavouritesPageState extends State<FavouritesPage> {
       body: BlocListener<FavouritesBloc, FavouritesState>(
         listenWhen: (prev, curr) =>
             curr.syncError != null && prev.syncError != curr.syncError,
-        listener: (context, state) {
-          if (state.syncError != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.syncError!),
-                backgroundColor: Colors.orange,
-                behavior: SnackBarBehavior.floating,
-              ),
-            );
-          }
-        },
+        listener: (context, state) => showFavoriteSyncError(context),
         child: BlocBuilder<FavouritesBloc, FavouritesState>(
           builder: (context, state) {
             if (state.loading) {
               return const Center(child: CircularProgressIndicator());
             }
             if (state.error != null) {
-              return Center(
-                child: Text(
-                  'Error: ${state.error}',
-                  style: TextStyle(color: theme.textTheme.bodyLarge?.color),
+              final l10n = AppLocalizations.of(context)!;
+              return StateMessage(
+                icon: Icons.wifi_off_rounded,
+                title: l10n.favouritesLoadFailed,
+                message: l10n.connectionIssueMessage,
+                actionLabel: l10n.retry,
+                onAction: () => context.read<FavouritesBloc>().add(
+                  LoadFavourites(
+                    allSavedText: l10n.allSaved,
+                    recipeText: l10n.recipeSingular,
+                    recipesText: l10n.recipePlural,
+                    locale: Localizations.localeOf(context).languageCode,
+                    otherText: l10n.otherCategory,
+                  ),
                 ),
               );
             }
@@ -104,12 +106,12 @@ class _FavouritesPageState extends State<FavouritesPage> {
                       recipeText: AppLocalizations.of(context)!.recipeSingular,
                       recipesText: AppLocalizations.of(context)!.recipePlural,
                       locale: Localizations.localeOf(context).languageCode,
-                      otherText: "Other",
+                      otherText: AppLocalizations.of(context)!.otherCategory,
                     ),
                   );
                   await Future.delayed(const Duration(milliseconds: 500));
                 },
-                color: const Color(0xFFFF6B6B),
+                color: context.brandText,
                 child: SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   child: SizedBox(
@@ -169,12 +171,12 @@ class _FavouritesPageState extends State<FavouritesPage> {
                     recipeText: AppLocalizations.of(context)!.recipeSingular,
                     recipesText: AppLocalizations.of(context)!.recipePlural,
                     locale: Localizations.localeOf(context).languageCode,
-                    otherText: "Other",
+                    otherText: AppLocalizations.of(context)!.otherCategory,
                   ),
                 );
                 await Future.delayed(const Duration(milliseconds: 500));
               },
-              color: const Color(0xFFFF6B6B),
+              color: context.brandText,
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 child: Padding(
@@ -229,7 +231,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
-                                color: AppColors.orange,
+                                color: context.brandText,
                                 fontFamily: 'Poppins',
                               ),
                             ),
@@ -334,77 +336,14 @@ class _FavouritesPageState extends State<FavouritesPage> {
         title: loc.favouritesTitle,
         subtitle: loc.favouritesSubtitle,
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: AppColors.red600.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.favorite_rounded,
-                  size: 64,
-                  color: AppColors.red600,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Text(
-                loc.loginRequiredTitle,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Poppins',
-                  color: theme.textTheme.titleLarge?.color,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                loc.loginRequiredFavorites,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontFamily: 'Poppins',
-                  color: theme.textTheme.bodyMedium?.color,
-                  height: 1.5,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 32),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const SingupPage()),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.red600,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    elevation: 0,
-                  ),
-                  child: Text(
-                    loc.signUp,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: 'Poppins',
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+      body: StateMessage(
+        icon: Icons.favorite_rounded,
+        title: loc.loginRequiredTitle,
+        message: loc.loginRequiredFavorites,
+        actionLabel: loc.signUp,
+        onAction: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SingupPage()),
         ),
       ),
     );

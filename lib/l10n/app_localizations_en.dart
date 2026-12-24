@@ -701,4 +701,249 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteIngredient => 'Delete';
+
+  @override
+  String durationHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get navCook => 'Cook';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get offlineRecipesTitle => 'Showing recipes saved in the app';
+
+  @override
+  String get offlineRecipesMessage =>
+      'The ChefKit server can\'t be reached, so chefs and new recipes are missing.';
+
+  @override
+  String get quickRecipes => 'Quick Recipes';
+
+  @override
+  String get allRecipes => 'All Recipes';
+
+  @override
+  String get recipesSection => 'Recipes';
+
+  @override
+  String saveRecipe(String name) {
+    return 'Save $name';
+  }
+
+  @override
+  String unsaveRecipe(String name) {
+    return 'Remove $name from favourites';
+  }
+
+  @override
+  String get favoriteSyncFailed =>
+      'Couldn\'t update your favourites. Check your connection and try again.';
+
+  @override
+  String ownedOfTotal(int owned, int total) {
+    return 'You have $owned of $total';
+  }
+
+  @override
+  String allIngredientsTab(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String pantryTab(int count) {
+    return 'In my kitchen ($count)';
+  }
+
+  @override
+  String get pantryEmptyTitle => 'Nothing in your kitchen yet';
+
+  @override
+  String get pantryEmptyMessage =>
+      'Tap the ingredients you have at home. ChefKit uses them to find recipes.';
+
+  @override
+  String get chooseIngredients => 'Choose ingredients';
+
+  @override
+  String ingredientRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String addIngredientNamed(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String removeIngredientNamed(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String noResultsFor(String query) {
+    return 'No results for \"$query\"';
+  }
+
+  @override
+  String get ingredientNotFoundHint =>
+      'Check the spelling, or look through all categories.';
+
+  @override
+  String get showAll => 'Show all';
+
+  @override
+  String get cookTitle => 'What can I cook?';
+
+  @override
+  String get timeAvailable => 'Time you have';
+
+  @override
+  String get anyTime => 'Any';
+
+  @override
+  String ingredientsToUse(int selected, int total) {
+    return 'Ingredients to use ($selected of $total)';
+  }
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String get findRecipes => 'Find recipes';
+
+  @override
+  String get selectIngredientHint => 'Select at least one ingredient.';
+
+  @override
+  String comparingRecipes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Comparing recipes with your $count ingredients',
+      one: 'Comparing recipes with your ingredient',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stillSearching => 'Still searching. The server is slow to answer.';
+
+  @override
+  String get noMatchesTitle => 'No recipe fits yet';
+
+  @override
+  String get noMatchesMessage => 'Allow more time, or add more ingredients.';
+
+  @override
+  String get changeSearch => 'Change my search';
+
+  @override
+  String get bestMatchesFirst => 'Best matches first';
+
+  @override
+  String withinTime(String time) {
+    return 'Up to $time';
+  }
+
+  @override
+  String ingredientsUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Using $count ingredients',
+      one: 'Using 1 ingredient',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trySearching => 'Popular searches';
+
+  @override
+  String get cookingTimeFilter => 'Total time';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String get prepTimeLabel => 'Prep';
+
+  @override
+  String get cookTimeLabel => 'Cook';
+
+  @override
+  String get inYourKitchen => 'In your kitchen';
+
+  @override
+  String get notInYourKitchen => 'Not in your kitchen';
+
+  @override
+  String stepsDone(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get stepTapHint => 'Tap a step when it\'s done to keep your place.';
+
+  @override
+  String stepNumber(int number) {
+    return 'Step $number';
+  }
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get onboardingPantryTitle => 'Start with your kitchen';
+
+  @override
+  String get onboardingPantryMessage =>
+      'Tick the ingredients you already have at home.';
+
+  @override
+  String get onboardingMatchTitle => 'Find a recipe that fits';
+
+  @override
+  String get onboardingMatchMessage =>
+      'Set the time you have and see which ingredients are missing.';
+
+  @override
+  String get onboardingCookTitle => 'Cook step by step';
+
+  @override
+  String get onboardingCookMessage =>
+      'Tick off each step so you never lose your place.';
+
+  @override
+  String get signInFailed => 'Couldn\'t sign you in. Try again in a moment.';
+
+  @override
+  String get favouritesLoadFailed => 'Couldn\'t load your favourites';
+
+  @override
+  String get otherCategory => 'Other';
 }

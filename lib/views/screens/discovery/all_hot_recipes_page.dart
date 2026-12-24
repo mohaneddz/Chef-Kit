@@ -1,16 +1,22 @@
+import 'package:chefkit/blocs/auth/auth_cubit.dart';
+import 'package:chefkit/blocs/hot_recipes/hot_recipes_bloc.dart';
+import 'package:chefkit/blocs/hot_recipes/hot_recipes_events.dart';
+import 'package:chefkit/blocs/hot_recipes/hot_recipes_state.dart';
+import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/common/recipe_text.dart';
+import 'package:chefkit/domain/repositories/recipe_repository.dart';
+import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:chefkit/views/screens/recipe/recipe_details_page.dart';
+import 'package:chefkit/views/widgets/favorite_sync_error.dart';
+import 'package:chefkit/views/widgets/login_required_modal.dart';
+import 'package:chefkit/views/widgets/offline_notice.dart';
+import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
+import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../../common/constants.dart';
-import '../../../blocs/hot_recipes/hot_recipes_bloc.dart';
-import '../../../blocs/hot_recipes/hot_recipes_state.dart';
-import '../../../blocs/hot_recipes/hot_recipes_events.dart';
-import '../../../domain/repositories/recipe_repository.dart';
-import '../../widgets/recipe/recipe_card_widget.dart';
-import '../recipe/recipe_details_page.dart';
 
 class AllHotRecipesPage extends StatelessWidget {
-  const AllHotRecipesPage({Key? key}) : super(key: key);
+  const AllHotRecipesPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,412 +29,170 @@ class AllHotRecipesPage extends StatelessWidget {
   }
 }
 
-class _AllHotRecipesView extends StatelessWidget {
-  const _AllHotRecipesView({Key? key}) : super(key: key);
+class _AllHotRecipesView extends StatefulWidget {
+  const _AllHotRecipesView();
+
+  @override
+  State<_AllHotRecipesView> createState() => _AllHotRecipesViewState();
+}
+
+class _AllHotRecipesViewState extends State<_AllHotRecipesView> {
+  static const _timeLimits = [null, 15, 30, 60];
+  static const _tagCount = 10;
+
+  int? _maxMinutes;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // final isDark = theme.brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: theme.iconTheme.color),
-          onPressed: () => Navigator.pop(context),
+    return BlocConsumer<HotRecipesBloc, HotRecipesState>(
+      listenWhen: (previous, current) =>
+          current.syncError != null && previous.syncError != current.syncError,
+      listener: (context, state) => showFavoriteSyncError(context),
+      builder: (context, state) => Scaffold(
+        appBar: AppBar(
+          title: Text(state.isOffline ? l10n.allRecipes : l10n.hotRecipes),
         ),
-        title: Text(
-          AppLocalizations.of(context)!.hotRecipes,
-          style: TextStyle(
-            color: theme.textTheme.titleLarge?.color,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            fontFamily: 'Poppins',
+        body: _body(l10n, state),
+      ),
+    );
+  }
+
+  Widget _body(AppLocalizations l10n, HotRecipesState state) {
+    if (state.loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (state.error != null) {
+      return StateMessage(
+        icon: Icons.wifi_off_rounded,
+        title: l10n.connectionIssue,
+        message: l10n.connectionIssueMessage,
+        actionLabel: l10n.retry,
+        onAction: () => context.read<HotRecipesBloc>().add(LoadHotRecipes()),
+      );
+    }
+
+    final limit = _maxMinutes;
+    final shown = [
+      for (final recipe in state.filteredRecipes)
+        if (limit == null ||
+            (recipe.totalMinutes > 0 && recipe.totalMinutes <= limit))
+          recipe,
+    ];
+
+    // A short list of the most used tags keeps the choice manageable.
+    final counts = <String, int>{};
+    for (final recipe in state.allRecipes) {
+      for (final tag in recipe.tags) {
+        counts[tag] = (counts[tag] ?? 0) + 1;
+      }
+    }
+    final tags = counts.keys.toList()
+      ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          sliver: SliverList.list(
+            children: [
+              if (state.isOffline)
+                OfflineNotice(
+                  onRetry: () =>
+                      context.read<HotRecipesBloc>().add(LoadHotRecipes()),
+                ),
+              _chipRow([
+                for (final minutes in _timeLimits)
+                  ChoiceChip(
+                    label: Text(
+                      minutes == null
+                          ? l10n.anyTime
+                          : l10n.withinTime(formatDuration(l10n, minutes)),
+                    ),
+                    selected: _maxMinutes == minutes,
+                    selectedColor: context.brandTint,
+                    materialTapTargetSize: MaterialTapTargetSize.padded,
+                    onSelected: (_) => setState(() => _maxMinutes = minutes),
+                  ),
+              ]),
+              _chipRow([
+                _tagChip('All', l10n.filterAll, state.selectedTag),
+                if (state.trendingCount > 0)
+                  _tagChip('Trending', l10n.filterTrending, state.selectedTag),
+                for (final tag in tags.take(_tagCount))
+                  _tagChip(tag, tag, state.selectedTag),
+              ]),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(
+                  l10n.recipesFound(shown.length),
+                  style: TextStyle(color: context.mutedText),
+                ),
+              ),
+            ],
           ),
         ),
-        centerTitle: false,
-      ),
-      body: BlocBuilder<HotRecipesBloc, HotRecipesState>(
-        builder: (context, state) {
-          if (state.loading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          if (state.error != null) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.error_outline, size: 64, color: Colors.grey[400]),
-                  const SizedBox(height: 16),
-                  Text(
-                    AppLocalizations.of(context)!.error(state.error!),
-                    style: TextStyle(color: Colors.grey[600], fontSize: 16),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () =>
-                        context.read<HotRecipesBloc>().add(LoadHotRecipes()),
-                    child: Text(AppLocalizations.of(context)!.retry),
-                  ),
-                ],
-              ),
-            );
-          }
-
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 25,
-                  vertical: 20,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Stats Row
-                    Row(
-                      children: [
-                        _buildStatBadge(
-                          context,
-                          Icons.whatshot,
-                          '${state.totalCount}',
-                          AppLocalizations.of(context)!.recipesStat,
-                          const Color(0xFFFF6B6B),
-                        ),
-                        const SizedBox(width: 12),
-                        _buildStatBadge(
-                          context,
-                          Icons.trending_up,
-                          '${state.trendingCount}',
-                          AppLocalizations.of(context)!.trendingStat,
-                          AppColors.orange,
-                        ),
-                        const SizedBox(width: 12),
-                        _buildStatBadge(
-                          context,
-                          Icons.favorite,
-                          '${state.favoritesCount}',
-                          AppLocalizations.of(context)!.favoritesStat,
-                          AppColors.red600,
-                        ),
-                      ],
+        if (shown.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: StateMessage(
+              icon: Icons.restaurant_menu,
+              title: l10n.noRecipesFound,
+              actionLabel: l10n.clearFilters,
+              onAction: () {
+                setState(() => _maxMinutes = null);
+                context.read<HotRecipesBloc>().add(FilterByTag('All'));
+              },
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+            sliver: SliverGrid.builder(
+              gridDelegate: recipeGridDelegate(context),
+              itemCount: shown.length,
+              itemBuilder: (context, index) {
+                final recipe = shown[index];
+                return RecipeCardWidget(
+                  recipe: recipe,
+                  heroTag: 'recipe_${recipe.id}',
+                  onFavoritePressed: () {
+                    if (context.read<AuthCubit>().state.userId == null) {
+                      showLoginRequiredModal(
+                        context,
+                        customMessage: l10n.loginRequiredFavorites,
+                      );
+                      return;
+                    }
+                    context.read<HotRecipesBloc>().add(
+                      ToggleHotRecipeFavorite(recipe.id),
+                    );
+                  },
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => RecipeDetailsPage(recipe: recipe),
                     ),
-                    const SizedBox(height: 20),
-
-                    // Filter Chips
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          _buildFilterChip(
-                            context,
-                            'All',
-                            AppLocalizations.of(context)!.filterAll,
-                            Icons.grid_view,
-                            state.selectedTag,
-                          ),
-                          const SizedBox(width: 8),
-                          _buildFilterChip(
-                            context,
-                            'Trending',
-                            AppLocalizations.of(context)!.filterTrending,
-                            Icons.local_fire_department,
-                            state.selectedTag,
-                          ),
-                          // Dynamic tag filters
-                          for (final tag in state.availableTags) ...[
-                            const SizedBox(width: 8),
-                            _buildFilterChip(
-                              context,
-                              tag,
-                              tag,
-                              Icons.tag,
-                              state.selectedTag,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Recipes Grid
-              Expanded(
-                child: state.filteredRecipes.isEmpty
-                    ? Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.restaurant_menu,
-                              size: 64,
-                              color: Colors.grey[300],
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              AppLocalizations.of(context)!.noRecipesFound,
-                              style: TextStyle(
-                                color: Colors.grey[500],
-                                fontSize: 16,
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 25),
-                        child: GridView.builder(
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                crossAxisSpacing: 16,
-                                mainAxisSpacing: 16,
-                                childAspectRatio: 0.75,
-                              ),
-                          itemCount: state.filteredRecipes.length,
-                          itemBuilder: (context, index) {
-                            final recipe = state.filteredRecipes[index];
-                            return TweenAnimationBuilder<double>(
-                              tween: Tween(begin: 0.0, end: 1.0),
-                              duration: Duration(
-                                milliseconds: 300 + (index * 50),
-                              ),
-                              curve: Curves.easeOut,
-                              builder: (context, value, child) {
-                                return Transform.scale(
-                                  scale: value,
-                                  child: Opacity(opacity: value, child: child),
-                                );
-                              },
-                              child: Stack(
-                                children: [
-                                  RecipeCardWidget(
-                                    title: recipe.name,
-                                    subtitle: recipe.description,
-                                    imageUrl: recipe.imageUrl,
-                                    isFavorite: recipe.isFavorite,
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        PageRouteBuilder(
-                                          pageBuilder:
-                                              (
-                                                context,
-                                                animation,
-                                                secondaryAnimation,
-                                              ) => RecipeDetailsPage(
-                                                recipe: recipe,
-                                              ),
-                                          transitionsBuilder:
-                                              (
-                                                context,
-                                                animation,
-                                                secondaryAnimation,
-                                                child,
-                                              ) {
-                                                const begin = Offset(0.8, 0.0);
-                                                const end = Offset.zero;
-                                                final curved = CurvedAnimation(
-                                                  parent: animation,
-                                                  curve: Curves.easeOutQuart,
-                                                );
-
-                                                return FadeTransition(
-                                                  opacity: curved,
-                                                  child: SlideTransition(
-                                                    position: Tween(
-                                                      begin: begin,
-                                                      end: end,
-                                                    ).animate(curved),
-                                                    child: child,
-                                                  ),
-                                                );
-                                              },
-                                          transitionDuration: const Duration(
-                                            milliseconds: 350,
-                                          ),
-                                          reverseTransitionDuration:
-                                              const Duration(milliseconds: 300),
-                                        ),
-                                      );
-                                    },
-                                    onFavoritePressed: () =>
-                                        context.read<HotRecipesBloc>().add(
-                                          ToggleHotRecipeFavorite(recipe.id),
-                                        ),
-                                  ),
-                                  if (recipe.isTrending)
-                                    Positioned(
-                                      top: 8,
-                                      left: 8,
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 4,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          gradient: const LinearGradient(
-                                            colors: [
-                                              Color(0xFFFF6B6B),
-                                              Color(0xFFFFAA6B),
-                                            ],
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const Icon(
-                                              Icons.local_fire_department,
-                                              color: Colors.white,
-                                              size: 12,
-                                            ),
-                                            const SizedBox(width: 2),
-                                            Text(
-                                              AppLocalizations.of(
-                                                context,
-                                              )!.hotBadge,
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 10,
-                                                fontWeight: FontWeight.bold,
-                                                fontFamily: 'Poppins',
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-              ),
-              const SizedBox(height: 20),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildStatBadge(
-    BuildContext context,
-    IconData icon,
-    String value,
-    String label,
-    Color color,
-  ) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-        decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color.withOpacity(0.3)),
-        ),
-        child: Column(
-          children: [
-            Icon(icon, color: color, size: 20),
-            const SizedBox(height: 4),
-            Text(
-              value,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: color,
-                fontFamily: 'Poppins',
-              ),
-            ),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 10,
-                color: color,
-                fontFamily: 'Poppins',
-              ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFilterChip(
-    BuildContext context,
-    String filterKey,
-    String displayLabel,
-    IconData icon,
-    String selectedTag,
-  ) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final isSelected = selectedTag == filterKey;
-    return GestureDetector(
-      onTap: () {
-        context.read<HotRecipesBloc>().add(FilterByTag(filterKey));
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          gradient: isSelected
-              ? const LinearGradient(
-                  colors: [Color(0xFFFF6B6B), Color(0xFFFF8E8E)],
-                )
-              : null,
-          color: isSelected
-              ? null
-              : (isDark ? Color(0xFF3A3A3A) : Colors.grey[200]),
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: const Color(0xFFFF6B6B).withOpacity(0.3),
-                    blurRadius: 8,
-                    offset: const Offset(0, 4),
                   ),
-                ]
-              : null,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 16,
-              color: isSelected
-                  ? Colors.white
-                  : (isDark ? Colors.white70 : Colors.grey[700]),
+                );
+              },
             ),
-            const SizedBox(width: 6),
-            Text(
-              displayLabel,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                color: isSelected
-                    ? Colors.white
-                    : (isDark ? Colors.white70 : Colors.grey[700]),
-                fontFamily: 'Poppins',
-              ),
-            ),
-          ],
-        ),
-      ),
+          ),
+      ],
     );
   }
+
+  Widget _chipRow(List<Widget> chips) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(spacing: 8, children: chips),
+  );
+
+  Widget _tagChip(String tag, String label, String selected) => ChoiceChip(
+    label: Text(label),
+    selected: selected == tag,
+    selectedColor: context.brandTint,
+    materialTapTargetSize: MaterialTapTargetSize.padded,
+    onSelected: (_) => context.read<HotRecipesBloc>().add(FilterByTag(tag)),
+  );
 }

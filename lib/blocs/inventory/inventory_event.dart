@@ -36,5 +36,3 @@ class RemoveIngredientEvent extends InventoryEvent {
   @override
   List<Object?> get props => [ingredient];
 }
-
-class ToggleShowMoreEvent extends InventoryEvent {}

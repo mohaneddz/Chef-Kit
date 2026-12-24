@@ -8,8 +8,10 @@ class SearchState extends Equatable {
   final List<Chef> chefs;
   final List<Recipe> recipes;
   final String? error;
+  final int? maxMinutes;
 
   const SearchState({
+    this.maxMinutes,
     this.query = '',
     this.loading = false,
     this.chefs = const [],
@@ -18,7 +20,15 @@ class SearchState extends Equatable {
   });
 
   bool get hasResults => chefs.isNotEmpty || recipes.isNotEmpty;
-  bool get isEmpty => query.isNotEmpty && !loading && !hasResults;
+  bool get isActive => query.isNotEmpty || maxMinutes != null;
+  bool get isEmpty => isActive && !loading && !hasResults;
+
+  SearchState withTimeLimit(int? minutes) => SearchState(
+    query: query,
+    chefs: chefs,
+    recipes: recipes,
+    maxMinutes: minutes,
+  );
 
   SearchState copyWith({
     String? query,
@@ -28,6 +38,7 @@ class SearchState extends Equatable {
     String? error,
   }) {
     return SearchState(
+      maxMinutes: maxMinutes,
       query: query ?? this.query,
       loading: loading ?? this.loading,
       chefs: chefs ?? this.chefs,
@@ -37,5 +48,12 @@ class SearchState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [query, loading, chefs, recipes, error];
+  List<Object?> get props => [
+    query,
+    loading,
+    chefs,
+    recipes,
+    error,
+    maxMinutes,
+  ];
 }

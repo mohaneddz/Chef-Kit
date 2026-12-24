@@ -95,7 +95,9 @@ class RecipeRepository {
   }
 
   Future<List<Recipe>> fetchAllRecipes() async {
-    final response = await http.get(Uri.parse('$baseUrl/api/recipes'));
+    final response = await http
+        .get(Uri.parse('$baseUrl/api/recipes'))
+        .timeout(const Duration(seconds: 10));
     if (response.statusCode == 200) {
       final List<dynamic> data = json.decode(response.body);
       final recipes = data.map((json) => Recipe.fromJson(json)).toList();
@@ -200,58 +202,31 @@ class RecipeRepository {
     throw Exception('Failed to load favorite recipes');
   }
 
+  /// Returns the recipe's new state. Throws when the server did not save it.
   Future<Recipe> toggleFavorite(String recipeId) async {
     final token = await _tokenStorage.readAccessToken();
     if (token == null) {
       throw Exception('User not logged in');
     }
 
-    try {
-      // Use AuthenticatedHttpClient for automatic token refresh on 401
-      final response = await _authClient.post(
-        Uri.parse('$baseUrl/api/favorites/$recipeId/toggle'),
-      );
-
-      // Assume toggle request succeeded if we reached here (even if status != 200 we will handle gracefully)
-      bool isFav = true;
-      try {
-        final data = json.decode(response.body);
-        isFav = data['is_favorite'] as bool? ?? isFav;
-      } catch (_) {
-        // Keep optimistic value
-      }
-
-      // Best-effort fetch of full recipe (optional)
-      try {
-        final recipeResponse = await _authClient.get(
-          Uri.parse('$baseUrl/api/recipes/$recipeId'),
-        );
-        if (recipeResponse.statusCode == 200) {
-          final recipeData = json.decode(recipeResponse.body);
-          return Recipe.fromJson(recipeData).copyWith(isFavorite: isFav);
-        }
-      } catch (_) {
-        // Ignore fetch failures; toggle already attempted
-      }
-
-      // Fallback minimal recipe to avoid throwing; calling code can refresh later
-      return Recipe(
-        id: recipeId,
-        name: 'Recipe',
-        description: '',
-        imageUrl: '',
-        ownerId: '',
-      ).copyWith(isFavorite: isFav);
-    } catch (e) {
-      // Never throw on toggle to avoid breaking UI; return optimistic result
-      return Recipe(
-        id: recipeId,
-        name: 'Recipe',
-        description: '',
-        imageUrl: '',
-        ownerId: '',
-      ).copyWith(isFavorite: true);
+    final response = await _authClient
+        .post(Uri.parse('$baseUrl/api/favorites/$recipeId/toggle'))
+        .timeout(const Duration(seconds: 10));
+    if (response.statusCode != 200) {
+      throw Exception('Failed to update favourite: ${response.statusCode}');
     }
+    final isFavorite =
+        (json.decode(response.body) as Map)['is_favorite'] as bool? ?? true;
+
+    final recipeResponse = await _authClient.get(
+      Uri.parse('$baseUrl/api/recipes/$recipeId'),
+    );
+    if (recipeResponse.statusCode != 200) {
+      throw Exception('Failed to load recipe: ${recipeResponse.statusCode}');
+    }
+    return Recipe.fromJson(
+      json.decode(recipeResponse.body),
+    ).copyWith(isFavorite: isFavorite);
   }
 
   Future<List<Recipe>> generateRecipes({
@@ -263,11 +238,9 @@ class RecipeRepository {
     final body = json.encode({'time': maxTime, 'ingredients': ingredients});
 
     try {
-      final response = await http.post(
-        Uri.parse('$baseUrl/api/cook'),
-        headers: headers,
-        body: body,
-      );
+      final response = await http
+          .post(Uri.parse('$baseUrl/api/cook'), headers: headers, body: body)
+          .timeout(const Duration(seconds: 15));
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);

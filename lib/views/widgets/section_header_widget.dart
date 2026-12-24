@@ -1,44 +1,47 @@
-import 'package:flutter/material.dart';
+import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
 
 class SectionHeaderWidget extends StatelessWidget {
   final String title;
   final VoidCallback? onSeeAllPressed;
 
   const SectionHeaderWidget({
-    Key? key,
+    super.key,
     required this.title,
     this.onSeeAllPressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            fontFamily: 'Poppins',
-            color: theme.textTheme.titleLarge?.color,
-          ),
-        ),
-        if (onSeeAllPressed != null)
-          GestureDetector(
-            onTap: onSeeAllPressed,
-            child: Text(
-              AppLocalizations.of(context)!.seeAll,
-              style: const TextStyle(
-                fontSize: 14,
-                color: Color(0xFFFF5D69),
-                fontFamily: 'Poppins',
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: Theme.of(context).textTheme.titleLarge?.color,
+                ),
               ),
             ),
           ),
-      ],
+          if (onSeeAllPressed != null)
+            TextButton(
+              onPressed: onSeeAllPressed,
+              style: TextButton.styleFrom(
+                foregroundColor: context.brandText,
+                minimumSize: const Size(64, 48),
+              ),
+              child: Text(AppLocalizations.of(context)!.seeAll),
+            ),
+        ],
+      ),
     );
   }
 }

@@ -1,148 +1,114 @@
+import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/common/recipe_text.dart';
+import 'package:chefkit/domain/models/recipe.dart';
+import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:chefkit/views/widgets/recipe/favorite_button.dart';
+import 'package:chefkit/views/widgets/recipe/recipe_cover.dart';
 import 'package:flutter/material.dart';
-import 'dart:ui';
+
+/// Two-column grid whose rows grow with the user's text size.
+SliverGridDelegate recipeGridDelegate(
+  BuildContext context, {
+  bool showsMatch = false,
+}) {
+  final textHeight = MediaQuery.textScalerOf(
+    context,
+  ).scale(showsMatch ? 96 : 72);
+  return SliverGridDelegateWithMaxCrossAxisExtent(
+    maxCrossAxisExtent: 240,
+    crossAxisSpacing: 16,
+    mainAxisSpacing: 16,
+    mainAxisExtent: 128 + 24 + textHeight,
+  );
+}
 
 class RecipeCardWidget extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String? imageUrl;
-  final VoidCallback? onTap;
+  final Recipe recipe;
+  final VoidCallback onTap;
   final VoidCallback? onFavoritePressed;
-  final bool isFavorite;
   final String? heroTag;
 
+  /// For example "You have 4 of 9".
+  final String? matchLabel;
+
   const RecipeCardWidget({
-    Key? key,
-    required this.title,
-    required this.subtitle,
-    this.imageUrl,
-    this.onTap,
+    super.key,
+    required this.recipe,
+    required this.onTap,
     this.onFavoritePressed,
-    this.isFavorite = false,
     this.heroTag,
-  }) : super(key: key);
+    this.matchLabel,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
+    final title = recipe.titleFor(Localizations.localeOf(context).languageCode);
+    final cover = RecipeCover(recipe: recipe);
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        // Let parent constraints (GridView tile) dictate height to avoid overflow
-        decoration: BoxDecoration(
-          color: isDark ? Color(0xFF2A2A2A) : Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF1D1617).withOpacity(isDark ? 0.2 : 0.07),
-              blurRadius: 20,
-              spreadRadius: 0,
-              offset: const Offset(0, 10),
-            ),
-          ],
-        ),
+    return Material(
+      color: context.cardSurface,
+      elevation: context.isDarkTheme ? 0 : 3,
+      shadowColor: const Color(0x331D1617),
+      borderRadius: BorderRadius.circular(20),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              flex: 3,
+            SizedBox(
+              height: 128,
               child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(20),
-                    ),
-                    child: heroTag != null
-                        ? Hero(tag: heroTag!, child: _buildCardImage())
-                        : _buildCardImage(),
-                  ),
-
-                  Positioned(
-                    top: 12,
-                    right: 12,
-                    child: GestureDetector(
-                      onTap: onFavoritePressed,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
-                          child: Container(
-                            height: 36,
-                            width: 36,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: (isDark ? Colors.black : Colors.white)
-                                  .withOpacity(0.7),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Icon(
-                              isFavorite
-                                  ? Icons.favorite
-                                  : Icons.favorite_border,
-                              size: 20,
-                              color: isFavorite
-                                  ? const Color(0xFFFF5D69)
-                                  : (isDark ? Colors.white70 : Colors.black87),
-                            ),
-                          ),
-                        ),
+                  heroTag == null ? cover : Hero(tag: heroTag!, child: cover),
+                  if (onFavoritePressed != null)
+                    PositionedDirectional(
+                      top: 2,
+                      end: 2,
+                      child: FavoriteButton(
+                        recipeName: title,
+                        isFavorite: recipe.isFavorite,
+                        onPressed: onFavoritePressed!,
                       ),
                     ),
-                  ),
                 ],
               ),
             ),
-
-            // Use Padding with IntrinsicHeight to prevent overflow
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      fontFamily: 'Poppins',
-                      color: theme.textTheme.titleLarge?.color,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontFamily: 'Poppins',
-                      color: theme.textTheme.bodySmall?.color,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.timer_outlined,
-                        size: 12,
-                        color: theme.textTheme.bodySmall?.color,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.3,
+                        fontWeight: FontWeight.w700,
+                        color: theme.textTheme.titleLarge?.color,
                       ),
-                      const SizedBox(width: 2),
-                      Text(
-                        "30 min",
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: theme.textTheme.bodySmall?.color,
-                        ),
+                    ),
+                    const Spacer(),
+                    if (matchLabel != null)
+                      _CardDetail(
+                        icon: Icons.kitchen_outlined,
+                        label: matchLabel!,
+                        color: context.ownedText,
                       ),
-                    ],
-                  ),
-                ],
+                    if (recipe.totalMinutes > 0)
+                      _CardDetail(
+                        icon: Icons.timer_outlined,
+                        label: formatDuration(l10n, recipe.totalMinutes),
+                        color: context.mutedText,
+                      ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -150,47 +116,40 @@ class RecipeCardWidget extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildCardImage() {
-    // Handle empty or null URLs
-    if (imageUrl == null || imageUrl!.isEmpty) {
-      return _buildImagePlaceholder();
-    }
+class _CardDetail extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color color;
 
-    // Handle asset images
-    if (imageUrl!.startsWith('assets/')) {
-      return Image.asset(
-        imageUrl!,
-        fit: BoxFit.cover,
-        width: double.infinity,
-        height: double.infinity,
-        errorBuilder: (context, error, stackTrace) => _buildImagePlaceholder(),
-      );
-    }
+  const _CardDetail({
+    required this.icon,
+    required this.label,
+    required this.color,
+  });
 
-    // Handle network images
-    if (imageUrl!.startsWith('http')) {
-      return Image.network(
-        imageUrl!,
-        fit: BoxFit.cover,
-        width: double.infinity,
-        height: double.infinity,
-        loadingBuilder: (context, child, loadingProgress) {
-          if (loadingProgress == null) return child;
-          return _buildImagePlaceholder();
-        },
-        errorBuilder: (context, error, stackTrace) => _buildImagePlaceholder(),
-      );
-    }
-
-    return _buildImagePlaceholder();
-  }
-
-  Widget _buildImagePlaceholder() {
-    return Container(
-      color: Colors.grey[200],
-      child: Center(
-        child: Icon(Icons.restaurant_menu, size: 48, color: Colors.grey[400]),
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: color,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

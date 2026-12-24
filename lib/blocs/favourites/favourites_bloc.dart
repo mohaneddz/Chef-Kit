@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../common/favorites_cache_service.dart';
+import '../../common/recipe_text.dart';
 import '../../domain/repositories/recipe_repository.dart';
 import '../../domain/models/recipe.dart';
 import 'favourites_events.dart';
@@ -31,11 +32,7 @@ class FavouritesBloc extends Bloc<FavouritesEvent, FavouritesState> {
     final filteredRecipes = event.query.isEmpty
         ? currentCategoryRecipes
         : currentCategoryRecipes
-              .where(
-                (recipe) => recipe.name.toLowerCase().contains(
-                  event.query.toLowerCase(),
-                ),
-              )
+              .where((recipe) => recipe.matchesQuery(event.query))
               .toList();
 
     emit(
@@ -167,11 +164,7 @@ class FavouritesBloc extends Bloc<FavouritesEvent, FavouritesState> {
     final filteredRecipes = state.searchQuery.isEmpty
         ? categoryRecipes
         : categoryRecipes
-              .where(
-                (recipe) => recipe.name.toLowerCase().contains(
-                  state.searchQuery.toLowerCase(),
-                ),
-              )
+              .where((recipe) => recipe.matchesQuery(state.searchQuery))
               .toList();
 
     emit(
@@ -186,42 +179,39 @@ class FavouritesBloc extends Bloc<FavouritesEvent, FavouritesState> {
     ToggleFavoriteRecipe event,
     Emitter<FavouritesState> emit,
   ) async {
-    // Save to local cache immediately for persistence
+    final before = state;
+    List<Recipe> without(List<Recipe> recipes) => [
+      for (final recipe in recipes)
+        if (recipe.id != event.recipeId) recipe,
+    ];
+    emit(
+      state.copyWith(
+        categories: [
+          for (final category in state.categories)
+            {
+              ...category,
+              'recipes': without(category['recipes'] as List<Recipe>),
+            },
+        ],
+        displayRecipes: without(state.displayRecipes),
+      ),
+    );
+
     try {
       await _cacheService.toggleFavorite(event.recipeId);
     } catch (_) {
-      // Local cache failure should not block server sync or UI.
+      // The local copy is optional; the server result decides what is shown.
     }
 
     try {
-      // Toggle favorite on server - this might throw, but we handle it
       await recipeRepository.toggleFavorite(event.recipeId);
-      
-      // After successful toggle, refresh favorites list to reflect the change
-      // This ensures newly favorited recipes appear in the favorites page
-      // Use the same parameters that were used to load favorites initially
-      // If we don't have them in state, use sensible defaults
-      final allSavedTitle = state.categories.isNotEmpty 
-          ? (state.categories[0]['title'] as String)
-          : 'All Saved';
-      
-      // Default to 'en' locale if not stored in state - this is fine as it just affects tag categorization
-      final locale = 'en'; // Can be improved later by storing locale in state
-      
-      // Refresh favorites from server with current locale and text
-      await _loadData(
-        emit,
-        allSavedTitle,
-        'recipe',
-        'recipes',
-        locale,
-        'Other',
-      );
-    } catch (e) {
-      // If sync fails, show error but don't revert optimistic state
-      // The favorite is already saved locally, so it will sync later
+    } catch (_) {
       emit(
-        state.copyWith(syncError: 'Failed to sync favorite. Will retry later.'),
+        state.copyWith(
+          categories: before.categories,
+          displayRecipes: before.displayRecipes,
+          syncError: 'favoriteSyncFailed',
+        ),
       );
     }
   }

@@ -16,4 +16,13 @@ class SearchQueryChanged extends SearchEvent {
   List<Object?> get props => [query];
 }
 
+class SearchTimeLimitChanged extends SearchEvent {
+  final int? minutes;
+
+  const SearchTimeLimitChanged(this.minutes);
+
+  @override
+  List<Object?> get props => [minutes];
+}
+
 class ClearSearch extends SearchEvent {}

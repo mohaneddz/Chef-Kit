@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../common/favorites_cache_service.dart';
+import '../../domain/local_recipe_catalogue.dart';
+import '../../domain/models/recipe.dart';
 import '../../domain/repositories/chef_repository.dart';
 import '../../domain/repositories/recipe_repository.dart';
 import 'discovery_events.dart';
@@ -8,9 +10,14 @@ import 'discovery_state.dart';
 class DiscoveryBloc extends Bloc<DiscoveryEvent, DiscoveryState> {
   final ChefRepository chefRepository;
   final RecipeRepository recipeRepository;
+  final LocalRecipeCatalogue catalogue;
   final FavoritesCacheService _cacheService = FavoritesCacheService();
-  DiscoveryBloc({required this.chefRepository, required this.recipeRepository})
-    : super(DiscoveryState()) {
+
+  DiscoveryBloc({
+    required this.chefRepository,
+    required this.recipeRepository,
+    this.catalogue = const LocalRecipeCatalogue(),
+  }) : super(DiscoveryState()) {
     on<LoadDiscovery>(_onLoad);
     on<RefreshDiscovery>(_onRefresh);
     on<ToggleDiscoveryRecipeFavorite>(_onToggleFavorite);
@@ -20,118 +27,66 @@ class DiscoveryBloc extends Bloc<DiscoveryEvent, DiscoveryState> {
     LoadDiscovery event,
     Emitter<DiscoveryState> emit,
   ) async {
-    // Skip if already loading
-    if (state.loading) {
-      // print('⏭️ Discovery: Already loading, skipping');
-      return;
-    }
+    final hasServerData =
+        state.hotRecipes.isNotEmpty && !state.isOffline && state.error == null;
+    if (state.loading || hasServerData) return;
 
-    // Skip if we already have data (use refresh for forced reload)
-    if (state.chefsOnFire.isNotEmpty &&
-        state.hotRecipes.isNotEmpty &&
-        state.error == null) {
-      // print('⏭️ Discovery: Already have data, skipping');
-      return;
-    }
-
-    emit(state.copyWith(loading: true, error: null));
-
-    // Load each section independently - if one fails, others still load
-    var chefs = state.chefsOnFire;
-    var hot = state.hotRecipes;
-    var seasonal = state.seasonalRecipes;
-    var hasAnyData = false;
-    String? lastError;
-
-    // Load chefs
-    try {
-      // print('📡 Discovery: Loading chefs...');
-      chefs = await chefRepository.fetchChefsOnFire();
-      // print('✅ Discovery: Got ${chefs.length} chefs');
-      hasAnyData = true;
-    } catch (e) {
-      // print('❌ Discovery: Chefs failed: $e');
-      lastError = e.toString();
-    }
-
-    // Load hot recipes
-    try {
-      // print('📡 Discovery: Loading hot recipes...');
-      hot = await recipeRepository.fetchHotRecipes();
-      // print('✅ Discovery: Got ${hot.length} hot recipes');
-      hasAnyData = true;
-    } catch (e) {
-      // print('❌ Discovery: Hot recipes failed: $e');
-      lastError = e.toString();
-    }
-
-    // Load seasonal recipes (often fails due to large data)
-    try {
-      // print('📡 Discovery: Loading seasonal recipes...');
-      seasonal = await recipeRepository.fetchSeasonalRecipes();
-      // print('✅ Discovery: Got ${seasonal.length} seasonal recipes');
-      hasAnyData = true;
-    } catch (e) {
-      // print('❌ Discovery: Seasonal recipes failed: $e (non-critical)');
-      // Don't set lastError - seasonal failing is OK if we have other data
-    }
-
-    // Only show error if we got NO data at all
-    if (hasAnyData) {
-      emit(
-        state.copyWith(
-          loading: false,
-          chefsOnFire: chefs,
-          hotRecipes: hot,
-          seasonalRecipes: seasonal,
-          error: null,
-        ),
-      );
-      // print('✅ Discovery: Load complete!');
-    } else {
-      emit(
-        state.copyWith(
-          loading: false,
-          error: lastError ?? 'Failed to load data',
-        ),
-      );
-      // print('❌ Discovery: All sections failed');
-    }
+    emit(state.copyWith(loading: true));
+    await _fetch(emit);
   }
 
-  /// Force refresh - keep old data visible, only replace on success
+  /// Keeps the current content on screen while asking the server again.
   Future<void> _onRefresh(
     RefreshDiscovery event,
     Emitter<DiscoveryState> emit,
-  ) async {
-    // Don't clear data - keep showing old data while loading
-    // Don't show loading spinner for refresh (pull-to-refresh has its own)
+  ) => _fetch(emit);
 
-    try {
-      // print('🔄 Discovery: Force refreshing...');
-      final chefs = await chefRepository.fetchChefsOnFire();
-      final hot = await recipeRepository.fetchHotRecipes();
-      final seasonal = await recipeRepository.fetchSeasonalRecipes();
+  Future<void> _fetch(Emitter<DiscoveryState> emit) async {
+    Future<List<T>?> attempt<T>(Future<List<T>> Function() request) async {
+      try {
+        return await request();
+      } catch (_) {
+        return null;
+      }
+    }
 
+    final (chefs, hot, seasonal) = await (
+      attempt(chefRepository.fetchChefsOnFire),
+      attempt(recipeRepository.fetchHotRecipes),
+      attempt(recipeRepository.fetchSeasonalRecipes),
+    ).wait;
+
+    if (hot != null) {
       emit(
         state.copyWith(
           loading: false,
-          chefsOnFire: chefs,
+          isOffline: false,
+          chefsOnFire: chefs ?? state.chefsOnFire,
           hotRecipes: hot,
-          seasonalRecipes: seasonal,
-          error: null,
+          seasonalRecipes: seasonal ?? state.seasonalRecipes,
         ),
       );
-      // print('✅ Discovery: Refresh complete!');
+      return;
+    }
+
+    if (state.hotRecipes.isNotEmpty) {
+      emit(state.copyWith(loading: false));
+      return;
+    }
+
+    try {
+      final saved = await catalogue.load();
+      emit(
+        state.copyWith(
+          loading: false,
+          isOffline: true,
+          chefsOnFire: chefs ?? const [],
+          hotRecipes: saved,
+          seasonalRecipes: const [],
+        ),
+      );
     } catch (e) {
-      // print('❌ Discovery: Refresh failed: $e');
-      // If we have existing data, silently fail - don't show error
-      if (state.chefsOnFire.isEmpty && state.hotRecipes.isEmpty) {
-        emit(state.copyWith(loading: false, error: e.toString()));
-      } else {
-        // Keep the old data, just stop loading
-        // print('ℹ️ Discovery: Keeping old data after refresh failure');
-      }
+      emit(state.copyWith(loading: false, error: e.toString()));
     }
   }
 
@@ -139,50 +94,34 @@ class DiscoveryBloc extends Bloc<DiscoveryEvent, DiscoveryState> {
     ToggleDiscoveryRecipeFavorite event,
     Emitter<DiscoveryState> emit,
   ) async {
-    // Optimistic update
-    final updatedHotRecipes = state.hotRecipes.map((r) {
-      if (r.id == event.recipeId) {
-        return r.copyWith(isFavorite: !r.isFavorite);
-      }
-      return r;
-    }).toList();
-
-    final updatedSeasonalRecipes = state.seasonalRecipes.map((r) {
-      if (r.id == event.recipeId) {
-        return r.copyWith(isFavorite: !r.isFavorite);
-      }
-      return r;
-    }).toList();
-
-    emit(
-      state.copyWith(
-        hotRecipes: updatedHotRecipes,
-        seasonalRecipes: updatedSeasonalRecipes,
-      ),
-    );
-
-    // Save to local cache immediately for persistence
-    await _cacheService.toggleFavorite(event.recipeId);
-
-    // Sync to server in background - don't revert on failure
-    try {
-      final updated = await recipeRepository.toggleFavorite(event.recipeId);
+    void apply(Recipe Function(Recipe) change, {String? syncError}) {
+      List<Recipe> mapped(List<Recipe> recipes) => [
+        for (final recipe in recipes)
+          recipe.id == event.recipeId ? change(recipe) : recipe,
+      ];
       emit(
         state.copyWith(
-          hotRecipes: state.hotRecipes
-              .map((r) => r.id == updated.id ? updated : r)
-              .toList(),
-          seasonalRecipes: state.seasonalRecipes
-              .map((r) => r.id == updated.id ? updated : r)
-              .toList(),
+          hotRecipes: mapped(state.hotRecipes),
+          seasonalRecipes: mapped(state.seasonalRecipes),
+          syncError: syncError,
         ),
       );
-    } catch (e) {
-      // Don't revert - keep optimistic state, just show sync error via snackbar
-      // print('⚠️ Favorite sync failed: $e');
-      emit(
-        state.copyWith(syncError: 'Failed to sync favorite. Will retry later.'),
-      );
+    }
+
+    Recipe flip(Recipe recipe) =>
+        recipe.copyWith(isFavorite: !recipe.isFavorite);
+
+    apply(flip);
+    try {
+      await _cacheService.toggleFavorite(event.recipeId);
+    } catch (_) {
+      // The local copy is optional; the server result decides what is shown.
+    }
+    try {
+      final updated = await recipeRepository.toggleFavorite(event.recipeId);
+      apply((_) => updated);
+    } catch (_) {
+      apply(flip, syncError: 'favoriteSyncFailed');
     }
   }
 }

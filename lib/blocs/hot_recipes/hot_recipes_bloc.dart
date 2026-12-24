@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../common/favorites_cache_service.dart';
+import '../../domain/local_recipe_catalogue.dart';
 import '../../domain/repositories/recipe_repository.dart';
 import '../../domain/models/recipe.dart';
 import 'hot_recipes_events.dart';
@@ -9,8 +10,12 @@ class HotRecipesBloc extends Bloc<HotRecipesEvent, HotRecipesState> {
   final RecipeRepository recipeRepository;
   final FavoritesCacheService _cacheService = FavoritesCacheService();
 
-  HotRecipesBloc({required this.recipeRepository})
-    : super(const HotRecipesState()) {
+  final LocalRecipeCatalogue catalogue;
+
+  HotRecipesBloc({
+    required this.recipeRepository,
+    this.catalogue = const LocalRecipeCatalogue(),
+  }) : super(const HotRecipesState()) {
     on<LoadHotRecipes>(_onLoad);
     on<FilterByTag>(_onFilterByTag);
     on<ToggleHotRecipeFavorite>(_onToggleFavorite);
@@ -22,7 +27,14 @@ class HotRecipesBloc extends Bloc<HotRecipesEvent, HotRecipesState> {
   ) async {
     emit(state.copyWith(loading: true, error: null));
     try {
-      final recipes = await recipeRepository.fetchHotRecipes();
+      var isOffline = false;
+      List<Recipe> recipes;
+      try {
+        recipes = await recipeRepository.fetchHotRecipes();
+      } catch (_) {
+        recipes = await catalogue.load();
+        isOffline = true;
+      }
 
       // Extract unique tags from all recipes
       final tags = <String>{};
@@ -33,6 +45,7 @@ class HotRecipesBloc extends Bloc<HotRecipesEvent, HotRecipesState> {
       emit(
         state.copyWith(
           loading: false,
+          isOffline: isOffline,
           allRecipes: recipes,
           filteredRecipes: recipes,
           availableTags: tags,
@@ -85,32 +98,30 @@ class HotRecipesBloc extends Bloc<HotRecipesEvent, HotRecipesState> {
       ),
     );
 
-    // Save to local cache immediately for persistence
-    await _cacheService.toggleFavorite(event.recipeId);
+    try {
+      await _cacheService.toggleFavorite(event.recipeId);
+    } catch (_) {
+      // The local copy is optional; the server result decides what is shown.
+    }
 
-    // Sync to server in background - don't revert on failure
     try {
       final updated = await recipeRepository.toggleFavorite(event.recipeId);
-
-      // Update the recipe in both lists
-      final updatedAll = state.allRecipes
-          .map((r) => r.id == updated.id ? updated : r)
-          .toList();
-      final updatedFiltered = state.filteredRecipes
-          .map((r) => r.id == updated.id ? updated : r)
-          .toList();
-
+      Recipe replace(Recipe r) => r.id == updated.id ? updated : r;
       emit(
         state.copyWith(
-          allRecipes: updatedAll,
-          filteredRecipes: updatedFiltered,
+          allRecipes: state.allRecipes.map(replace).toList(),
+          filteredRecipes: state.filteredRecipes.map(replace).toList(),
         ),
       );
-    } catch (e) {
-      // Don't revert - keep optimistic state, just show sync error via snackbar
-      // print('⚠️ Favorite sync failed: $e');
+    } catch (_) {
+      Recipe flip(Recipe r) =>
+          r.id == event.recipeId ? r.copyWith(isFavorite: !r.isFavorite) : r;
       emit(
-        state.copyWith(syncError: 'Failed to sync favorite. Will retry later.'),
+        state.copyWith(
+          allRecipes: state.allRecipes.map(flip).toList(),
+          filteredRecipes: state.filteredRecipes.map(flip).toList(),
+          syncError: 'favoriteSyncFailed',
+        ),
       );
     }
   }

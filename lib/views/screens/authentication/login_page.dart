@@ -87,7 +87,11 @@ class _LoginPageState extends State<LoginPage> {
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
                       maxWidth: 400, // Limit width on large screens/tablets
-                      minHeight: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top - MediaQuery.of(context).padding.bottom - 100,
+                      minHeight:
+                          MediaQuery.of(context).size.height -
+                          MediaQuery.of(context).padding.top -
+                          MediaQuery.of(context).padding.bottom -
+                          100,
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -171,25 +175,6 @@ class _LoginPageState extends State<LoginPage> {
                               Theme.of(context).brightness == Brightness.dark
                               ? Color(0xFF3A3A3A)
                               : Colors.white,
-                        ),
-
-                        // Forgot Password
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 12, right: 8),
-                            child: GestureDetector(
-                              onTap: () {}, // TODO: Implement
-                              child: Text(
-                                AppLocalizations.of(context)!.forgotPassword,
-                                style: TextStyle(
-                                  color: AppColors.red600,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                ),
-                              ),
-                            ),
-                          ),
                         ),
 
                         const SizedBox(height: 40),

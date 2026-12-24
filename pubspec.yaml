@@ -51,6 +51,7 @@ flutter:
 
   assets:
     - .env
+    - assets/data/
     - assets/images/ingredients/
     - assets/images/recipes/
     - assets/images/chefs/
