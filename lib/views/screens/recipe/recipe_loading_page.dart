@@ -59,14 +59,15 @@ class _RecipeLoadingPageState extends State<RecipeLoadingPage> {
         maxTime: '${widget.maxMinutes ?? 1000}:00',
         ingredients: widget.selectedIngredients,
       );
-      // The server only penalises long recipes; the user asked for a limit.
+      // The server ranks everything, so enforce the time limit and drop
+      // recipes that use none of the selected ingredients.
       final limit = widget.maxMinutes;
-      if (limit != null) {
-        recipes = [
-          for (final recipe in recipes)
-            if (recipe.totalMinutes <= limit) recipe,
-        ];
-      }
+      recipes = [
+        for (final recipe in recipes)
+          if ((limit == null || recipe.totalMinutes <= limit) &&
+              _usesSelection(recipe))
+            recipe,
+      ];
     } catch (_) {
       isOffline = true;
       recipes = rankByPantry(
@@ -89,6 +90,11 @@ class _RecipeLoadingPageState extends State<RecipeLoadingPage> {
         ),
       ),
     );
+  }
+
+  bool _usesSelection(Recipe recipe) {
+    final match = matchIngredients(recipe, widget.selectedIngredients);
+    return match.total == 0 || match.owned.isNotEmpty;
   }
 
   @override
