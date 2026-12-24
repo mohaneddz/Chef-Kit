@@ -47,8 +47,8 @@ class _LoginPageState extends State<LoginPage> {
               context.read<AuthCubit>().pendingEmail ??
               emailController.text.trim();
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Your email is not verified. We sent a new code.'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.emailNotVerified),
             ),
           );
           Navigator.pushReplacement(
@@ -148,10 +148,6 @@ class _LoginPageState extends State<LoginPage> {
                               ? Color(0xFF2A2A2A)
                               : const Color(0xFFF5F5F5),
                           borderColor: Colors.transparent,
-                          iconBackgroundColor:
-                              Theme.of(context).brightness == Brightness.dark
-                              ? Color(0xFF3A3A3A)
-                              : Colors.white,
                         ),
                         const SizedBox(height: 16),
                         TextFieldWidget(
@@ -171,10 +167,6 @@ class _LoginPageState extends State<LoginPage> {
                               ? Color(0xFF2A2A2A)
                               : const Color(0xFFF5F5F5),
                           borderColor: Colors.transparent,
-                          iconBackgroundColor:
-                              Theme.of(context).brightness == Brightness.dark
-                              ? Color(0xFF3A3A3A)
-                              : Colors.white,
                         ),
 
                         const SizedBox(height: 40),
@@ -202,7 +194,7 @@ class _LoginPageState extends State<LoginPage> {
                                     );
                                   },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.red600,
+                              backgroundColor: AppColors.brandDeep,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(16),
@@ -240,13 +232,13 @@ class _LoginPageState extends State<LoginPage> {
                             Text(
                               AppLocalizations.of(context)!.dontHaveAccount,
                               style: TextStyle(
-                                color: Colors.grey[600],
+                                color: context.mutedText,
                                 fontSize: 15,
                                 fontFamily: "LeagueSpartan",
                               ),
                             ),
-                            GestureDetector(
-                              onTap: () => Navigator.pushReplacement(
+                            TextButton(
+                              onPressed: () => Navigator.pushReplacement(
                                 context,
                                 PageRouteBuilder(
                                   pageBuilder:
@@ -275,7 +267,7 @@ class _LoginPageState extends State<LoginPage> {
                               child: Text(
                                 AppLocalizations.of(context)!.signUp,
                                 style: TextStyle(
-                                  color: AppColors.red600,
+                                  color: context.brandText,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 15,
                                   fontFamily: "Poppins",
@@ -314,7 +306,7 @@ class _LoginPageState extends State<LoginPage> {
                               child: Text(
                                 AppLocalizations.of(context)!.continueAsGuest,
                                 style: TextStyle(
-                                  color: Theme.of(context).primaryColor,
+                                  color: context.brandText,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
                                   fontFamily: 'Poppins',
@@ -326,7 +318,7 @@ class _LoginPageState extends State<LoginPage> {
                             Icon(
                               Icons.arrow_forward,
                               size: 16,
-                              color: Theme.of(context).primaryColor,
+                              color: context.brandText,
                             ),
                           ],
                         ),

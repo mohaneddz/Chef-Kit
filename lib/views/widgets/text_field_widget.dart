@@ -1,4 +1,5 @@
 import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class TextFieldWidget extends StatefulWidget {
@@ -13,7 +14,6 @@ class TextFieldWidget extends StatefulWidget {
     this.hintColor = Colors.white,
     this.fillColor,
     this.borderColor = Colors.white,
-    this.iconBackgroundColor,
   });
 
   final TextEditingController controller;
@@ -25,7 +25,6 @@ class TextFieldWidget extends StatefulWidget {
   final Color hintColor;
   final Color? fillColor;
   final Color borderColor;
-  final Color? iconBackgroundColor;
 
   @override
   State<TextFieldWidget> createState() => _TextFieldWidgetState();
@@ -75,33 +74,26 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
           borderRadius: BorderRadius.circular(30),
           borderSide: const BorderSide(color: AppColors.red600, width: 2.2),
         ),
-        errorStyle: const TextStyle(
-          color: AppColors.red600,
+        errorStyle: TextStyle(
+          color: context.brandText,
           fontSize: 13,
           fontWeight: FontWeight.w600,
         ),
         suffixIcon: Padding(
-          padding: const EdgeInsets.only(right: 20.0),
-          child: Container(
-            width: 35,
-            height: 35,
-            decoration: BoxDecoration(
-              color: widget.iconBackgroundColor ?? Colors.white,
-              shape: BoxShape.circle,
-            ),
-            child: widget.isPassword
-                ? IconButton(
-                    icon: Icon(
-                      _obscure ? Icons.visibility_off : Icons.visibility,
-                      color: AppColors.red600,
-                      size: 20,
-                    ),
-                    onPressed: () {
-                      setState(() => _obscure = !_obscure);
-                    },
-                  )
-                : Icon(widget.trailingIcon, color: AppColors.red600, size: 20),
-          ),
+          padding: const EdgeInsetsDirectional.only(end: 8),
+          child: widget.isPassword
+              ? IconButton(
+                  tooltip: _obscure
+                      ? AppLocalizations.of(context)!.showPassword
+                      : AppLocalizations.of(context)!.hidePassword,
+                  icon: Icon(
+                    _obscure ? Icons.visibility_off : Icons.visibility,
+                    color: context.brandText,
+                    size: 22,
+                  ),
+                  onPressed: () => setState(() => _obscure = !_obscure),
+                )
+              : Icon(widget.trailingIcon, color: context.brandText, size: 22),
         ),
       ),
     );
