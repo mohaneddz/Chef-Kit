@@ -1453,4 +1453,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timerDone => 'Time is up. Tap to stop';
+
+  @override
+  String orUse(String swap) {
+    return 'Or use: $swap';
+  }
+
+  @override
+  String addToShopping(int count) {
+    return 'Add $count to shopping list';
+  }
+
+  @override
+  String get addedToShopping => 'Added to your shopping list';
+
+  @override
+  String get viewList => 'View';
+
+  @override
+  String get shoppingList => 'Shopping list';
+
+  @override
+  String get shoppingEmptyTitle => 'Nothing to buy';
+
+  @override
+  String get shoppingEmptyMessage =>
+      'Missing ingredients from a recipe can be added here.';
+
+  @override
+  String get addByVoice => 'Add by voice';
+
+  @override
+  String get stopListening => 'Stop listening';
+
+  @override
+  String get sayIngredients => 'Say what you have, such as eggs and milk';
+
+  @override
+  String ingredientAdded(String name) {
+    return '$name added';
+  }
 }

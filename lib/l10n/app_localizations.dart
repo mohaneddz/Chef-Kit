@@ -2607,6 +2607,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time is up. Tap to stop'**
   String get timerDone;
+
+  /// No description provided for @orUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Or use: {swap}'**
+  String orUse(String swap);
+
+  /// No description provided for @addToShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} to shopping list'**
+  String addToShopping(int count);
+
+  /// No description provided for @addedToShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your shopping list'**
+  String get addedToShopping;
+
+  /// No description provided for @viewList.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get viewList;
+
+  /// No description provided for @shoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get shoppingList;
+
+  /// No description provided for @shoppingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to buy'**
+  String get shoppingEmptyTitle;
+
+  /// No description provided for @shoppingEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing ingredients from a recipe can be added here.'**
+  String get shoppingEmptyMessage;
+
+  /// No description provided for @addByVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add by voice'**
+  String get addByVoice;
+
+  /// No description provided for @stopListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop listening'**
+  String get stopListening;
+
+  /// No description provided for @sayIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you have, such as eggs and milk'**
+  String get sayIngredients;
+
+  /// No description provided for @ingredientAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added'**
+  String ingredientAdded(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -16,6 +16,9 @@ import 'package:chefkit/views/widgets/login_required_modal.dart';
 import 'package:chefkit/views/widgets/recipe/favorite_button.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_cover.dart';
 import 'package:chefkit/views/screens/recipe/cooking_mode_page.dart';
+import 'package:chefkit/blocs/shopping/shopping_cubit.dart';
+import 'package:chefkit/domain/cooking/swaps.dart';
+import 'package:chefkit/views/screens/inventory/shopping_list_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -231,10 +234,46 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
             _IngredientRow(
               _translated(line, state.ingredientTranslations),
               isOwned: pantry.isEmpty ? null : owned.contains(line),
+              swap: owned.contains(line)
+                  ? null
+                  : swapFor(line, Localizations.localeOf(context).languageCode),
+            ),
+          if (pantry.isNotEmpty && owned.length < lines.length)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: OutlinedButton.icon(
+                onPressed: () => _addToShopping([
+                  for (final line in lines)
+                    if (!owned.contains(line))
+                      _translated(line, state.ingredientTranslations),
+                ]),
+                icon: const Icon(Icons.add_shopping_cart),
+                label: Text(l10n.addToShopping(lines.length - owned.length)),
+              ),
             ),
         ],
       ),
     );
+  }
+
+  void _addToShopping(List<String> items) {
+    final l10n = AppLocalizations.of(context)!;
+    context.read<ShoppingCubit>().addAll(items);
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.addedToShopping),
+          persist: false,
+          action: SnackBarAction(
+            label: l10n.viewList,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ShoppingListPage()),
+            ),
+          ),
+        ),
+      );
   }
 
   String _translated(
@@ -412,7 +451,9 @@ class _IngredientRow extends StatelessWidget {
   /// Null when the pantry is empty, so nothing is marked as missing.
   final bool? isOwned;
 
-  const _IngredientRow(this.text, {required this.isOwned});
+  final String? swap;
+
+  const _IngredientRow(this.text, {required this.isOwned, this.swap});
 
   @override
   Widget build(BuildContext context) {
@@ -439,9 +480,16 @@ class _IngredientRow extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                text,
-                style: const TextStyle(fontSize: 16, height: 1.4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(text, style: const TextStyle(fontSize: 16, height: 1.4)),
+                  if (swap != null)
+                    Text(
+                      l10n.orUse(swap!),
+                      style: TextStyle(fontSize: 13, color: context.mutedText),
+                    ),
+                ],
               ),
             ),
           ],

@@ -498,5 +498,19 @@
   "timerRunning": "Encore {time}. Touchez pour annuler",
   "timerDone": "C’est prêt. Touchez pour arrêter",
   "@startTimer": {"placeholders": {"minutes": {"type": "int"}}},
-  "@timerRunning": {"placeholders": {"time": {"type": "String"}}}
+  "@timerRunning": {"placeholders": {"time": {"type": "String"}}},
+  "orUse": "Ou : {swap}",
+  "addToShopping": "Ajouter {count} à la liste de courses",
+  "addedToShopping": "Ajouté à votre liste de courses",
+  "viewList": "Voir",
+  "shoppingList": "Liste de courses",
+  "shoppingEmptyTitle": "Rien à acheter",
+  "shoppingEmptyMessage": "Les ingrédients manquants d’une recette peuvent être ajoutés ici.",
+  "addByVoice": "Ajouter à la voix",
+  "stopListening": "Arrêter l’écoute",
+  "sayIngredients": "Dites ce que vous avez, par exemple œufs et lait",
+  "ingredientAdded": "{name} ajouté",
+  "@orUse": {"placeholders": {"swap": {"type": "String"}}},
+  "@addToShopping": {"placeholders": {"count": {"type": "int"}}},
+  "@ingredientAdded": {"placeholders": {"name": {"type": "String"}}}
 }

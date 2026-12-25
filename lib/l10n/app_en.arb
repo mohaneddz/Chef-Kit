@@ -774,5 +774,19 @@
   "timerRunning": "{time} left. Tap to cancel",
   "timerDone": "Time is up. Tap to stop",
   "@startTimer": {"placeholders": {"minutes": {"type": "int"}}},
-  "@timerRunning": {"placeholders": {"time": {"type": "String"}}}
+  "@timerRunning": {"placeholders": {"time": {"type": "String"}}},
+  "orUse": "Or use: {swap}",
+  "addToShopping": "Add {count} to shopping list",
+  "addedToShopping": "Added to your shopping list",
+  "viewList": "View",
+  "shoppingList": "Shopping list",
+  "shoppingEmptyTitle": "Nothing to buy",
+  "shoppingEmptyMessage": "Missing ingredients from a recipe can be added here.",
+  "addByVoice": "Add by voice",
+  "stopListening": "Stop listening",
+  "sayIngredients": "Say what you have, such as eggs and milk",
+  "ingredientAdded": "{name} added",
+  "@orUse": {"placeholders": {"swap": {"type": "String"}}},
+  "@addToShopping": {"placeholders": {"count": {"type": "int"}}},
+  "@ingredientAdded": {"placeholders": {"name": {"type": "String"}}}
 }

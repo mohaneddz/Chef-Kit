@@ -498,5 +498,19 @@
   "timerRunning": "بقي {time}. اضغط للإلغاء",
   "timerDone": "انتهى الوقت. اضغط للإيقاف",
   "@startTimer": {"placeholders": {"minutes": {"type": "int"}}},
-  "@timerRunning": {"placeholders": {"time": {"type": "String"}}}
+  "@timerRunning": {"placeholders": {"time": {"type": "String"}}},
+  "orUse": "أو استعمل: {swap}",
+  "addToShopping": "أضف {count} إلى قائمة المشتريات",
+  "addedToShopping": "أُضيفت إلى قائمة المشتريات",
+  "viewList": "عرض",
+  "shoppingList": "قائمة المشتريات",
+  "shoppingEmptyTitle": "لا شيء للشراء",
+  "shoppingEmptyMessage": "يمكنك إضافة المكونات الناقصة من أي وصفة هنا.",
+  "addByVoice": "أضف بالصوت",
+  "stopListening": "إيقاف الاستماع",
+  "sayIngredients": "قل ما عندك، مثل بيض وحليب",
+  "ingredientAdded": "تمت إضافة {name}",
+  "@orUse": {"placeholders": {"swap": {"type": "String"}}},
+  "@addToShopping": {"placeholders": {"count": {"type": "int"}}},
+  "@ingredientAdded": {"placeholders": {"name": {"type": "String"}}}
 }

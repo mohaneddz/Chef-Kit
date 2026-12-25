@@ -1473,4 +1473,45 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get timerDone => 'C’est prêt. Touchez pour arrêter';
+
+  @override
+  String orUse(String swap) {
+    return 'Ou : $swap';
+  }
+
+  @override
+  String addToShopping(int count) {
+    return 'Ajouter $count à la liste de courses';
+  }
+
+  @override
+  String get addedToShopping => 'Ajouté à votre liste de courses';
+
+  @override
+  String get viewList => 'Voir';
+
+  @override
+  String get shoppingList => 'Liste de courses';
+
+  @override
+  String get shoppingEmptyTitle => 'Rien à acheter';
+
+  @override
+  String get shoppingEmptyMessage =>
+      'Les ingrédients manquants d’une recette peuvent être ajoutés ici.';
+
+  @override
+  String get addByVoice => 'Ajouter à la voix';
+
+  @override
+  String get stopListening => 'Arrêter l’écoute';
+
+  @override
+  String get sayIngredients =>
+      'Dites ce que vous avez, par exemple œufs et lait';
+
+  @override
+  String ingredientAdded(String name) {
+    return '$name ajouté';
+  }
 }
