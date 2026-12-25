@@ -1392,4 +1392,38 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get startCooking => 'Cuisiner mains libres';
+
+  @override
+  String get muteSteps => 'Ne plus lire les étapes';
+
+  @override
+  String get readStepsAloud => 'Lire les étapes à voix haute';
+
+  @override
+  String get listeningHint =>
+      'À l’écoute. Dites suivant, retour, répète ou stop';
+
+  @override
+  String get useVoice => 'Utiliser ma voix';
+
+  @override
+  String get previousStep => 'Retour';
+
+  @override
+  String get nextStep => 'Suivant';
+
+  @override
+  String get finishCooking => 'Terminer';
+
+  @override
+  String get microphoneUnavailable =>
+      'Le micro n’est pas disponible. Autorisez-le dans les réglages du téléphone, ou utilisez les boutons.';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'Étape $step sur $total';
+  }
 }

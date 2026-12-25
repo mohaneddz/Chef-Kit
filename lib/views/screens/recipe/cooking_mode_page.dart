@@ -1,0 +1,242 @@
+import 'dart:async';
+
+import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/common/screen_awake.dart';
+import 'package:chefkit/domain/cooking/cook_voice.dart';
+import 'package:chefkit/domain/cooking/voice_command.dart';
+import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+
+/// One step at a time in large text, read aloud, moved by voice or by two big
+/// buttons.
+class CookingModePage extends StatefulWidget {
+  final String title;
+  final List<String> steps;
+  final CookVoice? voice;
+
+  /// The language the steps are written in, when it is not the app's: not
+  /// every recipe is translated.
+  final String? stepsLanguage;
+
+  const CookingModePage({
+    super.key,
+    required this.title,
+    required this.steps,
+    this.voice,
+    this.stepsLanguage,
+  });
+
+  @override
+  State<CookingModePage> createState() => _CookingModePageState();
+}
+
+class _CookingModePageState extends State<CookingModePage>
+    with WidgetsBindingObserver {
+  late final CookVoice _voice = widget.voice ?? DeviceCookVoice();
+  late String _language;
+  int _step = 0;
+  bool _isListening = false;
+  bool? _isReadingAloud;
+
+  /// Counts readings, so that only the latest one reopens the microphone.
+  int _reading = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(ScreenAwake.set(true));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _language = Localizations.localeOf(context).languageCode;
+    if (_isReadingAloud != null) return;
+    // A screen reader already reads each step; two voices would overlap.
+    _isReadingAloud = !MediaQuery.accessibleNavigationOf(context);
+    unawaited(_read());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.paused) return;
+    unawaited(_voice.hush());
+    unawaited(_voice.stopListening());
+    setState(() => _isListening = false);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_voice.hush());
+    unawaited(_voice.stopListening());
+    unawaited(ScreenAwake.set(false));
+    super.dispose();
+  }
+
+  /// Reads the step with the microphone closed, so it does not hear itself.
+  Future<void> _read() async {
+    final reading = ++_reading;
+    await _voice.hush();
+    await _voice.stopListening();
+    if (_isReadingAloud!) {
+      await _voice.speak(
+        widget.steps[_step],
+        widget.stepsLanguage ?? _language,
+      );
+    }
+    if (mounted && reading == _reading && _isListening) await _openMicrophone();
+  }
+
+  Future<void> _openMicrophone() async {
+    final canListen = await _voice.listen(_language, _onHeard);
+    if (!mounted || canListen) return;
+    setState(() => _isListening = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!.microphoneUnavailable),
+      ),
+    );
+  }
+
+  void _onHeard(String heard) {
+    if (!mounted) return;
+    switch (voiceCommandIn(heard, _language)) {
+      case VoiceCommand.next:
+        _goTo(_step + 1);
+      case VoiceCommand.back:
+        _goTo(_step - 1);
+      case VoiceCommand.repeat:
+        unawaited(_read());
+      case VoiceCommand.stop:
+        _toggleListening();
+      case null:
+        break;
+    }
+  }
+
+  void _goTo(int step) {
+    if (step < 0 || step >= widget.steps.length) return;
+    setState(() => _step = step);
+    unawaited(_read());
+  }
+
+  void _toggleListening() {
+    setState(() => _isListening = !_isListening);
+    unawaited(_isListening ? _openMicrophone() : _voice.stopListening());
+  }
+
+  void _toggleReading() {
+    setState(() => _isReadingAloud = !_isReadingAloud!);
+    unawaited(_read());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isLast = _step == widget.steps.length - 1;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.title, overflow: TextOverflow.ellipsis),
+        actions: [
+          IconButton(
+            tooltip: _isReadingAloud! ? l10n.muteSteps : l10n.readStepsAloud,
+            onPressed: _toggleReading,
+            icon: Icon(
+              _isReadingAloud! ? Icons.volume_up : Icons.volume_off_outlined,
+            ),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
+            children: [
+              LinearProgressIndicator(
+                value: (_step + 1) / widget.steps.length,
+                color: context.brandText,
+                backgroundColor: context.brandTint,
+                minHeight: 6,
+                borderRadius: BorderRadius.circular(3),
+              ),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Column(
+                        spacing: 16,
+                        children: [
+                          Text(
+                            l10n.stepOf(_step + 1, widget.steps.length),
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: context.mutedText,
+                            ),
+                          ),
+                          Text(
+                            widget.steps[_step],
+                            textAlign: TextAlign.center,
+                            textDirection: widget.stepsLanguage == 'en'
+                                ? TextDirection.ltr
+                                : null,
+                            style: const TextStyle(
+                              fontSize: 26,
+                              height: 1.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: _toggleListening,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                  backgroundColor: _isListening ? context.brandTint : null,
+                ),
+                icon: Icon(_isListening ? Icons.mic : Icons.mic_off_outlined),
+                label: Text(
+                  _isListening ? l10n.listeningHint : l10n.useVoice,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              Row(
+                spacing: 12,
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: _step > 0 ? () => _goTo(_step - 1) : null,
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(72),
+                      ),
+                      child: Text(l10n.previousStep),
+                    ),
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: isLast
+                          ? () => Navigator.pop(context)
+                          : () => _goTo(_step + 1),
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(72),
+                      ),
+                      child: Text(isLast ? l10n.finishCooking : l10n.nextStep),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

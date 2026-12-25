@@ -1377,4 +1377,37 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get startCooking => 'اطبخ دون استعمال اليدين';
+
+  @override
+  String get muteSteps => 'إيقاف قراءة الخطوات';
+
+  @override
+  String get readStepsAloud => 'قراءة الخطوات بصوت عالٍ';
+
+  @override
+  String get listeningHint => 'أنا أستمع. قل التالي، رجوع، عاود أو توقف';
+
+  @override
+  String get useVoice => 'استعمل صوتي';
+
+  @override
+  String get previousStep => 'السابق';
+
+  @override
+  String get nextStep => 'التالي';
+
+  @override
+  String get finishCooking => 'إنهاء';
+
+  @override
+  String get microphoneUnavailable =>
+      'الميكروفون غير متاح. اسمح به من إعدادات الهاتف، أو استعمل الأزرار.';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'الخطوة $step من $total';
+  }
 }

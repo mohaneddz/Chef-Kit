@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chefkit/domain/cooking/cook_voice.dart';
+import 'package:chefkit/views/screens/recipe/cooking_mode_page.dart';
 import 'package:chefkit/domain/local_recipe_catalogue.dart';
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/chef_profile/chef_profile_bloc.dart';
@@ -287,6 +289,11 @@ final Map<String, Widget Function()> appScreens = {
   'discovery': () => const RecipeDiscoveryScreen(),
   'allChefs': () => const AllChefsPage(),
   'chefProfile': () => const ChefProfilePublicPage(chefId: 'chef-1'),
+  'cooking': () => CookingModePage(
+    title: _recipes.first.name,
+    steps: _recipes.first.instructions,
+    voice: _SilentVoice(),
+  ),
   'recipeDetails': () => RecipeDetailsPage(recipe: _recipes.first),
   'inventory': () => const InventoryPage(),
   'scanner': () => const FridgeScannerPage(),
@@ -344,6 +351,21 @@ Future<void> loadAppFonts() async {
     }
     await loader.load();
   }
+}
+
+class _SilentVoice implements CookVoice {
+  @override
+  Future<void> speak(String text, String language) async {}
+
+  @override
+  Future<void> hush() async {}
+
+  @override
+  Future<bool> listen(String language, void Function(String) onHeard) async =>
+      true;
+
+  @override
+  Future<void> stopListening() async {}
 }
 
 Future<void> openScreen(
