@@ -468,7 +468,7 @@
   "hidePassword": "Masquer le mot de passe",
   "previousPage": "Page précédente",
   "nextPage": "Page suivante",
-  "bowlSummary": "{ready} prêtes, {close} presque",
+  "bowlSummary": "{ready, plural, =0{0 prête} =1{1 prête} other{{ready} prêtes}}, {close} presque",
   "@bowlSummary": {"placeholders": {"ready": {"type": "int"}, "close": {"type": "int"}}},
   "bowlLabel": "{count, plural, =1{Votre bol, 1 ingrédient} other{Votre bol, {count} ingrédients}}",
   "@bowlLabel": {"placeholders": {"count": {"type": "int"}}}

@@ -1355,7 +1355,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String bowlSummary(int ready, int close) {
-    return '$ready جاهزة، $close قريبة';
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready وصفة جاهزة',
+      few: '$ready وصفات جاهزة',
+      two: 'وصفتان جاهزتان',
+      one: 'وصفة جاهزة',
+      zero: 'لا شيء جاهز',
+    );
+    return '$_temp0، $close قريبة';
   }
 
   @override

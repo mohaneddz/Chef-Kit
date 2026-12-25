@@ -468,7 +468,7 @@
   "hidePassword": "إخفاء كلمة المرور",
   "previousPage": "الصفحة السابقة",
   "nextPage": "الصفحة التالية",
-  "bowlSummary": "{ready} جاهزة، {close} قريبة",
+  "bowlSummary": "{ready, plural, =0{لا شيء جاهز} =1{وصفة جاهزة} =2{وصفتان جاهزتان} few{{ready} وصفات جاهزة} other{{ready} وصفة جاهزة}}، {close} قريبة",
   "@bowlSummary": {"placeholders": {"ready": {"type": "int"}, "close": {"type": "int"}}},
   "bowlLabel": "{count, plural, =1{وعاؤك، مكوّن واحد} other{وعاؤك، {count} مكونات}}",
   "@bowlLabel": {"placeholders": {"count": {"type": "int"}}}
