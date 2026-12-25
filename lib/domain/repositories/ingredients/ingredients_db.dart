@@ -13,4 +13,15 @@ class IngredientsDB extends IngredientsRepo {
     final db = await DBHelper.database;
     await db.insert("ingredients", data);
   }
+
+  @override
+  Future<void> updatePicture(String nameEn, String imagePath) async {
+    final db = await DBHelper.database;
+    await db.update(
+      'ingredients',
+      {'image_path': imagePath},
+      where: 'name_en = ?',
+      whereArgs: [nameEn],
+    );
+  }
 }

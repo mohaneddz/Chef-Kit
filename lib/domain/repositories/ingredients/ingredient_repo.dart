@@ -4,6 +4,7 @@ import 'package:chefkit/domain/repositories/ingredients/ingredients_db.dart';
 abstract class IngredientsRepo {
   Future<List<Map<String, dynamic>>> getAllIngredients();
   Future<void> insertIngredient(Map<String, dynamic> data);
+  Future<void> updatePicture(String nameEn, String imagePath);
 
   static IngredientsRepo? _instance;
 
@@ -13,7 +14,7 @@ abstract class IngredientsRepo {
   }
 
   static Map<String, String> _extraRow(String line) {
-    final [en, fr, ar, type, emoji] = line.split('|');
+    final [en, fr, ar, type, picture] = line.split('|');
     final (typeFr, typeAr) = extraIngredientTypes[type]!;
     return {
       'name_en': en,
@@ -22,7 +23,9 @@ abstract class IngredientsRepo {
       'type_en': type,
       'type_fr': typeFr,
       'type_ar': typeAr,
-      'image_path': 'emoji:$emoji',
+      'image_path': picture.startsWith('@')
+          ? 'assets/images/ingredients/${picture.substring(1)}.webp'
+          : 'emoji:$picture',
     };
   }
 
@@ -30,7 +33,9 @@ abstract class IngredientsRepo {
     final repo = IngredientsRepo.getInstance();
     final existing = await repo.getAllIngredients();
     // Only missing rows are added, so updates reach existing installs.
-    final known = {for (final row in existing) row['name_en']};
+    final known = {
+      for (final row in existing) row['name_en']: row['image_path'],
+    };
 
     final list = [
       // Protein
@@ -914,7 +919,14 @@ abstract class IngredientsRepo {
     ];
 
     for (var item in list) {
-      if (!known.contains(item['name_en'])) await repo.insertIngredient(item);
+      final name = item['name_en'] as String;
+      if (!known.containsKey(name)) {
+        await repo.insertIngredient(item);
+      } else if ('${known[name]}'.startsWith('emoji:') &&
+          known[name] != item['image_path']) {
+        // A picture has arrived for something that only had an emoji.
+        await repo.updatePicture(name, item['image_path'] as String);
+      }
     }
   }
 }
