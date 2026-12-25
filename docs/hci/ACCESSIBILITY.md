@@ -26,6 +26,10 @@ For people who cannot use their hands while cooking, or find small text hard to 
 
 Speech recognition is the phone's own service and may send audio to its provider. **Not yet tried on a phone**: recognition accuracy, Arabic voices and kitchen noise are unknown.
 
+## Make it yours
+
+Profile, "Make it yours": three text sizes on top of the phone's own, high contrast, less movement, and a flash when a timer ends (once a second, below the three-flash limit of WCAG 2.3.1). Choices stay on the phone. Ingredients can also be added by voice from the inventory.
+
 ## Problems found and fixed
 
 | Screen | Problem | Fix |

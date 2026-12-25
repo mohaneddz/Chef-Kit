@@ -68,6 +68,9 @@ Backend:
 - Ingredient inventory tracking
 - Fridge scanner: labels the food in a photo, and you choose what to add
 - Hands-free cooking: steps read aloud, moved by voice or two large buttons
+- Step timers, ingredient swaps and a shopping list
+- Add ingredients by voice
+- Make it yours: text size, high contrast, less movement, timer flash
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)
