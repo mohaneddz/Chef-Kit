@@ -41,6 +41,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>ChefKit listens for commands such as "next" while you cook.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>ChefKit turns what you say into cooking commands.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>ChefKit uses the camera to scan ingredients in your refrigerator and suggest matching recipes.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
