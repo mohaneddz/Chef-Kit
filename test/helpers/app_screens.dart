@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
+import 'package:chefkit/views/screens/profile/comfort_page.dart';
 import 'package:chefkit/domain/cooking/cook_voice.dart';
 import 'package:chefkit/views/screens/recipe/cooking_mode_page.dart';
 import 'package:chefkit/domain/local_recipe_catalogue.dart';
@@ -294,6 +296,7 @@ final Map<String, Widget Function()> appScreens = {
     steps: _recipes.first.instructions,
     voice: _SilentVoice(),
   ),
+  'comfort': () => const ComfortPage(),
   'recipeDetails': () => RecipeDetailsPage(recipe: _recipes.first),
   'inventory': () => const InventoryPage(),
   'scanner': () => const FridgeScannerPage(),
@@ -453,6 +456,7 @@ Future<void> openScreen(
                   : AuthState(userId: 'user-1', accessToken: 'test'),
             ),
           ),
+          BlocProvider<ComfortCubit>(create: (_) => ComfortCubit()),
           BlocProvider<LocaleCubit>.value(value: stub(_Locale(), locale)),
           BlocProvider<ThemeCubit>.value(
             value: stub(_Theme(), isDark ? ThemeMode.dark : ThemeMode.light),
