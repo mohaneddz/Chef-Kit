@@ -13,6 +13,19 @@ First run, 24 December 2026: 20 passed and 40 failed. Some of those failures cam
 
 These checks only see the part of each screen that is visible when it opens. They do not cover dialogs, reading order, or how clear a spoken label is. Passing them is not WCAG conformance, and no level is claimed.
 
+## Hands-free cooking
+
+For people who cannot use their hands while cooking, or find small text hard to read. Open a recipe, then "Cook hands-free".
+
+- One step at a time in large text, read aloud in the step's language.
+- "Next", "back", "repeat" and "stop" by voice in English, French and Arabic, including common Algerian words.
+- The microphone is off until the user turns it on, and closes while the app is speaking so it does not hear itself.
+- Two large buttons do the same without voice.
+- When a screen reader is on, the app does not read aloud over it.
+- On Android the screen stays on.
+
+Speech recognition is the phone's own service and may send audio to its provider. **Not yet tried on a phone**: recognition accuracy, Arabic voices and kitchen noise are unknown.
+
 ## Problems found and fixed
 
 | Screen | Problem | Fix |

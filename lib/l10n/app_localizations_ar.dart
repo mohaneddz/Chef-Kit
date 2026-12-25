@@ -1352,4 +1352,62 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextPage => 'الصفحة التالية';
+
+  @override
+  String bowlSummary(int ready, int close) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready وصفة جاهزة',
+      few: '$ready وصفات جاهزة',
+      two: 'وصفتان جاهزتان',
+      one: 'وصفة جاهزة',
+      zero: 'لا شيء جاهز',
+    );
+    return '$_temp0، $close قريبة';
+  }
+
+  @override
+  String bowlLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'وعاؤك، $count مكونات',
+      one: 'وعاؤك، مكوّن واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startCooking => 'اطبخ دون استعمال اليدين';
+
+  @override
+  String get muteSteps => 'إيقاف قراءة الخطوات';
+
+  @override
+  String get readStepsAloud => 'قراءة الخطوات بصوت عالٍ';
+
+  @override
+  String get listeningHint => 'أنا أستمع. قل التالي، رجوع، عاود أو توقف';
+
+  @override
+  String get useVoice => 'استعمل صوتي';
+
+  @override
+  String get previousStep => 'السابق';
+
+  @override
+  String get nextStep => 'التالي';
+
+  @override
+  String get finishCooking => 'إنهاء';
+
+  @override
+  String get microphoneUnavailable =>
+      'الميكروفون غير متاح. اسمح به من إعدادات الهاتف، أو استعمل الأزرار.';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'الخطوة $step من $total';
+  }
 }

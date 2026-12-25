@@ -467,5 +467,20 @@
   "showPassword": "إظهار كلمة المرور",
   "hidePassword": "إخفاء كلمة المرور",
   "previousPage": "الصفحة السابقة",
-  "nextPage": "الصفحة التالية"
+  "nextPage": "الصفحة التالية",
+  "bowlSummary": "{ready, plural, =0{لا شيء جاهز} =1{وصفة جاهزة} =2{وصفتان جاهزتان} few{{ready} وصفات جاهزة} other{{ready} وصفة جاهزة}}، {close} قريبة",
+  "@bowlSummary": {"placeholders": {"ready": {"type": "int"}, "close": {"type": "int"}}},
+  "bowlLabel": "{count, plural, =1{وعاؤك، مكوّن واحد} other{وعاؤك، {count} مكونات}}",
+  "@bowlLabel": {"placeholders": {"count": {"type": "int"}}},
+  "startCooking": "اطبخ دون استعمال اليدين",
+  "muteSteps": "إيقاف قراءة الخطوات",
+  "readStepsAloud": "قراءة الخطوات بصوت عالٍ",
+  "listeningHint": "أنا أستمع. قل التالي، رجوع، عاود أو توقف",
+  "useVoice": "استعمل صوتي",
+  "previousStep": "السابق",
+  "nextStep": "التالي",
+  "finishCooking": "إنهاء",
+  "microphoneUnavailable": "الميكروفون غير متاح. اسمح به من إعدادات الهاتف، أو استعمل الأزرار.",
+  "stepOf": "الخطوة {step} من {total}",
+  "@stepOf": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}}
 }

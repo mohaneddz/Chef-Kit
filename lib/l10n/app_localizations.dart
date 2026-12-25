@@ -2451,6 +2451,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next page'**
   String get nextPage;
+
+  /// No description provided for @bowlSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} ready, {close} close'**
+  String bowlSummary(int ready, int close);
+
+  /// No description provided for @bowlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your bowl, 1 ingredient} other{Your bowl, {count} ingredients}}'**
+  String bowlLabel(int count);
+
+  /// No description provided for @startCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook hands-free'**
+  String get startCooking;
+
+  /// No description provided for @muteSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reading steps aloud'**
+  String get muteSteps;
+
+  /// No description provided for @readStepsAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read steps aloud'**
+  String get readStepsAloud;
+
+  /// No description provided for @listeningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening. Say next, back, repeat or stop'**
+  String get listeningHint;
+
+  /// No description provided for @useVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my voice'**
+  String get useVoice;
+
+  /// No description provided for @previousStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get previousStep;
+
+  /// No description provided for @nextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextStep;
+
+  /// No description provided for @finishCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finishCooking;
+
+  /// No description provided for @microphoneUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is not available. Allow it in the phone settings, or use the buttons.'**
+  String get microphoneUnavailable;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String stepOf(int step, int total);
 }
 
 class _AppLocalizationsDelegate

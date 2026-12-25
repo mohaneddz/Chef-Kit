@@ -15,6 +15,7 @@ import 'package:chefkit/views/widgets/favorite_sync_error.dart';
 import 'package:chefkit/views/widgets/login_required_modal.dart';
 import 'package:chefkit/views/widgets/recipe/favorite_button.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_cover.dart';
+import 'package:chefkit/views/screens/recipe/cooking_mode_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -140,7 +141,7 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
                 const SizedBox(height: 28),
                 _ingredients(l10n, pantry),
                 const SizedBox(height: 28),
-                ..._steps(l10n, instructions),
+                ..._steps(l10n, instructions, title),
               ],
             ),
           ),
@@ -251,7 +252,11 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
     );
   }
 
-  List<Widget> _steps(AppLocalizations l10n, List<String> instructions) {
+  List<Widget> _steps(
+    AppLocalizations l10n,
+    List<String> instructions,
+    String title,
+  ) {
     return [
       _SectionTitle(
         l10n.instructions,
@@ -264,6 +269,30 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
           style: TextStyle(fontSize: 13, color: context.mutedText),
         ),
       ),
+      if (instructions.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+            ),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => CookingModePage(
+                  title: title,
+                  steps: instructions,
+                  // The untranslated list comes back when there is no other.
+                  stepsLanguage: identical(instructions, recipe.instructions)
+                      ? 'en'
+                      : null,
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.record_voice_over_outlined),
+            label: Text(l10n.startCooking),
+          ),
+        ),
       for (final (index, step) in instructions.indexed)
         _StepRow(
           number: index + 1,

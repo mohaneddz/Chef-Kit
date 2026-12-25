@@ -30,6 +30,7 @@ All are implemented. None is validated with users yet.
 | "Verified" badge on every chef | Untrue | Match with the real world | Removed | Trust |
 | Chefs in a sideways strip, unnamed page arrows | Names cut off, hard to browse | Recognition | Grid with named page buttons | Easier browsing |
 | Saved recipes sorted by an endless looping carousel | No end for a screen reader, half-hidden cards | Consistency, WCAG 4.1.2 | Same category chips as the inventory | One way to filter |
+| Steps only usable by scrolling and tapping | Hands are busy or dirty while cooking | Flexibility, accessibility | Hands-free mode: read aloud, voice commands, large buttons | Cook without touching the phone |
 | Guest profile and member profile built differently | Settings in different places | Consistency | Same layout | One place to look |
 | Signed-out My recipes was a dead end | No way forward | User control | Sign in button | Task continues |
 | Ingredients typed one by one | Effort | Recognition over recall | Optional fridge scanner, see `ar/HCI_JUSTIFICATION.md` | Fewer steps, to be measured |

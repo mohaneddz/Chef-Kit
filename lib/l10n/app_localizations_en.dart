@@ -1357,4 +1357,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextPage => 'Next page';
+
+  @override
+  String bowlSummary(int ready, int close) {
+    return '$ready ready, $close close';
+  }
+
+  @override
+  String bowlLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your bowl, $count ingredients',
+      one: 'Your bowl, 1 ingredient',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startCooking => 'Cook hands-free';
+
+  @override
+  String get muteSteps => 'Stop reading steps aloud';
+
+  @override
+  String get readStepsAloud => 'Read steps aloud';
+
+  @override
+  String get listeningHint => 'Listening. Say next, back, repeat or stop';
+
+  @override
+  String get useVoice => 'Use my voice';
+
+  @override
+  String get previousStep => 'Back';
+
+  @override
+  String get nextStep => 'Next';
+
+  @override
+  String get finishCooking => 'Finish';
+
+  @override
+  String get microphoneUnavailable =>
+      'The microphone is not available. Allow it in the phone settings, or use the buttons.';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
 }

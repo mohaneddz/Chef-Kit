@@ -5,7 +5,9 @@ import 'package:chefkit/blocs/locale/locale_cubit.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/inventory/fridge_scanner_page.dart';
+import 'package:chefkit/views/widgets/cook_sheet.dart';
 import 'package:chefkit/views/widgets/inventory/ingredient_card.dart';
+import 'package:chefkit/views/widgets/inventory/kitchen_bowl.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:chefkit/views/widgets/top_navbar.dart';
@@ -98,133 +100,155 @@ class _InventoryPageState extends State<InventoryPage> {
               title: l10n.inventoryTitle,
               subtitle: l10n.inventorySubtitle,
             ),
-            body: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                  child: Column(
-                    children: [
-                      Row(
-                        spacing: 10,
+            body: CustomScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              slivers: [
+                SliverList.list(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                      child: Column(
                         children: [
-                          Expanded(
-                            child: SearchBarWidget(
-                              key: ValueKey(_searchReset),
-                              hintText: l10n.searchIngredient,
-                              onChanged: _search,
-                            ),
+                          Row(
+                            spacing: 10,
+                            children: [
+                              Expanded(
+                                child: SearchBarWidget(
+                                  key: ValueKey(_searchReset),
+                                  hintText: l10n.searchIngredient,
+                                  onChanged: _search,
+                                ),
+                              ),
+                              ElevatedButton.icon(
+                                key: const Key('openFridgeScanner'),
+                                style: ElevatedButton.styleFrom(
+                                  minimumSize: const Size(0, 52),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                  ),
+                                ),
+                                onPressed: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const FridgeScannerPage(),
+                                  ),
+                                ),
+                                icon: const Icon(
+                                  Icons.document_scanner_outlined,
+                                ),
+                                label: Text(l10n.scanFridge),
+                              ),
+                            ],
                           ),
-                          ElevatedButton.icon(
-                            key: const Key('openFridgeScanner'),
-                            style: ElevatedButton.styleFrom(
-                              minimumSize: const Size(0, 52),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: SegmentedButton<bool>(
+                              showSelectedIcon: false,
+                              style: SegmentedButton.styleFrom(
+                                selectedBackgroundColor: context.brandTint,
+                                selectedForegroundColor: context.brandText,
+                                minimumSize: const Size(0, 48),
                               ),
+                              segments: [
+                                ButtonSegment(
+                                  value: false,
+                                  label: Text(
+                                    l10n.allIngredientsTab(everything.length),
+                                  ),
+                                ),
+                                ButtonSegment(
+                                  value: true,
+                                  label: Text(l10n.pantryTab(ownedKeys.length)),
+                                ),
+                              ],
+                              selected: {_pantryOnly},
+                              onSelectionChanged: (value) =>
+                                  setState(() => _pantryOnly = value.first),
                             ),
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const FridgeScannerPage(),
-                              ),
-                            ),
-                            icon: const Icon(Icons.document_scanner_outlined),
-                            label: Text(l10n.scanFridge),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
-                      SizedBox(
-                        width: double.infinity,
-                        child: SegmentedButton<bool>(
-                          showSelectedIcon: false,
-                          style: SegmentedButton.styleFrom(
-                            selectedBackgroundColor: context.brandTint,
-                            selectedForegroundColor: context.brandText,
-                            minimumSize: const Size(0, 48),
-                          ),
-                          segments: [
-                            ButtonSegment(
-                              value: false,
-                              label: Text(
-                                l10n.allIngredientsTab(everything.length),
+                    ),
+                    if (types.length > 1)
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 4,
+                        ),
+                        child: Row(
+                          spacing: 8,
+                          children: [
+                            for (final entry in [
+                              MapEntry<String?, String>(
+                                null,
+                                l10n.ingredientTypeAll,
                               ),
-                            ),
-                            ButtonSegment(
-                              value: true,
-                              label: Text(l10n.pantryTab(ownedKeys.length)),
-                            ),
+                              ...types.entries,
+                            ])
+                              ChoiceChip(
+                                label: Text(entry.value),
+                                selected: type == entry.key,
+                                selectedColor: context.brandTint,
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.padded,
+                                onSelected: (_) =>
+                                    setState(() => _type = entry.key),
+                              ),
                           ],
-                          selected: {_pantryOnly},
-                          onSelectionChanged: (value) =>
-                              setState(() => _pantryOnly = value.first),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                if (types.length > 1)
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 4,
-                    ),
-                    child: Row(
-                      spacing: 8,
-                      children: [
-                        for (final entry in [
-                          MapEntry<String?, String>(
-                            null,
-                            l10n.ingredientTypeAll,
+                    if (state.available.isNotEmpty && query.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Center(
+                          child: KitchenBowl(
+                            items: state.available,
+                            onTap: () => showCookSheet(
+                              context,
+                              onChooseIngredients: () =>
+                                  setState(() => _pantryOnly = false),
+                            ),
                           ),
-                          ...types.entries,
-                        ])
-                          ChoiceChip(
-                            label: Text(entry.value),
-                            selected: type == entry.key,
-                            selectedColor: context.brandTint,
-                            materialTapTargetSize: MaterialTapTargetSize.padded,
-                            onSelected: (_) =>
-                                setState(() => _type = entry.key),
-                          ),
-                      ],
-                    ),
-                  ),
-                Expanded(
-                  child: shown.isEmpty
-                      ? _emptyState(l10n, state.searchTerm)
-                      : GridView.builder(
-                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                          keyboardDismissBehavior:
-                              ScrollViewKeyboardDismissBehavior.onDrag,
-                          gridDelegate:
-                              SliverGridDelegateWithMaxCrossAxisExtent(
-                                maxCrossAxisExtent: MediaQuery.textScalerOf(
-                                  context,
-                                ).scale(140),
-                                crossAxisSpacing: 12,
-                                mainAxisSpacing: 12,
-                                mainAxisExtent:
-                                    108 +
-                                    MediaQuery.textScalerOf(context).scale(36),
-                              ),
-                          itemCount: shown.length,
-                          itemBuilder: (context, index) {
-                            final item = shown[index];
-                            final isOwned = ownedKeys.contains(item['key']);
-                            return IngredientCard(
-                              key: ValueKey(item['key']),
-                              imageUrl: item['imageUrl']!,
-                              ingredientName: nameOf(item),
-                              ingredientType: typeLabel(item),
-                              isOwned: isOwned,
-                              onPressed: () =>
-                                  _toggle(item, nameOf(item), isOwned: isOwned),
-                            );
-                          },
                         ),
+                      ),
+                  ],
                 ),
+                if (shown.isEmpty)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: _emptyState(l10n, state.searchTerm),
+                  )
+                else
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                    sliver: SliverGrid.builder(
+                      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                        maxCrossAxisExtent: MediaQuery.textScalerOf(
+                          context,
+                        ).scale(140),
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        mainAxisExtent:
+                            108 + MediaQuery.textScalerOf(context).scale(36),
+                      ),
+                      itemCount: shown.length,
+                      itemBuilder: (context, index) {
+                        final item = shown[index];
+                        final isOwned = ownedKeys.contains(item['key']);
+                        return IngredientCard(
+                          key: ValueKey(item['key']),
+                          imageUrl: item['imageUrl']!,
+                          ingredientName: nameOf(item),
+                          ingredientType: typeLabel(item),
+                          isOwned: isOwned,
+                          onPressed: () =>
+                              _toggle(item, nameOf(item), isOwned: isOwned),
+                        );
+                      },
+                    ),
+                  ),
               ],
             ),
           );
