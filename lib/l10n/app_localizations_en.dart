@@ -1406,4 +1406,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String stepOf(int step, int total) {
     return 'Step $step of $total';
   }
+
+  @override
+  String get makeItYours => 'Make it yours';
+
+  @override
+  String get textSizeTitle => 'Text size';
+
+  @override
+  String get textNormal => 'Normal';
+
+  @override
+  String get textLarge => 'Large';
+
+  @override
+  String get textVeryLarge => 'Very large';
+
+  @override
+  String get highContrast => 'High contrast';
+
+  @override
+  String get highContrastDetail => 'Darker text and clearer borders';
+
+  @override
+  String get lessMovement => 'Less movement';
+
+  @override
+  String get lessMovementDetail => 'Stops screen animations';
+
+  @override
+  String get timerFlash => 'Flash when a timer ends';
+
+  @override
+  String get timerFlashDetail =>
+      'A slow flash, useful if you cannot hear the alert';
+
+  @override
+  String startTimer(int minutes) {
+    return 'Start $minutes min timer';
+  }
+
+  @override
+  String timerRunning(String time) {
+    return '$time left. Tap to cancel';
+  }
+
+  @override
+  String get timerDone => 'Time is up. Tap to stop';
+
+  @override
+  String orUse(String swap) {
+    return 'Or use: $swap';
+  }
+
+  @override
+  String addToShopping(int count) {
+    return 'Add $count to shopping list';
+  }
+
+  @override
+  String get addedToShopping => 'Added to your shopping list';
+
+  @override
+  String get viewList => 'View';
+
+  @override
+  String get shoppingList => 'Shopping list';
+
+  @override
+  String get shoppingEmptyTitle => 'Nothing to buy';
+
+  @override
+  String get shoppingEmptyMessage =>
+      'Missing ingredients from a recipe can be added here.';
+
+  @override
+  String get addByVoice => 'Add by voice';
+
+  @override
+  String get stopListening => 'Stop listening';
+
+  @override
+  String get sayIngredients => 'Say what you have, such as eggs and milk';
+
+  @override
+  String ingredientAdded(String name) {
+    return '$name added';
+  }
 }

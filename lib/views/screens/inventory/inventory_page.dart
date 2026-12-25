@@ -8,6 +8,8 @@ import 'package:chefkit/views/screens/inventory/fridge_scanner_page.dart';
 import 'package:chefkit/views/widgets/cook_sheet.dart';
 import 'package:chefkit/views/widgets/inventory/ingredient_card.dart';
 import 'package:chefkit/views/widgets/inventory/kitchen_bowl.dart';
+import 'package:chefkit/views/screens/inventory/shopping_list_page.dart';
+import 'package:chefkit/views/widgets/inventory/voice_add_button.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:chefkit/views/widgets/top_navbar.dart';
@@ -119,6 +121,16 @@ class _InventoryPageState extends State<InventoryPage> {
                                   onChanged: _search,
                                 ),
                               ),
+                              VoiceAddButton(
+                                language: lang,
+                                missing: [
+                                  for (final i in everything)
+                                    if (!ownedKeys.contains(i['key'])) i,
+                                ],
+                                onAdd: (item) => context
+                                    .read<InventoryBloc>()
+                                    .add(AddIngredientEvent(item)),
+                              ),
                               ElevatedButton.icon(
                                 key: const Key('openFridgeScanner'),
                                 style: ElevatedButton.styleFrom(
@@ -213,6 +225,18 @@ class _InventoryPageState extends State<InventoryPage> {
                           ),
                         ),
                       ),
+                    Center(
+                      child: TextButton.icon(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ShoppingListPage(),
+                          ),
+                        ),
+                        icon: const Icon(Icons.shopping_basket_outlined),
+                        label: Text(l10n.shoppingList),
+                      ),
+                    ),
                   ],
                 ),
                 if (shown.isEmpty)

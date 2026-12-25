@@ -26,10 +26,15 @@ class IngredientsSupabaseRepo extends IngredientsRepo {
       String pick(dynamic value) => value?.toString() ?? '';
 
       final imageUrl = row['ingredient_image_url'] ?? row['image_path'];
-      final typeEn = row['ingredient_type_en'] ?? row['type_en'] ?? row['ingredient_category'];
+      final typeEn =
+          row['ingredient_type_en'] ??
+          row['type_en'] ??
+          row['ingredient_category'];
       return {
         'id': row['ingredient_id'] ?? row['id'],
-        'name_en': pick(row['ingredient_name_en'] ?? row['name_en'] ?? row['ingredient_name']),
+        'name_en': pick(
+          row['ingredient_name_en'] ?? row['name_en'] ?? row['ingredient_name'],
+        ),
         'name_fr': pick(row['ingredient_name_fr'] ?? row['name_fr']),
         'name_ar': pick(row['ingredient_name_ar'] ?? row['name_ar']),
         'type_en': pick(typeEn),
@@ -43,7 +48,15 @@ class IngredientsSupabaseRepo extends IngredientsRepo {
   @override
   Future<void> insertIngredient(Map<String, dynamic> data) {
     // Not used in Supabase flow; keep interface for compatibility.
-    throw UnimplementedError('insertIngredient is not supported for Supabase repo.');
+    throw UnimplementedError(
+      'insertIngredient is not supported for Supabase repo.',
+    );
+  }
+
+  @override
+  Future<void> updatePicture(String nameEn, String imagePath) {
+    throw UnimplementedError(
+      'updatePicture is not supported for Supabase repo.',
+    );
   }
 }
-

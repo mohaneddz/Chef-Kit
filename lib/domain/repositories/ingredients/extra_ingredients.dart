@@ -1,31 +1,34 @@
-/// Ingredients without a bundled picture, shown with an emoji.
-/// Each row is: English, French, Arabic, category, emoji.
+/// Ingredients added after the first catalogue. Each row is: English, French,
+/// Arabic, category, then `@name` for a bundled picture or an emoji where there
+/// is none yet.
 const extraIngredients = '''
 Lamb|Agneau|لحم غنم|Protein|🍖
+Merguez|Merguez|مرقاز|Protein|@merguez
+Beef Strips|Lamelles de bœuf|شرائح لحم البقر|Protein|@beef
 Turkey|Dinde|ديك رومي|Protein|🦃
 Sardine|Sardine|سردين|Protein|🐟
-Tuna|Thon|تونة|Protein|🐟
+Tuna|Thon|تونة|Protein|@tuna
 Shrimp|Crevettes|جمبري|Protein|🦐
 Fish|Poisson|سمك|Protein|🐠
-Chickpeas|Pois chiches|حمص|Protein|🫘
-Lentils|Lentilles|عدس|Protein|🫘
-White Beans|Haricots blancs|فاصوليا بيضاء|Protein|🫘
+Chickpeas|Pois chiches|حمص|Protein|@chickpeas
+Lentils|Lentilles|عدس|Protein|@lentils
+White Beans|Haricots blancs|فاصوليا بيضاء|Protein|@white_beans
 Kidney Beans|Haricots rouges|فاصوليا حمراء|Protein|🫘
-Zucchini|Courgette|كوسة|Vegetables|🥒
-Eggplant|Aubergine|باذنجان|Vegetables|🍆
+Zucchini|Courgette|كوسة|Vegetables|@zucchini
+Eggplant|Aubergine|باذنجان|Vegetables|@eggplant
 Cucumber|Concombre|خيار|Vegetables|🥒
 Lettuce|Laitue|خس|Vegetables|🥬
 Mushrooms|Champignons|فطر|Vegetables|🍄
-Peas|Petits pois|جلبانة|Vegetables|🫛
+Peas|Petits pois|جلبانة|Vegetables|@peas
 Turnip|Navet|لفت|Vegetables|🥔
 Pumpkin|Courge|قرع|Vegetables|🎃
 Celery|Céleri|كرفس|Vegetables|🥬
 Cauliflower|Chou-fleur|قرنبيط|Vegetables|🥦
 Cabbage|Chou|كرنب|Vegetables|🥬
 Green Chili|Piment vert|فلفل حار|Vegetables|🌶️
-Olives|Olives|زيتون|Vegetables|🫒
+Olives|Olives|زيتون|Vegetables|@olives
 Parsley|Persil|بقدونس|Spices|🌿
-Coriander|Coriandre|كزبرة|Spices|🌿
+Coriander|Coriandre|كزبرة|Spices|@coriander
 Mint|Menthe|نعناع|Spices|🌿
 Thyme|Thym|زعتر|Spices|🌿
 Curry Powder|Curry|كاري|Spices|🍛
@@ -42,14 +45,14 @@ Apricot|Abricot|مشمش|Fruits|🍑
 Lime|Citron vert|ليم|Fruits|🍋
 Grapes|Raisin|عنب|Fruits|🍇
 Watermelon|Pastèque|دلاع|Fruits|🍉
-Couscous|Couscous|كسكس|Grains|🌾
-Semolina|Semoule|سميد|Grains|🌾
+Couscous|Couscous|كسكس|Grains|@couscous
+Semolina|Semoule|سميد|Grains|@semolina
 Freekeh|Frik|فريك|Grains|🌾
 Bulgur|Boulgour|برغل|Grains|🌾
 Vermicelli|Vermicelles|شعرية|Grains|🍜
 Noodles|Nouilles|نودلز|Grains|🍜
-Tortilla|Tortilla|تورتيلا|Grains|🫓
-Pita Bread|Pain pita|خبز بيتا|Grains|🫓
+Tortilla|Tortilla|تورتيلا|Grains|@flatbread
+Pita Bread|Pain pita|خبز بيتا|Grains|@flatbread
 Feta Cheese|Feta|جبن فيتا|Dairy|🧀
 Mozzarella|Mozzarella|موزاريلا|Dairy|🧀
 Parmesan|Parmesan|بارميزان|Dairy|🧀

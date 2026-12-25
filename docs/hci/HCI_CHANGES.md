@@ -36,3 +36,20 @@ All are implemented. None is validated with users yet.
 | Ingredients typed one by one | Effort | Recognition over recall | Optional fridge scanner, see `ar/HCI_JUSTIFICATION.md` | Fewer steps, to be measured |
 
 Pictures of the result are in `evidence/screens`.
+
+## Third pass: carried over from the team's website evaluation
+
+Source: the team's summary "ChefKit: problems and changes". Five people tried four tasks on the original **website** and completed 11 of 20; an AI-assisted heuristic evaluation listed 48 problems. These results are about the website, not this app. Nothing below is validated with users.
+
+| Website problem | In the app now |
+|---|---|
+| Finished timer gave no alert | Step timers with vibration, a spoken alert and an optional slow flash |
+| Screen hard to use with dirty hands | Hands-free cooking with voice commands |
+| Missing ingredients not named, no swaps | Owned and missing marked, "Or use" suggestions, shopping list |
+| Text contrast, one screen for everyone | "Make it yours": text size, high contrast, less movement, timer flash |
+| Typing what you have | Say it: ingredients are added by voice |
+
+**Not carried over yet:** foods to avoid, difficulty level on recipe cards, hand-wave control, beginner or expert steps, a simple layout, a cooking companion that answers questions, and "use soon" marks.
+
+Ingredient swaps are general kitchen substitutions written by the developers' AI assistant. They have not been checked by a cook and are not diet or allergy advice.
+

@@ -1426,4 +1426,92 @@ class AppLocalizationsFr extends AppLocalizations {
   String stepOf(int step, int total) {
     return 'Étape $step sur $total';
   }
+
+  @override
+  String get makeItYours => 'À votre goût';
+
+  @override
+  String get textSizeTitle => 'Taille du texte';
+
+  @override
+  String get textNormal => 'Normale';
+
+  @override
+  String get textLarge => 'Grande';
+
+  @override
+  String get textVeryLarge => 'Très grande';
+
+  @override
+  String get highContrast => 'Contraste élevé';
+
+  @override
+  String get highContrastDetail => 'Texte plus foncé et bordures nettes';
+
+  @override
+  String get lessMovement => 'Moins de mouvement';
+
+  @override
+  String get lessMovementDetail => 'Arrête les animations';
+
+  @override
+  String get timerFlash => 'Clignoter à la fin d’un minuteur';
+
+  @override
+  String get timerFlashDetail =>
+      'Un clignotement lent, utile si vous n’entendez pas l’alerte';
+
+  @override
+  String startTimer(int minutes) {
+    return 'Lancer $minutes min';
+  }
+
+  @override
+  String timerRunning(String time) {
+    return 'Encore $time. Touchez pour annuler';
+  }
+
+  @override
+  String get timerDone => 'C’est prêt. Touchez pour arrêter';
+
+  @override
+  String orUse(String swap) {
+    return 'Ou : $swap';
+  }
+
+  @override
+  String addToShopping(int count) {
+    return 'Ajouter $count à la liste de courses';
+  }
+
+  @override
+  String get addedToShopping => 'Ajouté à votre liste de courses';
+
+  @override
+  String get viewList => 'Voir';
+
+  @override
+  String get shoppingList => 'Liste de courses';
+
+  @override
+  String get shoppingEmptyTitle => 'Rien à acheter';
+
+  @override
+  String get shoppingEmptyMessage =>
+      'Les ingrédients manquants d’une recette peuvent être ajoutés ici.';
+
+  @override
+  String get addByVoice => 'Ajouter à la voix';
+
+  @override
+  String get stopListening => 'Arrêter l’écoute';
+
+  @override
+  String get sayIngredients =>
+      'Dites ce que vous avez, par exemple œufs et lait';
+
+  @override
+  String ingredientAdded(String name) {
+    return '$name ajouté';
+  }
 }

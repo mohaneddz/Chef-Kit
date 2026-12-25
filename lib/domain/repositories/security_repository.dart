@@ -27,7 +27,10 @@ class SecurityRepository {
     }
   }
 
-  Future<void> verifyEmailChange({required String newEmail, required String otp}) async {
+  Future<void> verifyEmailChange({
+    required String newEmail,
+    required String otp,
+  }) async {
     final response = await http.post(
       Uri.parse('$baseUrl/auth/email/change/verify'),
       headers: _headers(),
@@ -39,7 +42,10 @@ class SecurityRepository {
     }
   }
 
-  Future<void> requestPasswordChange({required String currentPassword, required String newPassword}) async {
+  Future<void> requestPasswordChange({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
     final response = await http.post(
       Uri.parse('$baseUrl/auth/password/change/request'),
       headers: _headers(),
@@ -54,7 +60,10 @@ class SecurityRepository {
     }
   }
 
-  Future<void> verifyPasswordChange({required String newPassword, required String otp}) async {
+  Future<void> verifyPasswordChange({
+    required String newPassword,
+    required String otp,
+  }) async {
     final response = await http.post(
       Uri.parse('$baseUrl/auth/password/change/verify'),
       headers: _headers(),

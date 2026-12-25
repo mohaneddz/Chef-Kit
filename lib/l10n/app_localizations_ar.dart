@@ -1410,4 +1410,90 @@ class AppLocalizationsAr extends AppLocalizations {
   String stepOf(int step, int total) {
     return 'الخطوة $step من $total';
   }
+
+  @override
+  String get makeItYours => 'على ذوقك';
+
+  @override
+  String get textSizeTitle => 'حجم الخط';
+
+  @override
+  String get textNormal => 'عادي';
+
+  @override
+  String get textLarge => 'كبير';
+
+  @override
+  String get textVeryLarge => 'كبير جدًا';
+
+  @override
+  String get highContrast => 'تباين عالٍ';
+
+  @override
+  String get highContrastDetail => 'نص أغمق وحواف أوضح';
+
+  @override
+  String get lessMovement => 'حركة أقل';
+
+  @override
+  String get lessMovementDetail => 'إيقاف حركة الشاشة';
+
+  @override
+  String get timerFlash => 'وميض عند انتهاء المؤقت';
+
+  @override
+  String get timerFlashDetail => 'وميض بطيء، مفيد إذا لم تسمع التنبيه';
+
+  @override
+  String startTimer(int minutes) {
+    return 'شغّل مؤقت $minutes د';
+  }
+
+  @override
+  String timerRunning(String time) {
+    return 'بقي $time. اضغط للإلغاء';
+  }
+
+  @override
+  String get timerDone => 'انتهى الوقت. اضغط للإيقاف';
+
+  @override
+  String orUse(String swap) {
+    return 'أو استعمل: $swap';
+  }
+
+  @override
+  String addToShopping(int count) {
+    return 'أضف $count إلى قائمة المشتريات';
+  }
+
+  @override
+  String get addedToShopping => 'أُضيفت إلى قائمة المشتريات';
+
+  @override
+  String get viewList => 'عرض';
+
+  @override
+  String get shoppingList => 'قائمة المشتريات';
+
+  @override
+  String get shoppingEmptyTitle => 'لا شيء للشراء';
+
+  @override
+  String get shoppingEmptyMessage =>
+      'يمكنك إضافة المكونات الناقصة من أي وصفة هنا.';
+
+  @override
+  String get addByVoice => 'أضف بالصوت';
+
+  @override
+  String get stopListening => 'إيقاف الاستماع';
+
+  @override
+  String get sayIngredients => 'قل ما عندك، مثل بيض وحليب';
+
+  @override
+  String ingredientAdded(String name) {
+    return 'تمت إضافة $name';
+  }
 }

@@ -1,6 +1,10 @@
 import 'dart:async';
 
+import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
 import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/domain/cooking/step_timer.dart';
+import 'package:chefkit/views/widgets/recipe/step_timer_bar.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chefkit/common/screen_awake.dart';
 import 'package:chefkit/domain/cooking/cook_voice.dart';
 import 'package:chefkit/domain/cooking/voice_command.dart';
@@ -207,6 +211,14 @@ class _CookingModePageState extends State<CookingModePage>
                   _isListening ? l10n.listeningHint : l10n.useVoice,
                   textAlign: TextAlign.center,
                 ),
+              ),
+              StepTimerBar(
+                suggested: timerIn(widget.steps[_step]),
+                flashes:
+                    context.watch<ComfortCubit?>()?.state.flashesWithTimer ??
+                    false,
+                onDone: () =>
+                    unawaited(_voice.speak(l10n.timerDone, _language)),
               ),
               Row(
                 spacing: 12,
