@@ -2523,6 +2523,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step {step} of {total}'**
   String stepOf(int step, int total);
+
+  /// No description provided for @makeItYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get makeItYours;
+
+  /// No description provided for @textSizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSizeTitle;
+
+  /// No description provided for @textNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get textNormal;
+
+  /// No description provided for @textLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get textLarge;
+
+  /// No description provided for @textVeryLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Very large'**
+  String get textVeryLarge;
+
+  /// No description provided for @highContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'High contrast'**
+  String get highContrast;
+
+  /// No description provided for @highContrastDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Darker text and clearer borders'**
+  String get highContrastDetail;
+
+  /// No description provided for @lessMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Less movement'**
+  String get lessMovement;
+
+  /// No description provided for @lessMovementDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops screen animations'**
+  String get lessMovementDetail;
+
+  /// No description provided for @timerFlash.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash when a timer ends'**
+  String get timerFlash;
+
+  /// No description provided for @timerFlashDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'A slow flash, useful if you cannot hear the alert'**
+  String get timerFlashDetail;
+
+  /// No description provided for @startTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {minutes} min timer'**
+  String startTimer(int minutes);
+
+  /// No description provided for @timerRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left. Tap to cancel'**
+  String timerRunning(String time);
+
+  /// No description provided for @timerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up. Tap to stop'**
+  String get timerDone;
 }
 
 class _AppLocalizationsDelegate

@@ -482,5 +482,21 @@
   "finishCooking": "Terminer",
   "microphoneUnavailable": "Le micro n’est pas disponible. Autorisez-le dans les réglages du téléphone, ou utilisez les boutons.",
   "stepOf": "Étape {step} sur {total}",
-  "@stepOf": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}}
+  "@stepOf": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
+  "makeItYours": "À votre goût",
+  "textSizeTitle": "Taille du texte",
+  "textNormal": "Normale",
+  "textLarge": "Grande",
+  "textVeryLarge": "Très grande",
+  "highContrast": "Contraste élevé",
+  "highContrastDetail": "Texte plus foncé et bordures nettes",
+  "lessMovement": "Moins de mouvement",
+  "lessMovementDetail": "Arrête les animations",
+  "timerFlash": "Clignoter à la fin d’un minuteur",
+  "timerFlashDetail": "Un clignotement lent, utile si vous n’entendez pas l’alerte",
+  "startTimer": "Lancer {minutes} min",
+  "timerRunning": "Encore {time}. Touchez pour annuler",
+  "timerDone": "C’est prêt. Touchez pour arrêter",
+  "@startTimer": {"placeholders": {"minutes": {"type": "int"}}},
+  "@timerRunning": {"placeholders": {"time": {"type": "String"}}}
 }

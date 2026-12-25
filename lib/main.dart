@@ -1,5 +1,7 @@
 import 'dart:io' show Platform;
 import 'dart:ui' show PlatformDispatcher;
+import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
+import 'package:chefkit/views/widgets/comfort_scope.dart';
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/domain/repositories/ingredients/ingredient_repo.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -95,14 +97,28 @@ Future<void> main() async {
 
   final savedTheme = await ThemeCubit.loadSavedTheme();
 
-  runApp(MainApp(initialLocale: initialLocale, initialTheme: savedTheme));
+  final savedComfort = await ComfortCubit.load();
+
+  runApp(
+    MainApp(
+      initialLocale: initialLocale,
+      initialTheme: savedTheme,
+      initialComfort: savedComfort,
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {
   final Locale? initialLocale;
   final ThemeMode? initialTheme;
+  final Comfort initialComfort;
 
-  const MainApp({super.key, this.initialLocale, this.initialTheme});
+  const MainApp({
+    super.key,
+    this.initialLocale,
+    this.initialTheme,
+    this.initialComfort = const Comfort(),
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -147,6 +163,7 @@ class MainApp extends StatelessWidget {
           ),
           BlocProvider(create: (_) => LocaleCubit(initialLocale)),
           BlocProvider(create: (_) => ThemeCubit(initialTheme)),
+          BlocProvider(create: (_) => ComfortCubit(initialComfort)),
         ],
         child: BlocBuilder<LocaleCubit, Locale>(
           builder: (context, locale) {
@@ -162,6 +179,11 @@ class MainApp extends StatelessWidget {
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
+                  builder: (context, child) =>
+                      BlocBuilder<ComfortCubit, Comfort>(
+                        builder: (context, comfort) =>
+                            ComfortScope(comfort: comfort, child: child!),
+                      ),
                   home: const AuthInitializer(),
                 );
               },

@@ -56,14 +56,21 @@ class AppColors {
 extension BrandColors on BuildContext {
   bool get isDarkTheme => Theme.of(this).brightness == Brightness.dark;
 
-  Color get brandText =>
-      isDarkTheme ? AppColors.brandSoft : AppColors.brandDeep;
+  bool get _isHighContrast => MediaQuery.maybeHighContrastOf(this) ?? false;
+
+  Color get brandText => isDarkTheme
+      ? AppColors.brandSoft
+      : _isHighContrast
+      ? const Color(0xFF9B1526)
+      : AppColors.brandDeep;
 
   Color get brandTint =>
       isDarkTheme ? const Color(0xFF3A2326) : const Color(0xFFFFEDEE);
 
-  Color get mutedText =>
-      isDarkTheme ? AppColors.darkTextHint : AppColors.textMuted;
+  Color get mutedText {
+    if (_isHighContrast) return isDarkTheme ? Colors.white : Colors.black;
+    return isDarkTheme ? AppColors.darkTextHint : AppColors.textMuted;
+  }
 
   Color get cardSurface => isDarkTheme ? AppColors.darkCard : Colors.white;
 

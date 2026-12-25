@@ -482,5 +482,21 @@
   "finishCooking": "إنهاء",
   "microphoneUnavailable": "الميكروفون غير متاح. اسمح به من إعدادات الهاتف، أو استعمل الأزرار.",
   "stepOf": "الخطوة {step} من {total}",
-  "@stepOf": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}}
+  "@stepOf": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
+  "makeItYours": "على ذوقك",
+  "textSizeTitle": "حجم الخط",
+  "textNormal": "عادي",
+  "textLarge": "كبير",
+  "textVeryLarge": "كبير جدًا",
+  "highContrast": "تباين عالٍ",
+  "highContrastDetail": "نص أغمق وحواف أوضح",
+  "lessMovement": "حركة أقل",
+  "lessMovementDetail": "إيقاف حركة الشاشة",
+  "timerFlash": "وميض عند انتهاء المؤقت",
+  "timerFlashDetail": "وميض بطيء، مفيد إذا لم تسمع التنبيه",
+  "startTimer": "شغّل مؤقت {minutes} د",
+  "timerRunning": "بقي {time}. اضغط للإلغاء",
+  "timerDone": "انتهى الوقت. اضغط للإيقاف",
+  "@startTimer": {"placeholders": {"minutes": {"type": "int"}}},
+  "@timerRunning": {"placeholders": {"time": {"type": "String"}}}
 }

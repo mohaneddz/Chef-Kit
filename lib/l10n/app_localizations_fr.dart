@@ -1426,4 +1426,51 @@ class AppLocalizationsFr extends AppLocalizations {
   String stepOf(int step, int total) {
     return 'Étape $step sur $total';
   }
+
+  @override
+  String get makeItYours => 'À votre goût';
+
+  @override
+  String get textSizeTitle => 'Taille du texte';
+
+  @override
+  String get textNormal => 'Normale';
+
+  @override
+  String get textLarge => 'Grande';
+
+  @override
+  String get textVeryLarge => 'Très grande';
+
+  @override
+  String get highContrast => 'Contraste élevé';
+
+  @override
+  String get highContrastDetail => 'Texte plus foncé et bordures nettes';
+
+  @override
+  String get lessMovement => 'Moins de mouvement';
+
+  @override
+  String get lessMovementDetail => 'Arrête les animations';
+
+  @override
+  String get timerFlash => 'Clignoter à la fin d’un minuteur';
+
+  @override
+  String get timerFlashDetail =>
+      'Un clignotement lent, utile si vous n’entendez pas l’alerte';
+
+  @override
+  String startTimer(int minutes) {
+    return 'Lancer $minutes min';
+  }
+
+  @override
+  String timerRunning(String time) {
+    return 'Encore $time. Touchez pour annuler';
+  }
+
+  @override
+  String get timerDone => 'C’est prêt. Touchez pour arrêter';
 }

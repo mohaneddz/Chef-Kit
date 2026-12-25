@@ -1410,4 +1410,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String stepOf(int step, int total) {
     return 'الخطوة $step من $total';
   }
+
+  @override
+  String get makeItYours => 'على ذوقك';
+
+  @override
+  String get textSizeTitle => 'حجم الخط';
+
+  @override
+  String get textNormal => 'عادي';
+
+  @override
+  String get textLarge => 'كبير';
+
+  @override
+  String get textVeryLarge => 'كبير جدًا';
+
+  @override
+  String get highContrast => 'تباين عالٍ';
+
+  @override
+  String get highContrastDetail => 'نص أغمق وحواف أوضح';
+
+  @override
+  String get lessMovement => 'حركة أقل';
+
+  @override
+  String get lessMovementDetail => 'إيقاف حركة الشاشة';
+
+  @override
+  String get timerFlash => 'وميض عند انتهاء المؤقت';
+
+  @override
+  String get timerFlashDetail => 'وميض بطيء، مفيد إذا لم تسمع التنبيه';
+
+  @override
+  String startTimer(int minutes) {
+    return 'شغّل مؤقت $minutes د';
+  }
+
+  @override
+  String timerRunning(String time) {
+    return 'بقي $time. اضغط للإلغاء';
+  }
+
+  @override
+  String get timerDone => 'انتهى الوقت. اضغط للإيقاف';
 }

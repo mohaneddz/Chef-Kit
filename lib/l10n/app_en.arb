@@ -758,5 +758,21 @@
   "finishCooking": "Finish",
   "microphoneUnavailable": "The microphone is not available. Allow it in the phone settings, or use the buttons.",
   "stepOf": "Step {step} of {total}",
-  "@stepOf": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}}
+  "@stepOf": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
+  "makeItYours": "Make it yours",
+  "textSizeTitle": "Text size",
+  "textNormal": "Normal",
+  "textLarge": "Large",
+  "textVeryLarge": "Very large",
+  "highContrast": "High contrast",
+  "highContrastDetail": "Darker text and clearer borders",
+  "lessMovement": "Less movement",
+  "lessMovementDetail": "Stops screen animations",
+  "timerFlash": "Flash when a timer ends",
+  "timerFlashDetail": "A slow flash, useful if you cannot hear the alert",
+  "startTimer": "Start {minutes} min timer",
+  "timerRunning": "{time} left. Tap to cancel",
+  "timerDone": "Time is up. Tap to stop",
+  "@startTimer": {"placeholders": {"minutes": {"type": "int"}}},
+  "@timerRunning": {"placeholders": {"time": {"type": "String"}}}
 }

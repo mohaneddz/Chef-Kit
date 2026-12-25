@@ -1406,4 +1406,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String stepOf(int step, int total) {
     return 'Step $step of $total';
   }
+
+  @override
+  String get makeItYours => 'Make it yours';
+
+  @override
+  String get textSizeTitle => 'Text size';
+
+  @override
+  String get textNormal => 'Normal';
+
+  @override
+  String get textLarge => 'Large';
+
+  @override
+  String get textVeryLarge => 'Very large';
+
+  @override
+  String get highContrast => 'High contrast';
+
+  @override
+  String get highContrastDetail => 'Darker text and clearer borders';
+
+  @override
+  String get lessMovement => 'Less movement';
+
+  @override
+  String get lessMovementDetail => 'Stops screen animations';
+
+  @override
+  String get timerFlash => 'Flash when a timer ends';
+
+  @override
+  String get timerFlashDetail =>
+      'A slow flash, useful if you cannot hear the alert';
+
+  @override
+  String startTimer(int minutes) {
+    return 'Start $minutes min timer';
+  }
+
+  @override
+  String timerRunning(String time) {
+    return '$time left. Tap to cancel';
+  }
+
+  @override
+  String get timerDone => 'Time is up. Tap to stop';
 }

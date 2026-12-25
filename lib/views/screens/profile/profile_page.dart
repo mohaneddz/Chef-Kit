@@ -11,6 +11,7 @@ import 'package:chefkit/domain/models/user_profile.dart';
 import 'package:chefkit/domain/repositories/profile_repository.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/authentication/login_page.dart';
+import 'package:chefkit/views/screens/profile/comfort_page.dart';
 import 'package:chefkit/views/screens/profile/personal_info_page.dart';
 import 'package:chefkit/views/screens/profile/security_page.dart';
 import 'package:chefkit/views/screens/recipe/my_recipes_page.dart';
@@ -221,6 +222,14 @@ class _Preferences extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return _Section(l10n.preferences, [
+      _MenuItem(
+        icon: Icons.accessibility_new_rounded,
+        title: l10n.makeItYours,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const ComfortPage()),
+        ),
+      ),
       _MenuItem(
         icon: Icons.language_rounded,
         title: l10n.language,
