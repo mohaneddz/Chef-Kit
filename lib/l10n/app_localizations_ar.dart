@@ -1352,4 +1352,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextPage => 'الصفحة التالية';
+
+  @override
+  String bowlSummary(int ready, int close) {
+    return '$ready جاهزة، $close قريبة';
+  }
+
+  @override
+  String bowlLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'وعاؤك، $count مكونات',
+      one: 'وعاؤك، مكوّن واحد',
+    );
+    return '$_temp0';
+  }
 }

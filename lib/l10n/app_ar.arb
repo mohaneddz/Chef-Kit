@@ -467,5 +467,9 @@
   "showPassword": "إظهار كلمة المرور",
   "hidePassword": "إخفاء كلمة المرور",
   "previousPage": "الصفحة السابقة",
-  "nextPage": "الصفحة التالية"
+  "nextPage": "الصفحة التالية",
+  "bowlSummary": "{ready} جاهزة، {close} قريبة",
+  "@bowlSummary": {"placeholders": {"ready": {"type": "int"}, "close": {"type": "int"}}},
+  "bowlLabel": "{count, plural, =1{وعاؤك، مكوّن واحد} other{وعاؤك، {count} مكونات}}",
+  "@bowlLabel": {"placeholders": {"count": {"type": "int"}}}
 }

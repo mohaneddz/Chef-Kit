@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chefkit/domain/local_recipe_catalogue.dart';
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/chef_profile/chef_profile_bloc.dart';
 import 'package:chefkit/blocs/chef_profile/chef_profile_events.dart';
@@ -403,8 +404,8 @@ Future<void> openScreen(
   final inventory = stub(
     _Inventory(),
     InventoryState(
-      available: items.sublist(5),
-      browse: items.sublist(0, 5),
+      available: items.sublist(1),
+      browse: items.sublist(0, 1),
       currentLang: lang,
     ),
   );
@@ -413,6 +414,8 @@ Future<void> openScreen(
     const MethodChannel('plugins.flutter.io/path_provider'),
     (_) async => Directory('build/screenCache').absolute.path,
   );
+  // The bowl counts recipes, which load in real time.
+  await tester.runAsync(() => const LocalRecipeCatalogue().load());
   final navigator = GlobalKey<NavigatorState>();
 
   await tester.pumpWidget(

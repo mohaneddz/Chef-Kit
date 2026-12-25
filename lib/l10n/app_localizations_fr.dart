@@ -1369,4 +1369,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nextPage => 'Page suivante';
+
+  @override
+  String bowlSummary(int ready, int close) {
+    return '$ready prêtes, $close presque';
+  }
+
+  @override
+  String bowlLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Votre bol, $count ingrédients',
+      one: 'Votre bol, 1 ingrédient',
+    );
+    return '$_temp0';
+  }
 }

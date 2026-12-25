@@ -2451,6 +2451,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next page'**
   String get nextPage;
+
+  /// No description provided for @bowlSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} ready, {close} close'**
+  String bowlSummary(int ready, int close);
+
+  /// No description provided for @bowlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your bowl, 1 ingredient} other{Your bowl, {count} ingredients}}'**
+  String bowlLabel(int count);
 }
 
 class _AppLocalizationsDelegate
