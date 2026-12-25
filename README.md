@@ -67,6 +67,7 @@ Backend:
 - Smart search and recommendations
 - Ingredient inventory tracking
 - Fridge scanner: labels the food in a photo, and you choose what to add
+- Hands-free cooking: steps read aloud, moved by voice or two large buttons
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)
