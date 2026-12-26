@@ -33,10 +33,10 @@ class IngredientCard extends StatelessWidget {
       onTap: onPressed,
       child: Material(
         color: context.cardSurface,
-        elevation: context.isDarkTheme ? 0 : 2,
-        shadowColor: const Color(0x331D1617),
+        elevation: context.isDarkTheme ? 0 : 3,
+        shadowColor: const Color(0x33CF4A08),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(22),
           side: isOwned
               ? BorderSide(color: context.ownedText, width: 2)
               : BorderSide(color: Theme.of(context).dividerColor),
@@ -56,7 +56,28 @@ class IngredientCard extends StatelessWidget {
                     color: accent,
                   ),
                 ),
-                Expanded(child: IngredientPicture(imageUrl)),
+                Expanded(
+                  child: AnimatedScale(
+                    scale: isOwned ? 1.12 : 1,
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 280),
+                    curve: Curves.easeOutBack,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(
+                          colors: [
+                            AppColors.orange.withValues(alpha: 0.22),
+                            AppColors.orange.withValues(alpha: 0),
+                          ],
+                        ),
+                      ),
+                      child: SizedBox.expand(
+                        child: IngredientPicture(imageUrl),
+                      ),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 6),
                 Text(
                   ingredientName,

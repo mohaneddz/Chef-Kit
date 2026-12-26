@@ -64,3 +64,16 @@ Added afterwards:
 
 Ingredient swaps are general kitchen substitutions written by the developers' AI assistant. They have not been checked by a cook and are not diet or allergy advice.
 
+
+## Fourth pass: warmth and movement
+
+The earlier screens were readable but plain. The look now follows the team's website.
+
+| Change | Principle |
+|---|---|
+| Cream background, coral to orange buttons, accent word in headings | Aesthetic design and one identity across app and website |
+| Ingredient pictures in the hero banner, onboarding and bowl | Recognition rather than recall |
+| Difficulty as a coloured badge that keeps its word | Colour supports the text and never replaces it |
+| Picture grows when an ingredient is added | Immediate feedback |
+
+Movement stops after about five seconds and is off with the "Less movement" setting or the system's reduced motion setting (WCAG 2.2.2, 2.3.3). Whether users prefer this look has not been tested.

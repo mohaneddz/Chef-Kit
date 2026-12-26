@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 class SectionHeaderWidget extends StatelessWidget {
   final String title;
   final VoidCallback? onSeeAllPressed;
+  final String? emoji;
 
   const SectionHeaderWidget({
     super.key,
     required this.title,
+    this.emoji,
     this.onSeeAllPressed,
   });
 
@@ -18,6 +20,13 @@ class SectionHeaderWidget extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 48),
       child: Row(
         children: [
+          if (emoji != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: ExcludeSemantics(
+                child: Text(emoji!, style: const TextStyle(fontSize: 20)),
+              ),
+            ),
           Expanded(
             child: Semantics(
               header: true,

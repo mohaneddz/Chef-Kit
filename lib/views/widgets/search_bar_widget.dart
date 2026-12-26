@@ -40,8 +40,8 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
     return Material(
       color: context.cardSurface,
       elevation: context.isDarkTheme ? 0 : 3,
-      shadowColor: const Color(0x331D1617),
-      borderRadius: BorderRadius.circular(14),
+      shadowColor: const Color(0x33CF4A08),
+      borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: TextField(
         controller: _controller,

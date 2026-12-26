@@ -1605,4 +1605,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get askFailed =>
       'Pas de réponse. Vérifiez la connexion et la clé, puis réessayez.';
+
+  @override
+  String get heroTitle => 'Cuisinez comme un chef';
+
+  @override
+  String get heroText =>
+      'Touchez ce que vous avez. ChefKit trouve le plat et le cuisine avec vous.';
+
+  @override
+  String get heroAction => 'Trouver mon plat';
 }

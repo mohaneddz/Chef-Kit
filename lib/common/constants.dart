@@ -52,6 +52,22 @@ class AppColors {
   static const darkInputBorder = Color(0xFF3D3D3D);
 }
 
+/// Paints the coral to orange gradient behind every filled button.
+Widget _gradientFill(
+  BuildContext context,
+  Set<WidgetState> states,
+  Widget? child,
+) {
+  if (states.contains(WidgetState.disabled)) return child!;
+  return Ink(
+    decoration: const ShapeDecoration(
+      shape: StadiumBorder(),
+      gradient: LinearGradient(colors: [Color(0xFFE0263A), Color(0xFFCF4A08)]),
+    ),
+    child: child,
+  );
+}
+
 /// Brand colours that stay readable in both themes.
 extension BrandColors on BuildContext {
   bool get isDarkTheme => Theme.of(this).brightness == Brightness.dark;
@@ -83,9 +99,13 @@ final ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
   fontFamily: 'Poppins',
   primaryColor: AppColors.red600,
-  scaffoldBackgroundColor: Colors.white,
+  scaffoldBackgroundColor: const Color(0xFFFEFBF6),
   cardColor: Colors.white,
-  dividerColor: Colors.grey[200],
+  dividerColor: const Color(0xFFEEE6DE),
+  chipTheme: const ChipThemeData(
+    shape: StadiumBorder(side: BorderSide(color: Color(0xFFEEE6DE))),
+    backgroundColor: Colors.white,
+  ),
 
   colorScheme: ColorScheme.light(
     primary: AppColors.red600,
@@ -102,7 +122,7 @@ final ThemeData lightTheme = ThemeData(
   ),
 
   appBarTheme: const AppBarTheme(
-    backgroundColor: Colors.white,
+    backgroundColor: Color(0xFFFEFBF6),
     foregroundColor: Colors.black,
     elevation: 0,
     iconTheme: IconThemeData(color: Colors.black),
@@ -149,7 +169,8 @@ final ThemeData lightTheme = ThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: AppColors.brandDeep,
       foregroundColor: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      backgroundBuilder: _gradientFill,
+      shape: const StadiumBorder(),
     ),
   ),
 
@@ -274,7 +295,8 @@ final ThemeData darkTheme = ThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: AppColors.brandDeep,
       foregroundColor: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      backgroundBuilder: _gradientFill,
+      shape: const StadiumBorder(),
     ),
   ),
 

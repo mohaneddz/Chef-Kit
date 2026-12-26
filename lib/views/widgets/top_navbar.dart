@@ -5,6 +5,7 @@ import 'package:chefkit/blocs/notifications/notifications_state.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/notifications_page.dart';
+import 'package:chefkit/views/widgets/lively.dart';
 
 class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -28,6 +29,7 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: theme.appBarTheme.backgroundColor,
       elevation: 0,
       scrolledUnderElevation: 0,
+      flexibleSpace: const BrandBackdrop(child: SizedBox.expand()),
       toolbarHeight: 80,
       title: Padding(
         padding: const EdgeInsets.only(top: 10),
@@ -36,15 +38,7 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
               ? CrossAxisAlignment.center
               : CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: TextStyle(
-                color: theme.textTheme.titleLarge?.color,
-                fontSize: 26,
-                fontWeight: FontWeight.w800,
-                fontFamily: 'Poppins',
-              ),
-            ),
+            FittedBox(fit: BoxFit.scaleDown, child: AccentTitle(title)),
             const SizedBox(height: 4),
             Text(
               subtitle,

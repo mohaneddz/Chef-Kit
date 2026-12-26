@@ -1585,4 +1585,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get askFailed =>
       'لم يصل جواب. تحقق من الاتصال والمفتاح ثم حاول مجددًا.';
+
+  @override
+  String get heroTitle => 'اطبخ مثل الشيف المحترف';
+
+  @override
+  String get heroText => 'اختر ما لديك، وسيجد ChefKit الطبق ثم يطبخه معك.';
+
+  @override
+  String get heroAction => 'اعثر على طبقي';
 }

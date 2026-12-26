@@ -231,9 +231,6 @@ class _SingupPageState extends State<SingupPage> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.brandDeep,
                               foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
                               elevation: 0,
                             ),
                             child: context.watch<AuthCubit>().state.loading

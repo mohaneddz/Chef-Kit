@@ -6,6 +6,7 @@ import 'package:chefkit/domain/models/recipe.dart';
 import 'package:chefkit/domain/recipe_matcher.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/widgets/inventory/ingredient_card.dart';
+import 'package:chefkit/views/widgets/lively.dart';
 import 'package:chefkit/common/suitable_recipes.dart';
 import 'package:flutter/material.dart';
 
@@ -89,14 +90,29 @@ class _KitchenBowlState extends State<KitchenBowl> {
                           margin: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: context.brandTint,
+                            gradient: RadialGradient(
+                              colors: context.isDarkTheme
+                                  ? [context.brandTint, context.brandTint]
+                                  : const [
+                                      Colors.white,
+                                      Color(0xFFFFF0E6),
+                                      Color(0xFFFFDCC8),
+                                    ],
+                            ),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x33FE4C5A),
+                                blurRadius: 24,
+                                offset: Offset(0, 8),
+                              ),
+                            ],
                           ),
                         ),
                         SizedBox.expand(
                           child: CircularProgressIndicator(
                             value: best,
                             strokeWidth: 7,
-                            color: context.brandText,
+                            color: AppColors.red600,
                             backgroundColor: context.brandTint,
                             strokeCap: StrokeCap.round,
                           ),
@@ -104,9 +120,13 @@ class _KitchenBowlState extends State<KitchenBowl> {
                         for (final (index, item) in shown.indexed)
                           Transform.translate(
                             offset: _spot(index, shown.length),
-                            child: SizedBox.square(
-                              dimension: _pictureSize,
-                              child: IngredientPicture(item['imageUrl']!),
+                            child: Floating(
+                              key: ValueKey(item['key']),
+                              phase: index * 0.19,
+                              child: SizedBox.square(
+                                dimension: _pictureSize,
+                                child: IngredientPicture(item['imageUrl']!),
+                              ),
                             ),
                           ),
                       ],

@@ -189,9 +189,6 @@ class _SecurityPageState extends State<SecurityPage> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.brandDeep,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
                 ),
                 child: _emailRequestLoading
                     ? const SizedBox(
@@ -223,9 +220,6 @@ class _SecurityPageState extends State<SecurityPage> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.brandDeep,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
                   ),
                   child: _emailVerifyLoading
                       ? const SizedBox(
@@ -348,9 +342,6 @@ class _SecurityPageState extends State<SecurityPage> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.brandDeep,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
                 ),
                 child: _passwordRequestLoading
                     ? const SizedBox(
@@ -382,9 +373,6 @@ class _SecurityPageState extends State<SecurityPage> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.brandDeep,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
                   ),
                   child: _passwordVerifyLoading
                       ? const SizedBox(
