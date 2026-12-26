@@ -196,7 +196,9 @@ void main() {
     verify(
       () => mockInventoryBloc.add(any(that: isA<RemoveIngredientEvent>())),
     ).called(1);
-    await tester.pumpAndSettle();
+    // Long enough for the snack bar to arrive, not to time out.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
 
     await tester.tap(find.text('Undo'));
     verify(
