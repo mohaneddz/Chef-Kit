@@ -15,6 +15,7 @@ import 'package:chefkit/views/widgets/favorite_sync_error.dart';
 import 'package:chefkit/views/widgets/login_required_modal.dart';
 import 'package:chefkit/views/widgets/recipe/favorite_button.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_cover.dart';
+import 'package:chefkit/views/screens/recipe/companion_page.dart';
 import 'package:chefkit/views/screens/recipe/cooking_mode_page.dart';
 import 'package:chefkit/blocs/shopping/shopping_cubit.dart';
 import 'package:chefkit/domain/cooking/swaps.dart';
@@ -339,6 +340,24 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
             ),
             icon: const Icon(Icons.record_voice_over_outlined),
             label: Text(l10n.startCooking),
+          ),
+        ),
+      if (instructions.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: OutlinedButton.icon(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => CompanionPage(
+                  dish: title,
+                  ingredients: recipe.ingredientLines,
+                  steps: instructions,
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.chat_bubble_outline),
+            label: Text(l10n.askChefKit),
           ),
         ),
       for (final (index, step) in instructions.indexed)
