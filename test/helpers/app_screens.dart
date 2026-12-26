@@ -221,12 +221,36 @@ class _Response extends Stream<List<int>>
 }
 
 const _pantry = [
-  ('Tomato', 'Tomate', 'طماطم', 'Vegetables', 'emoji:🍅'),
-  ('Lemon', 'Citron', 'ليمون', 'Fruits', 'emoji:🍋'),
-  ('Carrot', 'Carotte', 'جزر', 'Vegetables', 'emoji:🥕'),
-  ('Cheddar Cheese', 'Cheddar', 'جبن شيدر', 'Dairy', 'emoji:🧀'),
-  ('Eggs', 'Œufs', 'بيض', 'Protein', 'emoji:🥚'),
-  ('Milk', 'Lait', 'حليب', 'Dairy', 'emoji:🥛'),
+  (
+    'Tomato',
+    'Tomate',
+    'طماطم',
+    'Vegetables',
+    'assets/images/ingredients/tomato.webp',
+  ),
+  (
+    'Lemon',
+    'Citron',
+    'ليمون',
+    'Fruits',
+    'assets/images/ingredients/lemon.webp',
+  ),
+  (
+    'Carrot',
+    'Carotte',
+    'جزر',
+    'Vegetables',
+    'assets/images/ingredients/carrot.webp',
+  ),
+  (
+    'Cheddar Cheese',
+    'Cheddar',
+    'جبن شيدر',
+    'Dairy',
+    'assets/images/ingredients/cheddar.webp',
+  ),
+  ('Eggs', 'Œufs', 'بيض', 'Protein', 'assets/images/ingredients/eggs.webp'),
+  ('Milk', 'Lait', 'حليب', 'Dairy', 'assets/images/ingredients/milk.webp'),
 ];
 
 const _types = {
