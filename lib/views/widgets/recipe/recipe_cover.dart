@@ -1,12 +1,13 @@
 import 'package:chefkit/common/constants.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:chefkit/common/dish_photos.dart';
 import 'package:chefkit/common/ingredient_art.dart';
 import 'package:chefkit/common/stock_dish_photos.dart';
 import 'package:chefkit/domain/models/recipe.dart';
 import 'package:flutter/material.dart';
 
-/// The recipe's photo, a stock one for its dish type when it has none, and its
-/// main ingredients while neither can be shown.
+/// The recipe's photo. Without one, the bundled photo of its dish or else a
+/// stock one for its dish type, and its main ingredients while neither can show.
 class RecipeCover extends StatelessWidget {
   final Recipe recipe;
 
@@ -19,9 +20,15 @@ class RecipeCover extends StatelessWidget {
     final hasPhoto =
         url.startsWith('http') && !url.contains('via.placeholder.com');
 
-    if (url.startsWith('assets/')) {
+    final asset = url.startsWith('assets/')
+        ? url
+        : hasPhoto
+        ? null
+        : dishPhotoFor(recipe.name);
+
+    if (asset != null) {
       return Image.asset(
-        url,
+        asset,
         fit: BoxFit.cover,
         width: double.infinity,
         height: double.infinity,

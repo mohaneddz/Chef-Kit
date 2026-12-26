@@ -59,6 +59,7 @@ flutter:
     - assets/data/
     - assets/images/ingredients/
     - assets/images/recipes/
+    - assets/images/dishes/
     - assets/images/chefs/
     - assets/images/icon/
     - assets/images/
