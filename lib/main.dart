@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 import 'dart:ui' show PlatformDispatcher;
+import 'package:chefkit/common/photo_credits.dart';
 import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
 import 'package:chefkit/blocs/shopping/shopping_cubit.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
@@ -53,6 +54,7 @@ bool get isFirebaseSupported {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerPhotoCredits();
 
   try {
     await dotenv.load(fileName: '.env');

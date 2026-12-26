@@ -75,7 +75,7 @@ Backend:
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)
-- The website's Outfit and Tajawal typefaces, and its dish photos bundled for offline use, shown for recipes titled as the dish pictured
+- The website's Outfit and Tajawal typefaces, and its dish photos bundled for offline use, shown for recipes titled as the dish pictured. Their authors and licences are in `assets/images/dishes/credits.json` and on the app's licences page (Profile)
 
 ---
 
