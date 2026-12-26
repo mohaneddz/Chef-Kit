@@ -2,6 +2,8 @@ import 'package:chefkit/blocs/inventory/inventory_bloc.dart';
 import 'package:chefkit/blocs/inventory/inventory_event.dart';
 import 'package:chefkit/blocs/inventory/inventory_state.dart';
 import 'package:chefkit/blocs/locale/locale_cubit.dart';
+import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
+import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/inventory/fridge_scanner_page.dart';
@@ -97,6 +99,10 @@ class _InventoryPageState extends State<InventoryPage> {
                 i,
           ];
 
+          final isSimple =
+              context.watch<ComfortCubit?>()?.state.hasSimpleLayout ?? false;
+          final useSoon = context.watch<UseSoonCubit?>()?.state;
+
           return Scaffold(
             appBar: TopNavBar(
               title: l10n.inventoryTitle,
@@ -182,7 +188,7 @@ class _InventoryPageState extends State<InventoryPage> {
                         ],
                       ),
                     ),
-                    if (types.length > 1)
+                    if (types.length > 1 && !isSimple)
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         padding: const EdgeInsets.symmetric(
@@ -211,7 +217,9 @@ class _InventoryPageState extends State<InventoryPage> {
                           ],
                         ),
                       ),
-                    if (state.available.isNotEmpty && query.isEmpty)
+                    if (state.available.isNotEmpty &&
+                        query.isEmpty &&
+                        !isSimple)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: Center(
@@ -224,6 +232,15 @@ class _InventoryPageState extends State<InventoryPage> {
                             ),
                           ),
                         ),
+                      ),
+                    if (useSoon != null &&
+                        state.available.isNotEmpty &&
+                        query.isEmpty &&
+                        !isSimple)
+                      _UseSoon(
+                        items: state.available,
+                        chosen: useSoon,
+                        nameOf: nameOf,
                       ),
                     Center(
                       child: TextButton.icon(
@@ -249,13 +266,14 @@ class _InventoryPageState extends State<InventoryPage> {
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                     sliver: SliverGrid.builder(
                       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                        maxCrossAxisExtent: MediaQuery.textScalerOf(
-                          context,
-                        ).scale(140),
+                        maxCrossAxisExtent:
+                            MediaQuery.textScalerOf(context).scale(140) *
+                            (isSimple ? 1.35 : 1),
                         crossAxisSpacing: 12,
                         mainAxisSpacing: 12,
                         mainAxisExtent:
-                            108 + MediaQuery.textScalerOf(context).scale(36),
+                            (isSimple ? 150 : 108) +
+                            MediaQuery.textScalerOf(context).scale(36),
                       ),
                       itemCount: shown.length,
                       itemBuilder: (context, index) {
@@ -304,6 +322,52 @@ class _InventoryPageState extends State<InventoryPage> {
       message: l10n.pantryEmptyMessage,
       actionLabel: l10n.chooseIngredients,
       onAction: () => setState(() => _pantryOnly = false),
+    );
+  }
+}
+
+class _UseSoon extends StatelessWidget {
+  final List<Ingredient> items;
+  final Set<String> chosen;
+  final String Function(Ingredient) nameOf;
+
+  const _UseSoon({
+    required this.items,
+    required this.chosen,
+    required this.nameOf,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+      child: Column(
+        children: [
+          Text(
+            l10n.useSoonTitle,
+            style: TextStyle(fontSize: 13, color: context.mutedText),
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            children: [
+              for (final item in items)
+                FilterChip(
+                  avatar: chosen.contains(item['key'])
+                      ? null
+                      : const Icon(Icons.schedule, size: 18),
+                  label: Text(nameOf(item)),
+                  selected: chosen.contains(item['key']),
+                  selectedColor: context.brandTint,
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  onSelected: (_) =>
+                      context.read<UseSoonCubit>().toggle(item['key']!),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

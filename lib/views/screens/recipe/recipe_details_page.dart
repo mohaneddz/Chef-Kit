@@ -20,6 +20,7 @@ import 'package:chefkit/blocs/shopping/shopping_cubit.dart';
 import 'package:chefkit/domain/cooking/swaps.dart';
 import 'package:chefkit/views/screens/inventory/shopping_list_page.dart';
 import 'package:chefkit/domain/recipe_level.dart';
+import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -95,7 +96,9 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
     final locale = Localizations.localeOf(context).languageCode;
     final title = recipe.titleFor(locale);
     final instructions = recipe.instructionsFor(locale);
-    final tags = recipe.tagsFor(locale);
+    final isSimple =
+        context.watch<ComfortCubit?>()?.state.hasSimpleLayout ?? false;
+    final tags = isSimple ? const <String>[] : recipe.tagsFor(locale);
     final pantry = [
       for (final item in context.watch<InventoryBloc>().state.available)
         item['key']!,
@@ -133,7 +136,7 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
                   ),
                 ],
                 const SizedBox(height: 16),
-                _facts(l10n),
+                _facts(l10n, isSimple),
                 if (tags.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   Wrap(
@@ -184,7 +187,7 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
     );
   }
 
-  Widget _facts(AppLocalizations l10n) {
+  Widget _facts(AppLocalizations l10n, bool isSimple) {
     return Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -195,13 +198,13 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
             l10n.total,
             formatDuration(l10n, recipe.totalMinutes),
           ),
-        if (recipe.prepTime > 0)
+        if (!isSimple && recipe.prepTime > 0)
           _Fact(
             Icons.content_cut,
             l10n.prepTimeLabel,
             formatDuration(l10n, recipe.prepTime),
           ),
-        if (recipe.cookTime > 0)
+        if (!isSimple && recipe.cookTime > 0)
           _Fact(
             Icons.local_fire_department_outlined,
             l10n.cookTimeLabel,
@@ -217,7 +220,7 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
           l10n.servingsLabel,
           '${recipe.servingsCount}',
         ),
-        if (recipe.calories > 0)
+        if (!isSimple && recipe.calories > 0)
           _Fact(Icons.bolt_outlined, l10n.caloriesLabel, '${recipe.calories}'),
       ],
     );

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
 import 'package:chefkit/blocs/shopping/shopping_cubit.dart';
 import 'package:chefkit/views/screens/inventory/shopping_list_page.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
@@ -460,6 +461,7 @@ Future<void> openScreen(
             ),
           ),
           BlocProvider<ComfortCubit>(create: (_) => ComfortCubit()),
+          BlocProvider<UseSoonCubit>(create: (_) => UseSoonCubit({'Milk'})),
           BlocProvider<ShoppingCubit>(
             create: (_) => ShoppingCubit(['2 eggs', '1 cup milk']),
           ),

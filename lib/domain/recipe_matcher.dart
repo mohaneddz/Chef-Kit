@@ -104,3 +104,19 @@ List<Recipe> rankByPantry(
   scored.sort((a, b) => b.score.compareTo(a.score));
   return [for (final entry in scored) entry.recipe];
 }
+
+/// [recipes] with those that use more of the soon-to-spoil food first. Ties
+/// keep their order.
+List<Recipe> useSoonFirst(List<Recipe> recipes, Iterable<String> useSoon) {
+  if (useSoon.isEmpty) return recipes;
+  final scored = [
+    for (final (index, recipe) in recipes.indexed)
+      (
+        recipe: recipe,
+        index: index,
+        uses: matchIngredients(recipe, useSoon).owned.length,
+      ),
+  ];
+  scored.sort((a, b) => a.uses == b.uses ? a.index - b.index : b.uses - a.uses);
+  return [for (final entry in scored) entry.recipe];
+}
