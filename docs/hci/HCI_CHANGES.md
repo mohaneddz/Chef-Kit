@@ -76,4 +76,4 @@ The earlier screens were readable but plain. The look now follows the team's web
 | Difficulty as a coloured badge that keeps its word | Colour supports the text and never replaces it |
 | Picture grows when an ingredient is added | Immediate feedback |
 
-Movement stops after about five seconds and is off with the "Less movement" setting or the system's reduced motion setting (WCAG 2.2.2, 2.3.3). Whether users prefer this look has not been tested.
+Movement stops after about five seconds and is off with the "Less movement" setting or the system's reduced motion setting (WCAG 2.2.2, 2.3.3). Whether users prefer this look has not been tested. The movement is covered by widget tests and was seen running on a software-rendered emulator, not on a physical phone, so its smoothness has not been judged.
