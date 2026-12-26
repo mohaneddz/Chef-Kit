@@ -94,10 +94,14 @@ extension BrandColors on BuildContext {
       isDarkTheme ? const Color(0xFF4ADE80) : const Color(0xFF00702F);
 }
 
+/// Outfit has no Arabic letters, so they are drawn in Tajawal.
+const _arabicFont = ['Tajawal'];
+
 /// Light Theme
 final ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
   fontFamily: 'Outfit',
+  fontFamilyFallback: _arabicFont,
   primaryColor: AppColors.red600,
   scaffoldBackgroundColor: const Color(0xFFFEFBF6),
   cardColor: Colors.white,
@@ -131,6 +135,7 @@ final ThemeData lightTheme = ThemeData(
       fontSize: 18,
       fontWeight: FontWeight.w600,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
   ),
 
@@ -172,6 +177,7 @@ final ThemeData lightTheme = ThemeData(
       backgroundBuilder: _gradientFill,
       textStyle: const TextStyle(
         fontFamily: 'Outfit',
+        fontFamilyFallback: _arabicFont,
         fontSize: 14,
         fontWeight: FontWeight.w600,
       ),
@@ -206,6 +212,7 @@ final ThemeData lightTheme = ThemeData(
 final ThemeData darkTheme = ThemeData(
   brightness: Brightness.dark,
   fontFamily: 'Outfit',
+  fontFamilyFallback: _arabicFont,
   primaryColor: AppColors.red600,
   scaffoldBackgroundColor: AppColors.darkBackground,
   cardColor: AppColors.darkCard,
@@ -235,6 +242,7 @@ final ThemeData darkTheme = ThemeData(
       fontSize: 18,
       fontWeight: FontWeight.w600,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
   ),
 
@@ -242,39 +250,48 @@ final ThemeData darkTheme = ThemeData(
     headlineLarge: TextStyle(
       color: AppColors.darkTextPrimary,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
     headlineMedium: TextStyle(
       color: AppColors.darkTextPrimary,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
     headlineSmall: TextStyle(
       color: AppColors.darkTextPrimary,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
     titleLarge: TextStyle(
       color: AppColors.darkTextPrimary,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
     titleMedium: TextStyle(
       color: AppColors.darkTextSecondary,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
     titleSmall: TextStyle(
       color: AppColors.darkTextSecondary,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
     bodyLarge: TextStyle(
       color: AppColors.darkTextPrimary,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
     bodyMedium: TextStyle(
       color: AppColors.darkTextSecondary,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
     bodySmall: TextStyle(color: AppColors.darkTextHint, fontFamily: 'Outfit'),
     labelLarge: TextStyle(
       color: AppColors.darkTextPrimary,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
   ),
 
@@ -303,6 +320,7 @@ final ThemeData darkTheme = ThemeData(
       backgroundBuilder: _gradientFill,
       textStyle: const TextStyle(
         fontFamily: 'Outfit',
+        fontFamilyFallback: _arabicFont,
         fontSize: 14,
         fontWeight: FontWeight.w600,
       ),
@@ -339,11 +357,13 @@ final ThemeData darkTheme = ThemeData(
       fontSize: 20,
       fontWeight: FontWeight.w600,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
     contentTextStyle: TextStyle(
       color: AppColors.darkTextSecondary,
       fontSize: 14,
       fontFamily: 'Outfit',
+      fontFamilyFallback: _arabicFont,
     ),
   ),
 

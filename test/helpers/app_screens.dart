@@ -363,13 +363,14 @@ const _systemFonts = {
   'SystemEmoji': 'C:/Windows/Fonts/seguiemj.ttf',
 };
 
+/// Tajawal first, as the app's own theme has it.
+final _fallbacks = ['Tajawal', ..._systemFonts.keys];
+
 ThemeData _withSystemFonts(ThemeData theme) => theme.copyWith(
-  textTheme: theme.textTheme.apply(
-    fontFamilyFallback: _systemFonts.keys.toList(),
-  ),
+  textTheme: theme.textTheme.apply(fontFamilyFallback: _fallbacks),
   appBarTheme: theme.appBarTheme.copyWith(
     titleTextStyle: theme.appBarTheme.titleTextStyle!.copyWith(
-      fontFamilyFallback: _systemFonts.keys.toList(),
+      fontFamilyFallback: _fallbacks,
     ),
   ),
 );
