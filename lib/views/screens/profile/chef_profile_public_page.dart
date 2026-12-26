@@ -12,6 +12,7 @@ import 'package:chefkit/views/widgets/profile/profile_stats.dart';
 import 'package:chefkit/views/widgets/profile/user_avatar.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:chefkit/common/suitable_recipes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -213,7 +214,9 @@ class _ChefRecipes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (recipes.isEmpty) {
+    context.watchAvoidedFoods();
+    final shown = context.suitable(recipes);
+    if (shown.isEmpty) {
       return StateMessage(
         icon: Icons.menu_book_outlined,
         title: AppLocalizations.of(context)!.chefHasNoRecipes,
@@ -222,16 +225,16 @@ class _ChefRecipes extends StatelessWidget {
     return GridView.builder(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
       gridDelegate: recipeGridDelegate(context),
-      itemCount: recipes.length,
+      itemCount: shown.length,
       itemBuilder: (context, index) => RecipeCardWidget(
-        recipe: recipes[index],
+        recipe: shown[index],
         onFavoritePressed: () => context.read<ChefProfileBloc>().add(
-          ToggleChefRecipeFavoriteEvent(recipes[index].id),
+          ToggleChefRecipeFavoriteEvent(shown[index].id),
         ),
         onTap: () => Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => RecipeDetailsPage(recipe: recipes[index]),
+            builder: (_) => RecipeDetailsPage(recipe: shown[index]),
           ),
         ),
       ),

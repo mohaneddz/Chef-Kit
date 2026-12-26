@@ -12,6 +12,7 @@ import 'package:chefkit/views/screens/recipe/recipe_details_page.dart';
 import 'package:chefkit/views/widgets/profile/chef_card_widget.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:chefkit/common/suitable_recipes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -74,6 +75,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
 
   @override
   Widget build(BuildContext context) {
+    context.watchAvoidedFoods();
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
@@ -206,6 +208,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
   }
 
   Widget _results(AppLocalizations l10n, SearchState state) {
+    final recipes = context.suitable(state.recipes);
     const heading = TextStyle(fontSize: 18, fontWeight: FontWeight.w700);
     return CustomScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -242,12 +245,12 @@ class _SearchPageContentState extends State<_SearchPageContent> {
               ],
             ),
           ),
-        if (state.recipes.isNotEmpty) ...[
+        if (recipes.isNotEmpty) ...[
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             sliver: SliverToBoxAdapter(
               child: Text(
-                '${l10n.recipesSection} (${state.recipes.length})',
+                '${l10n.recipesSection} (${recipes.length})',
                 style: heading,
               ),
             ),
@@ -256,9 +259,9 @@ class _SearchPageContentState extends State<_SearchPageContent> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
             sliver: SliverGrid.builder(
               gridDelegate: recipeGridDelegate(context),
-              itemCount: state.recipes.length,
+              itemCount: recipes.length,
               itemBuilder: (context, index) {
-                final recipe = state.recipes[index];
+                final recipe = recipes[index];
                 return RecipeCardWidget(
                   recipe: recipe,
                   onTap: () => Navigator.push(

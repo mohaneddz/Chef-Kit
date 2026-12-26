@@ -45,7 +45,7 @@ class RecipesGrid extends StatelessWidget {
 
               return SizedBox(
                 width: itemWidth,
-                height: 152 + MediaQuery.textScalerOf(context).scale(72),
+                height: 152 + MediaQuery.textScalerOf(context).scale(92),
                 child: RecipeCardWidget(
                   recipe: r,
                   onFavoritePressed: () => onFavoriteToggle(r),

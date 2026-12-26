@@ -7,6 +7,7 @@ import 'package:chefkit/domain/recipe_matcher.dart';
 import 'package:chefkit/domain/repositories/recipe_repository.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/recipe/recipe_results_page.dart';
+import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -78,6 +79,10 @@ class _RecipeLoadingPageState extends State<RecipeLoadingPage> {
     }
 
     if (!mounted) return;
+    recipes = useSoonFirst(
+      recipes,
+      context.read<UseSoonCubit?>()?.state ?? const {},
+    );
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(

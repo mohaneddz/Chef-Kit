@@ -1496,4 +1496,93 @@ class AppLocalizationsAr extends AppLocalizations {
   String ingredientAdded(String name) {
     return 'تمت إضافة $name';
   }
+
+  @override
+  String get levelEasy => 'سهلة';
+
+  @override
+  String get levelMedium => 'متوسطة';
+
+  @override
+  String get levelTakesCare => 'تحتاج عناية';
+
+  @override
+  String get levelLabel => 'المستوى';
+
+  @override
+  String get avoidTitle => 'أطعمة تتجنبها';
+
+  @override
+  String get avoidDetail =>
+      'تُخفى الأطباق التي تذكرها. هذا ليس فحصًا للحساسية، فاقرأ الملصقات.';
+
+  @override
+  String get avoidMeat => 'اللحم';
+
+  @override
+  String get avoidPoultry => 'الدواجن';
+
+  @override
+  String get avoidFish => 'السمك وثمار البحر';
+
+  @override
+  String get avoidEggs => 'البيض';
+
+  @override
+  String get avoidDairy => 'الألبان';
+
+  @override
+  String get avoidNuts => 'المكسرات';
+
+  @override
+  String get avoidGluten => 'الغلوتين';
+
+  @override
+  String get useSoonTitle => 'اضغط على ما يجب استعماله قريبًا';
+
+  @override
+  String get simpleLayout => 'عرض بسيط';
+
+  @override
+  String get simpleLayoutDetail => 'الضروري فقط، بصور أكبر';
+
+  @override
+  String get expertCook => 'طباخ متمرس';
+
+  @override
+  String get expertCookDetail => 'إخفاء معاني الكلمات أثناء الطبخ';
+
+  @override
+  String get waveControl => 'التحكم بالإشارة';
+
+  @override
+  String get waveControlDetail =>
+      'أثناء الطبخ، مرر يدك أمام الكاميرا الأمامية للخطوة التالية';
+
+  @override
+  String get waveOn => 'مرر يدك أمام الكاميرا للخطوة التالية';
+
+  @override
+  String get waveUnavailable => 'الكاميرا غير متاحة للتحكم بالإشارة.';
+
+  @override
+  String get askChefKit => 'اسأل ChefKit';
+
+  @override
+  String get askHint => 'اسأل عن هذا الطبق';
+
+  @override
+  String get askSend => 'إرسال';
+
+  @override
+  String get askPrivacy =>
+      'يُرسل سؤالك وهذه الوصفة إلى Google Gemini. قد تخطئ الأجوبة، فتحقق مما يخص الحساسية وسلامة الغذاء.';
+
+  @override
+  String get askNeedsKey =>
+      'أضف مفتاح Gemini أولًا: افتح ماسح الثلاجة واضغط على المفتاح.';
+
+  @override
+  String get askFailed =>
+      'لم يصل جواب. تحقق من الاتصال والمفتاح ثم حاول مجددًا.';
 }

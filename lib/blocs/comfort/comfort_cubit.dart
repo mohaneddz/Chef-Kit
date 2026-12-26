@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:chefkit/domain/food_avoidance.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,12 +21,20 @@ class Comfort extends Equatable {
   final bool hasHighContrast;
   final bool hasLessMovement;
   final bool flashesWithTimer;
+  final bool hasSimpleLayout;
+  final bool isExpert;
+  final bool usesWaves;
+  final Set<AvoidedFood> avoided;
 
   const Comfort({
     this.textSize = TextSize.normal,
     this.hasHighContrast = false,
     this.hasLessMovement = false,
     this.flashesWithTimer = false,
+    this.hasSimpleLayout = false,
+    this.isExpert = false,
+    this.usesWaves = false,
+    this.avoided = const {},
   });
 
   Comfort copyWith({
@@ -33,11 +42,19 @@ class Comfort extends Equatable {
     bool? hasHighContrast,
     bool? hasLessMovement,
     bool? flashesWithTimer,
+    bool? hasSimpleLayout,
+    bool? isExpert,
+    bool? usesWaves,
+    Set<AvoidedFood>? avoided,
   }) => Comfort(
     textSize: textSize ?? this.textSize,
     hasHighContrast: hasHighContrast ?? this.hasHighContrast,
     hasLessMovement: hasLessMovement ?? this.hasLessMovement,
     flashesWithTimer: flashesWithTimer ?? this.flashesWithTimer,
+    hasSimpleLayout: hasSimpleLayout ?? this.hasSimpleLayout,
+    isExpert: isExpert ?? this.isExpert,
+    usesWaves: usesWaves ?? this.usesWaves,
+    avoided: avoided ?? this.avoided,
   );
 
   @override
@@ -46,6 +63,10 @@ class Comfort extends Equatable {
     hasHighContrast,
     hasLessMovement,
     flashesWithTimer,
+    hasSimpleLayout,
+    isExpert,
+    usesWaves,
+    avoided,
   ];
 }
 
@@ -60,6 +81,17 @@ class ComfortCubit extends Cubit<Comfort> {
       hasHighContrast: preferences.getBool('comfortContrast') ?? false,
       hasLessMovement: preferences.getBool('comfortStill') ?? false,
       flashesWithTimer: preferences.getBool('comfortFlash') ?? false,
+      hasSimpleLayout: preferences.getBool('comfortSimple') ?? false,
+      isExpert: preferences.getBool('comfortExpert') ?? false,
+      usesWaves: preferences.getBool('comfortWaves') ?? false,
+      avoided: {
+        for (final food in AvoidedFood.values)
+          if (preferences
+                  .getStringList('comfortAvoided')
+                  ?.contains(food.name) ??
+              false)
+            food,
+      },
     );
   }
 
@@ -74,5 +106,11 @@ class ComfortCubit extends Cubit<Comfort> {
     await preferences.setBool('comfortContrast', comfort.hasHighContrast);
     await preferences.setBool('comfortStill', comfort.hasLessMovement);
     await preferences.setBool('comfortFlash', comfort.flashesWithTimer);
+    await preferences.setBool('comfortSimple', comfort.hasSimpleLayout);
+    await preferences.setBool('comfortExpert', comfort.isExpert);
+    await preferences.setBool('comfortWaves', comfort.usesWaves);
+    await preferences.setStringList('comfortAvoided', [
+      for (final food in comfort.avoided) food.name,
+    ]);
   }
 }

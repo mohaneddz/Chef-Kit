@@ -1514,4 +1514,95 @@ class AppLocalizationsFr extends AppLocalizations {
   String ingredientAdded(String name) {
     return '$name ajouté';
   }
+
+  @override
+  String get levelEasy => 'Facile';
+
+  @override
+  String get levelMedium => 'Moyen';
+
+  @override
+  String get levelTakesCare => 'Exigeant';
+
+  @override
+  String get levelLabel => 'Niveau';
+
+  @override
+  String get avoidTitle => 'Aliments à éviter';
+
+  @override
+  String get avoidDetail =>
+      'Les plats qui les citent sont masqués. Ce n’est pas un contrôle d’allergie : lisez les étiquettes.';
+
+  @override
+  String get avoidMeat => 'Viande';
+
+  @override
+  String get avoidPoultry => 'Volaille';
+
+  @override
+  String get avoidFish => 'Poisson et fruits de mer';
+
+  @override
+  String get avoidEggs => 'Œufs';
+
+  @override
+  String get avoidDairy => 'Produits laitiers';
+
+  @override
+  String get avoidNuts => 'Fruits à coque';
+
+  @override
+  String get avoidGluten => 'Gluten';
+
+  @override
+  String get useSoonTitle => 'Touchez ce qu’il faut utiliser vite';
+
+  @override
+  String get simpleLayout => 'Affichage simple';
+
+  @override
+  String get simpleLayoutDetail =>
+      'Seulement l’essentiel, avec de plus grandes images';
+
+  @override
+  String get expertCook => 'Cuisinier confirmé';
+
+  @override
+  String get expertCookDetail => 'Masquer le sens des mots en cuisinant';
+
+  @override
+  String get waveControl => 'Commande à la main';
+
+  @override
+  String get waveControlDetail =>
+      'En cuisine, passez la main devant la caméra frontale pour l’étape suivante';
+
+  @override
+  String get waveOn => 'Passez la main devant la caméra pour avancer';
+
+  @override
+  String get waveUnavailable =>
+      'La caméra n’est pas disponible pour la commande à la main.';
+
+  @override
+  String get askChefKit => 'Demander à ChefKit';
+
+  @override
+  String get askHint => 'Une question sur ce plat';
+
+  @override
+  String get askSend => 'Envoyer';
+
+  @override
+  String get askPrivacy =>
+      'Votre question et cette recette sont envoyées à Google Gemini. Les réponses peuvent être fausses : vérifiez tout ce qui touche aux allergies ou à l’hygiène.';
+
+  @override
+  String get askNeedsKey =>
+      'Ajoutez d’abord votre clé Gemini : ouvrez le scanner de frigo et touchez la clé.';
+
+  @override
+  String get askFailed =>
+      'Pas de réponse. Vérifiez la connexion et la clé, puis réessayez.';
 }

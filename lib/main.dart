@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 import 'dart:ui' show PlatformDispatcher;
+import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
 import 'package:chefkit/blocs/shopping/shopping_cubit.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
 import 'package:chefkit/views/widgets/comfort_scope.dart';
@@ -100,6 +101,7 @@ Future<void> main() async {
 
   final savedComfort = await ComfortCubit.load();
   final savedShopping = await ShoppingCubit.load();
+  final savedUseSoon = await UseSoonCubit.load();
 
   runApp(
     MainApp(
@@ -107,6 +109,7 @@ Future<void> main() async {
       initialTheme: savedTheme,
       initialComfort: savedComfort,
       initialShopping: savedShopping,
+      initialUseSoon: savedUseSoon,
     ),
   );
 }
@@ -116,6 +119,7 @@ class MainApp extends StatelessWidget {
   final ThemeMode? initialTheme;
   final Comfort initialComfort;
   final List<String> initialShopping;
+  final Set<String> initialUseSoon;
 
   const MainApp({
     super.key,
@@ -123,6 +127,7 @@ class MainApp extends StatelessWidget {
     this.initialTheme,
     this.initialComfort = const Comfort(),
     this.initialShopping = const [],
+    this.initialUseSoon = const {},
   });
 
   @override
@@ -170,6 +175,7 @@ class MainApp extends StatelessWidget {
           BlocProvider(create: (_) => ThemeCubit(initialTheme)),
           BlocProvider(create: (_) => ComfortCubit(initialComfort)),
           BlocProvider(create: (_) => ShoppingCubit(initialShopping)),
+          BlocProvider(create: (_) => UseSoonCubit(initialUseSoon)),
         ],
         child: BlocBuilder<LocaleCubit, Locale>(
           builder: (context, locale) {

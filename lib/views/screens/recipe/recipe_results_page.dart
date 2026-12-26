@@ -15,6 +15,7 @@ import 'package:chefkit/views/widgets/login_required_modal.dart';
 import 'package:chefkit/views/widgets/offline_notice.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:chefkit/common/suitable_recipes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -36,6 +37,7 @@ class RecipeResultsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchAvoidedFoods();
     final l10n = AppLocalizations.of(context)!;
     final names = displayIngredients ?? selectedIngredients;
     final pantry = [
@@ -55,7 +57,8 @@ class RecipeResultsPage extends StatelessWidget {
               previous.syncError != current.syncError,
           listener: (context, state) => showFavoriteSyncError(context),
           builder: (context, state) {
-            if (state.matchedRecipes.isEmpty) {
+            final matched = context.suitable(state.matchedRecipes);
+            if (matched.isEmpty) {
               return StateMessage(
                 icon: Icons.search_off,
                 title: l10n.noMatchesTitle,
@@ -73,7 +76,7 @@ class RecipeResultsPage extends StatelessWidget {
                       if (isOffline) const OfflineNotice(),
                       Text(
                         [
-                          l10n.recipesFound(state.matchedRecipes.length),
+                          l10n.recipesFound(matched.length),
                           l10n.bestMatchesFirst,
                         ].join(' · '),
                         style: TextStyle(color: context.mutedText),
@@ -105,9 +108,9 @@ class RecipeResultsPage extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
                   sliver: SliverGrid.builder(
                     gridDelegate: recipeGridDelegate(context, showsMatch: true),
-                    itemCount: state.matchedRecipes.length,
+                    itemCount: matched.length,
                     itemBuilder: (context, index) {
-                      final recipe = state.matchedRecipes[index];
+                      final recipe = matched[index];
                       final match = matchIngredients(recipe, pantry);
                       return RecipeCardWidget(
                         recipe: recipe,

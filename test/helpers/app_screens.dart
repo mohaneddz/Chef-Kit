@@ -3,12 +3,15 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chefkit/views/screens/recipe/companion_page.dart';
+import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
 import 'package:chefkit/blocs/shopping/shopping_cubit.dart';
 import 'package:chefkit/views/screens/inventory/shopping_list_page.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
 import 'package:chefkit/views/screens/profile/comfort_page.dart';
 import 'package:chefkit/domain/cooking/cook_voice.dart';
 import 'package:chefkit/views/screens/recipe/cooking_mode_page.dart';
+import 'package:chefkit/common/recipe_text.dart';
 import 'package:chefkit/domain/local_recipe_catalogue.dart';
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/chef_profile/chef_profile_bloc.dart';
@@ -300,6 +303,11 @@ final Map<String, Widget Function()> appScreens = {
   ),
   'comfort': () => const ComfortPage(),
   'shopping': () => const ShoppingListPage(),
+  'companion': () => CompanionPage(
+    dish: _recipes.first.name,
+    ingredients: _recipes.first.ingredientLines,
+    steps: _recipes.first.instructions,
+  ),
   'recipeDetails': () => RecipeDetailsPage(recipe: _recipes.first),
   'inventory': () => const InventoryPage(),
   'scanner': () => const FridgeScannerPage(),
@@ -460,6 +468,7 @@ Future<void> openScreen(
             ),
           ),
           BlocProvider<ComfortCubit>(create: (_) => ComfortCubit()),
+          BlocProvider<UseSoonCubit>(create: (_) => UseSoonCubit({'Milk'})),
           BlocProvider<ShoppingCubit>(
             create: (_) => ShoppingCubit(['2 eggs', '1 cup milk']),
           ),

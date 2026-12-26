@@ -49,7 +49,18 @@ Source: the team's summary "ChefKit: problems and changes". Five people tried fo
 | Text contrast, one screen for everyone | "Make it yours": text size, high contrast, less movement, timer flash |
 | Typing what you have | Say it: ingredients are added by voice |
 
-**Not carried over yet:** foods to avoid, difficulty level on recipe cards, hand-wave control, beginner or expert steps, a simple layout, a cooking companion that answers questions, and "use soon" marks.
+Added afterwards:
+
+| Website problem or feature | In the app now |
+|---|---|
+| Wrong diet labels | "Foods to avoid": dishes that name them are hidden. Name matching only, not an allergy check |
+| Difficulty not shown | Easy, medium or takes care on cards and recipe pages, estimated from the recipe's length |
+| One screen does not suit everyone | Simple layout; beginner sees cooking words explained, expert does not |
+| Screen hard to use with dirty hands | A hand passed over the front camera moves to the next step |
+| Stuck in the middle of a recipe | "Ask ChefKit", answered by Google Gemini with the user's own key |
+| Food spoiling | "Use soon" marks, ranking those recipes first |
+
+**Not tried on a phone or with a real key:** wave control, the companion and voice. The cooking word list is short, especially in French and Arabic.
 
 Ingredient swaps are general kitchen substitutions written by the developers' AI assistant. They have not been checked by a cook and are not diet or allergy advice.
 

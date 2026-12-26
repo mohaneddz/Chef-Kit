@@ -2673,6 +2673,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} added'**
   String ingredientAdded(String name);
+
+  /// No description provided for @levelEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get levelEasy;
+
+  /// No description provided for @levelMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get levelMedium;
+
+  /// No description provided for @levelTakesCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes care'**
+  String get levelTakesCare;
+
+  /// No description provided for @levelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get levelLabel;
+
+  /// No description provided for @avoidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Foods to avoid'**
+  String get avoidTitle;
+
+  /// No description provided for @avoidDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes that name these are hidden. Not an allergy check: read your labels.'**
+  String get avoidDetail;
+
+  /// No description provided for @avoidMeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Meat'**
+  String get avoidMeat;
+
+  /// No description provided for @avoidPoultry.
+  ///
+  /// In en, this message translates to:
+  /// **'Poultry'**
+  String get avoidPoultry;
+
+  /// No description provided for @avoidFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish and seafood'**
+  String get avoidFish;
+
+  /// No description provided for @avoidEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get avoidEggs;
+
+  /// No description provided for @avoidDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Dairy'**
+  String get avoidDairy;
+
+  /// No description provided for @avoidNuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nuts'**
+  String get avoidNuts;
+
+  /// No description provided for @avoidGluten.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten'**
+  String get avoidGluten;
+
+  /// No description provided for @useSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap what you need to use soon'**
+  String get useSoonTitle;
+
+  /// No description provided for @simpleLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple layout'**
+  String get simpleLayout;
+
+  /// No description provided for @simpleLayoutDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what you need, with bigger pictures'**
+  String get simpleLayoutDetail;
+
+  /// No description provided for @expertCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert cook'**
+  String get expertCook;
+
+  /// No description provided for @expertCookDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the word meanings while cooking'**
+  String get expertCookDetail;
+
+  /// No description provided for @waveControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave to control'**
+  String get waveControl;
+
+  /// No description provided for @waveControlDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'While cooking, pass a hand over the front camera for the next step'**
+  String get waveControlDetail;
+
+  /// No description provided for @waveOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass your hand over the camera for the next step'**
+  String get waveOn;
+
+  /// No description provided for @waveUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is not available for hand control.'**
+  String get waveUnavailable;
+
+  /// No description provided for @askChefKit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask ChefKit'**
+  String get askChefKit;
+
+  /// No description provided for @askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this dish'**
+  String get askHint;
+
+  /// No description provided for @askSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get askSend;
+
+  /// No description provided for @askPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question and this recipe are sent to Google Gemini. Answers can be wrong, so check anything about allergies or food safety.'**
+  String get askPrivacy;
+
+  /// No description provided for @askNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your Gemini key first: open the fridge scanner and tap the key.'**
+  String get askNeedsKey;
+
+  /// No description provided for @askFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came back. Check your connection and key, then try again.'**
+  String get askFailed;
 }
 
 class _AppLocalizationsDelegate

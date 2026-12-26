@@ -21,6 +21,7 @@ import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
 import 'package:chefkit/views/widgets/section_header_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:chefkit/common/suitable_recipes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -52,6 +53,7 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    context.watchAvoidedFoods();
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
@@ -116,7 +118,7 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
           }
 
           final quick = [
-            for (final recipe in state.hotRecipes)
+            for (final recipe in context.suitable(state.hotRecipes))
               if (recipe.totalMinutes > 0 && recipe.totalMinutes <= _quickLimit)
                 recipe,
           ];
@@ -143,7 +145,7 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
                   onSeeAllPressed: () => _open(const AllHotRecipesPage()),
                 ),
                 const SizedBox(height: 8),
-                _grid(state.hotRecipes, heroPrefix: 'recipe'),
+                _grid(context.suitable(state.hotRecipes), heroPrefix: 'recipe'),
                 if (state.isOffline && quick.isNotEmpty) ...[
                   const SizedBox(height: 24),
                   SectionHeaderWidget(title: l10n.quickRecipes),
@@ -154,7 +156,7 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
                   const SizedBox(height: 24),
                   SectionHeaderWidget(title: l10n.seasonalDelights),
                   const SizedBox(height: 8),
-                  _grid(state.seasonalRecipes),
+                  _grid(context.suitable(state.seasonalRecipes)),
                 ],
                 if (state.chefsOnFire.isNotEmpty) ...[
                   const SizedBox(height: 24),

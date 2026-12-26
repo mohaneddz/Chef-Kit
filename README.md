@@ -72,7 +72,8 @@ Backend:
 - Hands-free cooking: steps read aloud, moved by voice or two large buttons
 - Step timers, ingredient swaps and a shopping list
 - Add ingredients by voice
-- Make it yours: text size, high contrast, less movement, timer flash
+- Make it yours: text size, high contrast, less movement, timer flash, simple layout, foods to avoid, hand-wave control
+- Difficulty levels, "use soon" marks, and a cooking companion that uses your Gemini key
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)
