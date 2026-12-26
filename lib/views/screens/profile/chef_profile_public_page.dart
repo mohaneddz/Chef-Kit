@@ -1,7 +1,6 @@
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/chef_profile/chef_profile_bloc.dart';
 import 'package:chefkit/blocs/chef_profile/chef_profile_events.dart';
-import 'package:chefkit/blocs/chef_profile/chef_profile_state.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/domain/models/chef.dart';
 import 'package:chefkit/domain/models/recipe.dart';

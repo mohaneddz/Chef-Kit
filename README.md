@@ -77,7 +77,7 @@ Backend:
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)
-- The website's Outfit typeface, and its dish photos bundled for offline use, shown for recipes titled as the dish pictured
+- The website's Outfit and Tajawal typefaces, and its dish photos bundled for offline use, shown for recipes titled as the dish pictured
 
 ---
 
@@ -208,7 +208,7 @@ chefkit/
 |  |- requirements.txt    # Python dependencies
 |- assets/
 |  |- images/             # App images
-|  |- fonts/              # Outfit, built by tool/build_outfit_fonts.py
+|  |- fonts/              # Outfit (tool/build_outfit_fonts.py) and Tajawal for Arabic
 |- test/                  # Unit and widget tests
 ```
 
