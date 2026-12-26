@@ -63,6 +63,22 @@ Contrast ratios, computed from the colours in `lib/common/constants.dart` (WCAG 
 
 The baseline's white on `#FF4C5A` was 3.26.
 
+## On a device
+
+On 26 December 2026 the debug build was driven on a headless Android 16 emulator with the server unreachable, reading Android's accessibility tree on each screen. Pictures are in `evidence/device`.
+
+| Flow | Pictures |
+|---|---|
+| Onboarding, sign up, continue as guest | `01` to `03` |
+| Search, a recipe with its bundled photo, hands-free cooking | `04` to `08` |
+| Kitchen, bowl, "What can I cook?", empty result | `09` to `12` |
+| Scanner: camera refused, then the sample photo | `13` to `15` |
+| Guest profile, Arabic profile, settings, discovery and kitchen | `16` to `20` |
+
+Every control the app exposed had a name. One kind was under 48 dp: the food labels on the scanner photo are 26 dp tall. Tapping one only scrolls to its row, which has full size controls, and 26 dp meets the 24 pixel minimum of WCAG 2.5.8 (the last row also measured short because the bottom bar covered part of it).
+
+Dark mode and the largest text were not reached: the emulator crashed. They are covered by the tests only.
+
 ## Optional fridge scanner
 
 See `ar/HCI_JUSTIFICATION.md`. Gemini's accuracy has not been measured and the camera has not been tried on a phone.

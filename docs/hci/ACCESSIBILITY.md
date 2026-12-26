@@ -50,13 +50,14 @@ Earlier work: labels on ingredient tiles, favourite buttons and recipe steps, gr
 
 ## Not verified
 
-- TalkBack on a phone.
-- Arabic, dark mode and large text on a phone. The pictures in `evidence/screens` are drawn by a test from the real app code, not photographed on a device.
+- TalkBack on a phone. Control names were read from the accessibility tree on an emulator (`HCI_PRINCIPLES.md`), which is not the same as listening to them.
+- Arabic, dark mode and large text on a phone. Arabic in light mode was seen on an emulator (`evidence/device`). The pictures in `evidence/screens` are drawn by a test from the real app code.
 - Accessibility Scanner or any other tool on a phone.
 - People with disabilities. This needs participants.
 
 ## Known limits
 
+- Food labels on the scanner photo are 26 dp tall. The list under the photo does the same with full size controls.
 - Navigation bar labels stop growing at 1.3 times the normal size, so that five fit.
 - Recipe tags and some ingredient names stay in English in French and Arabic.
 
