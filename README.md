@@ -75,7 +75,7 @@ Backend:
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)
-- The website's Outfit typeface, and its photos of couscous, hrira, bastilla, roqaq and tagine bundled for offline use
+- The website's Outfit typeface, and its dish photos bundled for offline use, shown for recipes titled as the dish pictured
 
 ---
 
