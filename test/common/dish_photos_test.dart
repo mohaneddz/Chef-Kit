@@ -46,9 +46,11 @@ void main() {
   });
 
   test('every bundled photo exists and can be reached by a title', () {
-    final files = Directory(
-      'assets/images/dishes',
-    ).listSync().map((entry) => entry.uri.pathSegments.last).toSet();
+    final files = Directory('assets/images/dishes')
+        .listSync()
+        .map((entry) => entry.uri.pathSegments.last)
+        .where((name) => !name.endsWith('.json'))
+        .toSet();
     final titles = {
       for (final file in files)
         file: file.split('.').first.replaceAll('_', ' '),

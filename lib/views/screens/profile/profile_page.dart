@@ -251,6 +251,12 @@ class _Preferences extends StatelessWidget {
         activeThumbColor: Colors.white,
         title: Text(l10n.darkMode),
       ),
+      _MenuItem(
+        icon: Icons.description_outlined,
+        title: MaterialLocalizations.of(context).licensesPageTitle,
+        onTap: () =>
+            showLicensePage(context: context, applicationName: 'ChefKit'),
+      ),
     ]);
   }
 }

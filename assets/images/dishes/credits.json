@@ -1,0 +1,327 @@
+{
+ "changes": "Photos were cropped and resized for ChefKit.",
+ "photos": {
+  "avocado_eggs.webp": {
+   "dish": "Avocado toast with egg",
+   "work": "Avocado toast with eggs (28508171495)",
+   "author": "Luca Nebuloni from Milan, Italy",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Avocado_toast_with_eggs_(28508171495).jpg"
+  },
+  "baghrir.webp": {
+   "dish": "Baghrir, thousand-hole pancakes",
+   "work": "Baghrir 1",
+   "author": "Sabah HAANA",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Baghrir_1.jpg"
+  },
+  "basbousa.webp": {
+   "dish": "Basbousa, semolina cake",
+   "work": "بسبوسة",
+   "author": "Ovva olfa",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%B3%D8%A8%D9%88%D8%B3%D8%A9.JPG"
+  },
+  "bastilla.jpg": {
+   "note": "Author, source and licence are not recorded."
+  },
+  "bolognese.webp": {
+   "dish": "Spaghetti bolognese",
+   "work": "Rectorini Bolognese",
+   "author": "Usydgeezer",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rectorini_Bolognese.jpg"
+  },
+  "broccoli_pasta.webp": {
+   "dish": "Creamy broccoli pasta",
+   "work": "broccoli salad",
+   "author": "photophnatic",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/70098064@N00/5578642179"
+  },
+  "carrot_soup.webp": {
+   "dish": "Creamy carrot soup",
+   "work": "Curried Carrot Soup",
+   "author": "Joy",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Curried_Carrot_Soup.jpg"
+  },
+  "carrots_mchermla.webp": {
+   "dish": "Carrots mchermla",
+   "work": "Carottescumin",
+   "author": "gerard cohen",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Carottescumin.JPG"
+  },
+  "chakchouka.webp": {
+   "dish": "Chakchouka with eggs",
+   "work": "Shakshuka by Calliopejen1",
+   "author": "Calliopejen1",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
+  },
+  "chicken_potato_tray.webp": {
+   "dish": "Oven chicken and potatoes",
+   "work": "Oven roasted chicken",
+   "author": "Alesist",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/21829280@N02/3690907546"
+  },
+  "chicken_skewers.webp": {
+   "dish": "Lemon yogurt chicken skewers",
+   "work": "Chicken Grill 2",
+   "author": "Aseel zm",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Grill_2.jpg"
+  },
+  "cocoa_cake.webp": {
+   "dish": "Easy cocoa cake",
+   "work": "'001 Fallen Chocolate Cake",
+   "author": "Ralph Daily",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%27001_Fallen_Chocolate_Cake.jpg"
+  },
+  "couscous.jpg": {
+   "note": "Author, source and licence are not recorded."
+  },
+  "egg_fried_rice.webp": {
+   "dish": "Egg fried rice",
+   "work": "Eggs and Green peppers fried rice (9123923411)",
+   "author": "Kakei.R",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eggs_and_Green_peppers_fried_rice_(9123923411).jpg"
+  },
+  "french_toast.webp": {
+   "dish": "Cinnamon French toast",
+   "work": "French Toast (16251867289)",
+   "author": "Ralph Daily from Birmingham, United States",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:French_Toast_(16251867289).jpg"
+  },
+  "garlic_chicken_rice.webp": {
+   "dish": "Garlic chicken and rice",
+   "work": "Arroz-con-Pollo",
+   "author": "Kobako",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Arroz-con-Pollo.jpg"
+  },
+  "hmiss.webp": {
+   "dish": "Hmiss, grilled pepper salad",
+   "work": "سلاطة مشوية، مع الزيتون الاخضر، تونس 2020",
+   "author": "Habib M'henni",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%D8%B3%D9%84%D8%A7%D8%B7%D8%A9_%D9%85%D8%B4%D9%88%D9%8A%D8%A9%D8%8C_%D9%85%D8%B9_%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86_%D8%A7%D9%84%D8%A7%D8%AE%D8%B6%D8%B1%D8%8C_%D8%AA%D9%88%D9%86%D8%B3_2020.jpg"
+  },
+  "honey_oats.webp": {
+   "dish": "Warm honey oats",
+   "work": "Apple cinnamon oatmeal 3",
+   "author": "Shisma",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_cinnamon_oatmeal_3.jpg"
+  },
+  "hrira.jpg": {
+   "note": "Author, source and licence are not recorded."
+  },
+  "kefta_tomato.webp": {
+   "dish": "Kefta in tomato sauce",
+   "work": "Greek Keftedes Meatballs with Turkish Bread and Mint Yoghurt - Cafe Stax AUD13.90",
+   "author": "avlxyz",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/10559879@N00/3716096437"
+  },
+  "lemon_salmon.webp": {
+   "dish": "Lemon salmon with potatoes",
+   "work": "Atlantic Salmon 3of6 with Tarragon and Pepper Crust (8736284258)",
+   "author": "Breville USA",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Atlantic_Salmon_3of6_with_Tarragon_and_Pepper_Crust_(8736284258).jpg"
+  },
+  "lentil_soup.webp": {
+   "dish": "Lentil soup",
+   "work": "Catalan lentil soup",
+   "author": "Xufanc",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Catalan_lentil_soup.JPG"
+  },
+  "loubia.webp": {
+   "dish": "Loubia, white bean stew",
+   "work": "Kuru Fasulye..",
+   "author": "Miansari66",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Kuru_Fasulye...JPG"
+  },
+  "mac_cheese.webp": {
+   "dish": "Macaroni cheese",
+   "work": "7323Cuisine of Bulacan 17",
+   "author": "Judgefloro",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:7323Cuisine_of_Bulacan_17.jpg"
+  },
+  "merguez_sandwich.webp": {
+   "dish": "Merguez sandwich",
+   "work": "Charles Lamb, Islington, London (7794380038)",
+   "author": "Ewan Munro from London, UK",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Charles_Lamb,_Islington,_London_(7794380038).jpg"
+  },
+  "olive_chicken.webp": {
+   "dish": "Chicken with olives",
+   "work": "Chicken Tajine 1",
+   "author": "Emna Mizouni",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Tajine_1.jpg"
+  },
+  "pancakes.webp": {
+   "dish": "Fluffy pancakes",
+   "work": "Brunch in Bed (Unsplash)",
+   "author": "Brigitte Tohm brigittetohm",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Brunch_in_Bed_(Unsplash).jpg"
+  },
+  "pasta_tomato.webp": {
+   "dish": "Pasta with fresh tomato sauce",
+   "work": "Mmm... sauteed cherry tomatoes on angel hair pasta",
+   "author": "jeffreyw",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/7927684@N03/14620878743"
+  },
+  "pizza.webp": {
+   "dish": "Homemade cheese pizza",
+   "work": "Eq it-na pizza-margherita sep2005 sml",
+   "author": "Valerio Capello at English Wikipedia",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg"
+  },
+  "potato_gratin.webp": {
+   "dish": "Potato and cheese gratin",
+   "work": "Gratin Dauphinoise",
+   "author": "Gaenor",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gratin_Dauphinoise.JPG"
+  },
+  "potato_omelette.webp": {
+   "dish": "Potato omelette",
+   "work": "Tortilla de patata - San Sebastián",
+   "author": "Kent Wang",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg"
+  },
+  "ratatouille.webp": {
+   "dish": "Ratatouille",
+   "work": "Ratatouille - Flickr - odako1",
+   "author": "Koichi Oda",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_-_Flickr_-_odako1.jpg"
+  },
+  "rice_pudding.webp": {
+   "dish": "Cinnamon rice pudding",
+   "work": "Bol de riz au lait",
+   "author": "anonyme",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bol_de_riz_au_lait.jpg"
+  },
+  "roqaq.jpg": {
+   "note": "Author, source and licence are not recorded."
+  },
+  "shepherds_pie.webp": {
+   "dish": "Minced beef and potato pie",
+   "work": "ShepherdsPie-closeup",
+   "author": "User:Themightyquill",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:ShepherdsPie-closeup.jpg"
+  },
+  "spinach_rice.webp": {
+   "dish": "Spinach and tomato rice",
+   "work": "Σπανακόρυζο Spanakorizo (Las Siete Orillas project) (2)",
+   "author": "El Mono Español",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%CE%A3%CF%80%CE%B1%CE%BD%CE%B1%CE%BA%CF%8C%CF%81%CF%85%CE%B6%CE%BF_Spanakorizo_(Las_Siete_Orillas_project)_(2).jpg"
+  },
+  "stuffed_peppers.webp": {
+   "dish": "Stuffed peppers",
+   "work": "Cazuela - Pimientos del Piquiño",
+   "author": "Tamorlan",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cazuela_-_Pimientos_del_Piqui%C3%B1o.JPG"
+  },
+  "sweet_chicken.webp": {
+   "dish": "Chicken with almonds and raisins",
+   "work": "Sweet & sour chicken Tajine - Morocco",
+   "author": "Lghazaouivlad",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sweet_%26_sour_chicken_Tajine_-_Morocco.JPG"
+  },
+  "tagine.jpg": {
+   "note": "Author, source and licence are not recorded."
+  },
+  "tuna_pasta.webp": {
+   "dish": "Tuna and egg pasta salad",
+   "work": "Tuna pasta salad",
+   "author": "FotoosVanRobin from Netherlands",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tuna_pasta_salad.jpg"
+  },
+  "vegetable_couscous.webp": {
+   "note": "Author, source and licence are not recorded."
+  },
+  "yogurt_cake.webp": {
+   "dish": "Yogurt cake",
+   "work": "Recette du Gâteau au Yaourt 15",
+   "author": "Mathieu MD",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Recette_du_G%C3%A2teau_au_Yaourt_15.jpg"
+  },
+  "zaalouk.webp": {
+   "dish": "Zaalouk, aubergine salad",
+   "work": "Zaalouk-01",
+   "author": "Tamorlan",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Zaalouk-01.JPG"
+  },
+  "zucchini_fritters.webp": {
+   "dish": "Courgette fritters",
+   "work": "Zucchini Fritters - Lunch at Yanyali Fehmi Lokantasi (6421047753)",
+   "author": "William Neuheisel from DC, US",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Zucchini_Fritters_-_Lunch_at_Yanyali_Fehmi_Lokantasi_(6421047753).jpg"
+  }
+ }
+}
