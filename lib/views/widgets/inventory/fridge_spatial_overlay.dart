@@ -157,7 +157,7 @@ class _FridgeSpatialOverlayState extends State<FridgeSpatialOverlay>
         fontSize: 12,
         height: 1.2,
         fontWeight: FontWeight.w600,
-        fontFamily: 'Poppins',
+        fontFamily: 'Outfit',
       ),
     );
     final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);

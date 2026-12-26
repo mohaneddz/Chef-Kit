@@ -77,6 +77,7 @@ Backend:
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)
+- The website's Outfit typeface, and its photos of couscous, hrira, bastilla, roqaq and tagine bundled for offline use
 
 ---
 
@@ -207,7 +208,7 @@ chefkit/
 |  |- requirements.txt    # Python dependencies
 |- assets/
 |  |- images/             # App images
-|  |- fonts/              # Custom fonts
+|  |- fonts/              # Outfit, built by tool/build_outfit_fonts.py
 |- test/                  # Unit and widget tests
 ```
 
@@ -222,6 +223,9 @@ flutter test test/authentication/auth_cubit_test.dart
 
 # contrast, tap size, labels and Arabic at 200% text on every screen
 flutter test test/accessibility
+
+# floating food, rising cards, ingredient bounce and Less movement
+flutter test test/common/motion_test.dart
 
 # draw every screen into build/screens, no device needed
 flutter test test/helpers/render_screens.dart --update-goldens

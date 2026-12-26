@@ -115,7 +115,7 @@ class _LoginPageState extends State<LoginPage> {
                             color: Theme.of(
                               context,
                             ).textTheme.titleLarge?.color,
-                            fontFamily: "Poppins",
+                            fontFamily: "Outfit",
                             letterSpacing: -0.5,
                           ),
                         ),
@@ -126,7 +126,7 @@ class _LoginPageState extends State<LoginPage> {
                           style: TextStyle(
                             fontSize: 16,
                             color: Theme.of(context).textTheme.bodySmall?.color,
-                            fontFamily: "LeagueSpartan",
+                            fontFamily: "Outfit",
                           ),
                         ),
                         const SizedBox(height: 48),
@@ -212,7 +212,7 @@ class _LoginPageState extends State<LoginPage> {
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
-                                      fontFamily: "Poppins",
+                                      fontFamily: "Outfit",
                                     ),
                                   ),
                           ),
@@ -231,7 +231,7 @@ class _LoginPageState extends State<LoginPage> {
                               style: TextStyle(
                                 color: context.mutedText,
                                 fontSize: 15,
-                                fontFamily: "LeagueSpartan",
+                                fontFamily: "Outfit",
                               ),
                             ),
                             TextButton(
@@ -267,7 +267,7 @@ class _LoginPageState extends State<LoginPage> {
                                   color: context.brandText,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 15,
-                                  fontFamily: "Poppins",
+                                  fontFamily: "Outfit",
                                 ),
                               ),
                             ),
@@ -306,7 +306,7 @@ class _LoginPageState extends State<LoginPage> {
                                   color: context.brandText,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
-                                  fontFamily: 'Poppins',
+                                  fontFamily: 'Outfit',
                                 ),
                                 textAlign: TextAlign.center,
                               ),

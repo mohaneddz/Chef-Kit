@@ -97,7 +97,7 @@ extension BrandColors on BuildContext {
 /// Light Theme
 final ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
-  fontFamily: 'Poppins',
+  fontFamily: 'Outfit',
   primaryColor: AppColors.red600,
   scaffoldBackgroundColor: const Color(0xFFFEFBF6),
   cardColor: Colors.white,
@@ -130,21 +130,21 @@ final ThemeData lightTheme = ThemeData(
       color: Colors.black,
       fontSize: 18,
       fontWeight: FontWeight.w600,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
   ),
 
   textTheme: const TextTheme(
-    headlineLarge: TextStyle(color: Colors.black, fontFamily: 'Poppins'),
-    headlineMedium: TextStyle(color: Colors.black, fontFamily: 'Poppins'),
-    headlineSmall: TextStyle(color: Colors.black, fontFamily: 'Poppins'),
-    titleLarge: TextStyle(color: Colors.black, fontFamily: 'Poppins'),
-    titleMedium: TextStyle(color: Colors.black87, fontFamily: 'Poppins'),
-    titleSmall: TextStyle(color: Colors.black87, fontFamily: 'Poppins'),
-    bodyLarge: TextStyle(color: Colors.black87, fontFamily: 'Poppins'),
-    bodyMedium: TextStyle(color: Colors.black87, fontFamily: 'Poppins'),
-    bodySmall: TextStyle(color: AppColors.textMuted, fontFamily: 'Poppins'),
-    labelLarge: TextStyle(color: Colors.black87, fontFamily: 'Poppins'),
+    headlineLarge: TextStyle(color: Colors.black, fontFamily: 'Outfit'),
+    headlineMedium: TextStyle(color: Colors.black, fontFamily: 'Outfit'),
+    headlineSmall: TextStyle(color: Colors.black, fontFamily: 'Outfit'),
+    titleLarge: TextStyle(color: Colors.black, fontFamily: 'Outfit'),
+    titleMedium: TextStyle(color: Colors.black87, fontFamily: 'Outfit'),
+    titleSmall: TextStyle(color: Colors.black87, fontFamily: 'Outfit'),
+    bodyLarge: TextStyle(color: Colors.black87, fontFamily: 'Outfit'),
+    bodyMedium: TextStyle(color: Colors.black87, fontFamily: 'Outfit'),
+    bodySmall: TextStyle(color: AppColors.textMuted, fontFamily: 'Outfit'),
+    labelLarge: TextStyle(color: Colors.black87, fontFamily: 'Outfit'),
   ),
 
   iconTheme: const IconThemeData(color: Colors.black87),
@@ -170,6 +170,11 @@ final ThemeData lightTheme = ThemeData(
       backgroundColor: AppColors.brandDeep,
       foregroundColor: Colors.white,
       backgroundBuilder: _gradientFill,
+      textStyle: const TextStyle(
+        fontFamily: 'Outfit',
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+      ),
       shape: const StadiumBorder(),
     ),
   ),
@@ -200,7 +205,7 @@ final ThemeData lightTheme = ThemeData(
 /// Dark Theme
 final ThemeData darkTheme = ThemeData(
   brightness: Brightness.dark,
-  fontFamily: 'Poppins',
+  fontFamily: 'Outfit',
   primaryColor: AppColors.red600,
   scaffoldBackgroundColor: AppColors.darkBackground,
   cardColor: AppColors.darkCard,
@@ -229,47 +234,47 @@ final ThemeData darkTheme = ThemeData(
       color: AppColors.darkTextPrimary,
       fontSize: 18,
       fontWeight: FontWeight.w600,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
   ),
 
   textTheme: const TextTheme(
     headlineLarge: TextStyle(
       color: AppColors.darkTextPrimary,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
     headlineMedium: TextStyle(
       color: AppColors.darkTextPrimary,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
     headlineSmall: TextStyle(
       color: AppColors.darkTextPrimary,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
     titleLarge: TextStyle(
       color: AppColors.darkTextPrimary,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
     titleMedium: TextStyle(
       color: AppColors.darkTextSecondary,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
     titleSmall: TextStyle(
       color: AppColors.darkTextSecondary,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
     bodyLarge: TextStyle(
       color: AppColors.darkTextPrimary,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
     bodyMedium: TextStyle(
       color: AppColors.darkTextSecondary,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
-    bodySmall: TextStyle(color: AppColors.darkTextHint, fontFamily: 'Poppins'),
+    bodySmall: TextStyle(color: AppColors.darkTextHint, fontFamily: 'Outfit'),
     labelLarge: TextStyle(
       color: AppColors.darkTextPrimary,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
   ),
 
@@ -296,6 +301,11 @@ final ThemeData darkTheme = ThemeData(
       backgroundColor: AppColors.brandDeep,
       foregroundColor: Colors.white,
       backgroundBuilder: _gradientFill,
+      textStyle: const TextStyle(
+        fontFamily: 'Outfit',
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+      ),
       shape: const StadiumBorder(),
     ),
   ),
@@ -328,12 +338,12 @@ final ThemeData darkTheme = ThemeData(
       color: AppColors.darkTextPrimary,
       fontSize: 20,
       fontWeight: FontWeight.w600,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
     contentTextStyle: TextStyle(
       color: AppColors.darkTextSecondary,
       fontSize: 14,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
     ),
   ),
 

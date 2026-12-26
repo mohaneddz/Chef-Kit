@@ -130,7 +130,7 @@ class AccentTitle extends StatelessWidget {
             text: text.substring(cut),
             style: TextStyle(
               inherit: false,
-              fontFamily: 'Poppins',
+              fontFamily: 'Outfit',
               fontFamilyFallback: Theme.of(
                 context,
               ).textTheme.bodyMedium?.fontFamilyFallback,
