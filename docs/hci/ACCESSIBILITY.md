@@ -28,7 +28,7 @@ Speech recognition is the phone's own service and may send audio to its provider
 
 ## Make it yours
 
-Profile, "Make it yours": three text sizes on top of the phone's own, high contrast, less movement, and a flash when a timer ends (once a second, below the three-flash limit of WCAG 2.3.1). Choices stay on the phone. Ingredients can also be added by voice from the inventory.
+Profile, "Make it yours": three text sizes on top of the phone's own, high contrast, less movement, and a flash when a timer ends (once a second, below the three-flash limit of WCAG 2.3.1). Choices stay on the phone. It also has a simple layout, hand-wave control while cooking (frames are read on the phone and none is saved), and an expert mode. Ingredients can also be added by voice from the inventory.
 
 ## Problems found and fixed
 
