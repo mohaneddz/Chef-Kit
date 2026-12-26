@@ -256,9 +256,6 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                             horizontal: 16,
                             vertical: 14,
                           ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
                         ),
                         child: Icon(
                           Icons.add,
@@ -282,9 +279,6 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.brandDeep,
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
                     ),
                     child: state.saving
                         ? const SizedBox(

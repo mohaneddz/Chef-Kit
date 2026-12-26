@@ -105,10 +105,7 @@ class _ThemePopupState extends State<ThemePopup> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 gradient: LinearGradient(
-                  colors: [
-                    AppColors.red600,
-                    AppColors.red600.withOpacity(0.8),
-                  ],
+                  colors: [AppColors.red600, AppColors.red600.withOpacity(0.8)],
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -132,10 +129,8 @@ class _ThemePopupState extends State<ThemePopup> {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.transparent,
+                  backgroundBuilder: (_, _, child) => child!,
                   shadowColor: Colors.transparent,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
                 ),
                 child: const Text(
                   'Apply Theme',
@@ -233,15 +228,8 @@ class _ThemePopupState extends State<ThemePopup> {
             if (isSelected)
               Container(
                 padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: color,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.check,
-                  color: Colors.white,
-                  size: 16,
-                ),
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                child: const Icon(Icons.check, color: Colors.white, size: 16),
               ),
           ],
         ),
