@@ -348,23 +348,25 @@ class _UseSoon extends StatelessWidget {
             l10n.useSoonTitle,
             style: TextStyle(fontSize: 13, color: context.mutedText),
           ),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 8,
-            children: [
-              for (final item in items)
-                FilterChip(
-                  avatar: chosen.contains(item['key'])
-                      ? null
-                      : const Icon(Icons.schedule, size: 18),
-                  label: Text(nameOf(item)),
-                  selected: chosen.contains(item['key']),
-                  selectedColor: context.brandTint,
-                  materialTapTargetSize: MaterialTapTargetSize.padded,
-                  onSelected: (_) =>
-                      context.read<UseSoonCubit>().toggle(item['key']!),
-                ),
-            ],
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              spacing: 8,
+              children: [
+                for (final item in items)
+                  FilterChip(
+                    avatar: chosen.contains(item['key'])
+                        ? null
+                        : const Icon(Icons.schedule, size: 18),
+                    label: Text(nameOf(item)),
+                    selected: chosen.contains(item['key']),
+                    selectedColor: context.brandTint,
+                    materialTapTargetSize: MaterialTapTargetSize.padded,
+                    onSelected: (_) =>
+                        context.read<UseSoonCubit>().toggle(item['key']!),
+                  ),
+              ],
+            ),
           ),
         ],
       ),

@@ -515,7 +515,7 @@
   "@ingredientAdded": {"placeholders": {"name": {"type": "String"}}},
   "levelEasy": "Facile",
   "levelMedium": "Moyen",
-  "levelTakesCare": "Demande du soin",
+  "levelTakesCare": "Exigeant",
   "levelLabel": "Niveau",
   "avoidTitle": "Aliments à éviter",
   "avoidDetail": "Les plats qui les citent sont masqués. Ce n’est pas un contrôle d’allergie : lisez les étiquettes.",

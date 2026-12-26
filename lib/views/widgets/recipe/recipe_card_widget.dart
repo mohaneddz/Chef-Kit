@@ -14,7 +14,7 @@ SliverGridDelegate recipeGridDelegate(
 }) {
   final textHeight = MediaQuery.textScalerOf(
     context,
-  ).scale(showsMatch ? 96 : 72);
+  ).scale(showsMatch ? 116 : 92);
   return SliverGridDelegateWithMaxCrossAxisExtent(
     maxCrossAxisExtent: 240,
     crossAxisSpacing: 16,
@@ -105,11 +105,14 @@ class RecipeCardWidget extends StatelessWidget {
                     if (recipe.totalMinutes > 0)
                       _CardDetail(
                         icon: Icons.timer_outlined,
-                        label:
-                            '${formatDuration(l10n, recipe.totalMinutes)} · '
-                            '${levelName(l10n, levelOf(recipe))}',
+                        label: formatDuration(l10n, recipe.totalMinutes),
                         color: context.mutedText,
                       ),
+                    _CardDetail(
+                      icon: Icons.signal_cellular_alt,
+                      label: levelName(l10n, levelOf(recipe)),
+                      color: context.mutedText,
+                    ),
                   ],
                 ),
               ),

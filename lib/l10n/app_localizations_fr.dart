@@ -1522,7 +1522,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get levelMedium => 'Moyen';
 
   @override
-  String get levelTakesCare => 'Demande du soin';
+  String get levelTakesCare => 'Exigeant';
 
   @override
   String get levelLabel => 'Niveau';
