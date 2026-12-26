@@ -7,6 +7,8 @@ import 'package:chefkit/views/widgets/recipe/step_timer_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chefkit/common/screen_awake.dart';
 import 'package:chefkit/domain/cooking/cook_voice.dart';
+import 'package:chefkit/domain/cooking/cooking_words.dart';
+import 'package:chefkit/domain/cooking/hand_waves.dart';
 import 'package:chefkit/domain/cooking/voice_command.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +19,7 @@ class CookingModePage extends StatefulWidget {
   final String title;
   final List<String> steps;
   final CookVoice? voice;
+  final HandWaves? waves;
 
   /// The language the steps are written in, when it is not the app's: not
   /// every recipe is translated.
@@ -27,6 +30,7 @@ class CookingModePage extends StatefulWidget {
     required this.title,
     required this.steps,
     this.voice,
+    this.waves,
     this.stepsLanguage,
   });
 
@@ -37,6 +41,8 @@ class CookingModePage extends StatefulWidget {
 class _CookingModePageState extends State<CookingModePage>
     with WidgetsBindingObserver {
   late final CookVoice _voice = widget.voice ?? DeviceCookVoice();
+  late final HandWaves _waves = widget.waves ?? CameraHandWaves();
+  bool _isWatching = false;
   late String _language;
   int _step = 0;
   bool _isListening = false;
@@ -57,14 +63,34 @@ class _CookingModePageState extends State<CookingModePage>
     super.didChangeDependencies();
     _language = Localizations.localeOf(context).languageCode;
     if (_isReadingAloud != null) return;
+    if (context.read<ComfortCubit?>()?.state.usesWaves ?? false) {
+      unawaited(_watchForWaves());
+    }
     // A screen reader already reads each step; two voices would overlap.
     _isReadingAloud = !MediaQuery.accessibleNavigationOf(context);
     unawaited(_read());
   }
 
+  Future<void> _watchForWaves() async {
+    final isWatching = await _waves.start(() {
+      if (mounted) _goTo(_step + 1);
+    });
+    if (!mounted) return;
+    setState(() => _isWatching = isWatching);
+    if (!isWatching) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.waveUnavailable)),
+      );
+    }
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && _isWatching) {
+      unawaited(_watchForWaves());
+    }
     if (state != AppLifecycleState.paused) return;
+    unawaited(_waves.stop());
     unawaited(_voice.hush());
     unawaited(_voice.stopListening());
     setState(() => _isListening = false);
@@ -76,6 +102,7 @@ class _CookingModePageState extends State<CookingModePage>
     unawaited(_voice.hush());
     unawaited(_voice.stopListening());
     unawaited(ScreenAwake.set(false));
+    unawaited(_waves.stop());
     super.dispose();
   }
 
@@ -194,6 +221,23 @@ class _CookingModePageState extends State<CookingModePage>
                               fontWeight: FontWeight.w600,
                             ),
                           ),
+                          if (!(context
+                                  .watch<ComfortCubit?>()
+                                  ?.state
+                                  .isExpert ??
+                              false))
+                            for (final meaning in wordsExplainedIn(
+                              widget.steps[_step],
+                              widget.stepsLanguage ?? _language,
+                            ))
+                              Text(
+                                meaning,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: context.mutedText,
+                                ),
+                              ),
                         ],
                       ),
                     ),
@@ -212,6 +256,12 @@ class _CookingModePageState extends State<CookingModePage>
                   textAlign: TextAlign.center,
                 ),
               ),
+              if (_isWatching)
+                Text(
+                  l10n.waveOn,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: context.mutedText),
+                ),
               StepTimerBar(
                 suggested: timerIn(widget.steps[_step]),
                 flashes:
