@@ -7,9 +7,12 @@
 | Check | Rule |
 |---|---|
 | Light theme and dark theme | Text contrast (WCAG 1.4.3, 4.5:1, or 3:1 for large text), targets of at least 48 dp, a spoken label on every tappable control |
+| Arabic, light and dark | Targets and labels as above, and text contrast sampled at the phone's resolution (`test/helpers/phone_contrast.dart`) |
 | Arabic at 200% text | No layout overflow |
 
 First run, 24 December 2026: 20 passed and 40 failed. Some of those failures came from the test setup, not the app. After the fixes: 60 passed.
+
+Arabic contrast was added on 26 December 2026 with the Tajawal typeface. Flutter's own check samples one pixel per logical point, where thin Arabic strokes are mostly antialiasing, so the Arabic screens are sampled at phone resolution with the same colour rule. Tajawal Regular was left out, so Arabic body text is drawn in Medium.
 
 These checks only see the part of each screen that is visible when it opens. They do not cover dialogs, reading order, or how clear a spoken label is. Passing them is not WCAG conformance, and no level is claimed.
 
