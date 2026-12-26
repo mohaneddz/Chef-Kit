@@ -540,5 +540,8 @@
   "askSend": "Envoyer",
   "askPrivacy": "Votre question et cette recette sont envoyées à Google Gemini. Les réponses peuvent être fausses : vérifiez tout ce qui touche aux allergies ou à l’hygiène.",
   "askNeedsKey": "Ajoutez d’abord votre clé Gemini : ouvrez le scanner de frigo et touchez la clé.",
-  "askFailed": "Pas de réponse. Vérifiez la connexion et la clé, puis réessayez."
+  "askFailed": "Pas de réponse. Vérifiez la connexion et la clé, puis réessayez.",
+  "heroTitle": "Cuisinez comme un\u00a0chef",
+  "heroText": "Touchez ce que vous avez. ChefKit trouve le plat et le cuisine avec vous.",
+  "heroAction": "Trouver mon plat"
 }

@@ -2841,6 +2841,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No answer came back. Check your connection and key, then try again.'**
   String get askFailed;
+
+  /// No description provided for @heroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook like a master chef'**
+  String get heroTitle;
+
+  /// No description provided for @heroText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap what you have. ChefKit finds the dish, then cooks it with you.'**
+  String get heroText;
+
+  /// No description provided for @heroAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Find my dish'**
+  String get heroAction;
 }
 
 class _AppLocalizationsDelegate

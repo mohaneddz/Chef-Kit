@@ -1582,4 +1582,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get askFailed =>
       'No answer came back. Check your connection and key, then try again.';
+
+  @override
+  String get heroTitle => 'Cook like a master chef';
+
+  @override
+  String get heroText =>
+      'Tap what you have. ChefKit finds the dish, then cooks it with you.';
+
+  @override
+  String get heroAction => 'Find my dish';
 }

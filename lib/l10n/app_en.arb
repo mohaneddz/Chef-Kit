@@ -816,5 +816,8 @@
   "askSend": "Send",
   "askPrivacy": "Your question and this recipe are sent to Google Gemini. Answers can be wrong, so check anything about allergies or food safety.",
   "askNeedsKey": "Add your Gemini key first: open the fridge scanner and tap the key.",
-  "askFailed": "No answer came back. Check your connection and key, then try again."
+  "askFailed": "No answer came back. Check your connection and key, then try again.",
+  "heroTitle": "Cook like a master\u00a0chef",
+  "heroText": "Tap what you have. ChefKit finds the dish, then cooks it with you.",
+  "heroAction": "Find my dish"
 }
