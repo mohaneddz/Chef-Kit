@@ -43,7 +43,7 @@ void showLoginRequiredModal(BuildContext context, {String? customMessage}) {
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
-                fontFamily: 'Poppins',
+                fontFamily: 'Outfit',
                 color: theme.textTheme.titleLarge?.color,
               ),
               textAlign: TextAlign.center,
@@ -55,7 +55,7 @@ void showLoginRequiredModal(BuildContext context, {String? customMessage}) {
               customMessage ?? loc.loginRequiredMessage,
               style: TextStyle(
                 fontSize: 15,
-                fontFamily: 'Poppins',
+                fontFamily: 'Outfit',
                 color: theme.textTheme.bodyMedium?.color,
                 height: 1.4,
               ),
@@ -85,7 +85,7 @@ void showLoginRequiredModal(BuildContext context, {String? customMessage}) {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    fontFamily: 'Poppins',
+                    fontFamily: 'Outfit',
                   ),
                 ),
               ),
@@ -106,7 +106,7 @@ void showLoginRequiredModal(BuildContext context, {String? customMessage}) {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
-                    fontFamily: 'Poppins',
+                    fontFamily: 'Outfit',
                   ),
                 ),
               ),

@@ -73,7 +73,7 @@ class _LanguagePopupState extends State<LanguagePopup> {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      fontFamily: "Poppins",
+                      fontFamily: "Outfit",
                       color: theme.textTheme.titleLarge?.color,
                     ),
                   ),
@@ -148,7 +148,7 @@ class _LanguagePopupState extends State<LanguagePopup> {
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
-                                    fontFamily: "Poppins",
+                                    fontFamily: "Outfit",
                                     color: isSelected
                                         ? AppColors.red600
                                         : (isDark
@@ -163,7 +163,7 @@ class _LanguagePopupState extends State<LanguagePopup> {
                                     color: isDark
                                         ? Colors.grey[400]
                                         : Colors.grey[500],
-                                    fontFamily: "Poppins",
+                                    fontFamily: "Outfit",
                                   ),
                                 ),
                               ],

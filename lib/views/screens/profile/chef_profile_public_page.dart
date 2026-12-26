@@ -80,7 +80,7 @@ class _ChefProfilePublicPageState extends State<ChefProfilePublicPage> {
                   indicatorColor: context.brandText,
                   dividerColor: Theme.of(context).dividerColor,
                   labelStyle: const TextStyle(
-                    fontFamily: 'Poppins',
+                    fontFamily: 'Outfit',
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),

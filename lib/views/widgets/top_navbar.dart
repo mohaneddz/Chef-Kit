@@ -46,7 +46,7 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
                 color: theme.textTheme.bodySmall?.color,
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
-                fontFamily: 'LeagueSpartan',
+                fontFamily: 'Outfit',
               ),
             ),
           ],

@@ -42,7 +42,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
       style: TextStyle(
         color: widget.textColor,
         fontSize: 16,
-        fontFamily: "LeagueSpartan",
+        fontFamily: "Outfit",
       ),
       decoration: InputDecoration(
         fillColor: widget.fillColor ?? Colors.white.withOpacity(0.15),
@@ -52,7 +52,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
         hintStyle: TextStyle(
           color: widget.hintColor,
           fontSize: 16,
-          fontFamily: "LeagueSpartan",
+          fontFamily: "Outfit",
         ),
         errorText: widget.errorText,
         enabledBorder: OutlineInputBorder(

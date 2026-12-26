@@ -109,7 +109,7 @@ class _SingupPageState extends State<SingupPage> {
                             color: Theme.of(
                               context,
                             ).textTheme.titleLarge?.color,
-                            fontFamily: "Poppins",
+                            fontFamily: "Outfit",
                             letterSpacing: -0.5,
                           ),
                         ),
@@ -120,7 +120,7 @@ class _SingupPageState extends State<SingupPage> {
                           style: TextStyle(
                             fontSize: 16,
                             color: Theme.of(context).textTheme.bodySmall?.color,
-                            fontFamily: "LeagueSpartan",
+                            fontFamily: "Outfit",
                           ),
                         ),
                         const SizedBox(height: 48),
@@ -247,7 +247,7 @@ class _SingupPageState extends State<SingupPage> {
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
-                                      fontFamily: "Poppins",
+                                      fontFamily: "Outfit",
                                     ),
                                   ),
                           ),
@@ -266,7 +266,7 @@ class _SingupPageState extends State<SingupPage> {
                               style: TextStyle(
                                 color: context.mutedText,
                                 fontSize: 15,
-                                fontFamily: "LeagueSpartan",
+                                fontFamily: "Outfit",
                               ),
                             ),
                             TextButton(
@@ -302,7 +302,7 @@ class _SingupPageState extends State<SingupPage> {
                                   color: context.brandText,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 15,
-                                  fontFamily: "Poppins",
+                                  fontFamily: "Outfit",
                                 ),
                               ),
                             ),
@@ -347,7 +347,7 @@ class _SingupPageState extends State<SingupPage> {
                                 color: context.brandText,
                                 fontWeight: FontWeight.w600,
                                 fontSize: 14,
-                                fontFamily: 'Poppins',
+                                fontFamily: 'Outfit',
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
