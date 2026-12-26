@@ -6,6 +6,7 @@ import 'package:chefkit/domain/models/recipe.dart';
 import 'package:chefkit/domain/recipe_matcher.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/widgets/inventory/ingredient_card.dart';
+import 'package:chefkit/common/suitable_recipes.dart';
 import 'package:flutter/material.dart';
 
 /// The pantry gathered in a bowl, with a ring for how close the best recipe is.
@@ -45,6 +46,7 @@ class _KitchenBowlState extends State<KitchenBowl> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    context.watchAvoidedFoods();
     final shown = widget.items.reversed.take(_shownAtMost).toList();
     final pantry = [for (final item in widget.items) item['key']!];
 
@@ -54,7 +56,7 @@ class _KitchenBowlState extends State<KitchenBowl> {
         var ready = 0;
         var close = 0;
         var best = 0.0;
-        for (final recipe in snapshot.data ?? const <Recipe>[]) {
+        for (final recipe in context.suitable(snapshot.data ?? const [])) {
           final match = matchIngredients(recipe, pantry);
           if (match.owned.isEmpty) continue;
           if (match.missing.isEmpty) {

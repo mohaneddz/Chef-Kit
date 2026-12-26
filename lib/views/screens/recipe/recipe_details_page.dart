@@ -19,6 +19,7 @@ import 'package:chefkit/views/screens/recipe/cooking_mode_page.dart';
 import 'package:chefkit/blocs/shopping/shopping_cubit.dart';
 import 'package:chefkit/domain/cooking/swaps.dart';
 import 'package:chefkit/views/screens/inventory/shopping_list_page.dart';
+import 'package:chefkit/domain/recipe_level.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -206,6 +207,11 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
             l10n.cookTimeLabel,
             formatDuration(l10n, recipe.cookTime),
           ),
+        _Fact(
+          Icons.signal_cellular_alt,
+          l10n.levelLabel,
+          levelName(l10n, levelOf(recipe)),
+        ),
         _Fact(
           Icons.people_outline,
           l10n.servingsLabel,

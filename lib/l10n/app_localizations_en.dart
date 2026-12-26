@@ -1493,4 +1493,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String ingredientAdded(String name) {
     return '$name added';
   }
+
+  @override
+  String get levelEasy => 'Easy';
+
+  @override
+  String get levelMedium => 'Medium';
+
+  @override
+  String get levelTakesCare => 'Takes care';
+
+  @override
+  String get levelLabel => 'Level';
+
+  @override
+  String get avoidTitle => 'Foods to avoid';
+
+  @override
+  String get avoidDetail =>
+      'Dishes that name these are hidden. Not an allergy check: read your labels.';
+
+  @override
+  String get avoidMeat => 'Meat';
+
+  @override
+  String get avoidPoultry => 'Poultry';
+
+  @override
+  String get avoidFish => 'Fish and seafood';
+
+  @override
+  String get avoidEggs => 'Eggs';
+
+  @override
+  String get avoidDairy => 'Dairy';
+
+  @override
+  String get avoidNuts => 'Nuts';
+
+  @override
+  String get avoidGluten => 'Gluten';
+
+  @override
+  String get useSoonTitle => 'Tap what you need to use soon';
+
+  @override
+  String get simpleLayout => 'Simple layout';
+
+  @override
+  String get simpleLayoutDetail => 'Only what you need, with bigger pictures';
+
+  @override
+  String get expertCook => 'Expert cook';
+
+  @override
+  String get expertCookDetail => 'Hide the word meanings while cooking';
+
+  @override
+  String get waveControl => 'Wave to control';
+
+  @override
+  String get waveControlDetail =>
+      'While cooking, pass a hand over the front camera for the next step';
+
+  @override
+  String get waveOn => 'Pass your hand over the camera for the next step';
+
+  @override
+  String get waveUnavailable => 'The camera is not available for hand control.';
+
+  @override
+  String get askChefKit => 'Ask ChefKit';
+
+  @override
+  String get askHint => 'Ask about this dish';
+
+  @override
+  String get askSend => 'Send';
+
+  @override
+  String get askPrivacy =>
+      'Your question and this recipe are sent to Google Gemini. Answers can be wrong, so check anything about allergies or food safety.';
+
+  @override
+  String get askNeedsKey =>
+      'Add your Gemini key first: open the fridge scanner and tap the key.';
+
+  @override
+  String get askFailed =>
+      'No answer came back. Check your connection and key, then try again.';
 }

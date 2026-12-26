@@ -4,6 +4,7 @@ import 'package:chefkit/domain/models/recipe.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/widgets/recipe/favorite_button.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_cover.dart';
+import 'package:chefkit/domain/recipe_level.dart';
 import 'package:flutter/material.dart';
 
 /// Two-column grid whose rows grow with the user's text size.
@@ -104,7 +105,9 @@ class RecipeCardWidget extends StatelessWidget {
                     if (recipe.totalMinutes > 0)
                       _CardDetail(
                         icon: Icons.timer_outlined,
-                        label: formatDuration(l10n, recipe.totalMinutes),
+                        label:
+                            '${formatDuration(l10n, recipe.totalMinutes)} · '
+                            '${levelName(l10n, levelOf(recipe))}',
                         color: context.mutedText,
                       ),
                   ],

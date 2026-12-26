@@ -12,6 +12,7 @@ import 'package:chefkit/views/widgets/login_required_modal.dart';
 import 'package:chefkit/views/widgets/offline_notice.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:chefkit/common/suitable_recipes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -44,6 +45,7 @@ class _AllHotRecipesViewState extends State<_AllHotRecipesView> {
 
   @override
   Widget build(BuildContext context) {
+    context.watchAvoidedFoods();
     final l10n = AppLocalizations.of(context)!;
 
     return BlocConsumer<HotRecipesBloc, HotRecipesState>(
@@ -75,7 +77,7 @@ class _AllHotRecipesViewState extends State<_AllHotRecipesView> {
 
     final limit = _maxMinutes;
     final shown = [
-      for (final recipe in state.filteredRecipes)
+      for (final recipe in context.suitable(state.filteredRecipes))
         if (limit == null ||
             (recipe.totalMinutes > 0 && recipe.totalMinutes <= limit))
           recipe,
