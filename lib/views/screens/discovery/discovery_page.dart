@@ -141,7 +141,6 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
                       onChooseIngredients: () => _open(const InventoryPage()),
                     ),
                   ),
-                  const SizedBox(height: 20),
                 ],
                 if (state.isOffline)
                   OfflineNotice(

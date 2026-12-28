@@ -3,13 +3,22 @@ import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Tells the user the content is the bundled copy, with a way to try again.
-class OfflineNotice extends StatelessWidget {
+class OfflineNotice extends StatefulWidget {
   final VoidCallback? onRetry;
 
   const OfflineNotice({super.key, this.onRetry});
 
   @override
+  State<OfflineNotice> createState() => _OfflineNoticeState();
+}
+
+class _OfflineNoticeState extends State<OfflineNotice> {
+  bool _closed = false;
+
+  @override
   Widget build(BuildContext context) {
+    if (_closed) return const SizedBox.shrink();
+    final onRetry = widget.onRetry;
     final l10n = AppLocalizations.of(context)!;
     return Semantics(
       liveRegion: true,
@@ -22,6 +31,7 @@ class OfflineNotice extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(Icons.cloud_off, color: context.brandText),
             const SizedBox(width: 12),
@@ -49,6 +59,11 @@ class OfflineNotice extends StatelessWidget {
                     ),
                 ],
               ),
+            ),
+            IconButton(
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+              onPressed: () => setState(() => _closed = true),
+              icon: const Icon(Icons.close),
             ),
           ],
         ),
