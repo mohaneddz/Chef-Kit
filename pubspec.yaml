@@ -40,6 +40,7 @@ dependencies:
   flutter_tts: ^4.2.5
   speech_to_text: ^7.4.0
   google_sign_in: ^7.2.0
+  flutter_onnxruntime: ^1.10.0
 
 dev_dependencies:
   flutter_test:
@@ -56,6 +57,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/models/fridge_yolo_world.onnx
     - .env
     - assets/data/
     - assets/images/ingredients/

@@ -3,6 +3,7 @@ import 'package:chefkit/blocs/fridge_scanner/fridge_scanner_cubit.dart';
 import 'package:chefkit/blocs/fridge_scanner/fridge_scanner_state.dart';
 import 'package:chefkit/blocs/inventory/inventory_bloc.dart';
 import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/domain/fridge_scanner/chosen_fridge_vision_service.dart';
 import 'package:chefkit/domain/fridge_scanner/fridge_scanner_config.dart';
 import 'package:chefkit/domain/fridge_scanner/fridge_vision_service.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
@@ -34,7 +35,7 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
     with WidgetsBindingObserver {
   late final _scanner = FridgeScannerCubit(
     inventory: context.read<InventoryBloc>(),
-    vision: widget.vision,
+    vision: widget.vision ?? ChosenFridgeVisionService(),
   );
   CameraController? _controller;
   _Camera _camera = _Camera.starting;
@@ -161,7 +162,12 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
   }
 
   Future<void> _scan(Uint8List photo) async {
-    if (!mounted || !await _hasConsent() || !mounted) return;
+    if (!mounted) return;
+    // Consent covers sending the photo away, which an on-device scan never does.
+    if (!await FridgeScannerConfig.scansOnDevice() && !await _hasConsent()) {
+      return;
+    }
+    if (!mounted) return;
     await _scanner.analyze(photo);
   }
 
@@ -190,6 +196,32 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
     if (agreed != true) return false;
     await FridgeScannerConfig.rememberPhotoConsent();
     return true;
+  }
+
+  Future<void> _chooseModel() async {
+    final l10n = AppLocalizations.of(context)!;
+    final current = await FridgeScannerConfig.scansOnDevice();
+    if (!mounted) return;
+    final chosen = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => SimpleDialog(
+        title: Text(l10n.scannerModelTitle),
+        children: [
+          for (final (onDevice, title, detail) in [
+            (false, l10n.scannerModelOnline, l10n.scannerModelOnlineDetail),
+            (true, l10n.scannerModelDevice, l10n.scannerModelDeviceDetail),
+          ])
+            ListTile(
+              selected: onDevice == current,
+              trailing: onDevice == current ? const Icon(Icons.check) : null,
+              title: Text(title),
+              subtitle: Text(detail),
+              onTap: () => Navigator.pop(dialog, onDevice),
+            ),
+        ],
+      ),
+    );
+    if (chosen != null) await FridgeScannerConfig.setScansOnDevice(chosen);
   }
 
   Future<void> _editKey() async {
@@ -260,12 +292,18 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
             appBar: AppBar(
               title: Text(l10n.scannerTitle),
               actions: [
-                if (state.status != FridgeScannerStatus.confirmed)
+                if (state.status != FridgeScannerStatus.confirmed) ...[
+                  IconButton(
+                    tooltip: l10n.scannerModelTitle,
+                    onPressed: _chooseModel,
+                    icon: const Icon(Icons.memory_outlined),
+                  ),
                   IconButton(
                     tooltip: l10n.scannerKeyTitle,
                     onPressed: _editKey,
                     icon: const Icon(Icons.key_outlined),
                   ),
+                ],
               ],
             ),
             body: SafeArea(

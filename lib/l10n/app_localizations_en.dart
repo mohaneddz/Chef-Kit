@@ -691,6 +691,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullName => 'Full Name';
 
   @override
+  String get scannerModelTitle => 'Where to scan';
+
+  @override
+  String get scannerModelOnline => 'Online (Gemini)';
+
+  @override
+  String get scannerModelOnlineDetail =>
+      'More accurate. Needs your key and sends the photo to Google.';
+
+  @override
+  String get scannerModelDevice => 'On this phone';
+
+  @override
+  String get scannerModelDeviceDetail =>
+      'Private and works offline. Knows 30 foods and misses many.';
+
+  @override
   String get continueWithGoogle => 'Continue with Google';
 
   @override

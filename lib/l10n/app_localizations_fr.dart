@@ -699,6 +699,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get fullName => 'Nom Complet';
 
   @override
+  String get scannerModelTitle => 'Où analyser';
+
+  @override
+  String get scannerModelOnline => 'En ligne (Gemini)';
+
+  @override
+  String get scannerModelOnlineDetail =>
+      'Plus précis. Nécessite votre clé et envoie la photo à Google.';
+
+  @override
+  String get scannerModelDevice => 'Sur ce téléphone';
+
+  @override
+  String get scannerModelDeviceDetail =>
+      'Privé et hors ligne. Connaît 30 aliments et en manque beaucoup.';
+
+  @override
   String get continueWithGoogle => 'Continuer avec Google';
 
   @override

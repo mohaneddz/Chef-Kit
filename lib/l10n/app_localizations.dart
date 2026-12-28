@@ -1330,6 +1330,36 @@ abstract class AppLocalizations {
   /// **'Full Name'**
   String get fullName;
 
+  /// No description provided for @scannerModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to scan'**
+  String get scannerModelTitle;
+
+  /// No description provided for @scannerModelOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online (Gemini)'**
+  String get scannerModelOnline;
+
+  /// No description provided for @scannerModelOnlineDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'More accurate. Needs your key and sends the photo to Google.'**
+  String get scannerModelOnlineDetail;
+
+  /// No description provided for @scannerModelDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On this phone'**
+  String get scannerModelDevice;
+
+  /// No description provided for @scannerModelDeviceDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Private and works offline. Knows 30 foods and misses many.'**
+  String get scannerModelDeviceDetail;
+
   /// No description provided for @continueWithGoogle.
   ///
   /// In en, this message translates to:

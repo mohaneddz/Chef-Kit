@@ -689,6 +689,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fullName => 'الاسم الكامل';
 
   @override
+  String get scannerModelTitle => 'مكان الفحص';
+
+  @override
+  String get scannerModelOnline => 'عبر الإنترنت (Gemini)';
+
+  @override
+  String get scannerModelOnlineDetail =>
+      'أدق. يحتاج مفتاحك ويرسل الصورة إلى Google.';
+
+  @override
+  String get scannerModelDevice => 'على هذا الهاتف';
+
+  @override
+  String get scannerModelDeviceDetail =>
+      'خاص ويعمل دون اتصال. يعرف 30 طعامًا ويفوّت الكثير.';
+
+  @override
   String get continueWithGoogle => 'المتابعة باستخدام Google';
 
   @override
