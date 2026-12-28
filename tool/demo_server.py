@@ -155,6 +155,8 @@ class Handler(BaseHTTPRequestHandler):
         fixed = {
             "/health": {"status": "ok"},
             "/wake-up": {"status": "ok"},
+            "/auth/signup": {"message": "ok"},
+            "/auth/verify": session,
             "/auth/login": session,
             "/auth/refresh": session,
             "/auth/logout": {"message": "ok"},
