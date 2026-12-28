@@ -68,262 +68,223 @@ class _SingupPageState extends State<SingupPage> {
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
-          child: Stack(
-            children: [
-              Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(
-                    left: 24,
-                    right: 24,
-                    top: 24,
-                    bottom: 120, // Add bottom padding for guest button
-                  ),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: 400, // Limit width for tablets/desktop
-                      minHeight:
-                          MediaQuery.of(context).size.height -
-                          MediaQuery.of(context).padding.top -
-                          MediaQuery.of(context).padding.bottom -
-                          140,
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 400),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // --- Brand Section ---
+                    const SizedBox(height: 20),
+                    Image.asset(
+                      Theme.of(context).brightness == Brightness.dark
+                          ? 'assets/images/icon/logo-dark.webp'
+                          : 'assets/images/icon/logo.webp',
+                      height: 120, // Same size as login
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // --- Brand Section ---
-                        const SizedBox(height: 20),
-                        Image.asset(
-                          Theme.of(context).brightness == Brightness.dark
-                              ? 'assets/images/icon/logo-dark.webp'
-                              : 'assets/images/icon/logo.webp',
-                          height: 120, // Same size as login
-                        ),
-                        const SizedBox(height: 30),
-                        Text(
-                          AppLocalizations.of(context)!.createAccount,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
-                            color: Theme.of(
-                              context,
-                            ).textTheme.titleLarge?.color,
-                            fontFamily: "Outfit",
-                            letterSpacing: -0.5,
+                    const SizedBox(height: 30),
+                    Text(
+                      AppLocalizations.of(context)!.createAccount,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).textTheme.titleLarge?.color,
+                        fontFamily: "Outfit",
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      AppLocalizations.of(context)!.joinUsSubtitle,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Theme.of(context).textTheme.bodySmall?.color,
+                        fontFamily: "Outfit",
+                      ),
+                    ),
+                    const SizedBox(height: 48),
+
+                    // --- Form Section ---
+                    TextFieldWidget(
+                      controller: fullnameController,
+                      hintText: AppLocalizations.of(context)!.fullName,
+                      trailingIcon: Icons.person_outline,
+                      errorText: errors["name"],
+                      textColor:
+                          Theme.of(context).textTheme.bodyLarge?.color ??
+                          Colors.black87,
+                      hintColor:
+                          Theme.of(context).textTheme.bodySmall?.color ??
+                          Colors.grey[500]!,
+                      fillColor: Theme.of(context).brightness == Brightness.dark
+                          ? Color(0xFF2A2A2A)
+                          : const Color(0xFFF5F5F5),
+                      borderColor: Colors.transparent,
+                    ),
+                    const SizedBox(height: 16),
+                    TextFieldWidget(
+                      controller: emailController,
+                      hintText: AppLocalizations.of(context)!.emailAddress,
+                      trailingIcon: Icons.email_outlined,
+                      errorText: errors["email"],
+                      textColor:
+                          Theme.of(context).textTheme.bodyLarge?.color ??
+                          Colors.black87,
+                      hintColor:
+                          Theme.of(context).textTheme.bodySmall?.color ??
+                          Colors.grey[500]!,
+                      fillColor: Theme.of(context).brightness == Brightness.dark
+                          ? Color(0xFF2A2A2A)
+                          : const Color(0xFFF5F5F5),
+                      borderColor: Colors.transparent,
+                    ),
+                    const SizedBox(height: 16),
+                    TextFieldWidget(
+                      controller: passwordController,
+                      hintText: AppLocalizations.of(context)!.password,
+                      trailingIcon: Icons.lock_outline_rounded,
+                      isPassword: true,
+                      errorText: errors["password"],
+                      textColor:
+                          Theme.of(context).textTheme.bodyLarge?.color ??
+                          Colors.black87,
+                      hintColor:
+                          Theme.of(context).textTheme.bodySmall?.color ??
+                          Colors.grey[500]!,
+                      fillColor: Theme.of(context).brightness == Brightness.dark
+                          ? Color(0xFF2A2A2A)
+                          : const Color(0xFFF5F5F5),
+                      borderColor: Colors.transparent,
+                    ),
+                    const SizedBox(height: 16),
+                    TextFieldWidget(
+                      controller: confirmPasswordController,
+                      hintText: AppLocalizations.of(context)!.confirmPassword,
+                      trailingIcon: Icons.lock_outline_rounded,
+                      isPassword: true,
+                      errorText: errors["confirm"],
+                      textColor:
+                          Theme.of(context).textTheme.bodyLarge?.color ??
+                          Colors.black87,
+                      hintColor:
+                          Theme.of(context).textTheme.bodySmall?.color ??
+                          Colors.grey[500]!,
+                      fillColor: Theme.of(context).brightness == Brightness.dark
+                          ? Color(0xFF2A2A2A)
+                          : const Color(0xFFF5F5F5),
+                      borderColor: Colors.transparent,
+                    ),
+
+                    const SizedBox(height: 40),
+
+                    // --- Actions Section ---
+                    Container(
+                      height: 56,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.red600.withOpacity(0.25),
+                            blurRadius: 20,
+                            offset: const Offset(0, 8),
                           ),
+                        ],
+                      ),
+                      child: ElevatedButton(
+                        onPressed: context.watch<AuthCubit>().state.loading
+                            ? null
+                            : () {
+                                context.read<AuthCubit>().signup(
+                                  fullnameController.text.trim(),
+                                  emailController.text.trim(),
+                                  passwordController.text.trim(),
+                                  confirmPasswordController.text.trim(),
+                                );
+                              },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.brandDeep,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          AppLocalizations.of(context)!.joinUsSubtitle,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Theme.of(context).textTheme.bodySmall?.color,
-                            fontFamily: "Outfit",
-                          ),
-                        ),
-                        const SizedBox(height: 48),
-
-                        // --- Form Section ---
-                        TextFieldWidget(
-                          controller: fullnameController,
-                          hintText: AppLocalizations.of(context)!.fullName,
-                          trailingIcon: Icons.person_outline,
-                          errorText: errors["name"],
-                          textColor:
-                              Theme.of(context).textTheme.bodyLarge?.color ??
-                              Colors.black87,
-                          hintColor:
-                              Theme.of(context).textTheme.bodySmall?.color ??
-                              Colors.grey[500]!,
-                          fillColor:
-                              Theme.of(context).brightness == Brightness.dark
-                              ? Color(0xFF2A2A2A)
-                              : const Color(0xFFF5F5F5),
-                          borderColor: Colors.transparent,
-                        ),
-                        const SizedBox(height: 16),
-                        TextFieldWidget(
-                          controller: emailController,
-                          hintText: AppLocalizations.of(context)!.emailAddress,
-                          trailingIcon: Icons.email_outlined,
-                          errorText: errors["email"],
-                          textColor:
-                              Theme.of(context).textTheme.bodyLarge?.color ??
-                              Colors.black87,
-                          hintColor:
-                              Theme.of(context).textTheme.bodySmall?.color ??
-                              Colors.grey[500]!,
-                          fillColor:
-                              Theme.of(context).brightness == Brightness.dark
-                              ? Color(0xFF2A2A2A)
-                              : const Color(0xFFF5F5F5),
-                          borderColor: Colors.transparent,
-                        ),
-                        const SizedBox(height: 16),
-                        TextFieldWidget(
-                          controller: passwordController,
-                          hintText: AppLocalizations.of(context)!.password,
-                          trailingIcon: Icons.lock_outline_rounded,
-                          isPassword: true,
-                          errorText: errors["password"],
-                          textColor:
-                              Theme.of(context).textTheme.bodyLarge?.color ??
-                              Colors.black87,
-                          hintColor:
-                              Theme.of(context).textTheme.bodySmall?.color ??
-                              Colors.grey[500]!,
-                          fillColor:
-                              Theme.of(context).brightness == Brightness.dark
-                              ? Color(0xFF2A2A2A)
-                              : const Color(0xFFF5F5F5),
-                          borderColor: Colors.transparent,
-                        ),
-                        const SizedBox(height: 16),
-                        TextFieldWidget(
-                          controller: confirmPasswordController,
-                          hintText: AppLocalizations.of(
-                            context,
-                          )!.confirmPassword,
-                          trailingIcon: Icons.lock_outline_rounded,
-                          isPassword: true,
-                          errorText: errors["confirm"],
-                          textColor:
-                              Theme.of(context).textTheme.bodyLarge?.color ??
-                              Colors.black87,
-                          hintColor:
-                              Theme.of(context).textTheme.bodySmall?.color ??
-                              Colors.grey[500]!,
-                          fillColor:
-                              Theme.of(context).brightness == Brightness.dark
-                              ? Color(0xFF2A2A2A)
-                              : const Color(0xFFF5F5F5),
-                          borderColor: Colors.transparent,
-                        ),
-
-                        const SizedBox(height: 40),
-
-                        // --- Actions Section ---
-                        Container(
-                          height: 56,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.red600.withOpacity(0.25),
-                                blurRadius: 20,
-                                offset: const Offset(0, 8),
-                              ),
-                            ],
-                          ),
-                          child: ElevatedButton(
-                            onPressed: context.watch<AuthCubit>().state.loading
-                                ? null
-                                : () {
-                                    context.read<AuthCubit>().signup(
-                                      fullnameController.text.trim(),
-                                      emailController.text.trim(),
-                                      passwordController.text.trim(),
-                                      confirmPasswordController.text.trim(),
-                                    );
-                                  },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.brandDeep,
-                              foregroundColor: Colors.white,
-                              elevation: 0,
-                            ),
-                            child: context.watch<AuthCubit>().state.loading
-                                ? const SizedBox(
-                                    width: 24,
-                                    height: 24,
-                                    child: CircularProgressIndicator(
-                                      color: Colors.white,
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(
-                                    AppLocalizations.of(context)!.createAccount,
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                      fontFamily: "Outfit",
-                                    ),
-                                  ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 22),
-
-                        // Toggle Link
-                        Wrap(
-                          alignment: WrapAlignment.center,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 4,
-                          children: [
-                            Text(
-                              AppLocalizations.of(context)!.alreadyHaveAccount,
-                              style: TextStyle(
-                                color: context.mutedText,
-                                fontSize: 15,
-                                fontFamily: "Outfit",
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: () => Navigator.pushReplacement(
-                                context,
-                                PageRouteBuilder(
-                                  pageBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                      ) => const LoginPage(),
-                                  transitionsBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                        child,
-                                      ) {
-                                        return FadeTransition(
-                                          opacity: animation,
-                                          child: child,
-                                        );
-                                      },
-                                  transitionDuration: const Duration(
-                                    milliseconds: 200,
-                                  ),
+                        child: context.watch<AuthCubit>().state.loading
+                            ? const SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                  strokeWidth: 2,
                                 ),
-                              ),
-                              child: Text(
-                                AppLocalizations.of(context)!.signIn,
+                              )
+                            : Text(
+                                AppLocalizations.of(context)!.createAccount,
                                 style: TextStyle(
-                                  color: context.brandText,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  fontSize: 15,
                                   fontFamily: "Outfit",
                                 ),
                               ),
-                            ),
-                          ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 22),
+
+                    // Toggle Link
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 4,
+                      children: [
+                        Text(
+                          AppLocalizations.of(context)!.alreadyHaveAccount,
+                          style: TextStyle(
+                            color: context.mutedText,
+                            fontSize: 15,
+                            fontFamily: "Outfit",
+                          ),
                         ),
-                        const SizedBox(height: 80),
+                        TextButton(
+                          onPressed: () => Navigator.pushReplacement(
+                            context,
+                            PageRouteBuilder(
+                              pageBuilder:
+                                  (context, animation, secondaryAnimation) =>
+                                      const LoginPage(),
+                              transitionsBuilder:
+                                  (
+                                    context,
+                                    animation,
+                                    secondaryAnimation,
+                                    child,
+                                  ) {
+                                    return FadeTransition(
+                                      opacity: animation,
+                                      child: child,
+                                    );
+                                  },
+                              transitionDuration: const Duration(
+                                milliseconds: 200,
+                              ),
+                            ),
+                          ),
+                          child: Text(
+                            AppLocalizations.of(context)!.signIn,
+                            style: TextStyle(
+                              color: context.brandText,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                              fontFamily: "Outfit",
+                            ),
+                          ),
+                        ),
                       ],
                     ),
-                  ),
-                ),
-              ),
-              // Guest Button
-              Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: SafeArea(
-                  top: false,
-                  child: Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                    const SizedBox(height: 8),
+                    Center(
                       child: TextButton(
                         onPressed: () {
                           Navigator.pushReplacement(
@@ -362,10 +323,10 @@ class _SingupPageState extends State<SingupPage> {
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
