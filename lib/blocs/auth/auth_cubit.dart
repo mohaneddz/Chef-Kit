@@ -80,54 +80,24 @@ class AuthCubit extends Cubit<AuthState> {
     emit(state.copyWith(user: updatedUser));
   }
 
-  Future<void> signup(
-    String name,
-    String email,
-    String password,
-    String confirm,
-  ) async {
-    emit(
-      state.copyWith(
-        loading: true,
-        error: null,
-        fieldErrors: {},
-        signedUp: false,
-      ),
-    );
+  bool checkCredentials(String email, String password) {
+    final errors = <String, String?>{
+      if (!_validateEmail(email)) "email": "Invalid email",
+      if (password.length < 8) "password": "Password must be 8+ chars",
+    };
+    emit(state.copyWith(error: null, fieldErrors: errors, signedUp: false));
+    return errors.isEmpty;
+  }
+
+  Future<void> signup(String name, String email, String password) async {
+    if (!checkCredentials(email, password)) return;
 
     if (name.trim().length < 3) {
-      emit(
-        state.copyWith(
-          loading: false,
-          fieldErrors: {"name": "Full name is too short"},
-        ),
-      );
+      emit(state.copyWith(fieldErrors: {"name": "Full name is too short"}));
       return;
     }
-    if (!_validateEmail(email)) {
-      emit(
-        state.copyWith(loading: false, fieldErrors: {"email": "Invalid email"}),
-      );
-      return;
-    }
-    if (password.length < 8) {
-      emit(
-        state.copyWith(
-          loading: false,
-          fieldErrors: {"password": "Password must be 8+ chars"},
-        ),
-      );
-      return;
-    }
-    if (password != confirm) {
-      emit(
-        state.copyWith(
-          loading: false,
-          fieldErrors: {"confirm": "Passwords don’t match"},
-        ),
-      );
-      return;
-    }
+
+    emit(state.copyWith(loading: true));
 
     try {
       final signupUrl = Uri.parse('$baseUrl/auth/signup');

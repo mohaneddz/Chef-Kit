@@ -13,9 +13,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
+final TestWidgetsFlutterBinding binding =
+    TestWidgetsFlutterBinding.ensureInitialized();
 
 class MockAuthCubit extends MockCubit<AuthState> implements AuthCubit {}
+
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 class _TestAssetBundle extends CachingAssetBundle {
@@ -28,11 +30,12 @@ class _TestAssetBundle extends CachingAssetBundle {
     0x63, 0x00, 0x01, 0x00, 0x00, 0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, //
     0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
   ]);
-  static final ByteData _emptyManifest =
-      const StandardMessageCodec().encodeMessage(<String, dynamic>{})!;
+  static final ByteData _emptyManifest = const StandardMessageCodec()
+      .encodeMessage(<String, dynamic>{})!;
 
   @override
-  Future<ByteData> load(String key) async => ByteData.view(_transparentImage.buffer);
+  Future<ByteData> load(String key) async =>
+      ByteData.view(_transparentImage.buffer);
 
   @override
   Future<T> loadStructuredBinaryData<T>(
@@ -62,7 +65,9 @@ void main() {
     mockAuthCubit = MockAuthCubit();
     when(() => mockAuthCubit.clearAuthFieldErrors()).thenReturn(null);
     when(() => mockAuthCubit.login(any(), any())).thenAnswer((_) async {});
-    when(() => mockAuthCubit.signup(any(), any(), any(), any())).thenAnswer((_) async {});
+    when(
+      () => mockAuthCubit.signup(any(), any(), any()),
+    ).thenAnswer((_) async {});
   });
 
   tearDown(() {
@@ -89,22 +94,20 @@ void main() {
       initialState: initialState,
     );
 
-    final mediaQueryData = MediaQueryData.fromWindow(binding.window).copyWith(
-      textScaleFactor: 0.7,
-    );
+    final mediaQueryData = MediaQueryData.fromWindow(
+      binding.window,
+    ).copyWith(textScaleFactor: 0.7);
 
     return MediaQuery(
       data: mediaQueryData,
       child: DefaultAssetBundle(
-      bundle: _TestAssetBundle(),
+        bundle: _TestAssetBundle(),
         child: BlocProvider<AuthCubit>.value(
           value: mockAuthCubit,
-      child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-            navigatorObservers: [
-              if (observer != null) observer,
-            ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            navigatorObservers: [if (observer != null) observer],
             home: child,
           ),
         ),
@@ -123,7 +126,10 @@ void main() {
     testWidgets('submits trimmed credentials to cubit', (tester) async {
       await tester.pumpWidget(_wrapWithApp(const LoginPage()));
 
-      await tester.enterText(find.byType(TextFormField).at(0), ' user@test.com ');
+      await tester.enterText(
+        find.byType(TextFormField).at(0),
+        ' user@test.com ',
+      );
       await tester.enterText(find.byType(TextFormField).at(1), ' pass1234 ');
 
       await tester.tap(find.text('Sign In'));
@@ -133,7 +139,9 @@ void main() {
     });
 
     testWidgets('renders field error from cubit state', (tester) async {
-      final errorState = AuthState(fieldErrors: {'email': 'Invalid email format'});
+      final errorState = AuthState(
+        fieldErrors: {'email': 'Invalid email format'},
+      );
       await tester.pumpWidget(
         _wrapWithApp(
           const LoginPage(),
@@ -152,10 +160,7 @@ void main() {
       await tester.pumpWidget(
         _wrapWithApp(
           const LoginPage(),
-          stream: Stream<AuthState>.fromIterable([
-            AuthState(),
-            errorState,
-          ]),
+          stream: Stream<AuthState>.fromIterable([AuthState(), errorState]),
         ),
       );
 
@@ -188,10 +193,7 @@ void main() {
       await tester.pumpWidget(
         _wrapWithApp(
           const LoginPage(),
-          stream: Stream<AuthState>.fromIterable([
-            AuthState(),
-            otpState,
-          ]),
+          stream: Stream<AuthState>.fromIterable([AuthState(), otpState]),
           observer: observer,
         ),
       );
@@ -211,39 +213,40 @@ void main() {
       verify(() => mockAuthCubit.clearAuthFieldErrors()).called(1);
     });
 
-    testWidgets('submits trimmed signup data to cubit', (tester) async {
+    testWidgets('asks for the name after email and password', (tester) async {
+      when(() => mockAuthCubit.checkCredentials(any(), any())).thenReturn(true);
       await tester.pumpWidget(_wrapWithApp(const SingupPage()));
+      expect(find.byType(TextFormField), findsNWidgets(2));
 
-      await tester.enterText(find.byType(TextFormField).at(0), ' Jane Doe ');
-      await tester.enterText(find.byType(TextFormField).at(1), ' jane@test.com ');
-      await tester.enterText(find.byType(TextFormField).at(2), ' password123 ');
-      await tester.enterText(find.byType(TextFormField).at(3), ' password123 ');
+      await tester.enterText(
+        find.byType(TextFormField).at(0),
+        ' jane@test.com ',
+      );
+      await tester.enterText(find.byType(TextFormField).at(1), ' password123 ');
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Next'));
+      await tester.pump();
 
+      await tester.enterText(find.byType(TextFormField), ' Jane Doe ');
       await tester.tap(find.widgetWithText(ElevatedButton, 'Create Account'));
       await tester.pump();
 
       verify(
-        () => mockAuthCubit.signup(
-          'Jane Doe',
-          'jane@test.com',
-          'password123',
-          'password123',
-        ),
+        () => mockAuthCubit.signup('Jane Doe', 'jane@test.com', 'password123'),
       ).called(1);
     });
 
-    testWidgets('shows confirm password error when provided by cubit', (tester) async {
-      final errorState = AuthState(fieldErrors: {'confirm': 'Passwords don’t match'});
-      await tester.pumpWidget(
-        _wrapWithApp(
-          const SingupPage(),
-          state: errorState,
-          stream: Stream<AuthState>.fromIterable([errorState]),
-        ),
-      );
+    testWidgets('stays on the first step when the details are refused', (
+      tester,
+    ) async {
+      when(
+        () => mockAuthCubit.checkCredentials(any(), any()),
+      ).thenReturn(false);
+      await tester.pumpWidget(_wrapWithApp(const SingupPage()));
+
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Next'));
       await tester.pump();
 
-      expect(find.text('Passwords don’t match'), findsOneWidget);
+      expect(find.byType(TextFormField), findsNWidgets(2));
     });
 
     testWidgets('disables signup button while loading', (tester) async {
@@ -262,16 +265,15 @@ void main() {
       expect(button.onPressed, isNull);
     });
 
-    testWidgets('shows snackbar for signup error without field errors', (tester) async {
+    testWidgets('shows snackbar for signup error without field errors', (
+      tester,
+    ) async {
       final errorState = AuthState(error: 'Signup failed');
 
       await tester.pumpWidget(
         _wrapWithApp(
           const SingupPage(),
-          stream: Stream<AuthState>.fromIterable([
-            AuthState(),
-            errorState,
-          ]),
+          stream: Stream<AuthState>.fromIterable([AuthState(), errorState]),
         ),
       );
 
@@ -281,7 +283,9 @@ void main() {
       expect(find.text('Signup failed'), findsOneWidget);
     });
 
-    testWidgets('navigates to OTP verify page after successful signup', (tester) async {
+    testWidgets('navigates to OTP verify page after successful signup', (
+      tester,
+    ) async {
       final controller = StreamController<AuthState>();
       final observer = MockNavigatorObserver();
       addTearDown(() => controller.close());
@@ -294,7 +298,10 @@ void main() {
         ),
       );
 
-      await tester.enterText(find.byType(TextFormField).at(1), ' user@test.com ');
+      await tester.enterText(
+        find.byType(TextFormField).at(0),
+        ' user@test.com ',
+      );
       await tester.pump();
 
       controller.add(AuthState(signedUp: true));
