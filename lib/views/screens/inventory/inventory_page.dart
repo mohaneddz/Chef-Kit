@@ -152,30 +152,39 @@ class _InventoryPageState extends State<InventoryPage> {
                             ],
                           ),
                           const SizedBox(height: 12),
-                          SizedBox(
-                            width: double.infinity,
-                            child: SegmentedButton<bool>(
-                              showSelectedIcon: false,
-                              style: SegmentedButton.styleFrom(
-                                selectedBackgroundColor: context.brandTint,
-                                selectedForegroundColor: context.brandText,
-                                minimumSize: const Size(0, 48),
-                              ),
-                              segments: [
-                                ButtonSegment(
-                                  value: false,
-                                  label: Text(
-                                    l10n.allIngredientsTab(everything.length),
+                          Material(
+                            color: context.cardSurface,
+                            elevation: context.isDarkTheme ? 0 : 3,
+                            shadowColor: AppColors.warmShadow,
+                            shape: const StadiumBorder(),
+                            child: SizedBox(
+                              width: double.infinity,
+                              child: SegmentedButton<bool>(
+                                showSelectedIcon: false,
+                                style: SegmentedButton.styleFrom(
+                                  selectedBackgroundColor: context.brandTint,
+                                  selectedForegroundColor: context.brandText,
+                                  visualDensity: const VisualDensity(vertical: 2),
+                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                segments: [
+                                  ButtonSegment(
+                                    value: false,
+                                    label: Text(
+                                      l10n.allIngredientsTab(everything.length),
+                                    ),
                                   ),
-                                ),
-                                ButtonSegment(
-                                  value: true,
-                                  label: Text(l10n.pantryTab(ownedKeys.length)),
-                                ),
-                              ],
-                              selected: {_pantryOnly},
-                              onSelectionChanged: (value) =>
-                                  setState(() => _pantryOnly = value.first),
+                                  ButtonSegment(
+                                    value: true,
+                                    label: Text(
+                                      l10n.pantryTab(ownedKeys.length),
+                                    ),
+                                  ),
+                                ],
+                                selected: {_pantryOnly},
+                                onSelectionChanged: (value) =>
+                                    setState(() => _pantryOnly = value.first),
+                              ),
                             ),
                           ),
                         ],

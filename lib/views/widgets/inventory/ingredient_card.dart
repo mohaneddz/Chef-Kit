@@ -34,7 +34,7 @@ class IngredientCard extends StatelessWidget {
       child: Material(
         color: context.cardSurface,
         elevation: context.isDarkTheme ? 0 : 3,
-        shadowColor: const Color(0x33CF4A08),
+        shadowColor: AppColors.warmShadow,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
           side: isOwned

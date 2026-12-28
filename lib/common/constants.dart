@@ -22,6 +22,9 @@ class AppColors {
   static const black = Color(0xFF1C0F0D);
   static const navcolor = Color(0xFF9DB2CE);
 
+  /// Orange tinted shadow under cards, fields and pills.
+  static const warmShadow = Color(0x33CF4A08);
+
   // Additional colors for recipe details
   static const primary = Color(0xFFFF6B6B);
   static const lightGray = Color(0xFFF7F8F8);
@@ -109,6 +112,9 @@ final ThemeData lightTheme = ThemeData(
   chipTheme: const ChipThemeData(
     shape: StadiumBorder(side: BorderSide(color: Color(0xFFEEE6DE))),
     backgroundColor: Colors.white,
+    elevation: 3,
+    shadowColor: AppColors.warmShadow,
+    selectedShadowColor: AppColors.warmShadow,
   ),
 
   colorScheme: ColorScheme.light(
