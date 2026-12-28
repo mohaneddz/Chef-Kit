@@ -1330,6 +1330,12 @@ abstract class AppLocalizations {
   /// **'Full Name'**
   String get fullName;
 
+  /// No description provided for @whatIsYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your name?'**
+  String get whatIsYourName;
+
   /// No description provided for @confirmPassword.
   ///
   /// In en, this message translates to:

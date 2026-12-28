@@ -699,6 +699,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get fullName => 'Nom Complet';
 
   @override
+  String get whatIsYourName => 'Comment vous appelez-vous ?';
+
+  @override
   String get confirmPassword => 'Confirmer le Mot de Passe';
 
   @override

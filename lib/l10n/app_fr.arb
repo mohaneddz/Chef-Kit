@@ -204,6 +204,7 @@
   "createAccount": "Créer un Compte",
   "joinUsSubtitle": "Rejoignez-nous pour commencer à cuisiner",
   "fullName": "Nom Complet",
+  "whatIsYourName": "Comment vous appelez-vous ?",
   "confirmPassword": "Confirmer le Mot de Passe",
   "alreadyHaveAccount": "Vous avez déjà un compte ? ",
   "addIngredient": "Ajouter",

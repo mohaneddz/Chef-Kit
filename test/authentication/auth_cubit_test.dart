@@ -33,21 +33,24 @@ void main() {
     blocTest<AuthCubit, AuthState>(
       'Should show error if name is too short',
       build: createCubit,
-      act: (cubit) => cubit.signup('Ab', 'email@test.com', 'pass1234', 'pass1234'),
+      act: (cubit) => cubit.signup('Ab', 'email@test.com', 'pass1234'),
       expect: () => [
-        isA<AuthState>().having((s) => s.loading, 'loading', true),
+        isA<AuthState>().having((s) => s.fieldErrors, 'errors', isEmpty),
         isA<AuthState>()
             .having((s) => s.loading, 'loading', false)
-            .having((s) => s.fieldErrors['name'], 'error', 'Full name is too short'),
+            .having(
+              (s) => s.fieldErrors['name'],
+              'error',
+              'Full name is too short',
+            ),
       ],
     );
 
     blocTest<AuthCubit, AuthState>(
       'Should show error if email is invalid during signup',
       build: createCubit,
-      act: (cubit) => cubit.signup('John Doe', 'bad-email', 'password123', 'password123'),
+      act: (cubit) => cubit.signup('John Doe', 'bad-email', 'password123'),
       expect: () => [
-        isA<AuthState>().having((s) => s.loading, 'loading', true),
         isA<AuthState>()
             .having((s) => s.loading, 'loading', false)
             .having((s) => s.fieldErrors['email'], 'error', 'Invalid email'),
@@ -57,24 +60,15 @@ void main() {
     blocTest<AuthCubit, AuthState>(
       'Should show error if password is too short during signup',
       build: createCubit,
-      act: (cubit) => cubit.signup('John Doe', 'email@test.com', 'short', 'short'),
+      act: (cubit) => cubit.signup('John Doe', 'email@test.com', 'short'),
       expect: () => [
-        isA<AuthState>().having((s) => s.loading, 'loading', true),
         isA<AuthState>()
             .having((s) => s.loading, 'loading', false)
-            .having((s) => s.fieldErrors['password'], 'error', 'Password must be 8+ chars'),
-      ],
-    );
-
-    blocTest<AuthCubit, AuthState>(
-      'Should show error if passwords do not match',
-      build: createCubit,
-      act: (cubit) => cubit.signup('John Doe', 'email@test.com', 'password123', 'wrong_pass'),
-      expect: () => [
-        isA<AuthState>().having((s) => s.loading, 'loading', true),
-        isA<AuthState>()
-            .having((s) => s.loading, 'loading', false)
-            .having((s) => s.fieldErrors['confirm'], 'error', 'Passwords don’t match'),
+            .having(
+              (s) => s.fieldErrors['password'],
+              'error',
+              'Password must be 8+ chars',
+            ),
       ],
     );
 
@@ -86,7 +80,11 @@ void main() {
         isA<AuthState>().having((s) => s.loading, 'loading', true),
         isA<AuthState>()
             .having((s) => s.loading, 'loading', false)
-            .having((s) => s.fieldErrors['email'], 'error', 'Invalid email format'),
+            .having(
+              (s) => s.fieldErrors['email'],
+              'error',
+              'Invalid email format',
+            ),
       ],
     );
 
@@ -98,7 +96,11 @@ void main() {
         isA<AuthState>().having((s) => s.loading, 'loading', true),
         isA<AuthState>()
             .having((s) => s.loading, 'loading', false)
-            .having((s) => s.fieldErrors['password'], 'error', 'Password too short'),
+            .having(
+              (s) => s.fieldErrors['password'],
+              'error',
+              'Password too short',
+            ),
       ],
     );
   });

@@ -349,6 +349,7 @@
   "createAccount": "Create Account",
   "joinUsSubtitle": "Join us to start cooking",
   "fullName": "Full Name",
+  "whatIsYourName": "What's your name?",
   "confirmPassword": "Confirm Password",
   "alreadyHaveAccount": "Already have an account? ",
   "addIngredient": "Add",
