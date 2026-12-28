@@ -105,6 +105,34 @@ void main() {
     );
   });
 
+  group('AuthCubit Google sign in', () {
+    blocTest<AuthCubit, AuthState>(
+      'closing the account picker leaves the user signed out',
+      build: () => AuthCubit(
+        baseUrl: 'http://test',
+        offline: MockOffline(),
+        googleIdToken: () async => null,
+      ),
+      act: (cubit) => cubit.loginWithGoogle(),
+      verify: (cubit) {
+        expect(cubit.state.loading, false);
+        expect(cubit.state.user, null);
+        expect(cubit.state.error, null);
+      },
+    );
+
+    blocTest<AuthCubit, AuthState>(
+      'says so when Google sign in fails',
+      build: () => AuthCubit(
+        baseUrl: 'http://test',
+        offline: MockOffline(),
+        googleIdToken: () async => throw Exception('no play services'),
+      ),
+      act: (cubit) => cubit.loginWithGoogle(),
+      verify: (cubit) => expect(cubit.state.error, isNotNull),
+    );
+  });
+
   group('AuthCubit helpers', () {
     blocTest<AuthCubit, AuthState>(
       'updateProfile does nothing when user is null',

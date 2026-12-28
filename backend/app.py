@@ -27,7 +27,7 @@ from services import (
     mark_notification_read,
     mark_all_notifications_read,
     auth_signup,
-    auth_login,
+    auth_google, auth_login,
     auth_refresh,
     auth_logout,
     auth_verify_email_otp,
@@ -45,7 +45,7 @@ from services import (
     send_scheduled_recipe_notification,
 )
 from auth import token_required, optional_token
-from supabase_client import set_postgrest_token
+from supabase_client import db, set_postgrest_token
 from supabase_client import (
     supabase,
     supabase_admin,
@@ -113,7 +113,7 @@ def _user_headers(access_token: str) -> dict[str, str]:
 def _auth_email_exists(email: str) -> bool:
     """Check if email exists in public.users table (simpler than auth lookup)."""
     try:
-        result = supabase.table("users").select("user_id").eq("user_email", email).limit(1).execute()
+        result = db.table("users").select("user_id").eq("user_email", email).limit(1).execute()
         return bool(getattr(result, "data", None))
     except Exception:
         return False
@@ -218,6 +218,19 @@ def login():
             status = 403
             msg = "unverified_email"
         return jsonify({"error": msg}), status
+
+
+@app.route("/auth/google", methods=["POST"])
+def google_login():
+    payload = request.get_json() or {}
+    id_token = payload.get("id_token")
+    if not id_token:
+        return jsonify({"error": "id_token is required"}), 400
+    try:
+        return jsonify(auth_google(id_token, payload.get("device_token"))), 200
+    except Exception as e:
+        print(f"[google_login] {e}")
+        return jsonify({"error": "google_sign_in_failed"}), 401
 
 
 @app.route("/auth/refresh", methods=["POST"])

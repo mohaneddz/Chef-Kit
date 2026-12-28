@@ -3,6 +3,7 @@ import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/views/screens/authentication/singup_page.dart';
 import 'package:chefkit/views/screens/authentication/otp_verify_page.dart';
 import 'package:chefkit/views/screens/home_page.dart';
+import 'package:chefkit/views/widgets/google_sign_in_button.dart';
 import 'package:chefkit/views/widgets/text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -200,6 +201,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
 
+                    const GoogleSignInButton(),
                     const SizedBox(height: 32),
 
                     // Toggle Link
