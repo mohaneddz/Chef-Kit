@@ -117,9 +117,17 @@ adb reverse tcp:5000 tcp:5000
 flutter run --dart-define=BASE_URL=http://localhost:5000
 ```
 
+## Google sign-in
+
+The button appears only in builds given the web client ID, and needs the real backend:
+
+```bash
+flutter run --dart-define=BASE_URL=http://localhost:8000 --dart-define=GOOGLE_WEB_CLIENT_ID=823860022392-2kiulhl8l75gj5uovflhpb4a6h0kddt2.apps.googleusercontent.com
+```
+
 ## Fridge scanner
 
-Inventory, Scan. The sample photo works without any setup. Real photos need a free Gemini API key from aistudio.google.com: enter it with the key button in the scanner. It is stored on the phone. Photos are sent to Google only after you agree.
+Inventory, Scan. The chip button picks Gemini or the smaller model on the phone, which knows 30 foods, misses many and needs no key. The sample photo works without any setup. Real photos need a free Gemini API key from aistudio.google.com: enter it with the key button in the scanner. It is stored on the phone. Photos are sent to Google only after you agree.
 
 The UI/UX work for the HCI course is documented in [docs/hci](docs/hci/HCI_CHANGES.md).
 
