@@ -5836,21 +5836,21 @@
    "Free Of...",
    "High In..."
   ],
-  "title_fr": "Le saumon d'érable",
+  "title_fr": "Saumon à l'érable",
   "steps_fr": [
-   "Mariner les 2 filets de saumon dans un mélange de 1/3 tasse de sirop d'érable et 1/4 tasse de sauce soja pendant au moins 2 heures au réfrigérateur.",
-   "Retirer du réfrigérateur, cuiller la marinade dans une casserole et réduire sur un feu moyen jusqu'à ce qu'il vous reste environ la moitié du volume d'origine (environ 10 minutes).",
-   "Faites griller les filets dans une poêle légèrement huilée pendant environ quatre minutes, la peau sur le côté.",
-   "Retournez les filets et brossez largement le côté de la viande avec la marinade réduite.",
-   "Saupoudrer de graines de sésame et faire griller pendant 4 minutes supplémentaires ou jusqu'à ce que la surface soit caramélisée et que le saumon ne soit plus translucide au centre."
+   "Faites mariner les 2 filets de saumon dans 1/3 tasse de sirop d'érable et 1/4 tasse de sauce soja au moins 2 heures au réfrigérateur.",
+   "Sortez du réfrigérateur, versez la marinade dans une casserole et faites-la réduire à feu moyen-doux jusqu'à environ la moitié du volume (environ 10 minutes).",
+   "Faites griller les filets sous le gril du four, dans un plat légèrement huilé, environ quatre minutes, peau vers le haut.",
+   "Retournez les filets et badigeonnez généreusement le côté chair avec la marinade réduite.",
+   "Parsemez de graines de sésame et faites griller encore 4 minutes, jusqu'à ce que la surface soit caramélisée et que le saumon ne soit plus translucide au centre."
   ],
-  "title_ar": "سمك السلمون",
+  "title_ar": "سلمون بشراب القيقب",
   "steps_ar": [
-   "تطهير 2 شريحة سمك السلمون في خليط من 1/3 كوب من شراب القيقب و 1/4 كوب من صلصة الصويا لمدة ساعتين على الأقل في الثلاجة.",
-   "إزالة من الثلاجة، ملعقة خارج الماريناد في وعاء وتقليل على متوسط منخفضة الحرارة حتى تبقى مع حوالي نصف الحجم الأصلي (حوالي 10 دقائق).",
-   "خبز الفيلات في وعاء مخفوق قليلا لمدة أربع دقائق تقريبا، الجلد جانبها.",
-   "قم بتقليب الشرائح وفرش الجانب اللحم بسخاء مع الماريناد المنخفض.",
-   "رش بذور السمسم فوقها وخبزها لمدة 4 دقائق أخرى أو حتى يتحول السطح إلى الكراميل ويتوقف سمك السلمون عن الشفافية في الوسط."
+   "تبّل شريحتي السلمون في خليط من 1/3 كوب شراب القيقب و1/4 كوب صلصة الصويا ساعتين على الأقل في الثلاجة.",
+   "أخرجها من الثلاجة، ضع التتبيلة في قدر واتركها تتقلص على نار متوسطة إلى هادئة حتى يبقى حوالي نصف الحجم (حوالي 10 دقائق).",
+   "اشو الشرائح تحت شواية الفرن في صينية مدهونة قليلًا حوالي أربع دقائق، والجلد إلى الأعلى.",
+   "اقلب الشرائح وادهن جهة اللحم بسخاء بالتتبيلة المركزة.",
+   "رش السمسم واشوها 4 دقائق أخرى حتى يتكرمل السطح ولا يبقى السلمون شفافًا في الوسط."
   ]
  },
  {
@@ -5887,27 +5887,27 @@
    "European",
    "Low Cholesterol"
   ],
-  "title_fr": "Pain à la soude noire irlandaise",
+  "title_fr": "Pain brun irlandais au bicarbonate",
   "steps_fr": [
    "Préchauffer le four à 400 degrés Fahrenheit.",
-   "Grassez deux poêles à pain.",
-   "Sifflez la farine polyvalente, la farine de blé entier, le bicarbonate de soude et la poudre à pâte ensemble dans un grand bol.",
-   "Ajoutez du sucre brun et mélangez bien pour l'incorporer, en faisant très attention à casser les morceaux de sucre.",
-   "Ajouter du beurre de vache et bien remuer.",
-   "Divisez la pâte entre les deux poêles préparées.",
-   "Cuire pendant environ 45 minutes ou jusqu'à ce qu'il soit brun et croustillant.",
-   "C'est cool avec les porte-clés."
+   "Graissez deux moules à pain.",
+   "Tamisez dans un grand bol la farine blanche, la farine complète, le bicarbonate de soude et la levure chimique.",
+   "Ajoutez la cassonade et mélangez bien, en prenant soin d'écraser tous les grumeaux.",
+   "Ajoutez le babeurre et mélangez bien.",
+   "Répartissez la pâte entre les deux moules.",
+   "Faites cuire environ 45 minutes, jusqu'à ce que le pain soit bien doré et croustillant.",
+   "Laissez refroidir sur des grilles."
   ],
-  "title_ar": "خبز الصودا الأيرلندية الداكنة",
+  "title_ar": "خبز الصودا الأيرلندي الداكن",
   "steps_ar": [
-   "قم بتسخين الفرن إلى 400 درجة فهرنهايت",
-   "زيت اثنين من المقالي الخبز.",
-   "قم بفحص الطحين الكلي، طحين القمح الكامل، صودا الخبز و مسحوق الخبز معاً في وعاء كبير.",
-   "إضافة السكر البني وتحريك جيدًا لإدراجها، مع الحرص الشديد على كسر أي كتل من السكر البنى.",
-   "أضف حليب الزبدة وأخلط جيدا.",
-   "تقسيم العجين بين اثنين من المقالي الخبز المعدة.",
-   "خبز لحوالي 45 دقيقة أو حتى تصبح بنية وقشة.",
-   "بارد على رفوف الأسلاك."
+   "سخّن الفرن إلى 400 فهرنهايت.",
+   "ادهن قالبي خبز.",
+   "غربل في وعاء كبير الدقيق الأبيض والدقيق الكامل وبيكربونات الصوديوم وخميرة الحلويات.",
+   "أضف السكر البني وحرك جيدًا، مع الحرص على تفتيت كل الكتل.",
+   "أضف اللبن الرائب واخلط جيدًا.",
+   "قسم العجين على القالبين.",
+   "اخبزه حوالي 45 دقيقة حتى يتحمر ويقرمش.",
+   "اتركه يبرد على شبكة."
   ]
  },
  {
@@ -5946,29 +5946,29 @@
    "Oven",
    "< 4 Hours"
   ],
-  "title_fr": "Le meilleur gâteau de 7 livres",
+  "title_fr": "Le meilleur quatre-quarts au 7-Up",
   "steps_fr": [
-   "C'est une vieille recette qui vient d'une demande dans le journal local pour.",
-   "Des recettes classiques.",
-   "Ils ont appelé la société d'embouteillage de 7-Up et ils ne le savaient même pas. Quelqu'un l'a développé tout seul et n'a jamais laissé la compagnie le savoir. BTW 7-Up vient du jeu de cartes populaire dans les années 1930.",
-   "Crème de la margarine, raccourcissement et sucre ensemble battre jusqu'à ce que la lumière et moelleux.",
-   "Ajoutez les œufs, un à la fois, en mélangeant bien après chaque addition.",
-   "Battre dans la farine, puis battre dans l'extrait et 7-Up.",
+   "C'est une vieille recette, parue suite à une demande dans le journal local pour",
+   "des « recettes classiques ».",
+   "Ils ont appelé l'embouteilleur de 7-Up, qui ne la connaissait même pas. Quelqu'un l'avait inventée sans jamais en informer la société. Au passage, le nom 7-Up vient du jeu de cartes populaire des années 1930.",
+   "Travaillez en crème la margarine, la matière grasse végétale et le sucre jusqu'à ce que le mélange soit léger et mousseux.",
+   "Ajoutez les œufs un à un, en mélangeant bien après chaque ajout.",
+   "Incorporez la farine au batteur, puis l'extrait et le 7-Up.",
    "Mélangez bien.",
-   "Versez la pâte dans une casserole bien huilée et en farine et faites cuire à 325 degrés F pendant 1 à 1 heure et demie.",
-   "De The Rocky Mountain News \"Food Fare\" MMMMM MMMMM----- La recette est fournie par le maître des repas (tm) v8.02."
+   "Versez la pâte dans un moule à cheminée bien graissé et fariné et faites cuire à 325 degrés F pendant 1 h à 1 h 30.",
+   "Tiré de la rubrique « Food Fare » du Rocky Mountain News. Recette via Meal-Master (tm) v8.02."
   ],
-  "title_ar": "أفضل كعكة 7 باوندات",
+  "title_ar": "أفضل كيك بمشروب 7 أب",
   "steps_ar": [
-   "هذه وصفة قديمة تأتي من طلب في الصحيفة المحلية",
-   "\"وصفات كلاسيكية\".",
-   "لقد اتصلوا بشركة تعبئة 7-Up ولم يعرفوا حتى عن ذلك شخص ما طور هذا بنفسه ولم يسمح للشركة بمعرفة ذلك BTW 7-Up يأتي من لعبة البطاقات الشعبية في ثلاثينيات القرن الماضي.",
-   "كريم المارغرين، وتقصير والسكر معا ضرب حتى خفيفة وشحومة.",
-   "إضافة البيض، واحدة في وقت واحد، خلط جيدا بعد كل إضافة.",
-   "ضرب في الدقيق، ثم ضرب في استخراج و 7-Up.",
-   "خلط جيداً.",
-   "صب العجينة في مقلاة أنبوبية مخبوزة جيداً ومزروعة بالدقيق وخبزها على درجة حرارة 325 فهرنهايت لمدة ساعة إلى ساعة ونصف.",
-   "من صحيفة (روكي ماونتن نيوز) \"سعر الغذاء\" MMMMM MMMMM----- وصفة من خلال (ميل ماستر) v8.02."
+   "هذه وصفة قديمة جاءت استجابة لطلب في الجريدة المحلية بخصوص",
+   "«الوصفات الكلاسيكية».",
+   "اتصلوا بشركة تعبئة 7 أب فلم تكن تعرف عنها شيئًا. لقد ابتكرها شخص ما دون أن يخبر الشركة. وبالمناسبة، اسم 7 أب مأخوذ من لعبة ورق كانت شائعة في الثلاثينيات.",
+   "اخفق المارغرين والسمن النباتي والسكر حتى يصير الخليط خفيفًا وهشًا.",
+   "أضف البيض واحدة واحدة مع الخلط جيدًا بعد كل إضافة.",
+   "أضف الدقيق واخفق، ثم أضف الخلاصة و7 أب.",
+   "اخلط جيدًا.",
+   "صب العجين في قالب بفتحة وسطية مدهون ومرشوش بالدقيق جيدًا واخبزه على 325 فهرنهايت من ساعة إلى ساعة ونصف.",
+   "من ركن الطبخ «Food Fare» في جريدة Rocky Mountain News. وصفة عبر برنامج Meal-Master (tm) v8.02."
   ]
  },
  {
@@ -6007,21 +6007,21 @@
    "Low Cholesterol",
    "< 30 Mins"
   ],
-  "title_fr": "Pâtes de jardin d'oliviers et légumineuses",
+  "title_fr": "Pasta e fagioli façon Olive Garden",
   "steps_fr": [
-   "Sauter du bœuf dans de l'huile dans une grande casserole de 10 litres jusqu'à ce que le bœuf commence à brunir.",
-   "Ajoutez des oignons, des carottes, du céleri et des tomates et faites bouillir pendant environ 10 minutes.",
-   "Drainer et rincer les haricots et les ajouter au pot. Ajoutez également du bouillon de bœuf, de l'origan, du poivre, du tabasco, de la sauce spaghetti et des nouilles.",
-   "Faire bouillir jusqu'à ce que le céleri et les carottes soient tendres, environ 45 minutes.",
-   "Ça fait 9 litres ! Il suffit de couper la recette pour de plus petits lots."
+   "Faites revenir le bœuf dans l'huile dans une grande marmite de 10 quarts jusqu'à ce qu'il commence à dorer.",
+   "Ajoutez les oignons, les carottes, le céleri et les tomates et laissez mijoter environ 10 minutes.",
+   "Égouttez et rincez les haricots et ajoutez-les à la marmite. Ajoutez aussi le bouillon de bœuf, l'origan, le poivre, le Tabasco, la sauce spaghetti et les pâtes.",
+   "Laissez mijoter jusqu'à ce que le céleri et les carottes soient tendres, environ 45 minutes.",
+   "NOTE : donne 9 quarts ! Divisez simplement la recette pour de plus petites quantités."
   ],
-  "title_ar": "معكرونة حديقة الزيتون والفاجولي",
+  "title_ar": "حساء المعكرونة والفاصوليا على طريقة أوليف غاردن",
   "steps_ar": [
-   "قم بتسخين لحم البقر بالزيت في وعاء كبير من 10 لترات حتى يبدأ اللحم باللون البني.",
-   "إضافة البصل والجزر والكرفس والطماطم وتبخير لمدة 10 دقائق.",
-   "أفرغ الفاصوليا واغسلها وأضفها إلى القهوة أضف أيضاً لحم بقري، أوريغانو، فلفل، تاباسكو، صلصة سباغيتي والمعكرونة.",
-   "غلي حتى يكون الكرفس والجزر رقيقاً، حوالي 45 دقيقة.",
-   "ملاحظات: يجعل 9 لترات! فقط أقطع الوصفة لأطعمة أصغر"
+   "قلّ لحم البقر في الزيت في قدر كبير سعته 10 كوارت (حوالي 10 لترات) حتى يبدأ بالتحمر.",
+   "أضف البصل والجزر والكرفس والطماطم واتركه على نار هادئة حوالي 10 دقائق.",
+   "صف الفاصوليا واغسلها وأضفها إلى القدر. أضف أيضًا مرق البقر والأوريغانو والفلفل والتاباسكو وصلصة السباغيتي والمعكرونة.",
+   "اتركه على نار هادئة حتى ينضج الكرفس والجزر، حوالي 45 دقيقة.",
+   "ملاحظة: تعطي 9 كوارت (حوالي 8.5 لترات)! قلل المقادير للحصول على كمية أصغر."
   ]
  },
  {
@@ -6057,21 +6057,21 @@
    "Free Of...",
    "< 30 Mins"
   ],
-  "title_fr": "Salade de tomates et d'herbes",
+  "title_fr": "Salade de tomates aux herbes",
   "steps_fr": [
-   "Coupez chaque tomate en 4 tranches; coupez chaque tranche en deux transversalement.",
-   "Coupez le concombre en deux; coupez chaque morceau en deux et coupez-le en deux morceaux.",
-   "Mettez les tomates, le concombre, l'oignon violet, la menthe, le basilic et le persil dans un grand bol; saupoudrer de sel et de poivre.",
-   "Ajouter du yogourt, remuer doucement.",
+   "Coupez chaque tomate en 4 quartiers, puis chaque quartier en deux dans la largeur.",
+   "Coupez le concombre en deux dans la longueur, puis chaque moitié encore en deux dans la longueur, et détaillez en morceaux de 1/2 pouce.",
+   "Réunissez les tomates, le concombre, l'oignon rouge, la menthe, le basilic et le persil dans un grand saladier ; salez et poivrez.",
+   "Ajoutez le yaourt et remuez délicatement.",
    "Servez immédiatement."
   ],
-  "title_ar": "سلطة الطماطم والعشب",
+  "title_ar": "سلطة الطماطم والأعشاب",
   "steps_ar": [
-   "قطع كل طماطم إلى أربعة أجزاء، وقطع كل أجزاء إلى النصف.",
-   "قطع الخيار إلى النصف طولاً، وقطع كل قطعة إلى النصف بطول، وقطع عبر إلى 1/2\" قطع.",
-   "الجمع بين الطماطم والخيار والبصل الأرجواني والنعناع والبازلاء والفطر في وعاء كبير، ورش الملح والفلفل.",
-   "إضافة الزبادي، رمي بلطف.",
-   "خدمة على الفور."
+   "اقطع كل حبة طماطم إلى 4 أرباع، ثم اقطع كل ربع نصفين بالعرض.",
+   "اقطع الخيارة نصفين طوليًا، ثم كل نصف نصفين طوليًا، وقطعها بالعرض إلى قطع بنصف بوصة.",
+   "اجمع الطماطم والخيار والبصل الأحمر والنعناع والحبق والمعدنوس في وعاء كبير؛ رش الملح والفلفل.",
+   "أضف الياغورت وقلب برفق.",
+   "قدمها فورًا."
   ]
  },
  {
@@ -6114,31 +6114,31 @@
    "St. Patrick's Day",
    "Broil/Grill"
   ],
-  "title_fr": "Le Colcannon",
+  "title_fr": "Colcannon",
   "steps_fr": [
-   "Dans une grande casserole, faire bouillir le chou avec de l'huile d'olive et 2 tasses d'eau pendant 10 minutes.",
-   "Égouttez le chou frisé et refroidiz-le un peu avant de le couper en morceaux. Mettez-le de côté et couvrez-le pour le garder au chaud.",
-   "Dans une petite casserole, faites bouillir les pommes de terre et l'eau et faites cuire à feu doux.",
-   "Dans une autre petite casserole, faites bouillir les poireaux dans du lait pendant 10 minutes; éteignez le feu et couvrez pour les garder au chaud.",
-   "Égouttez les pommes de terre et faites leur purée dans la grande marmite.",
-   "Ajoutez des poireaux au lait, et du chou cuit.",
-   "Battez-le avec une cuillère ou un fouet jusqu'à ce qu'il soit moelleux.",
-   "Saisons avec de la matraque, du sel et du poivre.",
-   "Mettez du beurre fondu sur le dessus; garnissez avec du persil si vous le souhaitez.",
-   "Ça donne 6 portions."
+   "Dans une grande marmite, faites mijoter le chou kale avec l'huile d'olive et 2 tasses d'eau pendant 10 minutes.",
+   "Égouttez le kale et laissez-le tiédir avant de le hacher finement. Réservez à couvert pour le garder chaud.",
+   "Dans une petite casserole, portez à ébullition les pommes de terre et l'eau, puis laissez mijoter jusqu'à ce qu'elles soient tendres.",
+   "Dans une autre petite casserole, faites mijoter les poireaux dans le lait 10 minutes ; éteignez et couvrez pour les garder chauds.",
+   "Égouttez les pommes de terre et réduisez-les en purée dans la grande marmite.",
+   "Ajoutez les poireaux avec le lait, et le kale cuit.",
+   "Battez à la cuillère ou au fouet jusqu'à ce que ce soit mousseux.",
+   "Assaisonnez de macis, de sel et de poivre.",
+   "Nappez de beurre fondu ; décorez de persil si vous le souhaitez.",
+   "Pour 6 personnes."
   ],
   "title_ar": "كولكانون",
   "steps_ar": [
-   "في وعاء كبير، غلي الكرنب مع زيت الزيتون وكوبين من الماء لمدة 10 دقائق.",
-   "قم بإستنزاف الكرنب وتبريده قليلاً قبل تقطيعه بشكل رقيق ضعيه جانباً وغطيه ليبقى دافئاً",
-   "في وعاء صغير، اجعل البطاطا والماء يغلي واتركه يغلي حتى يكون ناعما.",
-   "في وعاء صغير آخر، اجعل البويز يغلي في الحليب لمدة 10 دقائق؛ أطفئ الحرارة وغطيها لتبقيها دافئة.",
-   "أفرغ البطاطا واصبها في القدر الكبير",
-   "إضافة البُرز مع الحليب، والكرنب المطبوخ.",
-   "اضربها بالملعقة أو بالمسحة حتى تصبح رخوة",
-   "توابل مع العصا، الملح والفلفل.",
-   "أعلى الزبدة المنصهرة، وتزيين البقدونس إذا كنت ترغب في ذلك.",
-   "يعطي 6 حصص."
+   "في قدر كبير، اطه الكرنب الأجعد (الكيل) مع زيت الزيتون وكوبين من الماء على نار هادئة 10 دقائق.",
+   "صف الكيل واتركه يبرد قليلًا ثم افرمه ناعمًا. ضعه جانبًا وغطه ليبقى دافئًا.",
+   "في قدر صغير، ضع البطاطا والماء حتى الغليان ثم اتركها على نار هادئة حتى تنضج.",
+   "في قدر صغير آخر، اطه الكراث في الحليب على نار هادئة 10 دقائق؛ أطفئ النار وغطه ليبقى دافئًا.",
+   "صف البطاطا واهرسها في القدر الكبير.",
+   "أضف الكراث مع الحليب والكيل المطهي.",
+   "اخفقها بالملعقة أو المخفقة حتى تصير هشة.",
+   "تبّلها بقشرة جوزة الطيب والملح والفلفل.",
+   "صب الزبدة المذابة فوقها، وزينها بالمعدنوس إن أردت.",
+   "تكفي 6 أشخاص."
   ]
  },
  {
@@ -6181,37 +6181,37 @@
    "European",
    "Low Cholesterol"
   ],
-  "title_fr": "Pain au soda irlandais",
+  "title_fr": "Pain irlandais au bicarbonate",
   "steps_fr": [
    "Préchauffer le four à 375 degrés Fahrenheit.",
    "Ajoutez la farine, le bicarbonate de soude, la poudre à pâte, l'amidon de maïs, le sucre et le sel dans un grand bol; mélangez bien.",
-   "Ajoutez tout le beurre à la fois; mélangez jusqu'à ce qu'une pâte molle se forme.",
-   "C'est peut-être un peu bosselé, mais ne t'en fais pas pour l'instant.",
-   "Versez le contenu du bol sur le comptoir.",
-   "Frottez pendant environ une minute jusqu'à ce qu'il soit mélangé.",
-   "Divisez la pâte en deux parties.",
-   "Faites de chaque portion une galette ronde dont le dessus est légèrement aplati.",
-   "Mettez les pains sur une grande plaque de cuisson non huilée, de préférence de type antiadhésif.",
-   "Aspergez de la farine supplémentaire sur chaque morceau de pain et, avec un couteau tranchant, coupez une croix en deux tranches sur le dessus.",
-   "Laissez les pains reposer pendant 10 minutes.",
+   "Ajoutez tout le babeurre d'un coup ; mélangez jusqu'à formation d'une pâte souple.",
+   "Elle peut être un peu grumeleuse, mais ce n'est pas grave à ce stade.",
+   "Versez le contenu du bol sur le plan de travail.",
+   "Pétrissez environ une minute, jusqu'à ce que la pâte soit homogène.",
+   "Divisez la pâte en deux.",
+   "Façonnez chaque moitié en une miche ronde au dessus légèrement aplati.",
+   "Posez les miches sur une grande plaque non graissée, de préférence antiadhésive.",
+   "Saupoudrez un peu de farine sur chaque miche et, avec un couteau tranchant, incisez une croix sur le dessus.",
+   "Laissez reposer les miches 10 minutes.",
    "Cuire pendant 40 minutes ou jusqu'à brun doré.",
    "Ça fait 2 pains."
   ],
   "title_ar": "خبز الصودا الايرلندي",
   "steps_ar": [
-   "قم بتسخين الفرن إلى 375 درجة فهرنهايت",
-   "أضف الدقيق ، صودا الخبز ، مسحوق الخبز، نشويات الذرة ، السكر والملح إلى وعاء كبير ؛ خلط جيدا.",
-   "إضافة كل حليب الزبدة في وقت واحد؛ تحريك حتى تشكل العجين الناعم.",
-   "قد يكون قشعريراً قليلاً، لكن لا تقلق بشأن ذلك في هذه المرحلة.",
+   "سخّن الفرن إلى 375 فهرنهايت.",
+   "ضع الدقيق وبيكربونات الصوديوم وخميرة الحلويات ونشا الذرة والسكر والملح في وعاء كبير؛ اخلط جيدًا.",
+   "أضف اللبن الرائب كله دفعة واحدة؛ حرك حتى تتشكل عجينة طرية.",
+   "قد تكون فيها بعض الكتل، لا بأس بذلك في هذه المرحلة.",
    "صب محتويات الوعاء على الطاولة",
-   "قم بالتنظيف لمدة دقيقة أو نحو ذلك حتى يختلط.",
+   "اعجنها دقيقة تقريبًا حتى تتجانس.",
    "تقسيم العجين إلى قسمين.",
-   "تشكيل كل جزء إلى خبز مستدير مع قمة مسطحة قليلا.",
-   "ضع الخبز على صفيحة خبز كبيرة غير مزروعة بالزيت، ويفضل أن تكون من النوع الذي لا يلتصق.",
-   "رش بعض الدقيق الإضافي فوق كل خبز وبسكين حاد، وقطع الصليب في قطعتين عبر الجزء العلوي من كل خبز.",
-   "دع الخبز يجلس لمدة 10 دقائق.",
-   "خبز لمدة 40 دقيقة أو حتى البني الذهبي.",
-   "يَجْعلُ خُبزَيْنِ."
+   "شكل كل جزء على هيئة رغيف مستدير مسطح الوجه قليلًا.",
+   "ضع الرغيفين على صينية كبيرة غير مدهونة، ويفضل أن تكون غير لاصقة.",
+   "رش قليلًا من الدقيق على كل رغيف، وبسكين حاد شق علامة على شكل صليب بخطين فوقه.",
+   "اتركهما يرتاحان 10 دقائق.",
+   "اخبزهما 40 دقيقة أو حتى يصيرا ذهبيين.",
+   "تعطي رغيفين."
   ]
  },
  {
@@ -6244,21 +6244,21 @@
    "Summer",
    "< 60 Mins"
   ],
-  "title_fr": "Le jus de citron",
+  "title_fr": "Citronnade",
   "steps_fr": [
-   "Coupez les citrons en dés. Mettez-le dans une cruche avec le sucre.",
-   "Versez de l'eau bouillante et laissez pendant 15 à 30 minutes jusqu'à ce qu'elle soit forte sans devenir amère.",
-   "Faites des efforts.",
+   "Coupez les citrons en dés. Mettez-les dans une cruche avec le sucre.",
+   "Versez de l'eau bouillante et laissez infuser 15 à 30 minutes, jusqu'à ce que ce soit corsé sans devenir amer.",
+   "Filtrez.",
    "Mettez de la menthe dans la cruche avec de la glace et des tranches de citron frais une heure avant de servir.",
    "Ça fait 6 à 8 verres."
   ],
-  "title_ar": "عصير الليمون",
+  "title_ar": "ليموناضة",
   "steps_ar": [
-   "اقسم الليمونات الى كرات ضعها في جرة مع السكر",
-   "صب على الماء المغلي واترك لمدة 15 - 30 دقيقة حتى تصبح قوية دون أن تصبح مريرة.",
-   "التوتر.",
-   "ضع النعناع في الجرة مع الثلج وشرائح الليمون الطازج قبل ساعة من تقديم الطعام.",
-   "يصنع من 6 إلى 8 أكواب"
+   "قطع الليمون إلى مكعبات. ضعها في إبريق مع السكر.",
+   "صب عليه الماء المغلي واتركه من 15 إلى 30 دقيقة حتى يصير مركزًا دون أن يصبح مرًا.",
+   "صفه.",
+   "قبل ساعة من التقديم، ضع النعناع في إبريق التقديم مع الثلج وشرائح الليمون الطازج.",
+   "تعطي من 6 إلى 8 كؤوس."
   ]
  },
  {
@@ -6301,35 +6301,35 @@
    "Tropical Fruits",
    "Fruit"
   ],
-  "title_fr": "Un gâteau à 7 pièces .",
+  "title_fr": "Gâteau au 7-Up",
   "steps_fr": [
-   "Mélange vide de gâteau au citron suprême et pudding d'ananas instantané dans un grand bol de mélange.",
+   "Versez la préparation pour gâteau au citron et la préparation instantanée pour pudding à l'ananas dans un grand bol.",
    "Ajoutez de l'huile et des œufs.",
-   "Ça fait environ 2 minutes.",
+   "Battez environ 2 minutes.",
    "Ajouter 7-Up et mélanger jusqu'à bien mélanger.",
-   "Versez dans une poêle à gâteaux grassée et en farine.",
+   "Versez dans un moule à gâteau plat graissé et fariné.",
    "Préchauffer le four à 350 degrés Fahrenheit.",
-   "Faites cuire pendant 35 minutes ou jusqu'à ce que vous ayez fini.",
-   "Tandis qu'il est encore chaud, étalé avec de la glace.",
-   "Pour la glace:",
-   "Cuire la margarine, le sucre, l'ananas, la farine et les œufs jusqu'à ce qu'ils soient épais.",
-   "Ajoutez de la noix de coco et mélangez bien.",
-   "Étendez le gâteau pendant qu'ils sont chauds."
+   "Faites cuire 35 minutes ou jusqu'à ce qu'il soit cuit.",
+   "Nappez de glaçage tant qu'il est chaud.",
+   "GLAÇAGE :",
+   "Faites cuire la margarine, le sucre, l'ananas, la farine et les œufs jusqu'à épaississement.",
+   "Ajoutez la noix de coco et mélangez bien.",
+   "Étalez sur le gâteau tant que les deux sont encore chauds."
   ],
-  "title_ar": "كعكة 7 أعلى",
+  "title_ar": "كيك 7 أب",
   "steps_ar": [
-   "خليط كعكة الليمون الفارغ و بودينج الأناناس الفوري في وعاء مزج كبير",
-   "أضف الزيت والبيض",
-   "يضرب حوالي دقيقتين.",
-   "إضافة 7-Up ومزج حتى مزج جيد.",
-   "صب في وعاء كعكة مخفوق ومزروع",
-   "قم بتسخين الفرن إلى 350 درجة فهرنهايت",
-   "خبز لمدة 35 دقيقة أو حتى تنتهي",
-   "بينما لا يزال ساخناً مع الجليد",
-   "التجميد:",
-   "طبخ المارغرين والسكر والأناناس والدقيق والبيض حتى يكون سميكاً.",
-   "إضافة جوز الهند ومزج جيدا.",
-   "نشر على الكعكة بينما كلاهما لا يزال دافئا."
+   "أفرغ خليط كيك الليمون الجاهز ومسحوق كريمة الأناناس الفورية في وعاء كبير.",
+   "أضف الزيت والبيض.",
+   "اخفق حوالي دقيقتين.",
+   "أضف 7 أب واخلط حتى يتجانس.",
+   "صبه في صينية كيك مدهونة ومرشوشة بالدقيق.",
+   "سخّن الفرن إلى 350 فهرنهايت.",
+   "اخبزه 35 دقيقة أو حتى ينضج.",
+   "ادهنه بالكريمة وهو لا يزال ساخنًا.",
+   "كريمة التغطية:",
+   "اطه المارغرين والسكر والأناناس والدقيق والبيض حتى يتكاثف.",
+   "أضف جوز الهند واخلط جيدًا.",
+   "ابسطها على الكيك وكلاهما لا يزال دافئًا."
   ]
  },
  {
@@ -6358,19 +6358,19 @@
    "Low Cholesterol",
    "Healthy"
   ],
-  "title_fr": "Frappe au café",
+  "title_fr": "Café frappé",
   "steps_fr": [
    "Mettez la glace, le café, le sucre et le sirop dans un mélangeur.",
    "Mélanger jusqu'à ce que la frappe soit lisse.",
    "Versez dans un grand verre.",
-   "Garniture avec une tranche de crème fouettée."
+   "Garnissez d'une cuillerée de crème fouettée."
   ],
-  "title_ar": "القهوة",
+  "title_ar": "قهوة فرابيه",
   "steps_ar": [
    "ضع الثلج والقهوة والسكر والشراب في الخلاط.",
-   "مزجها حتى تصبح النكهة ناعمة.",
+   "اخلط حتى يصير الفرابيه ناعمًا.",
    "صب في كوب كبير طويل",
-   "تزيينها بقشيش من الكريمة"
+   "زينها بملعقة من الكريمة المخفوقة."
   ]
  },
  {
@@ -6399,17 +6399,17 @@
    "European",
    "Low Cholesterol"
   ],
-  "title_fr": "Café Vienne Mix",
+  "title_fr": "Préparation pour café viennois",
   "steps_fr": [
    "Mélangez le café instantané, le sucre, le lait en poudre et la cannelle.",
-   "Traiter dans un mélangeur jusqu'à pulvérisation.",
-   "Utilisez 2 cuillères à café pour une tasse d'eau chaude."
+   "Mixez au blender jusqu'à obtenir une poudre.",
+   "Utilisez 2 c. à café par tasse d'eau chaude."
   ],
-  "title_ar": "مقهى فيينا ميكس",
+  "title_ar": "خليط القهوة على طريقة فيينا",
   "steps_ar": [
-   "خلط القهوة الفورية، السكر، مسحوق الحليب الجاف والقرفة معا.",
-   "معالجة في خلاط حتى مسحوق.",
-   "استخدمي ملعقتين للشاي في كوب واحد من الماء الساخن"
+   "اخلط القهوة سريعة الذوبان والسكر والحليب المجفف والقرفة.",
+   "اطحنها في الخلاط حتى تصير مسحوقًا.",
+   "استعمل ملعقتين صغيرتين لكل كوب ماء ساخن."
   ]
  },
  {
@@ -6443,21 +6443,21 @@
    "Vegetable",
    "Low Protein"
   ],
-  "title_fr": "Des brochettes épicées de haschisch - faites maison",
+  "title_fr": "Pommes de terre rissolées épicées maison",
   "steps_fr": [
    "Préchauffer le four à 400 degrés Fahrenheit.",
-   "Mélangez l'huile d'olive, le piment, la poudre de piment, le sel, les poivrons rouges et noirs dans un grand bol et mélangez bien.",
-   "Ajoutez des pommes de terre en morceaux et mélangez bien jusqu'à la couche.",
-   "Placez les pommes de terre en une seule couche sur une feuille de biscuit recouverte de spray de cuisson.",
-   "Cuire à 400 degrés Fahrenheit pendant 30 minutes ou jusqu'à ce qu'il soit brun."
+   "Dans un grand bol, mélangez bien l'huile d'olive, le paprika, la poudre de chili, le sel, le piment rouge et le poivre noir.",
+   "Ajoutez les dés de pommes de terre et mélangez pour bien les enrober.",
+   "Disposez les pommes de terre en une seule couche sur une plaque vaporisée d'huile.",
+   "Faites cuire à 400 degrés Fahrenheit 30 minutes ou jusqu'à ce qu'elles soient dorées."
   ],
-  "title_ar": "كعك الحشيش الحار - محلي الصنع",
+  "title_ar": "بطاطا مقلية بالفرن حارة",
   "steps_ar": [
-   "قم بتسخين الفرن إلى 400 درجة فهرنهايت",
-   "مزج زيت الزيتون، والفلفل، ومسحوق الفلفل الحار، والملح، واللفلفل الأحمر، والفلافل الأسود في وعاء كبير، ومزج جيدا.",
-   "إضافة البطاطا المقطوعة والمزج جيدًا للطلاء.",
-   "ضع البطاطا في طبقة واحدة على ورقة بسكويت مغلفة برذاذ الطهي.",
-   "خبز في 400 درجة فهرنهايت لمدة 30 دقيقة أو حتى تصبح بنية."
+   "سخّن الفرن إلى 400 فهرنهايت.",
+   "في وعاء كبير، اخلط جيدًا زيت الزيتون والبابريكا ومسحوق الفلفل الحار والملح والفلفل الأحمر والفلفل الأسود.",
+   "أضف مكعبات البطاطا وقلبها حتى تتغلف.",
+   "رتب البطاطا في طبقة واحدة على صينية مرشوشة ببخاخ الزيت.",
+   "اخبزها على 400 فهرنهايت لمدة 30 دقيقة أو حتى تتحمر."
   ]
  },
  {
@@ -6499,25 +6499,25 @@
    "Breakfast",
    "< 60 Mins"
   ],
-  "title_fr": "Des muffins aux abricots",
+  "title_fr": "Muffins aux abricots",
   "steps_fr": [
-   "Mélangez des morceaux d'abricot et du jus de citron. Crème et sucre, écrasé dans l'œuf et remué dans les abricots.",
-   "Siffler la farine, la poudre à pâte, le sel et la noix de muscade; ajouter au premier mélange en alternance avec le lait.",
-   "Ajoutez des noix hachées avec la dernière portion de farine.",
-   "Remplissez les boîtes de muffins gras deux tiers pleines.",
-   "Faites sauter un peu de sucre granulé sur chaque muffin.",
+   "Mélangez les morceaux d'abricot et le jus de citron. Travaillez la matière grasse végétale avec le sucre, incorporez l'œuf, puis les abricots.",
+   "Tamisez la farine, la levure chimique, le sel et la noix de muscade ; ajoutez au premier mélange en alternant avec le lait.",
+   "Ajoutez les noix hachées avec la dernière partie de la farine.",
+   "Remplissez aux deux tiers des moules à muffins graissés.",
+   "Saupoudrez un peu de sucre en poudre sur chaque muffin.",
    "Cuire environ 20 minutes à 350 degrés F.",
    "Ça fait 12 muffins."
   ],
-  "title_ar": "فطائر المشمش",
+  "title_ar": "مافن المشمش",
   "steps_ar": [
-   "مزج قطع المشمش و عصير الليمون كريم قصير والسكر، وضرب في البيض وخلط في المشمش.",
-   "قم بفحص الدقيق، مسحوق الخبز، الملح والمكوسات؛ أضف إلى الخليط الأول بالتناوب مع الحليب.",
-   "إضافة المكسرات المقطعة مع الجزء الأخير من الدقيق.",
-   "املأ علب الكعك المدهن بمقدار الثلثين",
-   "رش القليل من السكر على كل كعكة",
-   "خبز حوالي 20 دقيقة عند 350 درجة فهرنهايت",
-   "يصنع 12 كعكة"
+   "اخلط قطع المشمش مع عصير الليمون. اخفق السمن النباتي والسكر، أضف البيضة ثم المشمش.",
+   "غربل الدقيق وخميرة الحلويات والملح وجوزة الطيب؛ أضفها إلى الخليط الأول بالتناوب مع الحليب.",
+   "أضف المكسرات المفرومة مع آخر دفعة من الدقيق.",
+   "املأ قوالب المافن المدهونة حتى ثلثيها.",
+   "رش قليلًا من السكر على كل قطعة.",
+   "اخبزها حوالي 20 دقيقة على 350 فهرنهايت.",
+   "تعطي 12 قطعة."
   ]
  },
  {
@@ -6544,17 +6544,17 @@
    "Poultry",
    "Meat"
   ],
-  "title_fr": "Les doigts de poulet faciles des filles grises",
+  "title_fr": "Aiguillettes de poulet faciles des « Gray Girls »",
   "steps_fr": [
-   "Coupez le poulet en bandes.",
-   "Mettez du poulet dans la vinaigrette et ensuite dans les biscuits !",
-   "Faites cuire pendant 15 à 20 minutes à 400F."
+   "Coupez le poulet en lanières.",
+   "Trempez le poulet dans la sauce à salade puis dans les crackers écrasés !",
+   "Faites cuire 15 à 20 minutes à 400F."
   ],
-  "title_ar": "أصابع الدجاج السهلة للفتيات الرماديات",
+  "title_ar": "أصابع الدجاج السهلة",
   "steps_ar": [
    "قطع الدجاج إلى شرائح.",
-   "غمر الدجاج في صلصة السلطة ومن ثم في البسكويت المكسور!",
-   "خبز لمدة 15-20 دقيقة عند 400 فهرنهايت."
+   "اغمس الدجاج في صلصة السلطة ثم في البسكويت المالح المفتت!",
+   "اخبزه من 15 إلى 20 دقيقة على 400 فهرنهايت."
   ]
  },
  {
@@ -6596,25 +6596,25 @@
    "Low Protein",
    "Low Cholesterol"
   ],
-  "title_fr": "Salade de champignons",
+  "title_fr": "Salade de champignons à la grecque",
   "steps_fr": [
-   "Réchauffez l'huile à basse température dans une poêle à frire, puis faites frire doucement les champignons pendant 2-3 minutes.",
-   "Ne cuisinez pas trop.",
-   "Faites sauter de l'ail et du basilic, puis jetez le mélange pendant une minute ou deux pour que les champignons soient bien recouverts.",
+   "Faites chauffer l'huile à feu doux dans une poêle, puis faites revenir doucement les champignons 2 à 3 minutes.",
+   "Ne les faites pas trop cuire.",
+   "Ajoutez l'ail et le basilic, puis remuez une à deux minutes pour bien enrober les champignons.",
    "Ajoutez la tomate, le jus de citron, l'eau, le sel et le poivre.",
-   "Remuer ensemble et cuire jusqu'à ce que la tomate se ramollie.",
+   "Mélangez et faites cuire jusqu'à ce que la tomate ramollisse.",
    "Retirer du feu et laisser refroidir.",
    "Garniture avec des herbes hachées."
   ],
   "title_ar": "سلطة الفطر اليونانية",
   "steps_ar": [
-   "قم بتسخين الزيت على درجة منخفضة في مقلاة، ثم طهي الفطر بلطف لمدة 2-3 دقائق.",
-   "لا تفرط في الطهي",
-   "رش الثوم والبازلاء، ثم رمي الخليط لدقيقة أو دقيقتين حتى يتم تغطية الفطر بشكل جيد.",
+   "سخّن الزيت على نار هادئة في مقلاة، ثم قلّ الفطر برفق من دقيقتين إلى 3 دقائق.",
+   "لا تفرط في طهيه.",
+   "رش الثوم والحبق، ثم قلب دقيقة أو دقيقتين حتى يتغلف الفطر جيدًا.",
    "أضف الطماطم، عصير الليمون، الماء، الملح والفلفل.",
-   "خلطوا معاً و طهوا حتى تكون الطماطم ناعمة",
+   "حرك واطه حتى تلين الطماطم.",
    "إزالة من الحرارة ودعها تبرد.",
-   "تزيين مع الأعشاب المقطعة."
+   "زينها بالأعشاب المفرومة."
   ]
  },
  {
@@ -6651,21 +6651,21 @@
    "Free Of...",
    "< 60 Mins"
   ],
-  "title_fr": "Pommes de terre cuites à la crème",
+  "title_fr": "Gratin de purée à la crème",
   "steps_fr": [
-   "Pellez et coupez les pommes de terre, faites cuire dans de l'eau salée bouillante jusqu'à ce qu'elles soient tendres, puis vidangez-les bien.",
-   "Masser jusqu'à ce qu'il soit lisse, mélanger avec de la mayonnaise, de la crème sure, du lait, des œufs légèrement battus, de la moutarde et du persil; assaisonner avec du sel et du poivre.",
-   "Appuyez sur le mélange à travers un tamis, cuillère mélange uniformément dans une casserole graissée.",
-   "Saupoudrer de fromages râpés.",
-   "Cuire dans un four modéré pendant 20 à 30 minutes ou jusqu'à doré."
+   "Pelez et coupez les pommes de terre, faites-les cuire à l'eau bouillante salée jusqu'à ce qu'elles soient tendres, puis égouttez bien.",
+   "Écrasez jusqu'à consistance lisse, mélangez avec la mayonnaise, la crème sure, le lait, les œufs légèrement battus, la moutarde et le persil ; salez et poivrez.",
+   "Passez le mélange au tamis et répartissez-le à la cuillère dans un plat graissé.",
+   "Saupoudrez de fromages râpés.",
+   "Faites cuire à four modéré 20 à 30 minutes, jusqu'à ce que le dessus soit doré."
   ],
-  "title_ar": "البطاطا المخفوقة",
+  "title_ar": "بطاطا مهروسة بالكريمة في الفرن",
   "steps_ar": [
-   "قم بتقشير البطاطا وتقطيعها، وقم بطهيها في الماء المالح المغلي حتى تكون ناعمة، واخرجها جيداً.",
-   "تمزق حتى تكون ناعمة ، مزج مع المايونيز ، الكريمة الحمضية ، الحليب ، البيض المضرب خفيفًا ، الخردل والبقدونس ؛ المذاق مع الملح والفلفل.",
-   "اضغط على الخليط من خلال جربة، ملعقة خليط بالتساوي في صحن مقلاة مدهن.",
-   "رشها بالجبن المكسر",
-   "خبز في فرن معتدل 20 - 30 دقيقة أو حتى ذهبية فوق."
+   "قشر البطاطا وقطعها واسلقها في ماء مملح يغلي حتى تنضج ثم صفها جيدًا.",
+   "اهرسها حتى تصير ملساء، واخلطها مع المايونيز والكريمة الحامضة والحليب والبيض المخفوق قليلًا والخردل والمعدنوس؛ تبّلها بالملح والفلفل.",
+   "مرر الخليط عبر مصفاة، ووزعه بالملعقة بالتساوي في طبق فرن مدهون.",
+   "رشها بالأجبان المبشورة.",
+   "اخبزها في فرن متوسط من 20 إلى 30 دقيقة أو حتى يصير وجهها ذهبيًا."
   ]
  },
  {
@@ -6700,25 +6700,25 @@
   ],
   "title_fr": "Poivrons grillés",
   "steps_fr": [
-   "Prenez plusieurs poivrons, nettoyés des tiges et des graines. Couper en bandes longitudinales. Il peut y en avoir quatre à six, selon la taille des poivrons et vos préférences.",
-   "Saisissez légèrement avec du sel et du poivre noir fraîchement moulu.",
-   "Brossez les deux côtés des bandes avec une bonne huile d'olive.",
-   "Placez le côté de la peau sur un gril chaud jusqu'à ce que les ampoules et les poivrons se ramolissent (3-8 minutes selon le gril). Vous pouvez laisser la peau un peu brun si vous le souhaitez.",
-   "Retournez les poivrons et grillez jusqu'à ce que le côté intérieur soit terminé (environ la moitié du temps du côté de la peau - 2-4 minutes).",
-   "Essayez ceci avec des poivrons de couleurs différentes. Peut-être ajouter quelques oignons verts.",
-   "Essayez ceci avec des poivrons d'Anaheim.",
-   "Essayez d'ajouter des tranches de courgettes aussi."
+   "Prenez plusieurs poivrons, retirez les pédoncules et les graines. Coupez-les en lanières dans la longueur, quatre à six selon leur taille et votre goût.",
+   "Assaisonnez LÉGÈREMENT de sel et de poivre noir fraîchement moulu.",
+   "Badigeonnez les deux faces des lanières de bonne huile d'olive.",
+   "Posez côté peau sur le gril chaud jusqu'à ce que la peau cloque et que les poivrons ramollissent (3 à 8 minutes selon le gril). Vous pouvez laisser brunir un peu la peau.",
+   "Retournez et grillez l'autre côté (environ la moitié du temps du côté peau : 2 à 4 minutes).",
+   "Essayez avec des poivrons de plusieurs couleurs. Ajoutez peut-être quelques oignons verts.",
+   "Essayez avec des piments Anaheim : très bon !",
+   "Ajoutez aussi des tranches de courgette."
   ],
-  "title_ar": "الفلفل المقلي",
+  "title_ar": "فلفل حلو مشوي",
   "steps_ar": [
-   "خذ بعض الفلفل المزروع، نظيف من الجذوع والبذور. تقطيعها إلى شرائط بطولية هذه يمكن أن تكون من أربعة إلى ستة اعتمادا على حجم الفلفل وتفضيلاتك.",
-   "طازج خفيف مع الملح والفلفل الأسود الطازج.",
-   "فرشاة كلا الجانبين من الشرائط مع زيت الزيتون الجيد.",
-   "ضع الجلد إلى أسفل على الشواية الساخنة ، حتى تتلائم بثور الجلد والفلفل (3-8 دقائق حسب الشواية). يمكنك أن تدع الجلد يحمر قليلاً إذا كنت ترغب في ذلك.",
-   "قم بتحويل الفلفل والشواء حتى يتم عمل الجانب الداخلي (حوالي نصف وقت الجانب الجلدي - 2-4 دقائق).",
-   "جرب هذا مع فلفل مختلف الألوان. ربما تضيف بعض البصل الأخضر",
-   "جرّب هذا مع فلفل (آناهايم) - جيد جداً -",
-   "حاولي إضافة القرع المقطوع أيضاً"
+   "خذ عدة حبات من الفلفل الحلو ونظفها من السويقات والبذور. قطعها طوليًا إلى شرائط، من أربعة إلى ستة حسب حجم الفلفل ورغبتك.",
+   "تبّلها بقليل جدًا من الملح والفلفل الأسود المطحون طازجًا.",
+   "ادهن الشرائط من الجهتين بزيت زيتون جيد.",
+   "ضعها على الشواية الساخنة والقشرة إلى الأسفل حتى تنتفخ القشرة ويلين الفلفل (من 3 إلى 8 دقائق حسب الشواية). يمكنك تركها تتحمر قليلًا.",
+   "اقلب الفلفل واشوه حتى تنضج الجهة الداخلية (حوالي نصف وقت جهة القشرة، من دقيقتين إلى 4 دقائق).",
+   "جربها بفلفل متعدد الألوان، وربما أضف بعض البصل الأخضر.",
+   "جربها بفلفل أناهايم، لذيذة جدًا!",
+   "جرب إضافة شرائح الكوسة أيضًا."
   ]
  },
  {
@@ -6749,17 +6749,17 @@
    "Lactose Free",
    "Free Of..."
   ],
-  "title_fr": "Caulifère à l'ail",
+  "title_fr": "Chou-fleur à l'ail",
   "steps_fr": [
-   "Chauffez l'huile dans une poêle antiadhésive lourde à feu moyen.",
-   "Sauter les 4 ingrédients suivants pendant 2-3 minutes, en remuant fréquemment.",
-   "Ajoutez de la soupe, couvrez la poêle et faites cuire encore 3-4 minutes ou jusqu'à ce que le chou-fleur soit tendre."
+   "Faites chauffer l'huile dans une poêle antiadhésive à fond épais à feu moyen-vif.",
+   "Faites revenir les 4 ingrédients suivants 2 à 3 minutes en remuant souvent.",
+   "Ajoutez le bouillon, couvrez et faites cuire encore 3 à 4 minutes, jusqu'à ce que le chou-fleur soit tendre."
   ],
-  "title_ar": "القرنبيط",
+  "title_ar": "قرنبيط بالثوم",
   "steps_ar": [
-   "تسخين الزيت في مقلاة ثقيلة غير لزجة على درجة حرارة متوسطة عالية.",
-   "قم بتسخين المكونات الأربعة التالية لمدة 2-3 دقائق، وتحريكها بشكل متكرر.",
-   "إضافة المخزون، تغطية المقلاة وطهي لمدة 3-4 دقائق أخرى أو حتى يكون الكرنب رقيق."
+   "سخّن الزيت في مقلاة سميكة غير لاصقة على نار متوسطة إلى قوية.",
+   "قلّ المكونات الأربعة التالية من دقيقتين إلى 3 دقائق مع التحريك المتكرر.",
+   "أضف المرق، غط المقلاة واطه من 3 إلى 4 دقائق أخرى أو حتى ينضج القرنبيط."
   ]
  },
  {
