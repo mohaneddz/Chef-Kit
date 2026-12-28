@@ -1382,22 +1382,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextPage => 'Next page';
 
   @override
-  String bowlSummary(int ready, int close) {
-    return '$ready ready, $close close';
-  }
-
-  @override
-  String bowlLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Your bowl, $count ingredients',
-      one: 'Your bowl, 1 ingredient',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get startCooking => 'Cook hands-free';
 
   @override
