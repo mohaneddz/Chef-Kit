@@ -15,6 +15,7 @@ import 'package:chefkit/views/widgets/favorite_sync_error.dart';
 import 'package:chefkit/views/widgets/login_required_modal.dart';
 import 'package:chefkit/views/widgets/recipe/favorite_button.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_cover.dart';
+import 'package:chefkit/views/widgets/wave_edge.dart';
 import 'package:chefkit/views/screens/recipe/companion_page.dart';
 import 'package:chefkit/views/screens/recipe/cooking_mode_page.dart';
 import 'package:chefkit/blocs/shopping/shopping_cubit.dart';
@@ -146,9 +147,9 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
                     children: [for (final tag in tags) _Tag(tag)],
                   ),
                 ],
-                const SizedBox(height: 28),
+                const _SectionRule(),
                 _ingredients(l10n, pantry),
-                const SizedBox(height: 28),
+                const _SectionRule(),
                 ..._steps(l10n, instructions, title),
               ],
             ),
@@ -183,48 +184,58 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
         const SizedBox(width: 8),
       ],
       flexibleSpace: FlexibleSpaceBar(
-        background: Hero(tag: 'recipe_${recipe.id}', child: cover),
+        background: Stack(
+          fit: StackFit.expand,
+          children: [
+            Hero(tag: 'recipe_${recipe.id}', child: cover),
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: WaveEdge(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                height: 32,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _facts(AppLocalizations l10n, bool isSimple) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        if (recipe.totalMinutes > 0)
-          _Fact(
-            Icons.timer_outlined,
-            l10n.total,
-            formatDuration(l10n, recipe.totalMinutes),
-          ),
-        if (!isSimple && recipe.prepTime > 0)
-          _Fact(
-            Icons.content_cut,
-            l10n.prepTimeLabel,
-            formatDuration(l10n, recipe.prepTime),
-          ),
-        if (!isSimple && recipe.cookTime > 0)
-          _Fact(
-            Icons.local_fire_department_outlined,
-            l10n.cookTimeLabel,
-            formatDuration(l10n, recipe.cookTime),
-          ),
+    return _FactPanel([
+      if (recipe.totalMinutes > 0)
         _Fact(
-          Icons.signal_cellular_alt,
-          l10n.levelLabel,
-          levelName(l10n, levelOf(recipe)),
+          Icons.timer_outlined,
+          l10n.total,
+          formatDuration(l10n, recipe.totalMinutes),
         ),
+      if (!isSimple && recipe.prepTime > 0)
         _Fact(
-          Icons.people_outline,
-          l10n.servingsLabel,
-          '${recipe.servingsCount}',
+          Icons.content_cut,
+          l10n.prepTimeLabel,
+          formatDuration(l10n, recipe.prepTime),
         ),
-        if (!isSimple && recipe.calories > 0)
-          _Fact(Icons.bolt_outlined, l10n.caloriesLabel, '${recipe.calories}'),
-      ],
-    );
+      if (!isSimple && recipe.cookTime > 0)
+        _Fact(
+          Icons.local_fire_department_outlined,
+          l10n.cookTimeLabel,
+          formatDuration(l10n, recipe.cookTime),
+        ),
+      _Fact(
+        Icons.signal_cellular_alt,
+        l10n.levelLabel,
+        levelName(l10n, levelOf(recipe)),
+      ),
+      _Fact(
+        Icons.people_outline,
+        l10n.servingsLabel,
+        '${recipe.servingsCount}',
+      ),
+      if (!isSimple && recipe.calories > 0)
+        _Fact(Icons.bolt_outlined, l10n.caloriesLabel, '${recipe.calories}'),
+    ]);
   }
 
   Widget _ingredients(AppLocalizations l10n, List<String> pantry) {
@@ -240,7 +251,13 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
                 ? l10n.itemsCount(lines.length)
                 : l10n.ownedOfTotal(owned.length, lines.length),
           ),
-          for (final line in lines)
+          for (final (index, line) in lines.indexed) ...[
+            if (index > 0)
+              Divider(
+                height: 1,
+                indent: 34,
+                color: Theme.of(context).dividerColor.withValues(alpha: 0.6),
+              ),
             _IngredientRow(
               _translated(line, state.ingredientTranslations),
               isOwned: pantry.isEmpty ? null : owned.contains(line),
@@ -248,6 +265,7 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
                   ? null
                   : swapFor(line, Localizations.localeOf(context).languageCode),
             ),
+          ],
           if (pantry.isNotEmpty && owned.length < lines.length)
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -373,6 +391,16 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
   }
 }
 
+class _SectionRule extends StatelessWidget {
+  const _SectionRule();
+
+  @override
+  Widget build(BuildContext context) => Divider(
+    height: 40,
+    color: Theme.of(context).dividerColor.withValues(alpha: 0.7),
+  );
+}
+
 class _SectionTitle extends StatelessWidget {
   final String title;
   final String detail;
@@ -407,6 +435,60 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
+/// The facts in equal columns, parted by faint lines. A short last row
+/// shares the full width.
+class _FactPanel extends StatelessWidget {
+  final List<_Fact> facts;
+
+  const _FactPanel(this.facts);
+
+  @override
+  Widget build(BuildContext context) {
+    final line = Theme.of(context).dividerColor.withValues(alpha: 0.7);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columnWidth = MediaQuery.textScalerOf(context).scale(100);
+        final columns = (constraints.maxWidth / columnWidth).floor().clamp(
+          1,
+          3,
+        );
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: context.cardSurface,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: line),
+          ),
+          child: Column(
+            children: [
+              for (var row = 0; row < facts.length; row += columns) ...[
+                if (row > 0)
+                  Divider(height: 1, color: line, indent: 16, endIndent: 16),
+                IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      for (final (index, fact)
+                          in facts.skip(row).take(columns).indexed) ...[
+                        if (index > 0)
+                          VerticalDivider(
+                            width: 1,
+                            color: line,
+                            indent: 12,
+                            endIndent: 12,
+                          ),
+                        Expanded(child: fact),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
 class _Fact extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -417,33 +499,21 @@ class _Fact extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MergeSemantics(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: context.cardSurface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Theme.of(context).dividerColor),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+        child: Column(
           children: [
             Icon(icon, size: 20, color: context.brandText),
-            const SizedBox(width: 8),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: TextStyle(fontSize: 12, color: context.mutedText),
-                ),
-                Text(
-                  value,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
+            const SizedBox(height: 4),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: context.mutedText),
+            ),
+            Text(
+              value,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
             ),
           ],
         ),

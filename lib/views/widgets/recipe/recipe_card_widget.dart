@@ -4,6 +4,7 @@ import 'package:chefkit/domain/models/recipe.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/widgets/recipe/favorite_button.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_cover.dart';
+import 'package:chefkit/views/widgets/wave_edge.dart';
 import 'package:chefkit/domain/recipe_level.dart';
 import 'package:flutter/material.dart';
 
@@ -67,8 +68,14 @@ class RecipeCardWidget extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   heroTag == null ? cover : Hero(tag: heroTag!, child: cover),
+                  Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: WaveEdge(color: context.cardSurface),
+                  ),
                   PositionedDirectional(
-                    bottom: 8,
+                    bottom: 16,
                     start: 8,
                     end: 8,
                     child: Align(
