@@ -4,6 +4,7 @@ import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/authentication/login_page.dart';
 import 'package:chefkit/views/screens/authentication/otp_verify_page.dart';
 import 'package:chefkit/views/screens/home_page.dart';
+import 'package:chefkit/views/widgets/google_sign_in_button.dart';
 import 'package:chefkit/views/widgets/text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,6 +46,14 @@ class _SingupPageState extends State<SingupPage> {
 
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
+        // A Google account needs no verification code or name step.
+        if (!state.loading && state.user != null && !state.signedUp) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const HomePage()),
+          );
+        }
+
         // The server can reject the email only once the name is sent.
         if (_askingName &&
             (state.fieldErrors['email'] != null ||
@@ -245,6 +254,7 @@ class _SingupPageState extends State<SingupPage> {
                         ),
                       ),
 
+                      if (!_askingName) const GoogleSignInButton(),
                       const SizedBox(height: 22),
 
                       if (_askingName)

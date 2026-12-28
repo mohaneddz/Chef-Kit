@@ -691,6 +691,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullName => 'Full Name';
 
   @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
   String get whatIsYourName => 'What\'s your name?';
 
   @override

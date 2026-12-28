@@ -209,6 +209,37 @@ def auth_login(email: str, password: str, device_token: Optional[str] = None) ->
     }
 
 
+def auth_google(id_token: str, device_token: Optional[str] = None) -> Dict[str, Any]:
+    """Exchange a Google ID token for a Supabase session, creating the profile once."""
+    response = supabase.auth.sign_in_with_id_token({"provider": "google", "token": id_token})
+    user, session = response.user, response.session
+    metadata = user.user_metadata or {}
+    full_name = metadata.get("full_name") or metadata.get("name")
+
+    client = supabase_admin or supabase
+    existing = client.table("users").select("user_id").eq("user_id", user.id).execute()
+    if not existing.data:
+        client.table("users").insert({
+            "user_id": user.id,
+            "user_full_name": full_name,
+            "user_email": user.email,
+            "user_avatar": metadata.get("avatar_url"),
+            "user_following_count": 0,
+            "user_followers_count": 0,
+            "user_recipes_count": 0,
+            "user_is_chef": False,
+        }).execute()
+
+    if device_token:
+        update_fcm_token(user.id, device_token)
+
+    return {
+        "access_token": session.access_token,
+        "refresh_token": session.refresh_token,
+        "user": {"id": user.id, "email": user.email, "full_name": full_name},
+    }
+
+
 def auth_refresh(refresh_token: str) -> Dict[str, Any]:
     """Refresh an access token using refresh token."""
     try:

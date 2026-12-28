@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:chefkit/domain/offline_provider.dart';
 import 'package:chefkit/common/token_storage.dart';
+import 'package:chefkit/common/google_identity.dart';
 import 'package:chefkit/common/firebase_messaging_service.dart';
 
 class AuthState {
@@ -52,14 +53,19 @@ class AuthState {
 }
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit({required this.baseUrl, required OfflineProvider offline})
-    : _offline = offline,
-      _tokenStorage = TokenStorage(),
-      super(AuthState());
+  AuthCubit({
+    required this.baseUrl,
+    required OfflineProvider offline,
+    Future<String?> Function() googleIdToken = requestGoogleIdToken,
+  }) : _offline = offline,
+       _googleIdToken = googleIdToken,
+       _tokenStorage = TokenStorage(),
+       super(AuthState());
 
   final String baseUrl;
   final OfflineProvider _offline;
   final TokenStorage _tokenStorage;
+  final Future<String?> Function() _googleIdToken;
   String? pendingEmail;
 
   void updateProfile({
@@ -215,48 +221,9 @@ class AuthCubit extends Cubit<AuthState> {
       // print('[AuthCubit] Response status: ${resp.statusCode}');
 
       if (resp.statusCode == 200) {
-        final data = jsonDecode(resp.body) as Map<String, dynamic>;
-        final accessToken = data['access_token'] as String?;
-        final refreshToken = data['refresh_token'] as String?;
-        final user = data['user'] as Map<String, dynamic>?;
-        final userId = user != null ? (user['id'] as String?) : null;
-
-        // Save tokens securely
-        if (userId != null && refreshToken != null) {
-          await _offline.saveRefreshToken(
-            userId: userId,
-            refreshToken: refreshToken,
-          );
-          await _tokenStorage.saveRefreshToken(refreshToken);
-          await _tokenStorage.saveUserId(userId);
-        }
-        if (accessToken != null) {
-          await _tokenStorage.saveAccessToken(accessToken);
-        }
-
-        // Note: FCM token is now sent with the login request (device_token param)
-
-        emit(
-          state.copyWith(
-            loading: false,
-            accessToken: accessToken,
-            userId: userId,
-            needsOtp: false,
-            user: user != null
-                ? UserModel(
-                    // Try multiple possible field names from backend
-                    fullName:
-                        user['full_name'] ??
-                        user['user_full_name'] ??
-                        user['name'] ??
-                        'User',
-                    email: user['email'] ?? email,
-                    phoneNumber:
-                        user['phone_number'] ?? user['phoneNumber'] ?? '',
-                    bio: user['bio'] ?? '',
-                  )
-                : state.user,
-          ),
+        await _startSession(
+          jsonDecode(resp.body) as Map<String, dynamic>,
+          email,
         );
       } else if (resp.statusCode == 403 && resp.body.contains('unverified')) {
         // Unverified email: set needsOtp and remember email
@@ -289,6 +256,80 @@ class AuthCubit extends Cubit<AuthState> {
           : e.toString();
       emit(state.copyWith(loading: false, error: errorMsg));
     }
+  }
+
+  Future<void> loginWithGoogle() async {
+    emit(state.copyWith(loading: true, error: null, fieldErrors: {}));
+    try {
+      final idToken = await _googleIdToken();
+      if (idToken == null) {
+        emit(state.copyWith(loading: false));
+        return;
+      }
+      final deviceToken = isFirebaseSupported
+          ? FirebaseMessagingService().fcmToken
+          : null;
+      final resp = await http
+          .post(
+            Uri.parse('$baseUrl/auth/google'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'id_token': idToken,
+              if (deviceToken != null) 'device_token': deviceToken,
+            }),
+          )
+          .timeout(const Duration(seconds: 10));
+      if (resp.statusCode != 200) throw Exception(resp.body);
+      await _startSession(jsonDecode(resp.body) as Map<String, dynamic>, '');
+    } catch (_) {
+      emit(
+        state.copyWith(
+          loading: false,
+          error: 'Google sign-in failed. Please try again.',
+        ),
+      );
+    }
+  }
+
+  Future<void> _startSession(Map<String, dynamic> data, String email) async {
+    final accessToken = data['access_token'] as String?;
+    final refreshToken = data['refresh_token'] as String?;
+    final user = data['user'] as Map<String, dynamic>?;
+    final userId = user != null ? (user['id'] as String?) : null;
+
+    if (userId != null && refreshToken != null) {
+      await _offline.saveRefreshToken(
+        userId: userId,
+        refreshToken: refreshToken,
+      );
+      await _tokenStorage.saveRefreshToken(refreshToken);
+      await _tokenStorage.saveUserId(userId);
+    }
+    if (accessToken != null) {
+      await _tokenStorage.saveAccessToken(accessToken);
+    }
+
+    emit(
+      state.copyWith(
+        loading: false,
+        accessToken: accessToken,
+        userId: userId,
+        needsOtp: false,
+        user: user != null
+            ? UserModel(
+                // Try multiple possible field names from backend
+                fullName:
+                    user['full_name'] ??
+                    user['user_full_name'] ??
+                    user['name'] ??
+                    'User',
+                email: user['email'] ?? email,
+                phoneNumber: user['phone_number'] ?? user['phoneNumber'] ?? '',
+                bio: user['bio'] ?? '',
+              )
+            : state.user,
+      ),
+    );
   }
 
   Future<void> verifyOtp(String email, String token) async {

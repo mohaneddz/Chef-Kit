@@ -27,7 +27,7 @@ from services import (
     mark_notification_read,
     mark_all_notifications_read,
     auth_signup,
-    auth_login,
+    auth_google, auth_login,
     auth_refresh,
     auth_logout,
     auth_verify_email_otp,
@@ -218,6 +218,19 @@ def login():
             status = 403
             msg = "unverified_email"
         return jsonify({"error": msg}), status
+
+
+@app.route("/auth/google", methods=["POST"])
+def google_login():
+    payload = request.get_json() or {}
+    id_token = payload.get("id_token")
+    if not id_token:
+        return jsonify({"error": "id_token is required"}), 400
+    try:
+        return jsonify(auth_google(id_token, payload.get("device_token"))), 200
+    except Exception as e:
+        print(f"[google_login] {e}")
+        return jsonify({"error": "google_sign_in_failed"}), 401
 
 
 @app.route("/auth/refresh", methods=["POST"])

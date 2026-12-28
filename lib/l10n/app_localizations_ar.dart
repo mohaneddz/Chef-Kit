@@ -689,6 +689,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fullName => 'الاسم الكامل';
 
   @override
+  String get continueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
   String get whatIsYourName => 'ما اسمك؟';
 
   @override

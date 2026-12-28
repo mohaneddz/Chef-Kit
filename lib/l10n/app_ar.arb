@@ -204,6 +204,7 @@
   "createAccount": "إنشاء حساب",
   "joinUsSubtitle": "انضم إلينا لبدء الطهي",
   "fullName": "الاسم الكامل",
+  "continueWithGoogle": "المتابعة باستخدام Google",
   "whatIsYourName": "ما اسمك؟",
   "confirmPassword": "تأكيد كلمة المرور",
   "alreadyHaveAccount": "هل لديك حساب بالفعل؟ ",
