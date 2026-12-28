@@ -7,9 +7,7 @@ import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/inventory/fridge_scanner_page.dart';
-import 'package:chefkit/views/widgets/cook_sheet.dart';
 import 'package:chefkit/views/widgets/inventory/ingredient_card.dart';
-import 'package:chefkit/views/widgets/inventory/kitchen_bowl.dart';
 import 'package:chefkit/views/screens/inventory/shopping_list_page.dart';
 import 'package:chefkit/views/widgets/inventory/voice_add_button.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
@@ -108,6 +106,20 @@ class _InventoryPageState extends State<InventoryPage> {
               title: l10n.inventoryTitle,
               subtitle: l10n.inventorySubtitle,
             ),
+            floatingActionButton: ElevatedButton.icon(
+              key: const Key('openFridgeScanner'),
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(0, 56),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                elevation: 4,
+              ),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const FridgeScannerPage()),
+              ),
+              icon: const Icon(Icons.document_scanner_outlined),
+              label: Text(l10n.scanFridge),
+            ),
             body: CustomScrollView(
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               slivers: [
@@ -136,25 +148,6 @@ class _InventoryPageState extends State<InventoryPage> {
                                 onAdd: (item) => context
                                     .read<InventoryBloc>()
                                     .add(AddIngredientEvent(item)),
-                              ),
-                              ElevatedButton.icon(
-                                key: const Key('openFridgeScanner'),
-                                style: ElevatedButton.styleFrom(
-                                  minimumSize: const Size(0, 52),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
-                                  ),
-                                ),
-                                onPressed: () => Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => const FridgeScannerPage(),
-                                  ),
-                                ),
-                                icon: const Icon(
-                                  Icons.document_scanner_outlined,
-                                ),
-                                label: Text(l10n.scanFridge),
                               ),
                             ],
                           ),
@@ -217,23 +210,8 @@ class _InventoryPageState extends State<InventoryPage> {
                           ],
                         ),
                       ),
-                    if (state.available.isNotEmpty &&
-                        query.isEmpty &&
-                        !isSimple)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Center(
-                          child: KitchenBowl(
-                            items: state.available,
-                            onTap: () => showCookSheet(
-                              context,
-                              onChooseIngredients: () =>
-                                  setState(() => _pantryOnly = false),
-                            ),
-                          ),
-                        ),
-                      ),
                     if (useSoon != null &&
+                        _pantryOnly &&
                         state.available.isNotEmpty &&
                         query.isEmpty &&
                         !isSimple)
@@ -263,7 +241,7 @@ class _InventoryPageState extends State<InventoryPage> {
                   )
                 else
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
                     sliver: SliverGrid.builder(
                       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent:
