@@ -1404,7 +1404,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get listeningHint =>
-      'À l’écoute. Dites suivant, retour, répète ou stop';
+      'À l’écoute. Dites suivant, retour, répète, terminer ou stop';
+
+  @override
+  String get listeningSoon => 'Lecture de l’étape. Parlez à la fin';
 
   @override
   String get useVoice => 'Utiliser ma voix';

@@ -2515,8 +2515,14 @@ abstract class AppLocalizations {
   /// No description provided for @listeningHint.
   ///
   /// In en, this message translates to:
-  /// **'Listening. Say next, back, repeat or stop'**
+  /// **'Listening. Say next, back, repeat, finish or stop'**
   String get listeningHint;
+
+  /// No description provided for @listeningSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the step. Speak when it ends'**
+  String get listeningSoon;
 
   /// No description provided for @useVoice.
   ///

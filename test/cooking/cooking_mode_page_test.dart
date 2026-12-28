@@ -58,6 +58,10 @@ void main() {
     expect(voice.spoken.last, 'Boil the water.');
     expect(voice.onHeard, isNotNull);
 
+    voice.onHeard!('repeat');
+    await tester.pumpAndSettle();
+    expect(voice.spoken.where((s) => s == 'Boil the water.'), hasLength(2));
+
     voice.onHeard!('stop');
     await tester.pumpAndSettle();
     expect(voice.onHeard, isNull);

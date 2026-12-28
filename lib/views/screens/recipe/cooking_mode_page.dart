@@ -47,6 +47,7 @@ class _CookingModePageState extends State<CookingModePage>
   int _step = 0;
   bool _isListening = false;
   bool? _isReadingAloud;
+  bool _isSpeaking = false;
 
   /// Counts readings, so that only the latest one reopens the microphone.
   int _reading = 0;
@@ -109,15 +110,21 @@ class _CookingModePageState extends State<CookingModePage>
   /// Reads the step with the microphone closed, so it does not hear itself.
   Future<void> _read() async {
     final reading = ++_reading;
+    // First, so late words from the last step are dropped at once.
+    final closed = _voice.stopListening();
     await _voice.hush();
-    await _voice.stopListening();
+    await closed;
+    if (!mounted || reading != _reading) return;
     if (_isReadingAloud!) {
+      setState(() => _isSpeaking = true);
       await _voice.speak(
         widget.steps[_step],
         widget.stepsLanguage ?? _language,
       );
     }
-    if (mounted && reading == _reading && _isListening) await _openMicrophone();
+    if (!mounted || reading != _reading) return;
+    setState(() => _isSpeaking = false);
+    if (_isListening) await _openMicrophone();
   }
 
   Future<void> _openMicrophone() async {
@@ -140,6 +147,8 @@ class _CookingModePageState extends State<CookingModePage>
         _goTo(_step - 1);
       case VoiceCommand.repeat:
         unawaited(_read());
+      case VoiceCommand.finish:
+        if (_step == widget.steps.length - 1) Navigator.pop(context);
       case VoiceCommand.stop:
         _toggleListening();
       case null:
@@ -252,7 +261,11 @@ class _CookingModePageState extends State<CookingModePage>
                 ),
                 icon: Icon(_isListening ? Icons.mic : Icons.mic_off_outlined),
                 label: Text(
-                  _isListening ? l10n.listeningHint : l10n.useVoice,
+                  !_isListening
+                      ? l10n.useVoice
+                      : _isSpeaking
+                      ? l10n.listeningSoon
+                      : l10n.listeningHint,
                   textAlign: TextAlign.center,
                 ),
               ),

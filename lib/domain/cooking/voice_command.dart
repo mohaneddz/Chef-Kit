@@ -1,17 +1,19 @@
 /// What a cook can say while their hands are busy.
-enum VoiceCommand { next, back, repeat, stop }
+enum VoiceCommand { next, back, repeat, finish, stop }
 
 const _words = {
   'en': {
     VoiceCommand.next: ['next', 'continue'],
     VoiceCommand.back: ['back', 'previous'],
     VoiceCommand.repeat: ['repeat', 'again'],
+    VoiceCommand.finish: ['finish', 'finished', 'done'],
     VoiceCommand.stop: ['stop', 'quiet'],
   },
   'fr': {
     VoiceCommand.next: ['suivant', 'suivante', 'continue'],
     VoiceCommand.back: ['retour', 'précédent', 'précédente'],
     VoiceCommand.repeat: ['répète', 'répéter', 'encore'],
+    VoiceCommand.finish: ['terminer', 'terminé', 'fini'],
     VoiceCommand.stop: ['stop', 'arrête', 'silence'],
   },
   // Standard Arabic and the Algerian words for the same thing.
@@ -19,6 +21,7 @@ const _words = {
     VoiceCommand.next: ['التالي', 'التالية', 'بعدها', 'الجاية', 'زيد'],
     VoiceCommand.back: ['السابق', 'السابقة', 'رجوع', 'ارجع', 'ولي'],
     VoiceCommand.repeat: ['أعد', 'اعد', 'كرر', 'عاود'],
+    VoiceCommand.finish: ['انتهيت', 'خلاص', 'كملت', 'خلصت'],
     VoiceCommand.stop: ['توقف', 'قف', 'أسكت', 'اسكت', 'حبس'],
   },
 };

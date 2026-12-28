@@ -9,6 +9,13 @@ void main() {
     expect(voiceCommandIn('زيد', 'ar'), VoiceCommand.next);
   });
 
+  test('hears finish and repeat', () {
+    expect(voiceCommandIn('I am done', 'en'), VoiceCommand.finish);
+    expect(voiceCommandIn('repeat', 'en'), VoiceCommand.repeat);
+    expect(voiceCommandIn('terminer', 'fr'), VoiceCommand.finish);
+    expect(voiceCommandIn('خلاص', 'ar'), VoiceCommand.finish);
+  });
+
   test('takes the last command said and ignores other talk', () {
     expect(voiceCommandIn('next no go back', 'en'), VoiceCommand.back);
     expect(voiceCommandIn('the nextdoor bakery', 'en'), isNull);
