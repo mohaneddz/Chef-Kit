@@ -1403,11 +1403,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get readStepsAloud => 'Lire les étapes à voix haute';
 
   @override
-  String get listeningHint =>
-      'À l’écoute. Dites suivant, retour, répète, terminer ou stop';
+  String get listeningHint => 'Dites suivant, retour, répète';
 
   @override
-  String get listeningSoon => 'Lecture de l’étape. Parlez à la fin';
+  String get listeningSoon => 'Lecture…';
 
   @override
   String get useVoice => 'Utiliser ma voix';

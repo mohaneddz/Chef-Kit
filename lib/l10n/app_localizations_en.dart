@@ -1391,11 +1391,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readStepsAloud => 'Read steps aloud';
 
   @override
-  String get listeningHint =>
-      'Listening. Say next, back, repeat, finish or stop';
+  String get listeningHint => 'Say next, back or repeat';
 
   @override
-  String get listeningSoon => 'Reading the step. Speak when it ends';
+  String get listeningSoon => 'Reading…';
 
   @override
   String get useVoice => 'Use my voice';

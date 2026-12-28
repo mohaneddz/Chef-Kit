@@ -1386,10 +1386,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get readStepsAloud => 'قراءة الخطوات بصوت عالٍ';
 
   @override
-  String get listeningHint => 'أنا أستمع. قل التالي، رجوع، عاود، خلاص أو توقف';
+  String get listeningHint => 'قل: قدم، ارجع، عاود';
 
   @override
-  String get listeningSoon => 'أقرأ الخطوة. تكلم عند الانتهاء';
+  String get listeningSoon => 'أقرأ…';
 
   @override
   String get useVoice => 'استعمل صوتي';

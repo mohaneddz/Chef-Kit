@@ -20,25 +20,25 @@ abstract class CookVoice {
 
 const _locales = {'en': 'en_US', 'fr': 'fr_FR', 'ar': 'ar_DZ'};
 
-/// The recogniser is busy for a moment after a session ends, and its closing
-/// beep comes after it reports done.
+/// The recogniser is busy for a moment after a session ends.
 const _restartPause = Duration(milliseconds: 300);
-const _closingBeep = Duration(milliseconds: 400);
+
+/// The closing beep starts after the session is cancelled and lasts most of a
+/// second.
+const _closingBeep = Duration(milliseconds: 1500);
 
 class DeviceCookVoice implements CookVoice {
   final _tts = FlutterTts();
   final _speech = SpeechToText();
   ({String language, void Function(String) onHeard})? _wanted;
   Timer? _restart;
-  Future<void> _released = Future.value();
+  Timer? _unmute;
 
   @override
   Future<void> speak(String text, String language) async {
-    // The microphone is shut while the phone talks: it would hear itself, and
-    // the muted beep would mute the voice too.
+    // The microphone is shut while the phone talks: it would hear itself.
     final interrupted = _wanted;
     if (interrupted != null) await stopListening();
-    await _released;
     await _tts.awaitSpeakCompletion(true);
     await _tts.setLanguage(language == 'ar' ? 'ar' : _locales[language]!);
     await _tts.speak(text);
@@ -65,7 +65,7 @@ class DeviceCookVoice implements CookVoice {
       if (status == SpeechToText.doneStatus) _listenAgain();
     };
     _speech.errorListener = (_) => _listenAgain();
-    await _released;
+    _unmute?.cancel();
     await ListeningCues.mute(true);
     if (_wanted == wanted) await _startSession();
     return true;
@@ -95,14 +95,11 @@ class DeviceCookVoice implements CookVoice {
   }
 
   @override
-  Future<void> stopListening() {
-    if (_wanted == null) return _released;
+  Future<void> stopListening() async {
+    if (_wanted == null) return;
     _wanted = null;
     _restart?.cancel();
-    return _released = () async {
-      await _speech.cancel();
-      await Future<void>.delayed(_closingBeep);
-      await ListeningCues.mute(false);
-    }();
+    await _speech.cancel();
+    _unmute = Timer(_closingBeep, () => unawaited(ListeningCues.mute(false)));
   }
 }

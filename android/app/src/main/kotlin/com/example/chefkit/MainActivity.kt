@@ -1,6 +1,7 @@
 package com.example.chefkit
 
 import android.media.AudioManager
+import android.util.Log
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -31,14 +32,20 @@ class MainActivity : FlutterActivity() {
         super.onPause()
     }
 
-    // The recogniser's beep plays on the media stream. Only undo a mute that
-    // was set here, never one the user chose.
+    // The recogniser's beep plays as a notification sound. Only undo a mute
+    // that was set here, never one the user chose.
     private fun muteCues(isMuted: Boolean) {
         val audio = getSystemService(AUDIO_SERVICE) as AudioManager
         if (isMuted == hasMutedCues) return
-        if (isMuted && audio.isStreamMute(AudioManager.STREAM_MUSIC)) return
+        val stream = AudioManager.STREAM_NOTIFICATION
+        if (isMuted && audio.isStreamMute(stream)) return
         val direction = if (isMuted) AudioManager.ADJUST_MUTE else AudioManager.ADJUST_UNMUTE
-        audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, direction, 0)
-        hasMutedCues = isMuted
+        try {
+            audio.adjustStreamVolume(stream, direction, 0)
+            hasMutedCues = isMuted
+        } catch (error: SecurityException) {
+            // Do Not Disturb is on, so the phone is already quiet.
+            Log.w("ChefKit", "Listening beep left as it is", error)
+        }
     }
 }
