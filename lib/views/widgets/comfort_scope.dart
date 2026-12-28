@@ -29,6 +29,9 @@ class ComfortScope extends StatelessWidget {
       child: Theme(
         data: theme.copyWith(
           dividerColor: comfort.hasHighContrast ? ink : null,
+          colorScheme: comfort.hasHighContrast
+              ? theme.colorScheme.copyWith(outline: ink, outlineVariant: ink)
+              : null,
           pageTransitionsTheme: comfort.hasLessMovement
               ? const PageTransitionsTheme(
                   builders: {

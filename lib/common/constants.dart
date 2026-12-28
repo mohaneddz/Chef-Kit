@@ -123,6 +123,8 @@ final ThemeData lightTheme = ThemeData(
     onSecondaryContainer: AppColors.brandDeep,
     onSurface: Colors.black87,
     onBackground: Colors.black87,
+    outline: const Color(0xFFE3D8CD),
+    outlineVariant: const Color(0xFFEEE6DE),
   ),
 
   appBarTheme: const AppBarTheme(
@@ -230,6 +232,8 @@ final ThemeData darkTheme = ThemeData(
     onSecondaryContainer: AppColors.brandSoft,
     onSurface: AppColors.darkTextPrimary,
     onBackground: AppColors.darkTextPrimary,
+    outline: AppColors.darkBorder,
+    outlineVariant: AppColors.darkBorder,
   ),
 
   appBarTheme: const AppBarTheme(
