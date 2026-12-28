@@ -43,6 +43,9 @@ if SUPABASE_SERVICE_ROLE_KEY:
 else:
     print("[Supabase] WARNING: No SUPABASE_SERVICE_ROLE_KEY - some operations may fail!")
 
+# Tables have row level security, so queries go through the secret key.
+db: Client = supabase_admin or supabase
+
 print(f"[Supabase] supabase_admin available: {supabase_admin is not None}")
 
 

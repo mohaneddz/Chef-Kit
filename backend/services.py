@@ -8,7 +8,7 @@ import os
 import json
 import firebase_admin
 from firebase_admin import credentials, messaging
-from supabase_client import supabase, supabase_admin
+from supabase_client import db, supabase, supabase_admin
 from supabase_client import set_postgrest_token
 
 # Firebase Admin initialization (tries: env JSON -> env path -> local file)
@@ -59,7 +59,7 @@ def auth_signup(email: str, password: str, full_name: Optional[str] = None) -> D
     """Sign up a user via Supabase Auth and create user profile."""
     
     try:
-        existing = supabase.table("users").select("user_email").eq("user_email", email).execute()
+        existing = db.table("users").select("user_email").eq("user_email", email).execute()
         if existing.data and len(existing.data) > 0:
             raise ValueError("email_exists: User with this email already exists")
     except ValueError:
@@ -79,7 +79,7 @@ def auth_signup(email: str, password: str, full_name: Optional[str] = None) -> D
             if user_id:
                 default_avatar = "https://via.placeholder.com/250/FF6B6B/FFFFFF?text=Chef"
                 try:
-                    supabase.table("users").insert({
+                    db.table("users").insert({
                         "user_id": user_id,
                         "user_full_name": full_name,
                         "user_email": email,
@@ -167,10 +167,10 @@ def auth_login(email: str, password: str, device_token: Optional[str] = None) ->
         full_name = user_metadata.get('full_name') if user_metadata else None
         
         try:
-            existing = supabase.table("users").select("user_id").eq("user_id", user_id).single().execute()
+            existing = db.table("users").select("user_id").eq("user_id", user_id).single().execute()
             # If no data, insert a profile with name from metadata if available
             if not getattr(existing, "data", None):
-                _ = supabase.table("users").insert({
+                _ = db.table("users").insert({
                     "user_id": user_id,
                     "user_full_name": full_name,
                     "user_email": user_email,
@@ -182,7 +182,7 @@ def auth_login(email: str, password: str, device_token: Optional[str] = None) ->
                 }).execute()
         except Exception:
             # Attempt insert blindly if select failed
-            _ = supabase.table("users").insert({
+            _ = db.table("users").insert({
                 "user_id": user_id,
                 "user_full_name": full_name,
                 "user_email": user_email,
@@ -305,7 +305,7 @@ def auth_verify_email_otp(email: str, token: str) -> Dict[str, Any]:
 # Users
 # -----------------------------
 def get_all_users() -> List[Dict[str, Any]]:
-    resp = supabase.table("users").select("*").execute()
+    resp = db.table("users").select("*").execute()
     data = _extract_response_data(resp)
     if data is None:
         raise RuntimeError("Failed to fetch users")
@@ -315,7 +315,7 @@ def get_all_users() -> List[Dict[str, Any]]:
 def get_user(user_id: str) -> Optional[Dict[str, Any]]:
     """Get user by ID. If not found in public.users, create a minimal profile."""
     try:
-        resp = supabase.table("users").select("*").eq("user_id", user_id).single().execute()
+        resp = db.table("users").select("*").eq("user_id", user_id).single().execute()
         if resp.data:
 
             return resp.data
@@ -336,7 +336,7 @@ def get_user(user_id: str) -> Optional[Dict[str, Any]]:
             "user_recipes_count": 0,
             "user_is_chef": False,
         }
-        resp = supabase.table("users").insert(minimal_profile).execute()
+        resp = db.table("users").insert(minimal_profile).execute()
         if resp.data and len(resp.data) > 0:
             return resp.data[0]
         return minimal_profile
@@ -345,13 +345,13 @@ def get_user(user_id: str) -> Optional[Dict[str, Any]]:
 
 
 def create_user(data: Dict[str, Any]) -> Dict[str, Any]:
-    resp = supabase.table("users").insert(data).execute()
+    resp = db.table("users").insert(data).execute()
     result = _extract_response_data(resp)
     return result
 
 
 def update_user(user_id: str, data: Dict[str, Any]) -> Dict[str, Any]:
-    resp = supabase.table("users").update(data).eq("user_id", user_id).execute()
+    resp = db.table("users").update(data).eq("user_id", user_id).execute()
     result = _extract_response_data(resp)
     if isinstance(result, list) and result:
         return result[0]
@@ -372,7 +372,7 @@ _RECIPE_COLUMNS = (
 )
 
 def get_all_recipes(tag: Optional[str] = None) -> List[Dict[str, Any]]:
-    query = supabase.table("recipe").select(_RECIPE_COLUMNS)
+    query = db.table("recipe").select(_RECIPE_COLUMNS)
     if tag:
         query = query.contains("recipe_tags", [tag])
     # Limit to 100 to show more recipes
@@ -385,7 +385,7 @@ def get_seasonal_recipes() -> List[Dict[str, Any]]:
     """
     Get all recipes marked as seasonal.
     """
-    query = supabase.table("recipe").select(_RECIPE_COLUMNS).eq("recipe_is_seasonal", True)
+    query = db.table("recipe").select(_RECIPE_COLUMNS).eq("recipe_is_seasonal", True)
     # Limit to 20 for now
     resp = query.limit(20).execute()
     data = _extract_response_data(resp)
@@ -397,19 +397,19 @@ def get_recipes_result(ingredients: List[str] = None) -> List[Dict[str, Any]]:
     Get a fixed list of 10 recipes for the results page.
     TODO: Implement actual logic for recipe results based on ingredients/preferences.
     """
-    resp = supabase.table("recipe").select(_RECIPE_COLUMNS).limit(10).execute()
+    resp = db.table("recipe").select(_RECIPE_COLUMNS).limit(10).execute()
     data = _extract_response_data(resp)
     return data or []
 
 
 def get_recipe(recipe_id: str) -> Dict[str, Any]:
-    resp = supabase.table("recipe").select("*").eq("recipe_id", recipe_id).single().execute()
+    resp = db.table("recipe").select("*").eq("recipe_id", recipe_id).single().execute()
     data = _extract_response_data(resp)
     return data or {}
 
 
 def create_recipe(data: Dict[str, Any]) -> Dict[str, Any]:
-    resp = supabase.table("recipe").insert(data).execute()
+    resp = db.table("recipe").insert(data).execute()
     result = _extract_response_data(resp)
     
     # Notify followers
@@ -428,7 +428,7 @@ def create_recipe(data: Dict[str, Any]) -> Dict[str, Any]:
             
             if owner_id:
                 # Get followers
-                followers_resp = supabase.table("follows").select("follower_id").eq("following_id", owner_id).execute()
+                followers_resp = db.table("follows").select("follower_id").eq("following_id", owner_id).execute()
                 followers = _extract_response_data(followers_resp)
                 
                 if followers:
@@ -442,7 +442,7 @@ def create_recipe(data: Dict[str, Any]) -> Dict[str, Any]:
                             "notification_data": {"recipe_id": recipe_id, "chef_id": owner_id}
                         })
                     
-                        supabase.table("notifications").insert(notifications).execute()
+                        db.table("notifications").insert(notifications).execute()
                         
                         # Send Push Notifications
                         for n in notifications:
@@ -455,12 +455,12 @@ def create_recipe(data: Dict[str, Any]) -> Dict[str, Any]:
 
 def update_recipe(recipe_id: str, data: Dict[str, Any]) -> Dict[str, Any]:
     # Execute update
-    resp = supabase.table("recipe").update(data).eq("recipe_id", recipe_id).execute()
+    resp = db.table("recipe").update(data).eq("recipe_id", recipe_id).execute()
     result = _extract_response_data(resp)
     
     # If empty response (due to RLS), fetch the updated record
     if not result or (isinstance(result, list) and len(result) == 0):
-        fetch_resp = supabase.table("recipe").select("*").eq("recipe_id", recipe_id).single().execute()
+        fetch_resp = db.table("recipe").select("*").eq("recipe_id", recipe_id).single().execute()
         result = _extract_response_data(fetch_resp)
     
     if isinstance(result, list) and result:
@@ -472,7 +472,7 @@ def update_recipe(recipe_id: str, data: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def delete_recipe(recipe_id: str) -> None:
-    resp = supabase.table("recipe").delete().eq("recipe_id", recipe_id).execute()
+    resp = db.table("recipe").delete().eq("recipe_id", recipe_id).execute()
     _extract_response_data(resp)
     return None
 
@@ -481,13 +481,13 @@ def delete_recipe(recipe_id: str) -> None:
 # Ingredients
 # -----------------------------
 def get_all_ingredients() -> List[Dict[str, Any]]:
-    resp = supabase.table("ingredients").select("*").execute()
+    resp = db.table("ingredients").select("*").execute()
     data = _extract_response_data(resp)
     return data or []
 
 
 def get_ingredient(ingredient_id: str) -> Dict[str, Any]:
-    resp = supabase.table("ingredients").select("*").eq("ingredient_id", ingredient_id).single().execute()
+    resp = db.table("ingredients").select("*").eq("ingredient_id", ingredient_id).single().execute()
     data = _extract_response_data(resp)
     if isinstance(data, dict) and data:
         return data
@@ -498,7 +498,7 @@ def get_ingredient(ingredient_id: str) -> Dict[str, Any]:
 
 
 def create_ingredient(data: Dict[str, Any]) -> Dict[str, Any]:
-    resp = supabase.table("ingredients").insert(data).execute()
+    resp = db.table("ingredients").insert(data).execute()
     data = _extract_response_data(resp)
     return data
 
@@ -648,28 +648,28 @@ def mark_all_notifications_read(user_id: str) -> List[Dict[str, Any]]:
 # -----------------------------
 def get_chefs_on_fire() -> List[Dict[str, Any]]:
     """Get all chefs that are marked as 'on fire'."""
-    resp = supabase.table("users").select("*").eq("user_is_on_fire", True).eq("user_is_chef", True).execute()
+    resp = db.table("users").select("*").eq("user_is_on_fire", True).eq("user_is_chef", True).execute()
     data = _extract_response_data(resp)
     return data or []
 
 
 def get_chef_by_id(chef_id: str) -> Dict[str, Any]:
     """Get a specific chef by ID."""
-    resp = supabase.table("users").select("*").eq("user_id", chef_id).single().execute()
+    resp = db.table("users").select("*").eq("user_id", chef_id).single().execute()
     data = _extract_response_data(resp)
     return data or {}
 
 
 def get_recipes_by_chef(chef_id: str) -> List[Dict[str, Any]]:
     """Get all recipes created by a specific chef."""
-    resp = supabase.table("recipe").select("*").eq("recipe_owner", chef_id).execute()
+    resp = db.table("recipe").select("*").eq("recipe_owner", chef_id).execute()
     data = _extract_response_data(resp)
     return data or []
 
 
 def get_trending_recipes() -> List[Dict[str, Any]]:
     """Get all recipes marked as trending."""
-    resp = supabase.table("recipe").select(_RECIPE_COLUMNS).eq("recipe_is_trending", True).limit(10).execute()
+    resp = db.table("recipe").select(_RECIPE_COLUMNS).eq("recipe_is_trending", True).limit(10).execute()
     data = _extract_response_data(resp)
     return data or []
 

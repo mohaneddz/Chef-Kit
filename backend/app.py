@@ -45,7 +45,7 @@ from services import (
     send_scheduled_recipe_notification,
 )
 from auth import token_required, optional_token
-from supabase_client import set_postgrest_token
+from supabase_client import db, set_postgrest_token
 from supabase_client import (
     supabase,
     supabase_admin,
@@ -113,7 +113,7 @@ def _user_headers(access_token: str) -> dict[str, str]:
 def _auth_email_exists(email: str) -> bool:
     """Check if email exists in public.users table (simpler than auth lookup)."""
     try:
-        result = supabase.table("users").select("user_id").eq("user_email", email).limit(1).execute()
+        result = db.table("users").select("user_id").eq("user_email", email).limit(1).execute()
         return bool(getattr(result, "data", None))
     except Exception:
         return False

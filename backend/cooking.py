@@ -4,7 +4,7 @@ Provides functionality to find the best matching recipe based on available ingre
 and time constraints using a scoring heuristic.
 """
 from typing import List, Dict, Any, Optional
-from supabase_client import supabase
+from supabase_client import db, supabase
 
 
 def _parse_time(time_str: str) -> int:
@@ -49,7 +49,7 @@ def generate_cooking_instructions(ingredients: List[str], time: Optional[str] = 
         desired_time_minutes = _parse_time(time) if time else float('inf')
         
         # Fetch all recipes from database
-        resp = supabase.table("recipe").select("*").execute()
+        resp = db.table("recipe").select("*").execute()
         
         recipes = resp.data if resp.data else []
         
