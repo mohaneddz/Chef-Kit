@@ -7,18 +7,25 @@ that hits the time limit still leaves usable output.
 Source: kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews
 Model: huggingface.co/facebook/nllb-200-distilled-1.3B (CC BY NC 4.0)
 """
+import ctypes
 import gzip
 import json
 import re
 import subprocess
 import sys
+import sysconfig
 import time
 import uuid
 from pathlib import Path
 
 import pandas as pd
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "ctranslate2"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "ctranslate2", "nvidia-cublas-cu12"], check=True)
+# CTranslate2 is built for CUDA 12, which the image may not ship, and only finds
+# these libraries if they are already loaded.
+LIBRARIES = Path(sysconfig.get_path("purelib")) / "nvidia"
+for name in ("libcublasLt.so.12", "libcublas.so.12"):
+    ctypes.CDLL(str(next(LIBRARIES.rglob(name))), mode=ctypes.RTLD_GLOBAL)
 import ctranslate2
 from transformers import AutoTokenizer
 
