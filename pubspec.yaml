@@ -41,6 +41,7 @@ dependencies:
   speech_to_text: ^7.4.0
   google_sign_in: ^7.2.0
   flutter_onnxruntime: ^1.10.0
+  flutter_svg: ^2.3.4
 
 dev_dependencies:
   flutter_test:
@@ -65,6 +66,7 @@ flutter:
     - assets/images/dishes/
     - assets/images/chefs/
     - assets/images/icon/
+    - assets/images/states/
     - assets/images/
 
   fonts:
