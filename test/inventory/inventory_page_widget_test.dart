@@ -183,7 +183,7 @@ void main() {
     expect(find.text('Tomato'), findsNothing);
   });
 
-  testWidgets('tapping a tile adds or removes, with undo', (tester) async {
+  testWidgets('tapping a tile adds or removes, without a popup', (tester) async {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
@@ -196,14 +196,9 @@ void main() {
     verify(
       () => mockInventoryBloc.add(any(that: isA<RemoveIngredientEvent>())),
     ).called(1);
-    // Long enough for the snack bar to arrive, not to time out.
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-
-    await tester.tap(find.text('Undo'));
-    verify(
-      () => mockInventoryBloc.add(any(that: isA<AddIngredientEvent>())),
-    ).called(1);
+    // The tile shows the change itself, so no bar gets in the way.
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsNothing);
   });
 
   testWidgets('a search with no match offers a way back', (tester) async {

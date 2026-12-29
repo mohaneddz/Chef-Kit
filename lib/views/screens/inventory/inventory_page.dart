@@ -40,27 +40,9 @@ class _InventoryPageState extends State<InventoryPage> {
   void _search(String value) =>
       context.read<InventoryBloc>().add(SearchInventoryEvent(value));
 
-  void _toggle(Ingredient item, String name, {required bool isOwned}) {
-    final bloc = context.read<InventoryBloc>();
-    if (!isOwned) {
-      bloc.add(AddIngredientEvent(item));
-      return;
-    }
-    bloc.add(RemoveIngredientEvent(item));
-    final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.ingredientRemoved(name)),
-          persist: false,
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () => bloc.add(AddIngredientEvent(item)),
-          ),
-        ),
-      );
-  }
+  void _toggle(Ingredient item, {required bool isOwned}) => context
+      .read<InventoryBloc>()
+      .add(isOwned ? RemoveIngredientEvent(item) : AddIngredientEvent(item));
 
   @override
   Widget build(BuildContext context) {
@@ -275,8 +257,7 @@ class _InventoryPageState extends State<InventoryPage> {
                           ingredientName: nameOf(item),
                           ingredientType: typeLabel(item),
                           isOwned: isOwned,
-                          onPressed: () =>
-                              _toggle(item, nameOf(item), isOwned: isOwned),
+                          onPressed: () => _toggle(item, isOwned: isOwned),
                         );
                       },
                     ),
