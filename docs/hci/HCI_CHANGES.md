@@ -18,7 +18,7 @@ All are implemented. None is validated with users yet.
 | Plain step list | Lose your place | Memory load | Tap to tick steps | Easier cooking |
 | English onboarding with web images | Excludes, breaks offline | Consistency | Three languages, icons | Works offline |
 | Blank screen with server down | Nothing to do | Error recovery | Bundled recipes and a notice | App stays usable |
-| Grey placeholder, no recipe photos in the data | Recipes hard to tell apart | Recognition over recall | Stock photo by dish type, ingredient pictures offline | Faster scanning. The photos illustrate the category, not the exact dish |
+| Grey placeholder, no recipe photos in the data | Recipes hard to tell apart | Recognition over recall | Bundled photo of the dish, else its ingredient pictures | Recipes are told apart without showing a photo of a different dish |
 
 ## Second pass: account, chefs, recipe editing and scanner
 
