@@ -1607,6 +1607,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askThinking => 'Waiting for the answer';
 
   @override
+  String get askSpeak => 'Ask by voice';
+
+  @override
+  String get askStopListening => 'Stop listening';
+
+  @override
+  String get askStopReading => 'Stop reading the answer';
+
+  @override
+  String get askMicUnavailable =>
+      'The microphone is not available. Allow it in the phone settings, or type your question.';
+
+  @override
   String get heroTitle => 'Cook like a master chef';
 
   @override

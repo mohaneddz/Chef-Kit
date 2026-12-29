@@ -1622,6 +1622,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get askThinking => 'En attente de la réponse';
 
   @override
+  String get askSpeak => 'Demander à voix haute';
+
+  @override
+  String get askStopListening => 'Arrêter l’écoute';
+
+  @override
+  String get askStopReading => 'Ne plus lire la réponse';
+
+  @override
+  String get askMicUnavailable =>
+      'Le micro n’est pas disponible. Autorisez-le dans les réglages du téléphone, ou écrivez votre question.';
+
+  @override
   String get heroTitle => 'Cuisinez comme un chef';
 
   @override

@@ -1599,6 +1599,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get askThinking => 'في انتظار الجواب';
 
   @override
+  String get askSpeak => 'اسأل بصوتك';
+
+  @override
+  String get askStopListening => 'أوقف الاستماع';
+
+  @override
+  String get askStopReading => 'أوقف قراءة الجواب';
+
+  @override
+  String get askMicUnavailable =>
+      'الميكروفون غير متاح. اسمح به من إعدادات الهاتف، أو اكتب سؤالك.';
+
+  @override
   String get heroTitle => 'اطبخ مثل الشيف المحترف';
 
   @override

@@ -549,6 +549,10 @@
   "askBusy": "Trop de questions en ce moment. Patientez un instant, puis réessayez.",
   "askRetry": "Réessayer",
   "askThinking": "En attente de la réponse",
+  "askSpeak": "Demander à voix haute",
+  "askStopListening": "Arrêter l’écoute",
+  "askStopReading": "Ne plus lire la réponse",
+  "askMicUnavailable": "Le micro n’est pas disponible. Autorisez-le dans les réglages du téléphone, ou écrivez votre question.",
   "heroTitle": "Cuisinez comme un\u00a0chef",
   "heroText": "Touchez ce que vous avez. ChefKit trouve le plat et le cuisine avec vous.",
   "heroAction": "Trouver mon plat"

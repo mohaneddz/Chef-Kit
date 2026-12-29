@@ -129,6 +129,66 @@ void main() {
     expect(voice.onHeard, isNotNull);
   });
 
+  testWidgets('a spoken question is answered aloud', (tester) async {
+    final voice = _FakeVoice();
+    await _open(
+      tester,
+      voice,
+      companion: _companion(
+        (_) async => http.Response('{"answer": "About ten minutes."}', 200),
+      ),
+    );
+    await tester.tap(find.text('Use my voice'));
+    await tester.tap(find.byTooltip('Ask ChefKit'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Ask by voice'));
+    await tester.pump();
+    voice.onHeard!('how long');
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('how long'), findsOneWidget);
+    expect(voice.spoken.last, 'About ten minutes.');
+    expect(voice.onHeard, isNull);
+
+    await tester.tap(find.byTooltip('Ask by voice'));
+    await tester.pump();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    voice.onHeard!('next');
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Step 2 of 2'),
+      findsOneWidget,
+      reason: 'cooking mode has the microphone back',
+    );
+  });
+
+  testWidgets('a typed question stays quiet, and no microphone is explained', (
+    tester,
+  ) async {
+    final voice = _FakeVoice(canListen: false);
+    await _open(
+      tester,
+      voice,
+      companion: _companion(
+        (_) async => http.Response('{"answer": "Yes."}', 200),
+      ),
+    );
+    await tester.tap(find.byTooltip('Ask ChefKit'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Ask by voice'));
+    await tester.pump();
+    expect(find.textContaining('type your question'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Salt?');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await tester.pumpAndSettle();
+    expect(voice.spoken, ['Chop the onion.']);
+  });
+
   testWidgets('says why there is no answer, in Arabic and right to left', (
     tester,
   ) async {

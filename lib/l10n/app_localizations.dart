@@ -2902,6 +2902,30 @@ abstract class AppLocalizations {
   /// **'Waiting for the answer'**
   String get askThinking;
 
+  /// No description provided for @askSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask by voice'**
+  String get askSpeak;
+
+  /// No description provided for @askStopListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop listening'**
+  String get askStopListening;
+
+  /// No description provided for @askStopReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reading the answer'**
+  String get askStopReading;
+
+  /// No description provided for @askMicUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is not available. Allow it in the phone settings, or type your question.'**
+  String get askMicUnavailable;
+
   /// No description provided for @heroTitle.
   ///
   /// In en, this message translates to:

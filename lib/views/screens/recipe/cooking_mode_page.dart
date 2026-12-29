@@ -192,6 +192,7 @@ class _CookingModePageState extends State<CookingModePage>
       MaterialPageRoute<void>(
         builder: (_) => CompanionPage(
           companion: widget.companion,
+          voice: _voice,
           dish: CompanionDish(
             title: widget.title,
             ingredients: widget.ingredients,
