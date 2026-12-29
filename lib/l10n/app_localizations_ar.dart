@@ -362,6 +362,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get preferences => 'التفضيلات';
 
   @override
+  String get credits => 'حقوق المحتوى';
+
+  @override
+  String get creditsDrawings => 'الرسومات';
+
+  @override
+  String get creditsDrawingsBody =>
+      'رسومات Open Doodles من إنجاز Pablo Stanley، ملكية عامة (CC0). أعيد تلوينها لـ ChefKit.';
+
+  @override
+  String get creditsPhotos => 'صور الأطباق';
+
+  @override
+  String get creditsPhotosNote => 'تم قصها وتغيير حجمها لـ ChefKit.';
+
+  @override
+  String get openSourceLicences => 'تراخيص المصادر المفتوحة';
+
+  @override
   String get language => 'اللغة';
 
   @override

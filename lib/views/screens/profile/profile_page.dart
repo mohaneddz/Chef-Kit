@@ -12,6 +12,7 @@ import 'package:chefkit/domain/repositories/profile_repository.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/authentication/login_page.dart';
 import 'package:chefkit/views/screens/profile/comfort_page.dart';
+import 'package:chefkit/views/screens/profile/credits_page.dart';
 import 'package:chefkit/views/screens/profile/personal_info_page.dart';
 import 'package:chefkit/views/screens/profile/security_page.dart';
 import 'package:chefkit/views/screens/recipe/my_recipes_page.dart';
@@ -255,9 +256,11 @@ class _Preferences extends StatelessWidget {
       ),
       _MenuItem(
         icon: Icons.description_outlined,
-        title: MaterialLocalizations.of(context).licensesPageTitle,
-        onTap: () =>
-            showLicensePage(context: context, applicationName: 'ChefKit'),
+        title: l10n.credits,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const CreditsPage()),
+        ),
       ),
     ]);
   }

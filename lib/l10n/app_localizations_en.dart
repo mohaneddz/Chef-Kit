@@ -367,6 +367,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preferences => 'Preferences';
 
   @override
+  String get credits => 'Credits';
+
+  @override
+  String get creditsDrawings => 'Drawings';
+
+  @override
+  String get creditsDrawingsBody =>
+      'Open Doodles by Pablo Stanley, public domain (CC0). Recoloured for ChefKit.';
+
+  @override
+  String get creditsPhotos => 'Dish photos';
+
+  @override
+  String get creditsPhotosNote => 'Cropped and resized for ChefKit.';
+
+  @override
+  String get openSourceLicences => 'Open-source licences';
+
+  @override
   String get language => 'Language';
 
   @override

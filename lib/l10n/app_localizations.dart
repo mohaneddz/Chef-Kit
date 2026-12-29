@@ -736,6 +736,42 @@ abstract class AppLocalizations {
   /// **'Preferences'**
   String get preferences;
 
+  /// No description provided for @credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get credits;
+
+  /// No description provided for @creditsDrawings.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawings'**
+  String get creditsDrawings;
+
+  /// No description provided for @creditsDrawingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Doodles by Pablo Stanley, public domain (CC0). Recoloured for ChefKit.'**
+  String get creditsDrawingsBody;
+
+  /// No description provided for @creditsPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish photos'**
+  String get creditsPhotos;
+
+  /// No description provided for @creditsPhotosNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cropped and resized for ChefKit.'**
+  String get creditsPhotosNote;
+
+  /// No description provided for @openSourceLicences.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get openSourceLicences;
+
   /// No description provided for @language.
   ///
   /// In en, this message translates to:
