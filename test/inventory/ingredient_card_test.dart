@@ -38,7 +38,7 @@ void main() {
 
     await tester.tap(find.text('Tomato'));
     expect(presses, 1);
-    expect(find.byIcon(Icons.add_circle_outline), findsOneWidget);
+    expect(find.byIcon(Icons.add_circle_outline), findsNothing);
   });
 
   testWidgets('tells screen readers what a tap will do', (tester) async {

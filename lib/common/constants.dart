@@ -4,23 +4,16 @@ class AppColors {
   // Primary brand color
   static const red600 = Color(0xFFFF4C5A);
 
-  /// Darker brand red for white-on-red buttons and red text on light surfaces.
-  /// 5.2:1 against white, where [red600] only reaches 3.3:1.
-  static const brandDeep = Color(0xFFCE2C3D);
-
-  /// Lighter brand red for text on dark surfaces (5.6:1 on [darkCard]).
-  static const brandSoft = Color(0xFFFF6B76);
-
   static const textMuted = Color(0xFF6B5E5B);
   static const creamTint = Color(0xFFFFF1E9);
   static const orange = Color(0xFFFF914D);
   static const white = Color(0xFFFFFDF9);
-  static const success1 = Color(0xFF00C950);
-  static const success2 = Color(0xFF00BC7D);
-  static const green = Color(0xFF008236);
   static const browmpod = Color(0xFF32201C);
   static const black = Color(0xFF1C0F0D);
   static const navcolor = Color(0xFF9DB2CE);
+
+  /// Orange tinted shadow under cards, fields and pills.
+  static const warmShadow = Color(0x33CF4A08);
 
   // Additional colors for recipe details
   static const primary = Color(0xFFFF6B6B);
@@ -62,7 +55,7 @@ Widget _gradientFill(
   return Ink(
     decoration: const ShapeDecoration(
       shape: StadiumBorder(),
-      gradient: LinearGradient(colors: [Color(0xFFE0263A), Color(0xFFCF4A08)]),
+      gradient: LinearGradient(colors: [AppColors.red600, AppColors.orange]),
     ),
     child: child,
   );
@@ -74,11 +67,10 @@ extension BrandColors on BuildContext {
 
   bool get _isHighContrast => MediaQuery.maybeHighContrastOf(this) ?? false;
 
-  Color get brandText => isDarkTheme
-      ? AppColors.brandSoft
-      : _isHighContrast
+  /// The brand red, darkened only for people who ask for high contrast.
+  Color get brandText => _isHighContrast && !isDarkTheme
       ? const Color(0xFF9B1526)
-      : AppColors.brandDeep;
+      : AppColors.red600;
 
   Color get brandTint =>
       isDarkTheme ? const Color(0xFF3A2326) : const Color(0xFFFFEDEE);
@@ -89,9 +81,6 @@ extension BrandColors on BuildContext {
   }
 
   Color get cardSurface => isDarkTheme ? AppColors.darkCard : Colors.white;
-
-  Color get ownedText =>
-      isDarkTheme ? const Color(0xFF4ADE80) : const Color(0xFF00702F);
 }
 
 /// Outfit has no Arabic letters, so they are drawn in Tajawal.
@@ -109,6 +98,9 @@ final ThemeData lightTheme = ThemeData(
   chipTheme: const ChipThemeData(
     shape: StadiumBorder(side: BorderSide(color: Color(0xFFEEE6DE))),
     backgroundColor: Colors.white,
+    elevation: 3,
+    shadowColor: AppColors.warmShadow,
+    selectedShadowColor: AppColors.warmShadow,
   ),
 
   colorScheme: ColorScheme.light(
@@ -116,11 +108,11 @@ final ThemeData lightTheme = ThemeData(
     secondary: AppColors.red600,
     surface: Colors.white,
     background: Colors.white,
-    error: Colors.red[700]!,
+    error: AppColors.red600,
     onPrimary: Colors.white,
     onSecondary: Colors.white,
     secondaryContainer: const Color(0xFFFFEDEE),
-    onSecondaryContainer: AppColors.brandDeep,
+    onSecondaryContainer: AppColors.red600,
     onSurface: Colors.black87,
     onBackground: Colors.black87,
     outline: const Color(0xFFE3D8CD),
@@ -174,7 +166,7 @@ final ThemeData lightTheme = ThemeData(
 
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: AppColors.brandDeep,
+      backgroundColor: AppColors.red600,
       foregroundColor: Colors.white,
       backgroundBuilder: _gradientFill,
       textStyle: const TextStyle(
@@ -189,19 +181,22 @@ final ThemeData lightTheme = ThemeData(
 
   textButtonTheme: TextButtonThemeData(
     style: TextButton.styleFrom(
-      foregroundColor: AppColors.brandDeep,
+      foregroundColor: AppColors.red600,
       minimumSize: const Size(48, 48),
     ),
   ),
 
   outlinedButtonTheme: OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
-      foregroundColor: AppColors.brandDeep,
+      foregroundColor: AppColors.red600,
       minimumSize: const Size(48, 48),
-      side: const BorderSide(color: AppColors.brandDeep),
+      side: const BorderSide(color: AppColors.red600),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
   ),
+
+  // A fixed bar would lift the docked Cook button out of the navbar.
+  snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
 
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
     backgroundColor: Colors.white,
@@ -225,11 +220,11 @@ final ThemeData darkTheme = ThemeData(
     secondary: AppColors.red600,
     surface: AppColors.darkSurface,
     background: AppColors.darkBackground,
-    error: Colors.red[400]!,
+    error: AppColors.red600,
     onPrimary: Colors.white,
     onSecondary: Colors.white,
     secondaryContainer: const Color(0xFF3A2326),
-    onSecondaryContainer: AppColors.brandSoft,
+    onSecondaryContainer: AppColors.red600,
     onSurface: AppColors.darkTextPrimary,
     onBackground: AppColors.darkTextPrimary,
     outline: AppColors.darkBorder,
@@ -319,7 +314,7 @@ final ThemeData darkTheme = ThemeData(
 
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: AppColors.brandDeep,
+      backgroundColor: AppColors.red600,
       foregroundColor: Colors.white,
       backgroundBuilder: _gradientFill,
       textStyle: const TextStyle(
@@ -334,16 +329,16 @@ final ThemeData darkTheme = ThemeData(
 
   textButtonTheme: TextButtonThemeData(
     style: TextButton.styleFrom(
-      foregroundColor: AppColors.brandSoft,
+      foregroundColor: AppColors.red600,
       minimumSize: const Size(48, 48),
     ),
   ),
 
   outlinedButtonTheme: OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
-      foregroundColor: AppColors.brandSoft,
+      foregroundColor: AppColors.red600,
       minimumSize: const Size(48, 48),
-      side: const BorderSide(color: AppColors.brandSoft),
+      side: const BorderSide(color: AppColors.red600),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
   ),
@@ -372,6 +367,8 @@ final ThemeData darkTheme = ThemeData(
   ),
 
   snackBarTheme: const SnackBarThemeData(
+    // A fixed bar would lift the docked Cook button out of the navbar.
+    behavior: SnackBarBehavior.floating,
     backgroundColor: AppColors.darkCardElevated,
     contentTextStyle: TextStyle(color: AppColors.darkTextPrimary),
   ),

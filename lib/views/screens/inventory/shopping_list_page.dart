@@ -34,7 +34,7 @@ class ShoppingListPage extends StatelessWidget {
       appBar: AppBar(title: Text(l10n.shoppingList), centerTitle: true),
       body: items.isEmpty
           ? StateMessage(
-              icon: Icons.shopping_basket_outlined,
+              art: StateArt.emptyShopping,
               title: l10n.shoppingEmptyTitle,
               message: l10n.shoppingEmptyMessage,
             )

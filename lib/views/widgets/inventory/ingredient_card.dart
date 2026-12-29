@@ -22,7 +22,6 @@ class IngredientCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final accent = isOwned ? context.ownedText : context.mutedText;
     return Semantics(
       button: true,
       toggled: isOwned,
@@ -34,11 +33,11 @@ class IngredientCard extends StatelessWidget {
       child: Material(
         color: context.cardSurface,
         elevation: context.isDarkTheme ? 0 : 3,
-        shadowColor: const Color(0x33CF4A08),
+        shadowColor: AppColors.warmShadow,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
           side: isOwned
-              ? BorderSide(color: context.ownedText, width: 2)
+              ? BorderSide(color: context.brandText, width: 2)
               : BorderSide(color: Theme.of(context).dividerColor),
         ),
         clipBehavior: Clip.antiAlias,
@@ -50,10 +49,14 @@ class IngredientCard extends StatelessWidget {
               children: [
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: Icon(
-                    isOwned ? Icons.check_circle : Icons.add_circle_outline,
-                    size: 22,
-                    color: accent,
+                  // Only owned tiles are marked; the space keeps pictures level.
+                  child: Opacity(
+                    opacity: isOwned ? 1 : 0,
+                    child: Icon(
+                      Icons.check_circle,
+                      size: 22,
+                      color: context.brandText,
+                    ),
                   ),
                 ),
                 Expanded(

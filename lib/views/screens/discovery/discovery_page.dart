@@ -1,6 +1,5 @@
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
-import 'package:chefkit/views/screens/inventory/inventory_page.dart';
 import 'package:chefkit/views/widgets/cook_sheet.dart';
 import 'package:chefkit/views/widgets/discovery_hero.dart';
 import 'package:chefkit/views/widgets/lively.dart';
@@ -31,7 +30,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class RecipeDiscoveryScreen extends StatefulWidget {
-  const RecipeDiscoveryScreen({super.key});
+  /// Shows the inventory tab, so the navigation bar stays.
+  final VoidCallback onChooseIngredients;
+
+  const RecipeDiscoveryScreen({super.key, required this.onChooseIngredients});
 
   @override
   State<RecipeDiscoveryScreen> createState() => _RecipeDiscoveryScreenState();
@@ -87,7 +89,7 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
                 isLabelVisible:
                     state is NotificationsLoaded && state.unreadCount > 0,
                 smallSize: 10,
-                backgroundColor: AppColors.brandDeep,
+                backgroundColor: AppColors.red600,
                 child: const Icon(Icons.notifications_outlined),
               ),
             ),
@@ -106,7 +108,7 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
           }
           if (state.error != null) {
             return StateMessage(
-              icon: Icons.wifi_off_rounded,
+              art: StateArt.offline,
               title: l10n.connectionIssue,
               message: l10n.connectionIssueMessage,
               actionLabel: l10n.retry,
@@ -138,10 +140,9 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
                   DiscoveryHero(
                     onCook: () => showCookSheet(
                       context,
-                      onChooseIngredients: () => _open(const InventoryPage()),
+                      onChooseIngredients: widget.onChooseIngredients,
                     ),
                   ),
-                  const SizedBox(height: 20),
                 ],
                 if (state.isOffline)
                   OfflineNotice(

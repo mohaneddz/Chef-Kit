@@ -81,7 +81,7 @@ class _FridgeCameraViewState extends State<FridgeCameraView> {
                   tooltip: l10n.takePhoto,
                   onPressed: _isBusy ? null : _shoot,
                   style: IconButton.styleFrom(
-                    backgroundColor: AppColors.brandDeep,
+                    backgroundColor: AppColors.red600,
                     foregroundColor: Colors.white,
                     side: BorderSide(color: context.brandTint, width: 5),
                   ),

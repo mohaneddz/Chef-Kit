@@ -1,6 +1,7 @@
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/authentication/singup_page.dart';
+import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:flutter/material.dart';
 
 /// Shows a modal dialog prompting the user to sign up or log in.
@@ -22,19 +23,7 @@ void showLoginRequiredModal(BuildContext context, {String? customMessage}) {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Icon
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppColors.red600.withOpacity(0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.person_outline,
-                size: 48,
-                color: AppColors.red600,
-              ),
-            ),
+            const StateDrawing(StateArt.signIn, width: 200),
             const SizedBox(height: 20),
 
             // Title

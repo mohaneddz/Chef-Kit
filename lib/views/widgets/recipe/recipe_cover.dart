@@ -2,12 +2,11 @@ import 'package:chefkit/common/constants.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chefkit/common/dish_photos.dart';
 import 'package:chefkit/common/ingredient_art.dart';
-import 'package:chefkit/common/stock_dish_photos.dart';
 import 'package:chefkit/domain/models/recipe.dart';
 import 'package:flutter/material.dart';
 
-/// The recipe's photo. Without one, the bundled photo of its dish or else a
-/// stock one for its dish type, and its main ingredients while neither can show.
+/// The recipe's photo, or else the bundled photo of its dish. Without either it
+/// shows the main ingredients: a photo of some other dish would mislead.
 class RecipeCover extends StatelessWidget {
   final Recipe recipe;
 
@@ -36,9 +35,10 @@ class RecipeCover extends StatelessWidget {
         errorBuilder: (_, _, _) => fallback,
       );
     }
+    if (!hasPhoto) return fallback;
     // Cached, so a photo seen once still shows without a connection.
     return CachedNetworkImage(
-      imageUrl: hasPhoto ? url : stockPhotoFor(recipe),
+      imageUrl: url,
       fit: BoxFit.cover,
       width: double.infinity,
       height: double.infinity,

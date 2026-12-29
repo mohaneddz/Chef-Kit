@@ -60,7 +60,7 @@ class RecipeResultsPage extends StatelessWidget {
             final matched = context.suitable(state.matchedRecipes);
             if (matched.isEmpty) {
               return StateMessage(
-                icon: Icons.search_off,
+                art: StateArt.nothingFound,
                 title: l10n.noMatchesTitle,
                 message: l10n.noMatchesMessage,
                 actionLabel: l10n.changeSearch,

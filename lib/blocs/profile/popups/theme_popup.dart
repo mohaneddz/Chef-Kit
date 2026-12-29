@@ -122,7 +122,7 @@ class _ThemePopupState extends State<ThemePopup> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Theme changed to $_selectedTheme mode'),
-                      backgroundColor: AppColors.success1,
+                      backgroundColor: AppColors.red600,
                       behavior: SnackBarBehavior.floating,
                     ),
                   );

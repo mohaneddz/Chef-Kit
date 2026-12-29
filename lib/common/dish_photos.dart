@@ -1,4 +1,4 @@
-/// The ChefKit website's dish photos, bundled so they show without a connection.
+/// The ChefKit website's dish photos and more Algerian dishes, bundled so they show without a connection.
 ///
 /// A photo is shown for a recipe titled as the dish in it. The five Algerian
 /// dishes of [_families] also cover titles that only mention them.
@@ -51,6 +51,29 @@ const _titles = <String, List<String>>{
   'yogurt_cake.webp': ['yogurt cake'],
   'zaalouk.webp': ['zaalouk'],
   'zucchini_fritters.webp': ['zucchini fritters'],
+  'chorba_frik.webp': ['chorba frik'],
+  'rechta.webp': ['rechta with chicken'],
+  'chakhchoukha.webp': ['chakhchoukha'],
+  'mtewem.webp': ['mtewem'],
+  'dolma.webp': ['dolma'],
+  'lham_lahlou.webp': ['lham lahlou'],
+  'berkoukes.webp': ['berkoukes'],
+  'bourek.webp': ['bourek'],
+  'maakouda.webp': ['maakouda'],
+  'kesra.webp': ['kesra'],
+  'matlouh.webp': ['matlouh'],
+  'msemen.webp': ['msemen'],
+  'sfenj.webp': ['sfenj'],
+  'tamina.webp': ['tamina'],
+  'makrout.webp': ['makrout'],
+  'mhalbi.webp': ['mhalbi'],
+  'zviti.webp': ['zviti'],
+  'sardines_chermoula.webp': ['sardines chermoula'],
+  'meatballs_olives.webp': ['tagine zitoune meatballs'],
+  'mesfouf.webp': ['mesfouf'],
+  'cherbet.webp': ['cherbet'],
+  'mint_tea.webp': ['mint tea'],
+  'date_balls.webp': ['date energy balls'],
 };
 
 final _fileByTitle = {

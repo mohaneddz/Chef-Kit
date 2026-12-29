@@ -28,6 +28,14 @@
   "bastilla.jpg": {
    "note": "Author, source and licence are not recorded."
   },
+  "berkoukes.webp": {
+   "dish": "Berkoukes",
+   "work": "Berkoukes photo",
+   "author": "Owner not named, found on auvertaveclili.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://auvertaveclili.fr/berkoukes-algerien-la-recette-reconfortante-et-authentique-du-chef-mohamed-cheick/",
+   "source": "https://auvertaveclili.fr/berkoukes-algerien-la-recette-reconfortante-et-authentique-du-chef-mohamed-cheick/"
+  },
   "bolognese.webp": {
    "dish": "Spaghetti bolognese",
    "work": "Rectorini Bolognese",
@@ -35,6 +43,14 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Rectorini_Bolognese.jpg"
+  },
+  "bourek.webp": {
+   "dish": "Bourek",
+   "work": "Bourek photo",
+   "author": "Owner not named, found on cuisinedz.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://cuisinedz.fr/le-chef-mohamed-cheikh-partage-sa-recette-de-bourek-a-la-viande/",
+   "source": "https://cuisinedz.fr/le-chef-mohamed-cheikh-partage-sa-recette-de-bourek-a-la-viande/"
   },
   "broccoli_pasta.webp": {
    "dish": "Creamy broccoli pasta",
@@ -68,6 +84,22 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
   },
+  "chakhchoukha.webp": {
+   "dish": "Chakhchoukha",
+   "work": "Chakhchoukha photo",
+   "author": "Owner not named, found on theodehlicious.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://theodehlicious.com/algerian-chakhchoukha-recipe/",
+   "source": "https://theodehlicious.com/algerian-chakhchoukha-recipe/"
+  },
+  "cherbet.webp": {
+   "dish": "Cherbet",
+   "work": "Cherbet photo",
+   "author": "Owner not named, found on lacasbahdesdelices.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://lacasbahdesdelices.com/2014-06-cherbet-karess-citronnade-algerienne/",
+   "source": "https://lacasbahdesdelices.com/2014-06-cherbet-karess-citronnade-algerienne/"
+  },
   "chicken_potato_tray.webp": {
    "dish": "Oven chicken and potatoes",
    "work": "Oven roasted chicken",
@@ -84,6 +116,14 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Grill_2.jpg"
   },
+  "chorba_frik.webp": {
+   "dish": "Chorba frik",
+   "work": "Chorba frik photo",
+   "author": "Owner not named, found on cuisineculinaire.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.cuisineculinaire.com/chorba-frik-algerienne/chorba-frik-algerienne-1-680/",
+   "source": "https://www.cuisineculinaire.com/chorba-frik-algerienne/chorba-frik-algerienne-1-680/"
+  },
   "cocoa_cake.webp": {
    "dish": "Easy cocoa cake",
    "work": "'001 Fallen Chocolate Cake",
@@ -94,6 +134,22 @@
   },
   "couscous.jpg": {
    "note": "Author, source and licence are not recorded."
+  },
+  "date_balls.webp": {
+   "dish": "Date energy balls",
+   "work": "Date energy balls photo",
+   "author": "Owner not named, found on recettesdelices.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://recettesdelices.com/boules-denergie-dattes-cacao/",
+   "source": "https://recettesdelices.com/boules-denergie-dattes-cacao/"
+  },
+  "dolma.webp": {
+   "dish": "Dolma, stuffed vegetables",
+   "work": "Dolma, stuffed vegetables photo",
+   "author": "Owner not named, found on thearmeniankitchen.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://thearmeniankitchen.com/dolma-armenian-meal-in-vegetable/",
+   "source": "https://thearmeniankitchen.com/dolma-armenian-meal-in-vegetable/"
   },
   "egg_fried_rice.webp": {
    "dish": "Egg fried rice",
@@ -146,6 +202,14 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
    "source": "https://www.flickr.com/photos/10559879@N00/3716096437"
   },
+  "kesra.webp": {
+   "dish": "Kesra",
+   "work": "Kesra photo",
+   "author": "Owner not named, found on fr.pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://fr.pinterest.com/pin/328903579056342321/",
+   "source": "https://fr.pinterest.com/pin/328903579056342321/"
+  },
   "lemon_salmon.webp": {
    "dish": "Lemon salmon with potatoes",
    "work": "Atlantic Salmon 3of6 with Tarragon and Pepper Crust (8736284258)",
@@ -162,6 +226,14 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Catalan_lentil_soup.JPG"
   },
+  "lham_lahlou.webp": {
+   "dish": "Lham lahlou",
+   "work": "Lham lahlou photo",
+   "author": "Owner not named, found on dzerietmag.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://dzerietmag.com/lham-lahlou-le-tajine-algerien-couronne-par-tasteatlas/",
+   "source": "https://dzerietmag.com/lham-lahlou-le-tajine-algerien-couronne-par-tasteatlas/"
+  },
   "loubia.webp": {
    "dish": "Loubia, white bean stew",
    "work": "Kuru Fasulye..",
@@ -169,6 +241,14 @@
    "licence": "CC0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Kuru_Fasulye...JPG"
+  },
+  "maakouda.webp": {
+   "dish": "Maakouda",
+   "work": "Maakouda photo",
+   "author": "Owner not named, found on algerie360.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.algerie360.com/recette-de-maakouda-galette-de-pomme-de-terre/",
+   "source": "https://www.algerie360.com/recette-de-maakouda-galette-de-pomme-de-terre/"
   },
   "mac_cheese.webp": {
    "dish": "Macaroni cheese",
@@ -178,6 +258,30 @@
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:7323Cuisine_of_Bulacan_17.jpg"
   },
+  "makrout.webp": {
+   "dish": "Makrout",
+   "work": "Makrout photo",
+   "author": "Owner not named, found on gourmandiseries.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.gourmandiseries.fr/makrout-datte-miel-patisserie-orientale/",
+   "source": "https://www.gourmandiseries.fr/makrout-datte-miel-patisserie-orientale/"
+  },
+  "matlouh.webp": {
+   "dish": "Matlouh",
+   "work": "Matlouh photo",
+   "author": "Owner not named, found on auxdelicesdupalais.net",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.auxdelicesdupalais.net/matlouh-pain-algerien-moelleux-a-la-creme-fraiche.html",
+   "source": "https://www.auxdelicesdupalais.net/matlouh-pain-algerien-moelleux-a-la-creme-fraiche.html"
+  },
+  "meatballs_olives.webp": {
+   "dish": "Meatballs with olives",
+   "work": "Meatballs with olives photo",
+   "author": "Owner not named, found on pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.pinterest.com/pin/789678115927092572/",
+   "source": "https://www.pinterest.com/pin/789678115927092572/"
+  },
   "merguez_sandwich.webp": {
    "dish": "Merguez sandwich",
    "work": "Charles Lamb, Islington, London (7794380038)",
@@ -185,6 +289,46 @@
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Charles_Lamb,_Islington,_London_(7794380038).jpg"
+  },
+  "mesfouf.webp": {
+   "dish": "Mesfouf",
+   "work": "Mesfouf photo",
+   "author": "Owner not named, found on cuisinezavecdjouza.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://cuisinezavecdjouza.fr/mesfouf-algerien-couscous-aux-raisins/",
+   "source": "https://cuisinezavecdjouza.fr/mesfouf-algerien-couscous-aux-raisins/"
+  },
+  "mhalbi.webp": {
+   "dish": "Mhalbi",
+   "work": "Mhalbi photo",
+   "author": "Owner not named, found on chefspencil.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.chefspencil.com/algerian-desserts/",
+   "source": "https://www.chefspencil.com/algerian-desserts/"
+  },
+  "mint_tea.webp": {
+   "dish": "Mint tea",
+   "work": "Mint tea photo",
+   "author": "Owner not named, found on fr.pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://fr.pinterest.com/pin/349169777381277269/",
+   "source": "https://fr.pinterest.com/pin/349169777381277269/"
+  },
+  "msemen.webp": {
+   "dish": "Msemen",
+   "work": "Msemen photo",
+   "author": "Owner not named, found on tasteofmaroc.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://tasteofmaroc.com/category/moroccan-food/moroccan-recipes/moroccan-breads/",
+   "source": "https://tasteofmaroc.com/category/moroccan-food/moroccan-recipes/moroccan-breads/"
+  },
+  "mtewem.webp": {
+   "dish": "Mtewem",
+   "work": "Mtewem photo",
+   "author": "Owner not named, found on pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.pinterest.com/pin/85779567896181487/",
+   "source": "https://www.pinterest.com/pin/85779567896181487/"
   },
   "olive_chicken.webp": {
    "dish": "Chicken with olives",
@@ -242,6 +386,14 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_-_Flickr_-_odako1.jpg"
   },
+  "rechta.webp": {
+   "dish": "Rechta with chicken",
+   "work": "Rechta with chicken photo",
+   "author": "Owner not named, found on pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.pinterest.com/pin/253397916526006728/",
+   "source": "https://www.pinterest.com/pin/253397916526006728/"
+  },
   "rice_pudding.webp": {
    "dish": "Cinnamon rice pudding",
    "work": "Bol de riz au lait",
@@ -252,6 +404,22 @@
   },
   "roqaq.jpg": {
    "note": "Author, source and licence are not recorded."
+  },
+  "sardines_chermoula.webp": {
+   "dish": "Sardines with chermoula",
+   "work": "Sardines with chermoula photo",
+   "author": "Owner not named, found on agadirmichelterrier.wordpress.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://agadirmichelterrier.wordpress.com/2021/04/03/exceptionnel-menu-de-la-mer-le-9-avril-2021-au-restaurant-du-yacht-club-sur-le-port-dagadir/",
+   "source": "https://agadirmichelterrier.wordpress.com/2021/04/03/exceptionnel-menu-de-la-mer-le-9-avril-2021-au-restaurant-du-yacht-club-sur-le-port-dagadir/"
+  },
+  "sfenj.webp": {
+   "dish": "Sfenj",
+   "work": "Sfenj photo",
+   "author": "Owner not named, found on gourmandiseassia.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://gourmandiseassia.fr/sfenj-ou-beignets-algeriens-a-la-semoule/",
+   "source": "https://gourmandiseassia.fr/sfenj-ou-beignets-algeriens-a-la-semoule/"
   },
   "shepherds_pie.webp": {
    "dish": "Minced beef and potato pie",
@@ -288,6 +456,14 @@
   "tagine.jpg": {
    "note": "Author, source and licence are not recorded."
   },
+  "tamina.webp": {
+   "dish": "Tamina",
+   "work": "Tamina photo",
+   "author": "Owner not named, found on lesbonnesrecettes.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://lesbonnesrecettes.fr/recette/tamina-delicieuse-douceur-algerienne-au-miel-et-semoule-5888",
+   "source": "https://lesbonnesrecettes.fr/recette/tamina-delicieuse-douceur-algerienne-au-miel-et-semoule-5888"
+  },
   "tuna_pasta.webp": {
    "dish": "Tuna and egg pasta salad",
    "work": "Tuna pasta salad",
@@ -322,6 +498,14 @@
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Zucchini_Fritters_-_Lunch_at_Yanyali_Fehmi_Lokantasi_(6421047753).jpg"
+  },
+  "zviti.webp": {
+   "dish": "Zviti",
+   "work": "Zviti photo",
+   "author": "Owner not named, found on dumplingsandmore.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://dumplingsandmore.fr/post/zviti-recette-algerienne/",
+   "source": "https://dumplingsandmore.fr/post/zviti-recette-algerienne/"
   }
  }
 }

@@ -1,3 +1,4 @@
+import 'package:chefkit/domain/cooking/cooking_companion.dart';
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/favourites/favourites_bloc.dart';
 import 'package:chefkit/blocs/favourites/favourites_events.dart';
@@ -349,6 +350,7 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
                 builder: (_) => CookingModePage(
                   title: title,
                   steps: instructions,
+                  ingredients: recipe.ingredientLines,
                   // The untranslated list comes back when there is no other.
                   stepsLanguage: identical(instructions, recipe.instructions)
                       ? 'en'
@@ -368,9 +370,11 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
               context,
               MaterialPageRoute(
                 builder: (_) => CompanionPage(
-                  dish: title,
-                  ingredients: recipe.ingredientLines,
-                  steps: instructions,
+                  dish: CompanionDish(
+                    title: title,
+                    ingredients: recipe.ingredientLines,
+                    steps: instructions,
+                  ),
                 ),
               ),
             ),
@@ -569,7 +573,7 @@ class _IngredientRow extends StatelessWidget {
                 null => Icons.circle,
               },
               size: isOwned == null ? 10 : 22,
-              color: isOwned == true ? context.ownedText : context.mutedText,
+              color: isOwned == true ? context.brandText : context.mutedText,
               semanticLabel: switch (isOwned) {
                 true => l10n.inYourKitchen,
                 false => l10n.notInYourKitchen,
@@ -631,7 +635,7 @@ class _StepRow extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: isDone ? context.ownedText : AppColors.brandDeep,
+                    color: isDone ? context.brandText : AppColors.red600,
                     shape: BoxShape.circle,
                   ),
                   child: isDone

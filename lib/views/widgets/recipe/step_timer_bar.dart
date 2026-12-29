@@ -91,7 +91,7 @@ class _StepTimerBarState extends State<StepTimerBar> {
         style: ElevatedButton.styleFrom(
           minimumSize: const Size.fromHeight(56),
           backgroundColor: widget.flashes && _isLit
-              ? Colors.amber
+              ? AppColors.orange
               : context.brandTint,
           foregroundColor: widget.flashes && _isLit
               ? Colors.black

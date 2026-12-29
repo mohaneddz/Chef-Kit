@@ -1386,7 +1386,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get readStepsAloud => 'قراءة الخطوات بصوت عالٍ';
 
   @override
-  String get listeningHint => 'أنا أستمع. قل التالي، رجوع، عاود أو توقف';
+  String get listeningHint => 'قل: قدم، ارجع، عاود';
+
+  @override
+  String get listeningSoon => 'أقرأ…';
 
   @override
   String get useVoice => 'استعمل صوتي';
@@ -1574,15 +1577,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get askPrivacy =>
-      'يُرسل سؤالك وهذه الوصفة إلى Google Gemini. قد تخطئ الأجوبة، فتحقق مما يخص الحساسية وسلامة الغذاء.';
+      'يُرسل سؤالك وهذه الوصفة إلى خادم ChefKit الذي يستعين بخدمة الذكاء الاصطناعي Groq. قد تخطئ الأجوبة، فتحقق مما يخص الحساسية وسلامة الغذاء.';
 
   @override
-  String get askNeedsKey =>
-      'أضف مفتاح Gemini أولًا: افتح ماسح الثلاجة واضغط على المفتاح.';
+  String get askFailed => 'لم يصل جواب. حاول مجددًا.';
 
   @override
-  String get askFailed =>
-      'لم يصل جواب. تحقق من الاتصال والمفتاح ثم حاول مجددًا.';
+  String get askOffline =>
+      'تعذّر الاتصال بـ ChefKit. تحقق من الإنترنت ثم حاول مجددًا.';
+
+  @override
+  String get askUnavailable => 'مساعد الطبخ غير متاح حاليًا.';
+
+  @override
+  String get askBusy => 'الأسئلة كثيرة الآن. انتظر قليلًا ثم حاول مجددًا.';
+
+  @override
+  String get askRetry => 'إعادة المحاولة';
+
+  @override
+  String get askThinking => 'في انتظار الجواب';
+
+  @override
+  String get askSpeak => 'اسأل بصوتك';
+
+  @override
+  String get askStopListening => 'أوقف الاستماع';
+
+  @override
+  String get askStopReading => 'أوقف قراءة الجواب';
+
+  @override
+  String get askMicUnavailable =>
+      'الميكروفون غير متاح. اسمح به من إعدادات الهاتف، أو اكتب سؤالك.';
 
   @override
   String get heroTitle => 'اطبخ مثل الشيف المحترف';

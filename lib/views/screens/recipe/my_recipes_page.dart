@@ -27,7 +27,7 @@ class MyRecipesPage extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.myRecipes), centerTitle: true),
         body: StateMessage(
-          icon: Icons.menu_book_outlined,
+          art: StateArt.signIn,
           title: l10n.myRecipesSignIn,
           actionLabel: l10n.signIn,
           onAction: () => Navigator.push(
@@ -106,7 +106,7 @@ class _MyRecipesContent extends StatelessWidget {
             child: CircularProgressIndicator(),
           ),
           MyRecipesState(recipes: [], error: _?) => StateMessage(
-            icon: Icons.wifi_off,
+            art: StateArt.offline,
             title: l10n.connectionIssue,
             message: l10n.connectionIssueMessage,
             actionLabel: l10n.retry,
@@ -114,7 +114,7 @@ class _MyRecipesContent extends StatelessWidget {
                 context.read<MyRecipesBloc>().add(const LoadMyRecipesEvent()),
           ),
           MyRecipesState(recipes: []) => StateMessage(
-            icon: Icons.menu_book_outlined,
+            art: StateArt.noRecipes,
             title: l10n.noOwnRecipesTitle,
             message: l10n.noOwnRecipesMessage,
             actionLabel: l10n.addRecipe,
@@ -139,7 +139,7 @@ class _MyRecipesContent extends StatelessWidget {
             ? null
             : FloatingActionButton.extended(
                 onPressed: () => _edit(context),
-                backgroundColor: AppColors.brandDeep,
+                backgroundColor: AppColors.red600,
                 foregroundColor: Colors.white,
                 icon: const Icon(Icons.add),
                 label: Text(l10n.addRecipe),

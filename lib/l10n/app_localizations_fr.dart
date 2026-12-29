@@ -1403,8 +1403,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get readStepsAloud => 'Lire les étapes à voix haute';
 
   @override
-  String get listeningHint =>
-      'À l’écoute. Dites suivant, retour, répète ou stop';
+  String get listeningHint => 'Dites suivant, retour, répète';
+
+  @override
+  String get listeningSoon => 'Lecture…';
 
   @override
   String get useVoice => 'Utiliser ma voix';
@@ -1596,15 +1598,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get askPrivacy =>
-      'Votre question et cette recette sont envoyées à Google Gemini. Les réponses peuvent être fausses : vérifiez tout ce qui touche aux allergies ou à l’hygiène.';
+      'Votre question et cette recette sont envoyées au serveur ChefKit, qui interroge le service d’IA Groq. Les réponses peuvent être fausses : vérifiez tout ce qui touche aux allergies ou à l’hygiène.';
 
   @override
-  String get askNeedsKey =>
-      'Ajoutez d’abord votre clé Gemini : ouvrez le scanner de frigo et touchez la clé.';
+  String get askFailed => 'Pas de réponse. Veuillez réessayer.';
 
   @override
-  String get askFailed =>
-      'Pas de réponse. Vérifiez la connexion et la clé, puis réessayez.';
+  String get askOffline =>
+      'Impossible de joindre ChefKit. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get askUnavailable =>
+      'L’assistant de cuisine n’est pas disponible pour le moment.';
+
+  @override
+  String get askBusy =>
+      'Trop de questions en ce moment. Patientez un instant, puis réessayez.';
+
+  @override
+  String get askRetry => 'Réessayer';
+
+  @override
+  String get askThinking => 'En attente de la réponse';
+
+  @override
+  String get askSpeak => 'Demander à voix haute';
+
+  @override
+  String get askStopListening => 'Arrêter l’écoute';
+
+  @override
+  String get askStopReading => 'Ne plus lire la réponse';
+
+  @override
+  String get askMicUnavailable =>
+      'Le micro n’est pas disponible. Autorisez-le dans les réglages du téléphone, ou écrivez votre question.';
 
   @override
   String get heroTitle => 'Cuisinez comme un chef';

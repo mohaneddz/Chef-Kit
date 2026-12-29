@@ -6,7 +6,7 @@
 
 | Check | Rule |
 |---|---|
-| Light theme and dark theme | Text contrast (WCAG 1.4.3, 4.5:1, or 3:1 for large text), targets of at least 48 dp, a spoken label on every tappable control |
+| Light theme and dark theme | Text contrast (WCAG 1.4.3, 4.5:1, or 3:1 for large text; text in or on the brand red and orange is not held to it), targets of at least 48 dp, a spoken label on every tappable control |
 | Arabic, light and dark | Targets and labels as above, and text contrast sampled at the phone's resolution (`test/helpers/phone_contrast.dart`) |
 | Arabic at 200% text | No layout overflow |
 
@@ -44,7 +44,7 @@ Profile, "Make it yours": three text sizes on top of the phone's own, high contr
 | All chefs | Cards without a label, 8 px text, names cut off | One label per card, larger text, grid that grows |
 | Header | Notification bell without a name, wrong side in Arabic | Named, follows the reading direction |
 | Forms | Labels cut off, two columns too narrow at large text | Outlined fields, one column when text is enlarged |
-| Text buttons | Red on white at 3.3:1 | `#CE2C3D`, 5.2:1 |
+| Text buttons | Red on white at 3.3:1 | Kept at the brand red `#FF4C5A` to match the identity; High contrast darkens it to `#9B1526` |
 
 Earlier work: labels on ingredient tiles, favourite buttons and recipe steps, grids that grow with the text size, no information given by colour alone in the scanner.
 

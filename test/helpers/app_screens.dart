@@ -10,6 +10,7 @@ import 'package:chefkit/views/screens/inventory/shopping_list_page.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
 import 'package:chefkit/views/screens/profile/comfort_page.dart';
 import 'package:chefkit/domain/cooking/cook_voice.dart';
+import 'package:chefkit/domain/cooking/cooking_companion.dart';
 import 'package:chefkit/views/screens/recipe/cooking_mode_page.dart';
 import 'package:chefkit/common/recipe_text.dart';
 import 'package:chefkit/domain/local_recipe_catalogue.dart';
@@ -317,20 +318,23 @@ final Map<String, Widget Function()> appScreens = {
   'login': () => const LoginPage(),
   'signUp': () => const SingupPage(),
   'verifyEmail': () => const OtpVerifyPage(email: 'amina@example.com'),
-  'discovery': () => const RecipeDiscoveryScreen(),
+  'discovery': () => RecipeDiscoveryScreen(onChooseIngredients: () {}),
   'allChefs': () => const AllChefsPage(),
   'chefProfile': () => const ChefProfilePublicPage(chefId: 'chef-1'),
   'cooking': () => CookingModePage(
     title: _recipes.first.name,
     steps: _recipes.first.instructions,
+    ingredients: _recipes.first.ingredientLines,
     voice: _SilentVoice(),
   ),
   'comfort': () => const ComfortPage(),
   'shopping': () => const ShoppingListPage(),
   'companion': () => CompanionPage(
-    dish: _recipes.first.name,
-    ingredients: _recipes.first.ingredientLines,
-    steps: _recipes.first.instructions,
+    dish: CompanionDish(
+      title: _recipes.first.name,
+      ingredients: _recipes.first.ingredientLines,
+      steps: _recipes.first.instructions,
+    ),
   ),
   'recipeDetails': () => RecipeDetailsPage(recipe: _recipes.first),
   'inventory': () => const InventoryPage(),

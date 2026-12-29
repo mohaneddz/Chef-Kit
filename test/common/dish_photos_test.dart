@@ -28,6 +28,29 @@ const _expected = {
   'Rosemary Ranch Chicken Kabobs': 'chicken_skewers.webp',
   'Shakshuka': 'chakchouka.webp',
   'Spanish Potato Omelet (Tortilla a la Espanola)': 'potato_omelette.webp',
+  'Chorba Frik': 'chorba_frik.webp',
+  'Rechta with Chicken': 'rechta.webp',
+  'Chakhchoukha': 'chakhchoukha.webp',
+  'Mtewem': 'mtewem.webp',
+  'Dolma': 'dolma.webp',
+  'Lham Lahlou': 'lham_lahlou.webp',
+  'Berkoukes': 'berkoukes.webp',
+  'Bourek': 'bourek.webp',
+  'Maakouda': 'maakouda.webp',
+  'Kesra': 'kesra.webp',
+  'Matlouh': 'matlouh.webp',
+  'Msemen': 'msemen.webp',
+  'Sfenj': 'sfenj.webp',
+  'Tamina': 'tamina.webp',
+  'Makrout': 'makrout.webp',
+  'Mhalbi': 'mhalbi.webp',
+  'Zviti': 'zviti.webp',
+  'Sardines Chermoula': 'sardines_chermoula.webp',
+  'Tagine Zitoune Meatballs': 'meatballs_olives.webp',
+  'Mesfouf': 'mesfouf.webp',
+  'Date Energy Balls': 'date_balls.webp',
+  'Cherbet': 'cherbet.webp',
+  'Mint Tea': 'mint_tea.webp',
 };
 
 String? _file(String name) => dishPhotoFor(name)?.split('/').last;
@@ -64,9 +87,12 @@ void main() {
       'chicken_potato_tray.webp': 'Roast Chicken and Potatoes',
       'pizza.webp': 'Margherita Pizza',
       'shepherds_pie.webp': "Shepherd's Pie",
+      'rechta.webp': 'Rechta With Chicken',
+      'meatballs_olives.webp': 'Tagine Zitoune Meatballs',
+      'date_balls.webp': 'Date Energy Balls',
     };
 
-    expect(files, hasLength(44));
+    expect(files, hasLength(67));
     for (final MapEntry(key: file, value: title) in titles.entries) {
       expect(_file(title), file, reason: title);
     }
@@ -77,7 +103,7 @@ void main() {
       'Pizza Crust for Bread Machine',
       'Herbed Pizza Crust',
       'Oatmeal Pancakes',
-      'Tagine Zitoune Meatballs',
+      'Lamb Meatballs Tagine',
       'Salmon Puffs',
       'Lentil Salad',
       'Couscoussier cleaning guide',

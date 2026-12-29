@@ -226,7 +226,7 @@ class _SingupPageState extends State<SingupPage> {
                                   passwordController.text.trim(),
                                 ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.brandDeep,
+                            backgroundColor: AppColors.red600,
                             foregroundColor: Colors.white,
                             elevation: 0,
                           ),

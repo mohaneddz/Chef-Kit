@@ -1,81 +1,98 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:chefkit/domain/fridge_scanner/fridge_scanner_config.dart';
+import 'package:chefkit/common/config.dart';
 import 'package:http/http.dart' as http;
 
-/// Answers questions about the dish being cooked, using Google Gemini.
+enum CompanionProblem { offline, unavailable, busy, failed }
+
+class CompanionFailure implements Exception {
+  final CompanionProblem problem;
+
+  const CompanionFailure(this.problem);
+}
+
+/// The recipe a question is about, and the step the cook is on, from zero.
+class CompanionDish {
+  final String title;
+  final List<String> ingredients;
+  final List<String> steps;
+  final int step;
+
+  const CompanionDish({
+    required this.title,
+    required this.ingredients,
+    required this.steps,
+    this.step = 0,
+  });
+}
+
+/// Asks the ChefKit server, which holds the key of the AI service.
 class CookingCompanion {
   final http.Client _client;
+  final String? _baseUrl;
+  final Duration timeout;
 
-  CookingCompanion({http.Client? client}) : _client = client ?? http.Client();
+  CookingCompanion({
+    http.Client? client,
+    String? baseUrl,
+    this.timeout = const Duration(seconds: 30),
+  }) : _client = client ?? http.Client(),
+       _baseUrl = baseUrl;
 
-  /// Null when no model gave an answer.
-  Future<String?> ask({
-    required String apiKey,
-    required String dish,
-    required List<String> ingredients,
-    required List<String> steps,
+  /// Throws [CompanionFailure] when there is no answer.
+  Future<String> ask({
+    required CompanionDish dish,
     required String question,
     required String language,
   }) async {
-    final body = jsonEncode({
-      'systemInstruction': {
-        'parts': [
-          {
-            'text':
-                'You help someone cook one recipe. Answer in the language with '
-                'code "$language", in at most three short sentences. Only answer '
-                'about cooking. If food safety or an allergy is involved, say '
-                'what to check and do not guarantee anything.\n'
-                'Recipe: $dish\nIngredients: ${ingredients.join('; ')}\n'
-                'Steps: ${steps.join(' ')}',
-          },
-        ],
-      },
-      'contents': [
-        {
-          'role': 'user',
-          'parts': [
-            {'text': question},
-          ],
-        },
-      ],
-    });
-    for (final model in FridgeScannerConfig.geminiModels) {
-      try {
-        final response = await _client
-            .post(
-              Uri.https(
-                'generativelanguage.googleapis.com',
-                '/v1beta/models/$model:generateContent',
-              ),
-              headers: {
-                'Content-Type': 'application/json',
-                'x-goog-api-key': apiKey,
+    final http.Response response;
+    try {
+      response = await _client
+          .post(
+            Uri.parse('${_baseUrl ?? AppConfig.baseUrl}/api/companion'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'question': question,
+              'lang': language,
+              'recipe': {
+                'title': dish.title,
+                'ingredients': dish.ingredients,
+                'steps': dish.steps,
               },
-              body: body,
-            )
-            .timeout(const Duration(seconds: 30));
-        if (response.statusCode != 200) continue;
-        final parts =
-            jsonDecode(
-                  utf8.decode(response.bodyBytes),
-                )['candidates'][0]['content']['parts']
-                as List;
-        final answer = [
-          for (final part in parts)
-            if (part['thought'] != true) part['text'] ?? '',
-        ].join().trim();
-        if (answer.isNotEmpty) return answer;
-      } on TimeoutException {
-        continue;
-      } on http.ClientException {
-        return null;
-      } on FormatException {
-        continue;
-      }
+              'step': dish.step,
+            }),
+          )
+          .timeout(timeout);
+    } on TimeoutException {
+      throw const CompanionFailure(CompanionProblem.offline);
+    } on http.ClientException {
+      throw const CompanionFailure(CompanionProblem.offline);
     }
-    return null;
+    switch (response.statusCode) {
+      case 200:
+        final answer = _answerIn(response);
+        if (answer != null) return answer;
+        throw const CompanionFailure(CompanionProblem.failed);
+      // A server without this route cannot answer either.
+      case 404 || 503:
+        throw const CompanionFailure(CompanionProblem.unavailable);
+      case 429:
+        throw const CompanionFailure(CompanionProblem.busy);
+      default:
+        throw const CompanionFailure(CompanionProblem.failed);
+    }
+  }
+
+  String? _answerIn(http.Response response) {
+    try {
+      final body = jsonDecode(utf8.decode(response.bodyBytes));
+      if (body case {'answer': final String answer}) {
+        return answer.trim().isEmpty ? null : answer.trim();
+      }
+      return null;
+    } on FormatException {
+      return null;
+    }
   }
 }

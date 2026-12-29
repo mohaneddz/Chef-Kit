@@ -40,27 +40,9 @@ class _InventoryPageState extends State<InventoryPage> {
   void _search(String value) =>
       context.read<InventoryBloc>().add(SearchInventoryEvent(value));
 
-  void _toggle(Ingredient item, String name, {required bool isOwned}) {
-    final bloc = context.read<InventoryBloc>();
-    if (!isOwned) {
-      bloc.add(AddIngredientEvent(item));
-      return;
-    }
-    bloc.add(RemoveIngredientEvent(item));
-    final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.ingredientRemoved(name)),
-          persist: false,
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () => bloc.add(AddIngredientEvent(item)),
-          ),
-        ),
-      );
-  }
+  void _toggle(Ingredient item, {required bool isOwned}) => context
+      .read<InventoryBloc>()
+      .add(isOwned ? RemoveIngredientEvent(item) : AddIngredientEvent(item));
 
   @override
   Widget build(BuildContext context) {
@@ -152,30 +134,42 @@ class _InventoryPageState extends State<InventoryPage> {
                             ],
                           ),
                           const SizedBox(height: 12),
-                          SizedBox(
-                            width: double.infinity,
-                            child: SegmentedButton<bool>(
-                              showSelectedIcon: false,
-                              style: SegmentedButton.styleFrom(
-                                selectedBackgroundColor: context.brandTint,
-                                selectedForegroundColor: context.brandText,
-                                minimumSize: const Size(0, 48),
-                              ),
-                              segments: [
-                                ButtonSegment(
-                                  value: false,
-                                  label: Text(
-                                    l10n.allIngredientsTab(everything.length),
+                          Material(
+                            color: context.cardSurface,
+                            elevation: context.isDarkTheme ? 0 : 3,
+                            shadowColor: AppColors.warmShadow,
+                            shape: const StadiumBorder(),
+                            child: SizedBox(
+                              width: double.infinity,
+                              child: SegmentedButton<bool>(
+                                showSelectedIcon: false,
+                                style: SegmentedButton.styleFrom(
+                                  selectedBackgroundColor: context.brandTint,
+                                  selectedForegroundColor: context.brandText,
+                                  visualDensity: const VisualDensity(
+                                    vertical: 2,
                                   ),
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
                                 ),
-                                ButtonSegment(
-                                  value: true,
-                                  label: Text(l10n.pantryTab(ownedKeys.length)),
-                                ),
-                              ],
-                              selected: {_pantryOnly},
-                              onSelectionChanged: (value) =>
-                                  setState(() => _pantryOnly = value.first),
+                                segments: [
+                                  ButtonSegment(
+                                    value: false,
+                                    label: Text(
+                                      l10n.allIngredientsTab(everything.length),
+                                    ),
+                                  ),
+                                  ButtonSegment(
+                                    value: true,
+                                    label: Text(
+                                      l10n.pantryTab(ownedKeys.length),
+                                    ),
+                                  ),
+                                ],
+                                selected: {_pantryOnly},
+                                onSelectionChanged: (value) =>
+                                    setState(() => _pantryOnly = value.first),
+                              ),
                             ),
                           ),
                         ],
@@ -263,8 +257,7 @@ class _InventoryPageState extends State<InventoryPage> {
                           ingredientName: nameOf(item),
                           ingredientType: typeLabel(item),
                           isOwned: isOwned,
-                          onPressed: () =>
-                              _toggle(item, nameOf(item), isOwned: isOwned),
+                          onPressed: () => _toggle(item, isOwned: isOwned),
                         );
                       },
                     ),
@@ -280,7 +273,7 @@ class _InventoryPageState extends State<InventoryPage> {
   Widget _emptyState(AppLocalizations l10n, String query) {
     if (query.isNotEmpty) {
       return StateMessage(
-        icon: Icons.search_off,
+        art: StateArt.nothingFound,
         title: l10n.noResultsFor(query),
         message: l10n.ingredientNotFoundHint,
         actionLabel: l10n.showAll,
@@ -295,7 +288,7 @@ class _InventoryPageState extends State<InventoryPage> {
       );
     }
     return StateMessage(
-      icon: Icons.kitchen_outlined,
+      art: StateArt.emptyKitchen,
       title: l10n.pantryEmptyTitle,
       message: l10n.pantryEmptyMessage,
       actionLabel: l10n.chooseIngredients,

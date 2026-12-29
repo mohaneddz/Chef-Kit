@@ -49,7 +49,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
       ),
       body: isGuest
           ? StateMessage(
-              icon: Icons.notifications_off_outlined,
+              art: StateArt.signIn,
               title: l10n.loginRequiredNotifications,
               actionLabel: l10n.signUp,
               onAction: () => Navigator.push(
@@ -59,7 +59,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
             )
           : switch (state) {
               NotificationsError() => StateMessage(
-                icon: Icons.wifi_off,
+                art: StateArt.offline,
                 title: l10n.connectionIssue,
                 message: l10n.connectionIssueMessage,
                 actionLabel: l10n.retry,
@@ -68,7 +68,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
               NotificationsLoaded(notifications: final items)
                   when items.isEmpty =>
                 StateMessage(
-                  icon: Icons.notifications_none,
+                  art: StateArt.noNotifications,
                   title: l10n.noNotifications,
                   message: l10n.notificationsEmptyMessage,
                 ),

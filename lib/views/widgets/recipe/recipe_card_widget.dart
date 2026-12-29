@@ -118,7 +118,7 @@ class RecipeCardWidget extends StatelessWidget {
                       _CardDetail(
                         icon: Icons.kitchen_outlined,
                         label: matchLabel!,
-                        color: context.ownedText,
+                        color: context.brandText,
                       ),
                     if (recipe.totalMinutes > 0)
                       _CardDetail(
@@ -144,14 +144,9 @@ class _LevelBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colour = switch (level) {
-      RecipeLevel.easy => const Color(0xFF17703A),
-      RecipeLevel.medium => const Color(0xFFB8430A),
-      RecipeLevel.takesCare => const Color(0xFFC9283A),
-    };
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colour,
+        color: context.cardSurface,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Padding(
@@ -160,10 +155,10 @@ class _LevelBadge extends StatelessWidget {
           levelName(AppLocalizations.of(context)!, level),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: Colors.white,
+            color: context.brandText,
           ),
         ),
       ),

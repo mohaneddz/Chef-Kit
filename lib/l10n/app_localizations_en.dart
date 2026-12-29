@@ -1391,7 +1391,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readStepsAloud => 'Read steps aloud';
 
   @override
-  String get listeningHint => 'Listening. Say next, back, repeat or stop';
+  String get listeningHint => 'Say next, back or repeat';
+
+  @override
+  String get listeningSoon => 'Reading…';
 
   @override
   String get useVoice => 'Use my voice';
@@ -1580,15 +1583,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askPrivacy =>
-      'Your question and this recipe are sent to Google Gemini. Answers can be wrong, so check anything about allergies or food safety.';
+      'Your question and this recipe are sent to the ChefKit server, which asks the AI service Groq. Answers can be wrong, so check anything about allergies or food safety.';
 
   @override
-  String get askNeedsKey =>
-      'Add your Gemini key first: open the fridge scanner and tap the key.';
+  String get askFailed => 'No answer came back. Please try again.';
 
   @override
-  String get askFailed =>
-      'No answer came back. Check your connection and key, then try again.';
+  String get askOffline =>
+      'No connection to ChefKit. Check your internet and try again.';
+
+  @override
+  String get askUnavailable =>
+      'The cooking assistant is not available right now.';
+
+  @override
+  String get askBusy =>
+      'Too many questions right now. Wait a moment, then try again.';
+
+  @override
+  String get askRetry => 'Try again';
+
+  @override
+  String get askThinking => 'Waiting for the answer';
+
+  @override
+  String get askSpeak => 'Ask by voice';
+
+  @override
+  String get askStopListening => 'Stop listening';
+
+  @override
+  String get askStopReading => 'Stop reading the answer';
+
+  @override
+  String get askMicUnavailable =>
+      'The microphone is not available. Allow it in the phone settings, or type your question.';
 
   @override
   String get heroTitle => 'Cook like a master chef';
