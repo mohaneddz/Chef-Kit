@@ -68,6 +68,7 @@ flutter:
     - assets/images/chefs/
     - assets/images/icon/
     - assets/images/states/
+    - assets/images/header/
     - assets/images/
 
   fonts:

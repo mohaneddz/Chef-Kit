@@ -12,6 +12,7 @@ import 'package:chefkit/views/screens/inventory/shopping_list_page.dart';
 import 'package:chefkit/views/widgets/inventory/voice_add_button.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:chefkit/views/widgets/header_backdrop.dart';
 import 'package:chefkit/views/widgets/top_navbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -88,6 +89,8 @@ class _InventoryPageState extends State<InventoryPage> {
             appBar: TopNavBar(
               title: l10n.inventoryTitle,
               subtitle: l10n.inventorySubtitle,
+              art: HeaderArt.kitchenShelf,
+              isTitleStacked: true,
               additionalActions: [
                 IconButton(
                   tooltip: l10n.shoppingList,

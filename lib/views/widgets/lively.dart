@@ -98,11 +98,15 @@ class AccentTitle extends StatelessWidget {
   final double size;
   final TextAlign textAlign;
 
+  /// Whether the accented last word starts a new line.
+  final bool isStacked;
+
   const AccentTitle(
     this.text, {
     super.key,
     this.size = 26,
     this.textAlign = TextAlign.start,
+    this.isStacked = false,
   });
 
   @override
@@ -126,6 +130,7 @@ class AccentTitle extends StatelessWidget {
       TextSpan(
         children: [
           TextSpan(text: text.substring(0, cut)),
+          if (isStacked && cut > 0) const TextSpan(text: '\n'),
           TextSpan(
             text: text.substring(cut),
             style: TextStyle(

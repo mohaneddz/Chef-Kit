@@ -19,6 +19,7 @@ import 'package:chefkit/views/widgets/profile/developer_tools.dart';
 import 'package:chefkit/views/widgets/profile/profile_stats.dart';
 import 'package:chefkit/views/widgets/profile/user_avatar.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:chefkit/views/widgets/header_backdrop.dart';
 import 'package:chefkit/views/widgets/top_navbar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +37,7 @@ class ProfilePage extends StatelessWidget {
       appBar: TopNavBar(
         title: l10n.profileTitle,
         subtitle: l10n.profileSubtitle,
+        art: HeaderArt.chefHat,
       ),
       body: userId == null
           ? const _GuestProfile()

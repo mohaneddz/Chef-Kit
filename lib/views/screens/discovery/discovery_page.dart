@@ -2,6 +2,7 @@ import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
 import 'package:chefkit/views/widgets/cook_sheet.dart';
 import 'package:chefkit/views/widgets/discovery_hero.dart';
+import 'package:chefkit/views/widgets/header_backdrop.dart';
 import 'package:chefkit/views/widgets/lively.dart';
 import 'package:chefkit/blocs/discovery/discovery_bloc.dart';
 import 'package:chefkit/blocs/discovery/discovery_events.dart';
@@ -66,19 +67,22 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 40 + MediaQuery.textScalerOf(context).scale(44),
-        flexibleSpace: const BrandBackdrop(child: SizedBox.expand()),
+        flexibleSpace: const HeaderBackdrop(),
         scrolledUnderElevation: 0,
         titleSpacing: 20,
         centerTitle: false,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AccentTitle(l10n.discoverRecipes, size: 24),
-            Text(
-              l10n.findYourNextFavoriteMeal,
-              style: TextStyle(color: context.mutedText, fontSize: 14),
-            ),
-          ],
+        title: HeaderTitle(
+          art: HeaderArt.skillet,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AccentTitle(l10n.discoverRecipes, size: 24),
+              Text(
+                l10n.findYourNextFavoriteMeal,
+                style: TextStyle(color: context.mutedText, fontSize: 14),
+              ),
+            ],
+          ),
         ),
         actions: [
           BlocBuilder<NotificationsBloc, NotificationsState>(
