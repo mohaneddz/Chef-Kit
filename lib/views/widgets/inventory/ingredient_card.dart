@@ -45,11 +45,61 @@ class IngredientCard extends StatelessWidget {
           onTap: onPressed,
           child: Padding(
             padding: const EdgeInsets.all(8),
-            child: Column(
+            child: Stack(
               children: [
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  // Only owned tiles are marked; the space keeps pictures level.
+                Column(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: AnimatedScale(
+                          scale: isOwned ? 1.12 : 1,
+                          duration: MediaQuery.disableAnimationsOf(context)
+                              ? Duration.zero
+                              : const Duration(milliseconds: 280),
+                          curve: Curves.easeOutBack,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: RadialGradient(
+                                colors: [
+                                  AppColors.orange.withValues(alpha: 0.22),
+                                  AppColors.orange.withValues(alpha: 0),
+                                ],
+                              ),
+                            ),
+                            child: SizedBox.expand(
+                              child: IngredientPicture(imageUrl),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    // Room for two lines on every tile, so pictures line up.
+                    SizedBox(
+                      height: MediaQuery.textScalerOf(context).scale(32),
+                      child: Center(
+                        child: Text(
+                          ingredientName,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.2,
+                            fontWeight: FontWeight.w600,
+                            color: Theme.of(
+                              context,
+                            ).textTheme.titleLarge?.color,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                PositionedDirectional(
+                  top: 0,
+                  end: 0,
                   child: Opacity(
                     opacity: isOwned ? 1 : 0,
                     child: Icon(
@@ -57,41 +107,6 @@ class IngredientCard extends StatelessWidget {
                       size: 22,
                       color: context.brandText,
                     ),
-                  ),
-                ),
-                Expanded(
-                  child: AnimatedScale(
-                    scale: isOwned ? 1.12 : 1,
-                    duration: MediaQuery.disableAnimationsOf(context)
-                        ? Duration.zero
-                        : const Duration(milliseconds: 280),
-                    curve: Curves.easeOutBack,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: RadialGradient(
-                          colors: [
-                            AppColors.orange.withValues(alpha: 0.22),
-                            AppColors.orange.withValues(alpha: 0),
-                          ],
-                        ),
-                      ),
-                      child: SizedBox.expand(
-                        child: IngredientPicture(imageUrl),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  ingredientName,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.2,
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).textTheme.titleLarge?.color,
                   ),
                 ),
               ],
