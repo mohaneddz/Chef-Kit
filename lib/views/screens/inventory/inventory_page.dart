@@ -4,6 +4,7 @@ import 'package:chefkit/blocs/inventory/inventory_state.dart';
 import 'package:chefkit/blocs/locale/locale_cubit.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
 import 'package:chefkit/common/constants.dart';
+import 'package:chefkit/common/ingredient_categories.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/inventory/fridge_scanner_page.dart';
 import 'package:chefkit/views/widgets/inventory/ingredient_card.dart';
@@ -14,6 +15,7 @@ import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:chefkit/views/widgets/top_navbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 
 typedef Ingredient = Map<String, String>;
 
@@ -202,6 +204,18 @@ class _InventoryPageState extends State<InventoryPage> {
                               ...types.entries,
                             ])
                               ChoiceChip(
+                                avatar: Icon(
+                                  entry.key == null
+                                      ? LucideIcons.layoutGrid
+                                      : IngredientCategory.of(entry.key!).icon,
+                                  size: 16,
+                                  color: entry.key == null
+                                      ? context.brandText
+                                      : IngredientCategory.of(
+                                          entry.key!,
+                                        ).colourIn(context),
+                                ),
+                                showCheckmark: false,
                                 label: Text(entry.value),
                                 selected: type == entry.key,
                                 selectedColor: context.brandTint,
@@ -236,7 +250,7 @@ class _InventoryPageState extends State<InventoryPage> {
                         crossAxisSpacing: 12,
                         mainAxisSpacing: 12,
                         mainAxisExtent:
-                            (isSimple ? 150 : 108) +
+                            (isSimple ? 164 : 122) +
                             MediaQuery.textScalerOf(context).scale(36),
                       ),
                       itemCount: shown.length,
@@ -247,7 +261,7 @@ class _InventoryPageState extends State<InventoryPage> {
                           key: ValueKey(item['key']),
                           imageUrl: item['imageUrl']!,
                           ingredientName: nameOf(item),
-                          ingredientType: typeLabel(item),
+                          ingredientType: typeOf(item),
                           isOwned: isOwned,
                           onPressed: () => _toggle(item, isOwned: isOwned),
                         );
