@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/recipe_feed/recipe_feed_cubit.dart';
 import 'package:chefkit/blocs/recipe_feed/recipe_feed_state.dart';
@@ -18,10 +20,17 @@ class RecipeFeedSliver extends StatelessWidget {
   /// Recipes already shown elsewhere on the page.
   final Set<String> hiddenIds;
 
+  /// Builds what goes between runs of cards, so a long list has places to
+  /// rest. Without it the grid is unbroken.
+  final Widget Function(int index)? breakBuilder;
+
+  static const _cardsBetweenBreaks = 8;
+
   const RecipeFeedSliver({
     super.key,
     required this.feed,
     this.hiddenIds = const {},
+    this.breakBuilder,
   });
 
   @override
@@ -38,34 +47,44 @@ class RecipeFeedSliver extends StatelessWidget {
           for (final recipe in context.suitable(state.recipes))
             if (!hiddenIds.contains(recipe.id)) recipe,
         ];
+        final run = breakBuilder == null ? recipes.length : _cardsBetweenBreaks;
         return SliverMainAxisGroup(
           slivers: [
-            SliverGrid.builder(
-              gridDelegate: recipeGridDelegate(context),
-              itemCount: recipes.length,
-              itemBuilder: (context, index) {
-                final recipe = recipes[index];
-                return RecipeCardWidget(
-                  recipe: recipe,
-                  onFavoritePressed: () {
-                    if (context.read<AuthCubit>().state.userId == null) {
-                      showLoginRequiredModal(
-                        context,
-                        customMessage: l10n.loginRequiredFavorites,
-                      );
-                      return;
-                    }
-                    feed.toggleFavorite(recipe.id);
-                  },
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => RecipeDetailsPage(recipe: recipe),
-                    ),
+            for (var start = 0; start < recipes.length; start += run) ...[
+              if (start > 0)
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  sliver: SliverToBoxAdapter(
+                    child: breakBuilder!(start ~/ run - 1),
                   ),
-                );
-              },
-            ),
+                ),
+              SliverGrid.builder(
+                gridDelegate: recipeGridDelegate(context),
+                itemCount: min(run, recipes.length - start),
+                itemBuilder: (context, index) {
+                  final recipe = recipes[start + index];
+                  return RecipeCardWidget(
+                    recipe: recipe,
+                    onFavoritePressed: () {
+                      if (context.read<AuthCubit>().state.userId == null) {
+                        showLoginRequiredModal(
+                          context,
+                          customMessage: l10n.loginRequiredFavorites,
+                        );
+                        return;
+                      }
+                      feed.toggleFavorite(recipe.id);
+                    },
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => RecipeDetailsPage(recipe: recipe),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
             SliverLayoutBuilder(
               builder: (context, constraints) {
                 // Some cache extent is left only when the end is close.

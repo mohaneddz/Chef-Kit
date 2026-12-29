@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
 import 'package:chefkit/views/widgets/cook_sheet.dart';
+import 'package:chefkit/views/widgets/discovery_blocks.dart';
 import 'package:chefkit/views/widgets/discovery_hero.dart';
 import 'package:chefkit/views/widgets/header_backdrop.dart';
 import 'package:chefkit/views/widgets/lively.dart';
@@ -118,6 +121,7 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
                     feed: _feed,
                     // Offline, the feed is the full list of saved recipes.
                     hiddenIds: state.isOffline ? const {} : state.shownIds,
+                    breakBuilder: (index) => _break(state, index),
                   ),
                 ),
               ],
@@ -129,6 +133,16 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
   }
 
   List<Widget> _sections(AppLocalizations l10n, DiscoveryState state) => [
+    if (state.chefs.isNotEmpty) ...[
+      SectionHeaderWidget(
+        title: l10n.recommendedChefs,
+        emoji: '👨‍🍳',
+        onSeeAllPressed: () => _open(const AllChefsPage()),
+      ),
+      const SizedBox(height: 8),
+      ChefRow(chefs: state.chefs.take(12).toList()),
+      const SizedBox(height: 16),
+    ],
     SearchBarWidget(
       hintText: l10n.searchRecipesOrChefs,
       onTap: () => _open(const SearchPage()),
@@ -152,29 +166,67 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
     ),
     const SizedBox(height: 8),
     _grid(context.suitable(state.hotRecipes), heroPrefix: 'recipe'),
-    if (state.chefs.isNotEmpty) ...[
-      const SizedBox(height: 24),
-      SectionHeaderWidget(
-        title: l10n.recommendedChefs,
-        emoji: '👨‍🍳',
-        onSeeAllPressed: () => _open(const AllChefsPage()),
-      ),
-      const SizedBox(height: 8),
-      ChefRow(chefs: state.chefs.take(12).toList()),
-    ],
+    ..._todaysPick(state),
     ..._shelf(l10n, state, RecipeCategory.shelves.first),
+    const SizedBox(height: 24),
+    CookingTipCard(date: DateTime.now()),
     if (state.seasonalRecipes.isNotEmpty) ...[
       const SizedBox(height: 24),
       SectionHeaderWidget(title: l10n.seasonalDelights, emoji: '🍂'),
       const SizedBox(height: 8),
       _grid(context.suitable(state.seasonalRecipes)),
     ],
-    for (final category in RecipeCategory.shelves.skip(1))
+    for (final (index, category) in RecipeCategory.shelves.indexed.skip(1)) ...[
       ..._shelf(l10n, state, category),
+      if (index == 2) ...[
+        const SizedBox(height: 24),
+        SurpriseCard(onTap: () => _surprise(state)),
+      ],
+    ],
     const SizedBox(height: 24),
     SectionHeaderWidget(title: l10n.moreRecipes, emoji: '🍽️'),
     const SizedBox(height: 8),
   ];
+
+  /// The endless list takes turns between a tip, the categories and a
+  /// random pick.
+  Widget _break(DiscoveryState state, int index) => switch (index % 3) {
+    0 => CookingTipCard(
+      date: DateTime.now().add(Duration(days: 1 + index ~/ 3)),
+    ),
+    1 => CategoryTiles(
+      onSelected: (category) => _open(CategoryPage(category: category)),
+    ),
+    _ => SurpriseCard(onTap: () => _surprise(state)),
+  };
+
+  /// A recipe the grids above do not already show, a different one each day.
+  List<Widget> _todaysPick(DiscoveryState state) {
+    final unseen = context.suitable([
+      ...state.seasonalRecipes.skip(4),
+      ...state.hotRecipes.skip(4),
+    ]);
+    if (unseen.isEmpty) return const [];
+    final day = DateTime.now().difference(DateTime(2026)).inDays;
+    final recipe = unseen[day % unseen.length];
+    return [
+      const SizedBox(height: 24),
+      TodaysPickCard(
+        recipe: recipe,
+        onTap: () => _open(RecipeDetailsPage(recipe: recipe)),
+      ),
+    ];
+  }
+
+  void _surprise(DiscoveryState state) {
+    final recipes = context.suitable([
+      ...state.hotRecipes,
+      ...state.seasonalRecipes,
+      for (final shelf in state.shelves.values) ...shelf,
+    ]);
+    if (recipes.isEmpty) return;
+    _open(RecipeDetailsPage(recipe: recipes[Random().nextInt(recipes.length)]));
+  }
 
   Widget _categories(AppLocalizations l10n) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,

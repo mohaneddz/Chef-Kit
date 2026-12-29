@@ -1687,4 +1687,35 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get categoryAsian => 'Plats asiatiques';
+
+  @override
+  String get todaysPick => 'Le choix du jour';
+
+  @override
+  String get tipOfTheDay => 'Astuce du jour';
+
+  @override
+  String get surpriseMe => 'Surprenez-moi';
+
+  @override
+  String get surpriseMeHint => 'Ouvrir une recette au hasard';
+
+  @override
+  String get tipSalt =>
+      'Salez l\'eau des pâtes jusqu\'à ce qu\'elle ait le goût d\'un bouillon léger.';
+
+  @override
+  String get tipRest =>
+      'Laissez reposer la viande quelques minutes avant de la couper pour qu\'elle reste juteuse.';
+
+  @override
+  String get tipHotPan =>
+      'Chauffez la poêle avant d\'y mettre les aliments pour obtenir une croûte dorée.';
+
+  @override
+  String get tipRead => 'Lisez toute la recette avant de commencer à cuisiner.';
+
+  @override
+  String get tipHerbs =>
+      'Ajoutez les herbes fraîches à la fin pour garder leur goût.';
 }

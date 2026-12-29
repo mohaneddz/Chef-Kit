@@ -841,5 +841,14 @@
   "categoryBreads": "Breads",
   "categoryHealthy": "Healthy",
   "categoryAlgerian": "Algerian Dishes",
-  "categoryAsian": "Asian Dishes"
+  "categoryAsian": "Asian Dishes",
+  "todaysPick": "Today's pick",
+  "tipOfTheDay": "Tip of the day",
+  "surpriseMe": "Surprise me",
+  "surpriseMeHint": "Open a recipe picked at random",
+  "tipSalt": "Salt pasta water until it tastes like a light soup.",
+  "tipRest": "Let meat rest a few minutes before cutting, so it stays juicy.",
+  "tipHotPan": "Heat the pan before adding food to get a golden crust.",
+  "tipRead": "Read the whole recipe once before you start cooking.",
+  "tipHerbs": "Add soft herbs at the end so they keep their taste."
 }

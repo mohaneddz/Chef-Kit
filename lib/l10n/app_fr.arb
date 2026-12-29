@@ -572,5 +572,14 @@
   "categoryBreads": "Pains",
   "categoryHealthy": "Équilibré",
   "categoryAlgerian": "Plats algériens",
-  "categoryAsian": "Plats asiatiques"
+  "categoryAsian": "Plats asiatiques",
+  "todaysPick": "Le choix du jour",
+  "tipOfTheDay": "Astuce du jour",
+  "surpriseMe": "Surprenez-moi",
+  "surpriseMeHint": "Ouvrir une recette au hasard",
+  "tipSalt": "Salez l'eau des pâtes jusqu'à ce qu'elle ait le goût d'un bouillon léger.",
+  "tipRest": "Laissez reposer la viande quelques minutes avant de la couper pour qu'elle reste juteuse.",
+  "tipHotPan": "Chauffez la poêle avant d'y mettre les aliments pour obtenir une croûte dorée.",
+  "tipRead": "Lisez toute la recette avant de commencer à cuisiner.",
+  "tipHerbs": "Ajoutez les herbes fraîches à la fin pour garder leur goût."
 }

@@ -3045,6 +3045,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Asian Dishes'**
   String get categoryAsian;
+
+  /// No description provided for @todaysPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s pick'**
+  String get todaysPick;
+
+  /// No description provided for @tipOfTheDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip of the day'**
+  String get tipOfTheDay;
+
+  /// No description provided for @surpriseMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise me'**
+  String get surpriseMe;
+
+  /// No description provided for @surpriseMeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a recipe picked at random'**
+  String get surpriseMeHint;
+
+  /// No description provided for @tipSalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt pasta water until it tastes like a light soup.'**
+  String get tipSalt;
+
+  /// No description provided for @tipRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Let meat rest a few minutes before cutting, so it stays juicy.'**
+  String get tipRest;
+
+  /// No description provided for @tipHotPan.
+  ///
+  /// In en, this message translates to:
+  /// **'Heat the pan before adding food to get a golden crust.'**
+  String get tipHotPan;
+
+  /// No description provided for @tipRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the whole recipe once before you start cooking.'**
+  String get tipRead;
+
+  /// No description provided for @tipHerbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Add soft herbs at the end so they keep their taste.'**
+  String get tipHerbs;
 }
 
 class _AppLocalizationsDelegate

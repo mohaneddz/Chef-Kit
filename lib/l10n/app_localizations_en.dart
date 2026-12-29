@@ -1672,4 +1672,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryAsian => 'Asian Dishes';
+
+  @override
+  String get todaysPick => 'Today\'s pick';
+
+  @override
+  String get tipOfTheDay => 'Tip of the day';
+
+  @override
+  String get surpriseMe => 'Surprise me';
+
+  @override
+  String get surpriseMeHint => 'Open a recipe picked at random';
+
+  @override
+  String get tipSalt => 'Salt pasta water until it tastes like a light soup.';
+
+  @override
+  String get tipRest =>
+      'Let meat rest a few minutes before cutting, so it stays juicy.';
+
+  @override
+  String get tipHotPan =>
+      'Heat the pan before adding food to get a golden crust.';
+
+  @override
+  String get tipRead => 'Read the whole recipe once before you start cooking.';
+
+  @override
+  String get tipHerbs => 'Add soft herbs at the end so they keep their taste.';
 }

@@ -1663,4 +1663,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get categoryAsian => 'أطباق آسيوية';
+
+  @override
+  String get todaysPick => 'اختيار اليوم';
+
+  @override
+  String get tipOfTheDay => 'نصيحة اليوم';
+
+  @override
+  String get surpriseMe => 'فاجئني';
+
+  @override
+  String get surpriseMeHint => 'افتح وصفة مختارة عشوائيًا';
+
+  @override
+  String get tipSalt => 'أضف الملح إلى ماء المعكرونة حتى يصبح طعمه كحساء خفيف.';
+
+  @override
+  String get tipRest => 'اترك اللحم يرتاح بضع دقائق قبل تقطيعه ليبقى طريًا.';
+
+  @override
+  String get tipHotPan => 'سخّن المقلاة قبل وضع الطعام لتحصل على قشرة ذهبية.';
+
+  @override
+  String get tipRead => 'اقرأ الوصفة كاملة مرة واحدة قبل أن تبدأ الطبخ.';
+
+  @override
+  String get tipHerbs => 'أضف الأعشاب الطرية في النهاية لتحتفظ بنكهتها.';
 }
