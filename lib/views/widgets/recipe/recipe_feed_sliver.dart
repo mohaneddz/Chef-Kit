@@ -15,7 +15,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class RecipeFeedSliver extends StatelessWidget {
   final RecipeFeedCubit feed;
 
-  const RecipeFeedSliver({super.key, required this.feed});
+  /// Recipes already shown elsewhere on the page.
+  final Set<String> hiddenIds;
+
+  const RecipeFeedSliver({
+    super.key,
+    required this.feed,
+    this.hiddenIds = const {},
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +34,10 @@ class RecipeFeedSliver extends StatelessWidget {
           current.favoriteFailures > previous.favoriteFailures,
       listener: (context, state) => showFavoriteSyncError(context),
       builder: (context, state) {
-        final recipes = context.suitable(state.recipes);
+        final recipes = [
+          for (final recipe in context.suitable(state.recipes))
+            if (!hiddenIds.contains(recipe.id)) recipe,
+        ];
         return SliverMainAxisGroup(
           slivers: [
             SliverGrid.builder(

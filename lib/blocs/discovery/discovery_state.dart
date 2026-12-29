@@ -27,6 +27,15 @@ class DiscoveryState {
     this.syncError,
   });
 
+  Set<String> get shownIds => {
+    for (final recipe in [
+      ...hotRecipes.take(4),
+      ...seasonalRecipes.take(4),
+      for (final shelf in shelves.values) ...shelf,
+    ])
+      recipe.id,
+  };
+
   DiscoveryState copyWith({
     bool? loading,
     List<Chef>? chefs,

@@ -114,7 +114,11 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
                 ),
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
-                  sliver: RecipeFeedSliver(feed: _feed),
+                  sliver: RecipeFeedSliver(
+                    feed: _feed,
+                    // Offline, the feed is the full list of saved recipes.
+                    hiddenIds: state.isOffline ? const {} : state.shownIds,
+                  ),
                 ),
               ],
             ),
