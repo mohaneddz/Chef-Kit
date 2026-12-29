@@ -74,8 +74,8 @@ class _InventoryPageState extends State<InventoryPage> {
           };
           final isSimple =
               context.watch<ComfortCubit?>()?.state.hasSimpleLayout ?? false;
-          // A short list is quicker to scan than to filter.
-          final showTypes = !isSimple && types.length > 1 && inTab.length > 12;
+          // Both tabs keep the pills, so switching does not move the grid.
+          final showTypes = !isSimple && types.isNotEmpty;
           final type = showTypes && types.containsKey(_type) ? _type : null;
           final query = state.searchTerm.toLowerCase();
           final shown = [

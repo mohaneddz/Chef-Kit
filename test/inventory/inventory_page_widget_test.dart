@@ -246,11 +246,14 @@ void main() {
     expect(find.text('Tomato'), findsNothing);
   });
 
-  testWidgets('a short list shows no category chips', (tester) async {
+  testWidgets('both tabs keep the category chips', (tester) async {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
+    expect(find.byType(ChoiceChip), findsWidgets);
 
-    expect(find.byType(ChoiceChip), findsNothing);
+    await tester.tap(find.text('In my kitchen (1)'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChoiceChip), findsWidgets);
   });
 
   testWidgets('reloads inventory when locale changes', (tester) async {
