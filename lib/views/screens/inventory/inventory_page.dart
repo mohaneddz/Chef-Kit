@@ -90,16 +90,6 @@ class _InventoryPageState extends State<InventoryPage> {
               title: l10n.inventoryTitle,
               subtitle: l10n.inventorySubtitle,
               art: HeaderArt.kitchenShelf,
-              additionalActions: [
-                IconButton(
-                  tooltip: l10n.shoppingList,
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const ShoppingListPage()),
-                  ),
-                  icon: const Icon(Icons.shopping_basket_outlined),
-                ),
-              ],
             ),
             floatingActionButton: ElevatedButton.icon(
               key: const Key('openFridgeScanner'),
@@ -125,7 +115,7 @@ class _InventoryPageState extends State<InventoryPage> {
                       child: Column(
                         children: [
                           Row(
-                            spacing: 10,
+                            spacing: 8,
                             children: [
                               Expanded(
                                 child: SearchBarWidget(
@@ -143,6 +133,19 @@ class _InventoryPageState extends State<InventoryPage> {
                                 onAdd: (item) => context
                                     .read<InventoryBloc>()
                                     .add(AddIngredientEvent(item)),
+                              ),
+                              IconButton.outlined(
+                                tooltip: l10n.shoppingList,
+                                color: context.brandText,
+                                onPressed: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const ShoppingListPage(),
+                                  ),
+                                ),
+                                icon: const Icon(
+                                  Icons.shopping_basket_outlined,
+                                ),
                               ),
                             ],
                           ),
