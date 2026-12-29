@@ -208,7 +208,7 @@
   "scannerModelOnline": "En ligne (Gemini)",
   "scannerModelOnlineDetail": "Plus précis. Nécessite votre clé et envoie la photo à Google.",
   "scannerModelDevice": "Sur ce téléphone",
-  "scannerModelDeviceDetail": "Privé et hors ligne. Connaît 30 aliments et en manque beaucoup.",
+  "scannerModelDeviceDetail": "Privé et hors ligne. Connaît 65 aliments et en manque beaucoup.",
   "continueWithGoogle": "Continuer avec Google",
   "whatIsYourName": "Comment vous appelez-vous ?",
   "confirmPassword": "Confirmer le Mot de Passe",

@@ -705,7 +705,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scannerModelDeviceDetail =>
-      'Private and works offline. Knows 30 foods and misses many.';
+      'Private and works offline. Knows 65 foods and misses many.';
 
   @override
   String get continueWithGoogle => 'Continue with Google';

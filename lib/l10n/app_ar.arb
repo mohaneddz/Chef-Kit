@@ -208,7 +208,7 @@
   "scannerModelOnline": "عبر الإنترنت (Gemini)",
   "scannerModelOnlineDetail": "أدق. يحتاج مفتاحك ويرسل الصورة إلى Google.",
   "scannerModelDevice": "على هذا الهاتف",
-  "scannerModelDeviceDetail": "خاص ويعمل دون اتصال. يعرف 30 طعامًا ويفوّت الكثير.",
+  "scannerModelDeviceDetail": "خاص ويعمل دون اتصال. يعرف 65 طعامًا ويفوّت الكثير.",
   "continueWithGoogle": "المتابعة باستخدام Google",
   "whatIsYourName": "ما اسمك؟",
   "confirmPassword": "تأكيد كلمة المرور",

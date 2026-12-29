@@ -57,6 +57,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/models/fridge_yolo_foods.onnx
     - assets/models/fridge_yolo_world.onnx
     - .env
     - assets/data/

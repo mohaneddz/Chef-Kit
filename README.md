@@ -127,7 +127,7 @@ flutter run --dart-define=BASE_URL=http://localhost:8000 --dart-define=GOOGLE_WE
 
 ## Fridge scanner
 
-Inventory, Scan. The chip button picks Gemini or the smaller model on the phone, which knows 30 foods, misses many and needs no key. The sample photo works without any setup. Real photos need a free Gemini API key from aistudio.google.com: enter it with the key button in the scanner. It is stored on the phone. Photos are sent to Google only after you agree.
+Inventory, Scan. The chip button picks Gemini or the smaller models on the phone, which know 65 foods, miss many and need no key. The sample photo works without any setup. Real photos need a free Gemini API key from aistudio.google.com: enter it with the key button in the scanner. It is stored on the phone. Photos are sent to Google only after you agree.
 
 The UI/UX work for the HCI course is documented in [docs/hci](docs/hci/HCI_CHANGES.md).
 

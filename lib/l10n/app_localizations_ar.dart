@@ -703,7 +703,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scannerModelDeviceDetail =>
-      'خاص ويعمل دون اتصال. يعرف 30 طعامًا ويفوّت الكثير.';
+      'خاص ويعمل دون اتصال. يعرف 65 طعامًا ويفوّت الكثير.';
 
   @override
   String get continueWithGoogle => 'المتابعة باستخدام Google';

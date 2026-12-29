@@ -353,7 +353,7 @@
   "scannerModelOnline": "Online (Gemini)",
   "scannerModelOnlineDetail": "More accurate. Needs your key and sends the photo to Google.",
   "scannerModelDevice": "On this phone",
-  "scannerModelDeviceDetail": "Private and works offline. Knows 30 foods and misses many.",
+  "scannerModelDeviceDetail": "Private and works offline. Knows 65 foods and misses many.",
   "continueWithGoogle": "Continue with Google",
   "whatIsYourName": "What's your name?",
   "confirmPassword": "Confirm Password",

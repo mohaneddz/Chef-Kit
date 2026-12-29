@@ -713,7 +713,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scannerModelDeviceDetail =>
-      'Privé et hors ligne. Connaît 30 aliments et en manque beaucoup.';
+      'Privé et hors ligne. Connaît 65 aliments et en manque beaucoup.';
 
   @override
   String get continueWithGoogle => 'Continuer avec Google';

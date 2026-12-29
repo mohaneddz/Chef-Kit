@@ -1357,7 +1357,7 @@ abstract class AppLocalizations {
   /// No description provided for @scannerModelDeviceDetail.
   ///
   /// In en, this message translates to:
-  /// **'Private and works offline. Knows 30 foods and misses many.'**
+  /// **'Private and works offline. Knows 65 foods and misses many.'**
   String get scannerModelDeviceDetail;
 
   /// No description provided for @continueWithGoogle.
