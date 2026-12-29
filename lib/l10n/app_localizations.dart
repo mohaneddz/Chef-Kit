@@ -487,7 +487,7 @@ abstract class AppLocalizations {
   /// No description provided for @inventoryTitle.
   ///
   /// In en, this message translates to:
-  /// **'My Kitchen Inventory'**
+  /// **'My Inventory'**
   String get inventoryTitle;
 
   /// No description provided for @inventorySubtitle.

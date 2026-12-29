@@ -90,7 +90,6 @@ class _InventoryPageState extends State<InventoryPage> {
               title: l10n.inventoryTitle,
               subtitle: l10n.inventorySubtitle,
               art: HeaderArt.kitchenShelf,
-              isTitleStacked: true,
               additionalActions: [
                 IconButton(
                   tooltip: l10n.shoppingList,

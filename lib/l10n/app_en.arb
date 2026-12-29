@@ -159,7 +159,7 @@
       }
     }
   },
-  "inventoryTitle": "My Kitchen Inventory",
+  "inventoryTitle": "My Inventory",
   "inventorySubtitle": "Manage your ingredients",
   "availableIngredientsTitle": "Available Ingredients",
   "availableIngredientsSubtitle": "Your current pantry items",

@@ -63,7 +63,7 @@
   "timeHoursAgo": "il y a {count} heures",
   "timeDayAgo": "il y a {count} jour",
   "timeDaysAgo": "il y a {count} jours",
-  "inventoryTitle": "Mon inventaire de cuisine",
+  "inventoryTitle": "Mon inventaire",
   "inventorySubtitle": "Gérez vos ingrédients",
   "availableIngredientsTitle": "Ingrédients disponibles",
   "availableIngredientsSubtitle": "Vos articles actuels",

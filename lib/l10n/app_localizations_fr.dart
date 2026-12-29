@@ -236,7 +236,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get inventoryTitle => 'Mon inventaire de cuisine';
+  String get inventoryTitle => 'Mon inventaire';
 
   @override
   String get inventorySubtitle => 'Gérez vos ingrédients';

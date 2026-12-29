@@ -15,9 +15,6 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? additionalActions;
   final HeaderArt art;
 
-  /// Puts the last word on its own line, leaving the drawing room beside it.
-  final bool isTitleStacked;
-
   const TopNavBar({
     Key? key,
     required this.title,
@@ -25,15 +22,11 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.centerTitle = false,
     this.additionalActions,
     required this.art,
-    this.isTitleStacked = false,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // Two lines of enlarged text would outgrow the bar.
-    final isStacked =
-        isTitleStacked && MediaQuery.textScalerOf(context).scale(1) <= 1.1;
 
     return AppBar(
       backgroundColor: theme.appBarTheme.backgroundColor,
@@ -50,10 +43,7 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
                 ? CrossAxisAlignment.center
                 : CrossAxisAlignment.start,
             children: [
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: AccentTitle(title, isStacked: isStacked),
-              ),
+              FittedBox(fit: BoxFit.scaleDown, child: AccentTitle(title)),
               const SizedBox(height: 4),
               Text(
                 subtitle,
@@ -93,5 +83,5 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(isTitleStacked ? 108 : 80);
+  Size get preferredSize => const Size.fromHeight(80);
 }
