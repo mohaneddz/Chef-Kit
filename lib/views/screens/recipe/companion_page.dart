@@ -186,7 +186,7 @@ class _CompanionPageState extends State<CompanionPage>
                       Expanded(
                         child: TextField(
                           controller: _question,
-                          maxLength: 500,
+                          maxLength: 300,
                           textInputAction: TextInputAction.send,
                           onSubmitted: (_) => _ask(),
                           onChanged: (_) => _wasSpoken = false,
