@@ -195,6 +195,9 @@ final ThemeData lightTheme = ThemeData(
     ),
   ),
 
+  // A fixed bar would lift the docked Cook button out of the navbar.
+  snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
     backgroundColor: Colors.white,
     selectedItemColor: AppColors.red600,
@@ -364,6 +367,8 @@ final ThemeData darkTheme = ThemeData(
   ),
 
   snackBarTheme: const SnackBarThemeData(
+    // A fixed bar would lift the docked Cook button out of the navbar.
+    behavior: SnackBarBehavior.floating,
     backgroundColor: AppColors.darkCardElevated,
     contentTextStyle: TextStyle(color: AppColors.darkTextPrimary),
   ),
