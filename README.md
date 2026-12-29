@@ -71,7 +71,7 @@ Backend:
 - Step timers, ingredient swaps and a shopping list
 - Add ingredients by voice
 - Make it yours: text size, high contrast, less movement, timer flash, simple layout, foods to avoid, hand-wave control
-- Difficulty levels, "use soon" marks, and a cooking companion that uses your Gemini key
+- Difficulty levels, "use soon" marks, and a cooking assistant you can type or speak to from cooking mode, answered through the ChefKit server
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)

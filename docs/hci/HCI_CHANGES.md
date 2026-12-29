@@ -57,10 +57,10 @@ Added afterwards:
 | Difficulty not shown | Easy, medium or takes care on cards and recipe pages, estimated from the recipe's length |
 | One screen does not suit everyone | Simple layout; beginner sees cooking words explained, expert does not |
 | Screen hard to use with dirty hands | A hand passed over the front camera moves to the next step |
-| Stuck in the middle of a recipe | "Ask ChefKit", answered by Google Gemini with the user's own key |
+| Stuck in the middle of a recipe | "Ask ChefKit" from cooking mode, typed or spoken, answered by Groq through the ChefKit server with no key to set up |
 | Food spoiling | "Use soon" marks, ranking those recipes first |
 
-**Not tried on a phone or with a real key:** wave control, the companion and voice. The cooking word list is short, especially in French and Arabic.
+**Not tried on a phone:** wave control, the companion and voice. The cooking word list is short, especially in French and Arabic.
 
 Ingredient swaps are general kitchen substitutions written by the developers' AI assistant. They have not been checked by a cook and are not diet or allergy advice.
 
