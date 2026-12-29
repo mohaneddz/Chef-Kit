@@ -6,6 +6,8 @@ import 'package:chefkit/blocs/discovery/discovery_bloc.dart';
 import 'package:chefkit/blocs/discovery/discovery_events.dart';
 import 'package:chefkit/blocs/discovery/discovery_state.dart';
 
+import 'package:chefkit/domain/recipe_category.dart';
+
 import '../helpers/mocks.dart';
 
 void main() {
@@ -40,13 +42,19 @@ void main() {
       'LoadDiscovery emits loading then loaded state with data on success',
       build: () {
         when(
-          () => mockChefRepository.fetchChefsOnFire(),
+          () => mockChefRepository.fetchRecommendedChefs(),
         ).thenAnswer((_) async => testChefs);
         when(
           () => mockRecipeRepository.fetchHotRecipes(),
         ).thenAnswer((_) async => testHotRecipes);
         when(
           () => mockRecipeRepository.fetchSeasonalRecipes(),
+        ).thenAnswer((_) async => testSeasonalRecipes);
+        when(
+          () => mockRecipeRepository.fetchRecipePage(
+            category: any(named: 'category'),
+            limit: any(named: 'limit'),
+          ),
         ).thenAnswer((_) async => testSeasonalRecipes);
         return DiscoveryBloc(
           chefRepository: mockChefRepository,
@@ -58,8 +66,14 @@ void main() {
         isA<DiscoveryState>().having((s) => s.loading, 'loading', true),
         isA<DiscoveryState>()
             .having((s) => s.loading, 'loading', false)
-            .having((s) => s.chefsOnFire.length, 'chefsOnFire.length', 2)
+            .having((s) => s.chefs.length, 'chefs.length', 2)
             .having((s) => s.hotRecipes.length, 'hotRecipes.length', 2),
+        for (var count = 1; count <= RecipeCategory.shelves.length; count++)
+          isA<DiscoveryState>().having(
+            (s) => s.shelves.length,
+            'shelves.length',
+            count,
+          ),
       ],
     );
 

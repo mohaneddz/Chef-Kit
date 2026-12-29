@@ -1633,4 +1633,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get heroAction => 'Find my dish';
+
+  @override
+  String get recommendedChefs => 'Recommended Chefs';
+
+  @override
+  String get searchChefs => 'Search chefs';
+
+  @override
+  String get noChefsYet => 'No chefs yet';
+
+  @override
+  String get moreRecipes => 'More to Explore';
+
+  @override
+  String get endOfRecipes => 'You have seen them all';
+
+  @override
+  String get categoryBreakfast => 'Breakfast';
+
+  @override
+  String get categoryChicken => 'Chicken';
+
+  @override
+  String get categoryVegetables => 'Vegetables';
+
+  @override
+  String get categoryDesserts => 'Desserts';
+
+  @override
+  String get categoryBreads => 'Breads';
+
+  @override
+  String get categoryHealthy => 'Healthy';
+
+  @override
+  String get categoryAlgerian => 'Algerian Dishes';
+
+  @override
+  String get categoryAsian => 'Asian Dishes';
 }

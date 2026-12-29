@@ -2967,6 +2967,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find my dish'**
   String get heroAction;
+
+  /// No description provided for @recommendedChefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended Chefs'**
+  String get recommendedChefs;
+
+  /// No description provided for @searchChefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chefs'**
+  String get searchChefs;
+
+  /// No description provided for @noChefsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No chefs yet'**
+  String get noChefsYet;
+
+  /// No description provided for @moreRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'More to Explore'**
+  String get moreRecipes;
+
+  /// No description provided for @endOfRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'You have seen them all'**
+  String get endOfRecipes;
+
+  /// No description provided for @categoryBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get categoryBreakfast;
+
+  /// No description provided for @categoryChicken.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken'**
+  String get categoryChicken;
+
+  /// No description provided for @categoryVegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetables'**
+  String get categoryVegetables;
+
+  /// No description provided for @categoryDesserts.
+  ///
+  /// In en, this message translates to:
+  /// **'Desserts'**
+  String get categoryDesserts;
+
+  /// No description provided for @categoryBreads.
+  ///
+  /// In en, this message translates to:
+  /// **'Breads'**
+  String get categoryBreads;
+
+  /// No description provided for @categoryHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get categoryHealthy;
+
+  /// No description provided for @categoryAlgerian.
+  ///
+  /// In en, this message translates to:
+  /// **'Algerian Dishes'**
+  String get categoryAlgerian;
+
+  /// No description provided for @categoryAsian.
+  ///
+  /// In en, this message translates to:
+  /// **'Asian Dishes'**
+  String get categoryAsian;
 }
 
 class _AppLocalizationsDelegate

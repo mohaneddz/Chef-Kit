@@ -27,6 +27,16 @@ class Chef {
     this.recipesCount = 0,
   });
 
+  /// Whether the name, bio or specialties mention [query].
+  bool matches(String query) {
+    final needle = query.trim().toLowerCase();
+    return [
+      name,
+      bio ?? '',
+      ...specialties,
+    ].any((text) => text.toLowerCase().contains(needle));
+  }
+
   factory Chef.fromJson(Map<String, dynamic> json) {
     try {
       // Safely parse specialties array

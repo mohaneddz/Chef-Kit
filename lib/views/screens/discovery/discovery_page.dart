@@ -9,17 +9,21 @@ import 'package:chefkit/blocs/discovery/discovery_events.dart';
 import 'package:chefkit/blocs/discovery/discovery_state.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/domain/models/recipe.dart';
+import 'package:chefkit/domain/recipe_category.dart';
+import 'package:chefkit/domain/repositories/recipe_repository.dart';
+import 'package:chefkit/blocs/recipe_feed/recipe_feed_cubit.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/discovery/all_chefs_page.dart';
 import 'package:chefkit/views/screens/discovery/all_hot_recipes_page.dart';
+import 'package:chefkit/views/screens/discovery/category_page.dart';
 import 'package:chefkit/views/screens/discovery/search_page.dart';
-import 'package:chefkit/views/screens/profile/chef_profile_public_page.dart';
 import 'package:chefkit/views/screens/recipe/recipe_details_page.dart';
 import 'package:chefkit/views/widgets/favorite_sync_error.dart';
 import 'package:chefkit/views/widgets/login_required_modal.dart';
 import 'package:chefkit/views/widgets/offline_notice.dart';
-import 'package:chefkit/views/widgets/profile/chef_card_widget.dart';
+import 'package:chefkit/views/widgets/profile/chef_row.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
+import 'package:chefkit/views/widgets/recipe/recipe_feed_sliver.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
 import 'package:chefkit/views/widgets/section_header_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
@@ -39,18 +43,28 @@ class RecipeDiscoveryScreen extends StatefulWidget {
 }
 
 class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
-  static const _quickLimit = 30;
+  static const _shelfCardWidth = 172.0;
+
+  late final RecipeFeedCubit _feed;
 
   @override
   void initState() {
     super.initState();
+    _feed = RecipeFeedCubit(repository: context.read<RecipeRepository>());
     context.read<DiscoveryBloc>().add(LoadDiscovery());
+  }
+
+  @override
+  void dispose() {
+    _feed.close();
+    super.dispose();
   }
 
   void _open(Widget page) =>
       Navigator.push(context, MaterialPageRoute(builder: (_) => page));
 
   Future<void> _refresh() {
+    _feed.restart();
     final bloc = context.read<DiscoveryBloc>()..add(RefreshDiscovery());
     return bloc.stream
         .firstWhere((state) => !state.loading)
@@ -88,93 +102,120 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
             );
           }
 
-          final quick = [
-            for (final recipe in context.suitable(state.hotRecipes))
-              if (recipe.totalMinutes > 0 && recipe.totalMinutes <= _quickLimit)
-                recipe,
-          ];
-
           return RefreshIndicator(
             onRefresh: _refresh,
             color: context.brandText,
-            child: ListView(
+            child: CustomScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-              children: [
-                SearchBarWidget(
-                  hintText: l10n.searchRecipesOrChefs,
-                  onTap: () => _open(const SearchPage()),
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                  sliver: SliverList.list(children: _sections(l10n, state)),
                 ),
-                const SizedBox(height: 16),
-                if (!(context.watch<ComfortCubit?>()?.state.hasSimpleLayout ??
-                    false)) ...[
-                  DiscoveryHero(
-                    onCook: () => showCookSheet(
-                      context,
-                      onChooseIngredients: widget.onChooseIngredients,
-                    ),
-                  ),
-                ],
-                if (state.isOffline)
-                  OfflineNotice(
-                    onRetry: () =>
-                        context.read<DiscoveryBloc>().add(RefreshDiscovery()),
-                  ),
-                SectionHeaderWidget(
-                  title: state.isOffline ? l10n.allRecipes : l10n.hotRecipes,
-                  emoji: '🔥',
-                  onSeeAllPressed: () => _open(const AllHotRecipesPage()),
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: RecipeFeedSliver(feed: _feed),
                 ),
-                const SizedBox(height: 8),
-                _grid(context.suitable(state.hotRecipes), heroPrefix: 'recipe'),
-                if (state.isOffline && quick.isNotEmpty) ...[
-                  const SizedBox(height: 24),
-                  SectionHeaderWidget(title: l10n.quickRecipes, emoji: '⏱️'),
-                  const SizedBox(height: 8),
-                  _grid(quick),
-                ],
-                if (state.seasonalRecipes.isNotEmpty) ...[
-                  const SizedBox(height: 24),
-                  SectionHeaderWidget(
-                    title: l10n.seasonalDelights,
-                    emoji: '🍲',
-                  ),
-                  const SizedBox(height: 8),
-                  _grid(context.suitable(state.seasonalRecipes)),
-                ],
-                if (state.chefsOnFire.isNotEmpty) ...[
-                  const SizedBox(height: 24),
-                  SectionHeaderWidget(
-                    title: l10n.chefs,
-                    emoji: '👨‍🍳',
-                    onSeeAllPressed: () => _open(const AllChefsPage()),
-                  ),
-                  const SizedBox(height: 8),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    clipBehavior: Clip.none,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 16,
-                      children: [
-                        for (final chef in state.chefsOnFire)
-                          ChefCardWidget(
-                            name: chef.name,
-                            imageUrl: chef.imageUrl,
-                            isOnFire: chef.isOnFire,
-                            onTap: () =>
-                                _open(ChefProfilePublicPage(chefId: chef.id)),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
               ],
             ),
           );
         },
       ),
     );
+  }
+
+  List<Widget> _sections(AppLocalizations l10n, DiscoveryState state) => [
+    SearchBarWidget(
+      hintText: l10n.searchRecipesOrChefs,
+      onTap: () => _open(const SearchPage()),
+    ),
+    const SizedBox(height: 16),
+    if (!(context.watch<ComfortCubit?>()?.state.hasSimpleLayout ?? false)) ...[
+      DiscoveryHero(
+        onCook: () => showCookSheet(
+          context,
+          onChooseIngredients: widget.onChooseIngredients,
+        ),
+      ),
+    ],
+    _categories(l10n),
+    const SizedBox(height: 8),
+    if (state.isOffline) OfflineNotice(onRetry: _refresh),
+    SectionHeaderWidget(
+      title: state.isOffline ? l10n.allRecipes : l10n.hotRecipes,
+      emoji: '🔥',
+      onSeeAllPressed: () => _open(const AllHotRecipesPage()),
+    ),
+    const SizedBox(height: 8),
+    _grid(context.suitable(state.hotRecipes), heroPrefix: 'recipe'),
+    if (state.chefs.isNotEmpty) ...[
+      const SizedBox(height: 24),
+      SectionHeaderWidget(
+        title: l10n.recommendedChefs,
+        emoji: '👨‍🍳',
+        onSeeAllPressed: () => _open(const AllChefsPage()),
+      ),
+      const SizedBox(height: 8),
+      ChefRow(chefs: state.chefs.take(12).toList()),
+    ],
+    ..._shelf(l10n, state, RecipeCategory.shelves.first),
+    if (state.seasonalRecipes.isNotEmpty) ...[
+      const SizedBox(height: 24),
+      SectionHeaderWidget(title: l10n.seasonalDelights, emoji: '🍂'),
+      const SizedBox(height: 8),
+      _grid(context.suitable(state.seasonalRecipes)),
+    ],
+    for (final category in RecipeCategory.shelves.skip(1))
+      ..._shelf(l10n, state, category),
+    const SizedBox(height: 24),
+    SectionHeaderWidget(title: l10n.moreRecipes, emoji: '🍽️'),
+    const SizedBox(height: 8),
+  ];
+
+  Widget _categories(AppLocalizations l10n) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    clipBehavior: Clip.none,
+    child: Row(
+      spacing: 8,
+      children: [
+        for (final category in RecipeCategory.values)
+          ActionChip(
+            avatar: ExcludeSemantics(child: Text(category.emoji)),
+            label: Text(category.label(l10n)),
+            materialTapTargetSize: MaterialTapTargetSize.padded,
+            onPressed: () => _open(CategoryPage(category: category)),
+          ),
+      ],
+    ),
+  );
+
+  List<Widget> _shelf(
+    AppLocalizations l10n,
+    DiscoveryState state,
+    RecipeCategory category,
+  ) {
+    final recipes = context.suitable(state.shelves[category] ?? const []);
+    if (recipes.isEmpty) return const [];
+    return [
+      const SizedBox(height: 24),
+      SectionHeaderWidget(
+        title: category.label(l10n),
+        emoji: category.emoji,
+        onSeeAllPressed: () => _open(CategoryPage(category: category)),
+      ),
+      const SizedBox(height: 8),
+      SizedBox(
+        height: recipeCardHeight(context),
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          itemCount: recipes.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 16),
+          itemBuilder: (context, index) =>
+              SizedBox(width: _shelfCardWidth, child: _card(recipes[index])),
+        ),
+      ),
+    ];
   }
 
   Widget _grid(List<Recipe> recipes, {String? heroPrefix}) {
@@ -184,31 +225,28 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: recipeGridDelegate(context),
       itemCount: recipes.length.clamp(0, 4),
-      itemBuilder: (context, index) {
-        final recipe = recipes[index];
-        return Rise(
-          order: index,
-          child: RecipeCardWidget(
-            recipe: recipe,
-            heroTag: heroPrefix == null ? null : '${heroPrefix}_${recipe.id}',
-            onFavoritePressed: () {
-              if (context.read<AuthCubit>().state.userId == null) {
-                showLoginRequiredModal(
-                  context,
-                  customMessage: AppLocalizations.of(
-                    context,
-                  )!.loginRequiredFavorites,
-                );
-                return;
-              }
-              context.read<DiscoveryBloc>().add(
-                ToggleDiscoveryRecipeFavorite(recipe.id),
-              );
-            },
-            onTap: () => _open(RecipeDetailsPage(recipe: recipe)),
-          ),
-        );
-      },
+      itemBuilder: (context, index) => Rise(
+        order: index,
+        child: _card(recipes[index], heroPrefix: heroPrefix),
+      ),
     );
   }
+
+  Widget _card(Recipe recipe, {String? heroPrefix}) => RecipeCardWidget(
+    recipe: recipe,
+    heroTag: heroPrefix == null ? null : '${heroPrefix}_${recipe.id}',
+    onFavoritePressed: () {
+      if (context.read<AuthCubit>().state.userId == null) {
+        showLoginRequiredModal(
+          context,
+          customMessage: AppLocalizations.of(context)!.loginRequiredFavorites,
+        );
+        return;
+      }
+      context.read<DiscoveryBloc>().add(
+        ToggleDiscoveryRecipeFavorite(recipe.id),
+      );
+    },
+    onTap: () => _open(RecipeDetailsPage(recipe: recipe)),
+  );
 }

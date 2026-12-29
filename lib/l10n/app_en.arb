@@ -828,5 +828,18 @@
   "askMicUnavailable": "The microphone is not available. Allow it in the phone settings, or type your question.",
   "heroTitle": "Cook like a master\u00a0chef",
   "heroText": "Tap what you have. ChefKit finds the dish, then cooks it with you.",
-  "heroAction": "Find my dish"
+  "heroAction": "Find my dish",
+  "recommendedChefs": "Recommended Chefs",
+  "searchChefs": "Search chefs",
+  "noChefsYet": "No chefs yet",
+  "moreRecipes": "More to Explore",
+  "endOfRecipes": "You have seen them all",
+  "categoryBreakfast": "Breakfast",
+  "categoryChicken": "Chicken",
+  "categoryVegetables": "Vegetables",
+  "categoryDesserts": "Desserts",
+  "categoryBreads": "Breads",
+  "categoryHealthy": "Healthy",
+  "categoryAlgerian": "Algerian Dishes",
+  "categoryAsian": "Asian Dishes"
 }

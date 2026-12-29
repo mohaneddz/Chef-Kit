@@ -559,5 +559,18 @@
   "askMicUnavailable": "الميكروفون غير متاح. اسمح به من إعدادات الهاتف، أو اكتب سؤالك.",
   "heroTitle": "اطبخ مثل الشيف المحترف",
   "heroText": "اختر ما لديك، وسيجد ChefKit الطبق ثم يطبخه معك.",
-  "heroAction": "اعثر على طبقي"
+  "heroAction": "اعثر على طبقي",
+  "recommendedChefs": "طهاة نوصي بهم",
+  "searchChefs": "ابحث عن طاهٍ",
+  "noChefsYet": "لا يوجد طهاة بعد",
+  "moreRecipes": "اكتشف المزيد",
+  "endOfRecipes": "لقد شاهدت كل الوصفات",
+  "categoryBreakfast": "فطور الصباح",
+  "categoryChicken": "دجاج",
+  "categoryVegetables": "خضروات",
+  "categoryDesserts": "حلويات",
+  "categoryBreads": "خبز",
+  "categoryHealthy": "أكل صحي",
+  "categoryAlgerian": "أطباق جزائرية",
+  "categoryAsian": "أطباق آسيوية"
 }

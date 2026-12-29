@@ -31,6 +31,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     try {
       return await chefRepository.fetchAllChefs();
     } catch (_) {
+      _chefs = null;
       return const [];
     }
   }
@@ -83,14 +84,13 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       final recipes = await (_recipes ??= _loadRecipes(query));
       final chefs = await (_chefs ??= _loadChefs());
       if (isStale()) return;
-      final needle = query.toLowerCase();
       emit(
         state.copyWith(
           loading: false,
           chefs: [
             if (query.isNotEmpty)
               for (final chef in chefs)
-                if (chef.name.toLowerCase().contains(needle)) chef,
+                if (chef.matches(query)) chef,
           ],
           recipes: [
             for (final recipe in recipes)

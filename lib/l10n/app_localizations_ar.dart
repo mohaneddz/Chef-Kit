@@ -1624,4 +1624,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get heroAction => 'اعثر على طبقي';
+
+  @override
+  String get recommendedChefs => 'طهاة نوصي بهم';
+
+  @override
+  String get searchChefs => 'ابحث عن طاهٍ';
+
+  @override
+  String get noChefsYet => 'لا يوجد طهاة بعد';
+
+  @override
+  String get moreRecipes => 'اكتشف المزيد';
+
+  @override
+  String get endOfRecipes => 'لقد شاهدت كل الوصفات';
+
+  @override
+  String get categoryBreakfast => 'فطور الصباح';
+
+  @override
+  String get categoryChicken => 'دجاج';
+
+  @override
+  String get categoryVegetables => 'خضروات';
+
+  @override
+  String get categoryDesserts => 'حلويات';
+
+  @override
+  String get categoryBreads => 'خبز';
+
+  @override
+  String get categoryHealthy => 'أكل صحي';
+
+  @override
+  String get categoryAlgerian => 'أطباق جزائرية';
+
+  @override
+  String get categoryAsian => 'أطباق آسيوية';
 }

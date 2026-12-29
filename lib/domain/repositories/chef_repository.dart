@@ -25,6 +25,18 @@ class ChefRepository {
     throw Exception('Failed to load chefs');
   }
 
+  /// Trending chefs first, then the most followed.
+  Future<List<Chef>> fetchRecommendedChefs() async {
+    int rank(Chef chef) => chef.isOnFire ? 0 : 1;
+    return await fetchAllChefs()
+      ..sort((a, b) {
+        final byTrend = rank(a).compareTo(rank(b));
+        return byTrend != 0
+            ? byTrend
+            : b.followersCount.compareTo(a.followersCount);
+      });
+  }
+
   Future<Chef?> getChefById(String id, {String? accessToken}) async {
     final headers = <String, String>{};
     if (accessToken != null) {
@@ -99,16 +111,5 @@ class ChefRepository {
     } catch (e) {
       throw Exception('Failed to toggle follow: ${e.toString()}');
     }
-  }
-
-  Future<List<Chef>> fetchChefsOnFire() async {
-    final response = await http
-        .get(Uri.parse('$baseUrl/api/chefs/on-fire'))
-        .timeout(const Duration(seconds: 10));
-    if (response.statusCode == 200) {
-      final List<dynamic> data = json.decode(response.body);
-      return data.map((json) => Chef.fromJson(json)).toList();
-    }
-    throw Exception('Failed to load chefs on fire');
   }
 }

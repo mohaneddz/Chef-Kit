@@ -10,19 +10,22 @@ import 'package:flutter/material.dart';
 
 const _photoHeight = 148.0;
 
+/// Grows with the user's text size.
+double recipeCardHeight(BuildContext context, {bool showsMatch = false}) =>
+    _photoHeight +
+    24 +
+    MediaQuery.textScalerOf(context).scale(showsMatch ? 98 : 74);
+
 /// Two-column grid whose rows grow with the user's text size.
 SliverGridDelegate recipeGridDelegate(
   BuildContext context, {
   bool showsMatch = false,
 }) {
-  final textHeight = MediaQuery.textScalerOf(
-    context,
-  ).scale(showsMatch ? 98 : 74);
   return SliverGridDelegateWithMaxCrossAxisExtent(
     maxCrossAxisExtent: 240,
     crossAxisSpacing: 16,
     mainAxisSpacing: 16,
-    mainAxisExtent: _photoHeight + 24 + textHeight,
+    mainAxisExtent: recipeCardHeight(context, showsMatch: showsMatch),
   );
 }
 

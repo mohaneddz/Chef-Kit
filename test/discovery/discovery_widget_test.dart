@@ -15,7 +15,10 @@ import 'package:chefkit/views/screens/discovery/discovery_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 
+import 'package:chefkit/domain/repositories/recipe_repository.dart';
+
 import '../helpers/find_drawing.dart';
+import '../helpers/mocks.dart';
 
 class MockDiscoveryBloc extends MockBloc<DiscoveryEvent, DiscoveryState>
     implements DiscoveryBloc {}
@@ -46,6 +49,9 @@ void main() {
       supportedLocales: const [Locale('en')],
       home: MultiBlocProvider(
         providers: [
+          RepositoryProvider<RecipeRepository>(
+            create: (_) => MockRecipeRepository(),
+          ),
           BlocProvider<DiscoveryBloc>.value(value: mockDiscoveryBloc),
           BlocProvider<NotificationsBloc>.value(value: mockNotificationsBloc),
         ],

@@ -43,6 +43,8 @@ import 'package:chefkit/blocs/profile/profile_state.dart';
 import 'package:chefkit/blocs/theme/theme_cubit.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/domain/models/recipe.dart';
+import 'package:chefkit/domain/recipe_category.dart';
+import 'package:chefkit/domain/repositories/recipe_repository.dart';
 import 'package:chefkit/domain/models/user_profile.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/authentication/login_page.dart';
@@ -488,6 +490,7 @@ Future<void> openScreen(
       key: key,
       child: MultiBlocProvider(
         providers: [
+          RepositoryProvider(create: (_) => RecipeRepository()),
           BlocProvider<AuthCubit>.value(
             value: stub(
               _Auth(),
@@ -509,7 +512,8 @@ Future<void> openScreen(
             value: stub(
               _Discovery(),
               DiscoveryState(
-                chefsOnFire: [_chef],
+                chefs: [_chef],
+                shelves: {RecipeCategory.quick: _recipes},
                 hotRecipes: _recipes,
                 seasonalRecipes: _recipes,
               ),

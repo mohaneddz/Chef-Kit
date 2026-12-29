@@ -1648,4 +1648,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get heroAction => 'Trouver mon plat';
+
+  @override
+  String get recommendedChefs => 'Chefs recommandés';
+
+  @override
+  String get searchChefs => 'Rechercher un chef';
+
+  @override
+  String get noChefsYet => 'Aucun chef pour le moment';
+
+  @override
+  String get moreRecipes => 'À découvrir aussi';
+
+  @override
+  String get endOfRecipes => 'Vous avez tout vu';
+
+  @override
+  String get categoryBreakfast => 'Petit-déjeuner';
+
+  @override
+  String get categoryChicken => 'Poulet';
+
+  @override
+  String get categoryVegetables => 'Légumes';
+
+  @override
+  String get categoryDesserts => 'Desserts';
+
+  @override
+  String get categoryBreads => 'Pains';
+
+  @override
+  String get categoryHealthy => 'Équilibré';
+
+  @override
+  String get categoryAlgerian => 'Plats algériens';
+
+  @override
+  String get categoryAsian => 'Plats asiatiques';
 }

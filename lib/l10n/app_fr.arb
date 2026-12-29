@@ -559,5 +559,18 @@
   "askMicUnavailable": "Le micro n’est pas disponible. Autorisez-le dans les réglages du téléphone, ou écrivez votre question.",
   "heroTitle": "Cuisinez comme un\u00a0chef",
   "heroText": "Touchez ce que vous avez. ChefKit trouve le plat et le cuisine avec vous.",
-  "heroAction": "Trouver mon plat"
+  "heroAction": "Trouver mon plat",
+  "recommendedChefs": "Chefs recommandés",
+  "searchChefs": "Rechercher un chef",
+  "noChefsYet": "Aucun chef pour le moment",
+  "moreRecipes": "À découvrir aussi",
+  "endOfRecipes": "Vous avez tout vu",
+  "categoryBreakfast": "Petit-déjeuner",
+  "categoryChicken": "Poulet",
+  "categoryVegetables": "Légumes",
+  "categoryDesserts": "Desserts",
+  "categoryBreads": "Pains",
+  "categoryHealthy": "Équilibré",
+  "categoryAlgerian": "Plats algériens",
+  "categoryAsian": "Plats asiatiques"
 }
