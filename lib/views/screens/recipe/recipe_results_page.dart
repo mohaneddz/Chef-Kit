@@ -74,13 +74,8 @@ class RecipeResultsPage extends StatelessWidget {
                   sliver: SliverList.list(
                     children: [
                       if (isOffline) const OfflineNotice(),
-                      Text(
-                        [
-                          l10n.recipesFound(matched.length),
-                          l10n.bestMatchesFirst,
-                        ].join(' · '),
-                        style: TextStyle(color: context.mutedText),
-                      ),
+                      // The picked ingredients open on tap, so the results
+                      // start near the top.
                       ExpansionTile(
                         tilePadding: EdgeInsets.zero,
                         shape: const Border(),
@@ -88,15 +83,15 @@ class RecipeResultsPage extends StatelessWidget {
                         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
                         title: Text(
                           [
-                            l10n.ingredientsUsed(names.length),
+                            l10n.recipesFound(matched.length),
                             if (maxMinutes != null)
                               l10n.withinTime(
                                 formatDuration(l10n, maxMinutes!),
                               ),
                           ].join(' · '),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                            color: context.mutedText,
                           ),
                         ),
                         children: [Text(names.join(', '))],

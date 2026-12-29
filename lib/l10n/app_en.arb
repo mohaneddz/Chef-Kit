@@ -505,20 +505,11 @@
   "noMatchesTitle": "No recipe fits yet",
   "noMatchesMessage": "Allow more time, or add more ingredients.",
   "changeSearch": "Change my search",
-  "bestMatchesFirst": "Best matches first",
   "withinTime": "Up to {time}",
   "@withinTime": {
     "placeholders": {
       "time": {
         "type": "String"
-      }
-    }
-  },
-  "ingredientsUsed": "{count, plural, =1{Using 1 ingredient} other{Using {count} ingredients}}",
-  "@ingredientsUsed": {
-    "placeholders": {
-      "count": {
-        "type": "int"
       }
     }
   },

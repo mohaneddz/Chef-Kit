@@ -1666,23 +1666,11 @@ abstract class AppLocalizations {
   /// **'Change my search'**
   String get changeSearch;
 
-  /// No description provided for @bestMatchesFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Best matches first'**
-  String get bestMatchesFirst;
-
   /// No description provided for @withinTime.
   ///
   /// In en, this message translates to:
   /// **'Up to {time}'**
   String withinTime(String time);
-
-  /// No description provided for @ingredientsUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Using 1 ingredient} other{Using {count} ingredients}}'**
-  String ingredientsUsed(int count);
 
   /// No description provided for @trySearching.
   ///

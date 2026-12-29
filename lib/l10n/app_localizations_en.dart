@@ -898,22 +898,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeSearch => 'Change my search';
 
   @override
-  String get bestMatchesFirst => 'Best matches first';
-
-  @override
   String withinTime(String time) {
     return 'Up to $time';
-  }
-
-  @override
-  String ingredientsUsed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Using $count ingredients',
-      one: 'Using 1 ingredient',
-    );
-    return '$_temp0';
   }
 
   @override

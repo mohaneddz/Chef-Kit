@@ -1,7 +1,7 @@
 name: chefkit
 description: "A new Flutter project."
 publish_to: "none"
-version: 1.8.1+20
+version: 1.8.2+21
 
 environment:
   sdk: ^3.8.1

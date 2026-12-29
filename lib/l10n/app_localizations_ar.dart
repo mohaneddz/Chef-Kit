@@ -895,22 +895,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changeSearch => 'تعديل البحث';
 
   @override
-  String get bestMatchesFirst => 'الأكثر تطابقًا أولًا';
-
-  @override
   String withinTime(String time) {
     return 'حتى $time';
-  }
-
-  @override
-  String ingredientsUsed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'باستخدام $count مكونات',
-      one: 'باستخدام مكون واحد',
-    );
-    return '$_temp0';
   }
 
   @override
