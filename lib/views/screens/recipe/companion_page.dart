@@ -191,7 +191,7 @@ class _CompanionPageState extends State<CompanionPage>
                           onSubmitted: (_) => _ask(),
                           onChanged: (_) => _wasSpoken = false,
                           decoration: InputDecoration(
-                            labelText: l10n.askHint,
+                            hintText: l10n.askHint,
                             counterText: '',
                           ),
                         ),

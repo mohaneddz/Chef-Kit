@@ -245,7 +245,7 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
               obscureText: true,
               autocorrect: false,
               enableSuggestions: false,
-              decoration: InputDecoration(labelText: l10n.scannerKeyLabel),
+              decoration: InputDecoration(hintText: l10n.scannerKeyLabel),
             ),
           ],
         ),
