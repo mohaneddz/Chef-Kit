@@ -22,6 +22,7 @@ void showCookSheet(
     showDragHandle: true,
     builder: (_) => RecipeGenerationModal(
       availableIngredients: names.keys.toList(),
+      englishNames: names,
       onChooseIngredients: onChooseIngredients,
       onProceed: (maxMinutes, selected) => Navigator.push(
         context,
