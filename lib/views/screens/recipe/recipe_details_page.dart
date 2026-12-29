@@ -1,3 +1,4 @@
+import 'package:chefkit/domain/cooking/cooking_companion.dart';
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/blocs/favourites/favourites_bloc.dart';
 import 'package:chefkit/blocs/favourites/favourites_events.dart';
@@ -368,9 +369,11 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
               context,
               MaterialPageRoute(
                 builder: (_) => CompanionPage(
-                  dish: title,
-                  ingredients: recipe.ingredientLines,
-                  steps: instructions,
+                  dish: CompanionDish(
+                    title: title,
+                    ingredients: recipe.ingredientLines,
+                    steps: instructions,
+                  ),
                 ),
               ),
             ),

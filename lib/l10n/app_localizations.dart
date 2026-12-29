@@ -2863,20 +2863,44 @@ abstract class AppLocalizations {
   /// No description provided for @askPrivacy.
   ///
   /// In en, this message translates to:
-  /// **'Your question and this recipe are sent to Google Gemini. Answers can be wrong, so check anything about allergies or food safety.'**
+  /// **'Your question and this recipe are sent to the ChefKit server, which asks the AI service Groq. Answers can be wrong, so check anything about allergies or food safety.'**
   String get askPrivacy;
-
-  /// No description provided for @askNeedsKey.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your Gemini key first: open the fridge scanner and tap the key.'**
-  String get askNeedsKey;
 
   /// No description provided for @askFailed.
   ///
   /// In en, this message translates to:
-  /// **'No answer came back. Check your connection and key, then try again.'**
+  /// **'No answer came back. Please try again.'**
   String get askFailed;
+
+  /// No description provided for @askOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection to ChefKit. Check your internet and try again.'**
+  String get askOffline;
+
+  /// No description provided for @askUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The cooking assistant is not available right now.'**
+  String get askUnavailable;
+
+  /// No description provided for @askBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many questions right now. Wait a moment, then try again.'**
+  String get askBusy;
+
+  /// No description provided for @askRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get askRetry;
+
+  /// No description provided for @askThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the answer'**
+  String get askThinking;
 
   /// No description provided for @heroTitle.
   ///
