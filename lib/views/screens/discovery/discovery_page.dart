@@ -7,15 +7,12 @@ import 'package:chefkit/views/widgets/lively.dart';
 import 'package:chefkit/blocs/discovery/discovery_bloc.dart';
 import 'package:chefkit/blocs/discovery/discovery_events.dart';
 import 'package:chefkit/blocs/discovery/discovery_state.dart';
-import 'package:chefkit/blocs/notifications/notifications_bloc.dart';
-import 'package:chefkit/blocs/notifications/notifications_state.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/domain/models/recipe.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/discovery/all_chefs_page.dart';
 import 'package:chefkit/views/screens/discovery/all_hot_recipes_page.dart';
 import 'package:chefkit/views/screens/discovery/search_page.dart';
-import 'package:chefkit/views/screens/notifications_page.dart';
 import 'package:chefkit/views/screens/profile/chef_profile_public_page.dart';
 import 'package:chefkit/views/screens/recipe/recipe_details_page.dart';
 import 'package:chefkit/views/widgets/favorite_sync_error.dart';
@@ -26,6 +23,7 @@ import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
 import 'package:chefkit/views/widgets/section_header_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:chefkit/views/widgets/top_navbar.dart';
 import 'package:chefkit/common/suitable_recipes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -65,41 +63,10 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 40 + MediaQuery.textScalerOf(context).scale(44),
-        flexibleSpace: const HeaderBackdrop(),
-        scrolledUnderElevation: 0,
-        titleSpacing: 20,
-        centerTitle: false,
-        title: HeaderTitle(
-          art: HeaderArt.skillet,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AccentTitle(l10n.discoverRecipes, size: 24),
-              Text(
-                l10n.findYourNextFavoriteMeal,
-                style: TextStyle(color: context.mutedText, fontSize: 14),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          BlocBuilder<NotificationsBloc, NotificationsState>(
-            builder: (context, state) => IconButton(
-              tooltip: l10n.notificationsTitle,
-              onPressed: () => _open(NotificationsPage()),
-              icon: Badge(
-                isLabelVisible:
-                    state is NotificationsLoaded && state.unreadCount > 0,
-                smallSize: 10,
-                backgroundColor: AppColors.red600,
-                child: const Icon(Icons.notifications_outlined),
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-        ],
+      appBar: TopNavBar(
+        title: l10n.discoverRecipes,
+        subtitle: l10n.findYourNextFavoriteMeal,
+        art: HeaderArt.skillet,
       ),
       body: BlocConsumer<DiscoveryBloc, DiscoveryState>(
         listenWhen: (previous, current) =>
