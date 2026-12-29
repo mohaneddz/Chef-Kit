@@ -197,9 +197,7 @@ class _ReviewRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final name = item.nameIn(lang);
-    final warning = context.isDarkTheme
-        ? const Color(0xFFFFB35C)
-        : const Color(0xFF9A4B00);
+    final warning = context.isDarkTheme ? AppColors.orange : AppColors.orange;
     final (status, color) = switch (item) {
       DetectedIngredient(isOwned: true) => (
         l10n.scannerOwned,
@@ -211,7 +209,7 @@ class _ReviewRow extends StatelessWidget {
         context.mutedText,
       ),
       DetectedIngredient(isCertain: false) => (l10n.scannerCheck, warning),
-      _ => (l10n.scannerSeen, context.ownedText),
+      _ => (l10n.scannerSeen, context.brandText),
     };
     return Material(
       color: context.cardSurface,
@@ -246,7 +244,7 @@ class _ReviewRow extends StatelessWidget {
                             : item.isSelected
                             ? Icons.check_box
                             : Icons.check_box_outline_blank,
-                        color: item.isSelected ? context.ownedText : color,
+                        color: item.isSelected ? context.brandText : color,
                       ),
                       SizedBox.square(
                         dimension: 40,

@@ -46,7 +46,7 @@ void main() {
           BlocProvider<DiscoveryBloc>.value(value: mockDiscoveryBloc),
           BlocProvider<NotificationsBloc>.value(value: mockNotificationsBloc),
         ],
-        child: const RecipeDiscoveryScreen(),
+        child: RecipeDiscoveryScreen(onChooseIngredients: () {}),
       ),
     );
   }

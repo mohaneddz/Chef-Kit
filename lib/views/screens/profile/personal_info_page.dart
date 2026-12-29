@@ -163,7 +163,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                       IconButton.filled(
                         tooltip: AppLocalizations.of(context)!.changePhoto,
                         style: IconButton.styleFrom(
-                          backgroundColor: AppColors.brandDeep,
+                          backgroundColor: AppColors.red600,
                           foregroundColor: Colors.white,
                         ),
                         onPressed: () {
@@ -251,7 +251,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                       ElevatedButton(
                         onPressed: _addSpecialty,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.brandDeep,
+                          backgroundColor: AppColors.red600,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 14,
@@ -277,7 +277,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                         ? null
                         : () => _onSavePressed(context, state.profile!.id),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.brandDeep,
+                      backgroundColor: AppColors.red600,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
                     child: state.saving

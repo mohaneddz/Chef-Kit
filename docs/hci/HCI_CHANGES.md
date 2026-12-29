@@ -13,7 +13,7 @@ All are implemented. None is validated with users yet.
 | No time filter | Cannot find quick meals | Efficiency | Time chips | One tap |
 | Small Add/Delete buttons | Hard to hit, no undo | Fitts, error prevention | Tile toggle, undo | Fewer mistakes |
 | Unlabelled centre button | Unknown function | Recognition | "Cook" label | Discoverable |
-| Low contrast | Hard to read | WCAG 1.4.3 | `#CE2C3D` (5.2:1), darker grey | Readable |
+| Low contrast | Hard to read | WCAG 1.4.3 | Darker grey; darker red in High contrast only (the brand red stays at 3.3:1) | Readable |
 | "Generate Recipe" | Overpromises | Real world match | "What can I cook?" | Correct expectation |
 | Plain step list | Lose your place | Memory load | Tap to tick steps | Easier cooking |
 | English onboarding with web images | Excludes, breaks offline | Consistency | Three languages, icons | Works offline |

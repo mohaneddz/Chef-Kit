@@ -139,7 +139,7 @@ class _MyRecipesContent extends StatelessWidget {
             ? null
             : FloatingActionButton.extended(
                 onPressed: () => _edit(context),
-                backgroundColor: AppColors.brandDeep,
+                backgroundColor: AppColors.red600,
                 foregroundColor: Colors.white,
                 icon: const Icon(Icons.add),
                 label: Text(l10n.addRecipe),

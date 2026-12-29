@@ -569,7 +569,7 @@ class _IngredientRow extends StatelessWidget {
                 null => Icons.circle,
               },
               size: isOwned == null ? 10 : 22,
-              color: isOwned == true ? context.ownedText : context.mutedText,
+              color: isOwned == true ? context.brandText : context.mutedText,
               semanticLabel: switch (isOwned) {
                 true => l10n.inYourKitchen,
                 false => l10n.notInYourKitchen,
@@ -631,7 +631,7 @@ class _StepRow extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: isDone ? context.ownedText : AppColors.brandDeep,
+                    color: isDone ? context.brandText : AppColors.red600,
                     shape: BoxShape.circle,
                   ),
                   child: isDone

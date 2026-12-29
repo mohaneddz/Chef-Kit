@@ -247,7 +247,7 @@ class _Preferences extends StatelessWidget {
         value: context.watch<ThemeCubit>().state == ThemeMode.dark,
         onChanged: (_) => context.read<ThemeCubit>().toggleTheme(),
         secondary: const Icon(Icons.dark_mode_outlined),
-        activeTrackColor: AppColors.brandDeep,
+        activeTrackColor: AppColors.red600,
         activeThumbColor: Colors.white,
         title: Text(l10n.darkMode),
       ),

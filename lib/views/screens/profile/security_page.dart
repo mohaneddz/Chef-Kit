@@ -187,7 +187,7 @@ class _SecurityPageState extends State<SecurityPage> {
                     ? null
                     : () => _requestEmailOtp(currentEmail),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.brandDeep,
+                  backgroundColor: AppColors.red600,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
                 child: _emailRequestLoading
@@ -218,7 +218,7 @@ class _SecurityPageState extends State<SecurityPage> {
                 child: ElevatedButton(
                   onPressed: _emailVerifyLoading ? null : _verifyEmailOtp,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.brandDeep,
+                    backgroundColor: AppColors.red600,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   child: _emailVerifyLoading
@@ -340,7 +340,7 @@ class _SecurityPageState extends State<SecurityPage> {
               child: ElevatedButton(
                 onPressed: _passwordOtpSent ? null : _requestPasswordOtp,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.brandDeep,
+                  backgroundColor: AppColors.red600,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
                 child: _passwordRequestLoading
@@ -371,7 +371,7 @@ class _SecurityPageState extends State<SecurityPage> {
                 child: ElevatedButton(
                   onPressed: _passwordVerifyLoading ? null : _verifyPasswordOtp,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.brandDeep,
+                    backgroundColor: AppColors.red600,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   child: _passwordVerifyLoading
@@ -631,7 +631,7 @@ class _SecurityPageState extends State<SecurityPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: isError ? Colors.red[600] : Colors.green[600],
+        backgroundColor: isError ? AppColors.red600 : AppColors.browmpod,
       ),
     );
   }

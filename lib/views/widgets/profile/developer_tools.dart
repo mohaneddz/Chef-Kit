@@ -1,3 +1,4 @@
+import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/common/token_storage.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +23,7 @@ class DeveloperTools extends StatelessWidget {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Non-fatal error sent to Crashlytics!'),
-              backgroundColor: Colors.green,
+              backgroundColor: AppColors.red600,
             ),
           );
         },
@@ -70,7 +71,7 @@ class DeveloperTools extends StatelessWidget {
               content: Text(
                 'Token invalidated! Go to Favorites to test refresh.',
               ),
-              backgroundColor: Colors.orange,
+              backgroundColor: AppColors.orange,
             ),
           );
         },

@@ -66,7 +66,7 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
               isLabelVisible:
                   state is NotificationsLoaded && state.unreadCount > 0,
               smallSize: 10,
-              backgroundColor: AppColors.brandDeep,
+              backgroundColor: AppColors.red600,
               child: const Icon(Icons.notifications_outlined),
             ),
           ),
