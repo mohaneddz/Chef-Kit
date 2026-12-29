@@ -119,11 +119,9 @@ flutter run --dart-define=BASE_URL=http://localhost:5000
 
 ## Google sign-in
 
-The button appears only in builds given the web client ID, and needs the real backend:
+The button works in normal builds against the hosted backend. The web client ID is the default in `lib/common/google_identity.dart`. It must also be listed in Supabase under Authentication, Sign In / Providers, Google.
 
-```bash
-flutter run --dart-define=BASE_URL=http://localhost:8000 --dart-define=GOOGLE_WEB_CLIENT_ID=823860022392-2kiulhl8l75gj5uovflhpb4a6h0kddt2.apps.googleusercontent.com
-```
+Google checks the package name and signing key, so a build signed with another key needs its own Android client in the ChefKit Google Cloud project. While that project is in testing, only its listed test users can sign in.
 
 ## Fridge scanner
 
