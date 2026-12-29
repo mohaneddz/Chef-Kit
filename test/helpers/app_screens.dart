@@ -324,6 +324,7 @@ final Map<String, Widget Function()> appScreens = {
   'cooking': () => CookingModePage(
     title: _recipes.first.name,
     steps: _recipes.first.instructions,
+    ingredients: _recipes.first.ingredientLines,
     voice: _SilentVoice(),
   ),
   'comfort': () => const ComfortPage(),

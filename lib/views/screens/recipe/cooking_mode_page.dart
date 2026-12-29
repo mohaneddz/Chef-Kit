@@ -7,10 +7,12 @@ import 'package:chefkit/views/widgets/recipe/step_timer_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chefkit/common/screen_awake.dart';
 import 'package:chefkit/domain/cooking/cook_voice.dart';
+import 'package:chefkit/domain/cooking/cooking_companion.dart';
 import 'package:chefkit/domain/cooking/cooking_words.dart';
 import 'package:chefkit/domain/cooking/hand_waves.dart';
 import 'package:chefkit/domain/cooking/voice_command.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
+import 'package:chefkit/views/screens/recipe/companion_page.dart';
 import 'package:flutter/material.dart';
 
 /// One step at a time in large text, read aloud, moved by voice or by two big
@@ -18,8 +20,10 @@ import 'package:flutter/material.dart';
 class CookingModePage extends StatefulWidget {
   final String title;
   final List<String> steps;
+  final List<String> ingredients;
   final CookVoice? voice;
   final HandWaves? waves;
+  final CookingCompanion? companion;
 
   /// The language the steps are written in, when it is not the app's: not
   /// every recipe is translated.
@@ -29,8 +33,10 @@ class CookingModePage extends StatefulWidget {
     super.key,
     required this.title,
     required this.steps,
+    this.ingredients = const [],
     this.voice,
     this.waves,
+    this.companion,
     this.stepsLanguage,
   });
 
@@ -48,6 +54,7 @@ class _CookingModePageState extends State<CookingModePage>
   bool _isListening = false;
   bool? _isReadingAloud;
   bool _isSpeaking = false;
+  bool _isAsking = false;
 
   /// Counts readings, so that only the latest one reopens the microphone.
   int _reading = 0;
@@ -74,7 +81,7 @@ class _CookingModePageState extends State<CookingModePage>
 
   Future<void> _watchForWaves() async {
     final isWatching = await _waves.start(() {
-      if (mounted) _goTo(_step + 1);
+      if (mounted && !_isAsking) _goTo(_step + 1);
     });
     if (!mounted) return;
     setState(() => _isWatching = isWatching);
@@ -87,7 +94,7 @@ class _CookingModePageState extends State<CookingModePage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && _isWatching) {
+    if (state == AppLifecycleState.resumed && _isWatching && !_isAsking) {
       unawaited(_watchForWaves());
     }
     if (state != AppLifecycleState.paused) return;
@@ -172,6 +179,34 @@ class _CookingModePageState extends State<CookingModePage>
     unawaited(_read());
   }
 
+  /// The step stays put and silent while a question is asked.
+  Future<void> _askAssistant() async {
+    _isAsking = true;
+    _reading++;
+    setState(() => _isSpeaking = false);
+    unawaited(_voice.stopListening());
+    unawaited(_voice.hush());
+    unawaited(_waves.stop());
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => CompanionPage(
+          companion: widget.companion,
+          dish: CompanionDish(
+            title: widget.title,
+            ingredients: widget.ingredients,
+            steps: widget.steps,
+            step: _step,
+          ),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    _isAsking = false;
+    if (_isWatching) unawaited(_watchForWaves());
+    if (_isListening) unawaited(_openMicrophone());
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -180,6 +215,11 @@ class _CookingModePageState extends State<CookingModePage>
       appBar: AppBar(
         title: Text(widget.title, overflow: TextOverflow.ellipsis),
         actions: [
+          IconButton(
+            tooltip: l10n.askChefKit,
+            onPressed: _askAssistant,
+            icon: const Icon(Icons.chat_bubble_outline),
+          ),
           IconButton(
             tooltip: _isReadingAloud! ? l10n.muteSteps : l10n.readStepsAloud,
             onPressed: _toggleReading,

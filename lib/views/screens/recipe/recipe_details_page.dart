@@ -350,6 +350,7 @@ class _RecipeDetailsContentState extends State<_RecipeDetailsContent> {
                 builder: (_) => CookingModePage(
                   title: title,
                   steps: instructions,
+                  ingredients: recipe.ingredientLines,
                   // The untranslated list comes back when there is no other.
                   stepsLanguage: identical(instructions, recipe.instructions)
                       ? 'en'
