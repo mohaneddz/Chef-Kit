@@ -3,7 +3,6 @@ import 'package:chefkit/blocs/inventory/inventory_event.dart';
 import 'package:chefkit/blocs/inventory/inventory_state.dart';
 import 'package:chefkit/blocs/locale/locale_cubit.dart';
 import 'package:chefkit/blocs/comfort/comfort_cubit.dart';
-import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/inventory/fridge_scanner_page.dart';
@@ -70,7 +69,11 @@ class _InventoryPageState extends State<InventoryPage> {
           final types = <String, String>{
             for (final i in inTab) typeOf(i): typeLabel(i),
           };
-          final type = types.containsKey(_type) ? _type : null;
+          final isSimple =
+              context.watch<ComfortCubit?>()?.state.hasSimpleLayout ?? false;
+          // A short list is quicker to scan than to filter.
+          final showTypes = !isSimple && types.length > 1 && inTab.length > 12;
+          final type = showTypes && types.containsKey(_type) ? _type : null;
           final query = state.searchTerm.toLowerCase();
           final shown = [
             for (final i in inTab)
@@ -79,14 +82,20 @@ class _InventoryPageState extends State<InventoryPage> {
                 i,
           ];
 
-          final isSimple =
-              context.watch<ComfortCubit?>()?.state.hasSimpleLayout ?? false;
-          final useSoon = context.watch<UseSoonCubit?>()?.state;
-
           return Scaffold(
             appBar: TopNavBar(
               title: l10n.inventoryTitle,
               subtitle: l10n.inventorySubtitle,
+              additionalActions: [
+                IconButton(
+                  tooltip: l10n.shoppingList,
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const ShoppingListPage()),
+                  ),
+                  icon: const Icon(Icons.shopping_basket_outlined),
+                ),
+              ],
             ),
             floatingActionButton: ElevatedButton.icon(
               key: const Key('openFridgeScanner'),
@@ -133,7 +142,7 @@ class _InventoryPageState extends State<InventoryPage> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 16),
                           Material(
                             color: context.cardSurface,
                             elevation: context.isDarkTheme ? 0 : 3,
@@ -175,12 +184,12 @@ class _InventoryPageState extends State<InventoryPage> {
                         ],
                       ),
                     ),
-                    if (types.length > 1 && !isSimple)
+                    if (showTypes)
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 20,
-                          vertical: 4,
+                          vertical: 8,
                         ),
                         child: Row(
                           spacing: 8,
@@ -204,28 +213,6 @@ class _InventoryPageState extends State<InventoryPage> {
                           ],
                         ),
                       ),
-                    if (useSoon != null &&
-                        _pantryOnly &&
-                        state.available.isNotEmpty &&
-                        query.isEmpty &&
-                        !isSimple)
-                      _UseSoon(
-                        items: state.available,
-                        chosen: useSoon,
-                        nameOf: nameOf,
-                      ),
-                    Center(
-                      child: TextButton.icon(
-                        onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const ShoppingListPage(),
-                          ),
-                        ),
-                        icon: const Icon(Icons.shopping_basket_outlined),
-                        label: Text(l10n.shoppingList),
-                      ),
-                    ),
                   ],
                 ),
                 if (shown.isEmpty)
@@ -235,7 +222,12 @@ class _InventoryPageState extends State<InventoryPage> {
                   )
                 else
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      showTypes ? 8 : 20,
+                      20,
+                      96,
+                    ),
                     sliver: SliverGrid.builder(
                       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent:
@@ -293,54 +285,6 @@ class _InventoryPageState extends State<InventoryPage> {
       message: l10n.pantryEmptyMessage,
       actionLabel: l10n.chooseIngredients,
       onAction: () => setState(() => _pantryOnly = false),
-    );
-  }
-}
-
-class _UseSoon extends StatelessWidget {
-  final List<Ingredient> items;
-  final Set<String> chosen;
-  final String Function(Ingredient) nameOf;
-
-  const _UseSoon({
-    required this.items,
-    required this.chosen,
-    required this.nameOf,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-      child: Column(
-        children: [
-          Text(
-            l10n.useSoonTitle,
-            style: TextStyle(fontSize: 13, color: context.mutedText),
-          ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              spacing: 8,
-              children: [
-                for (final item in items)
-                  FilterChip(
-                    avatar: chosen.contains(item['key'])
-                        ? null
-                        : const Icon(Icons.schedule, size: 18),
-                    label: Text(nameOf(item)),
-                    selected: chosen.contains(item['key']),
-                    selectedColor: context.brandTint,
-                    materialTapTargetSize: MaterialTapTargetSize.padded,
-                    onSelected: (_) =>
-                        context.read<UseSoonCubit>().toggle(item['key']!),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

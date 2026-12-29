@@ -225,6 +225,8 @@ void main() {
       browse: [
         _ingredient('tomato', 'Tomato', 'Vegetables'),
         _ingredient('chicken', 'Chicken', 'Protein'),
+        for (var i = 0; i < 11; i++)
+          _ingredient('veg$i', 'Vegetable $i', 'Vegetables'),
       ],
     );
     when(() => mockInventoryBloc.state).thenReturn(typedState);
@@ -242,6 +244,13 @@ void main() {
 
     expect(find.text('Chicken'), findsOneWidget);
     expect(find.text('Tomato'), findsNothing);
+  });
+
+  testWidgets('a short list shows no category chips', (tester) async {
+    await tester.pumpWidget(_buildPage());
+    await tester.pump();
+
+    expect(find.byType(ChoiceChip), findsNothing);
   });
 
   testWidgets('reloads inventory when locale changes', (tester) async {
