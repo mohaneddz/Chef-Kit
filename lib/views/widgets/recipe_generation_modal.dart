@@ -43,7 +43,7 @@ class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: total == 0
               ? StateMessage(
-                  icon: Icons.kitchen_outlined,
+                  art: StateArt.emptyKitchen,
                   title: l10n.pantryEmptyTitle,
                   message: l10n.pantryEmptyMessage,
                   actionLabel: l10n.chooseIngredients,

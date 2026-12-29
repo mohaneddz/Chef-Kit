@@ -164,8 +164,11 @@ class _InventoryPageState extends State<InventoryPage> {
                                 style: SegmentedButton.styleFrom(
                                   selectedBackgroundColor: context.brandTint,
                                   selectedForegroundColor: context.brandText,
-                                  visualDensity: const VisualDensity(vertical: 2),
-                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  visualDensity: const VisualDensity(
+                                    vertical: 2,
+                                  ),
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
                                 ),
                                 segments: [
                                   ButtonSegment(
@@ -289,7 +292,7 @@ class _InventoryPageState extends State<InventoryPage> {
   Widget _emptyState(AppLocalizations l10n, String query) {
     if (query.isNotEmpty) {
       return StateMessage(
-        icon: Icons.search_off,
+        art: StateArt.nothingFound,
         title: l10n.noResultsFor(query),
         message: l10n.ingredientNotFoundHint,
         actionLabel: l10n.showAll,
@@ -304,7 +307,7 @@ class _InventoryPageState extends State<InventoryPage> {
       );
     }
     return StateMessage(
-      icon: Icons.kitchen_outlined,
+      art: StateArt.emptyKitchen,
       title: l10n.pantryEmptyTitle,
       message: l10n.pantryEmptyMessage,
       actionLabel: l10n.chooseIngredients,

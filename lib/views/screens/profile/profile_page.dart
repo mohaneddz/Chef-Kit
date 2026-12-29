@@ -95,7 +95,7 @@ class _SignedInProfile extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         }
         return StateMessage(
-          icon: Icons.wifi_off,
+          art: StateArt.offline,
           title: l10n.errorLoadingProfile,
           message: l10n.connectionIssueMessage,
           actionLabel: l10n.retry,

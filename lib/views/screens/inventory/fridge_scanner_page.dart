@@ -344,7 +344,7 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
         onUseSample: _useSample,
       ),
       _Camera.denied || _Camera.blocked => StateMessage(
-        icon: Icons.no_photography_outlined,
+        art: StateArt.camera,
         title: l10n.cameraAccessTitle,
         message: l10n.cameraAccessMessage,
         actionLabel: _camera == _Camera.blocked
@@ -354,7 +354,7 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
         otherActions: {l10n.choosePhoto: _choosePhoto, ...photoActions},
       ),
       _Camera.unavailable => StateMessage(
-        icon: Icons.document_scanner_outlined,
+        art: StateArt.camera,
         title: l10n.scannerIntroTitle,
         message: l10n.scannerIntroMessage,
         actionLabel: l10n.choosePhoto,
@@ -404,7 +404,7 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
 
   Widget _confirmed(AppLocalizations l10n, FridgeScannerState state) =>
       StateMessage(
-        icon: Icons.check_circle_outline,
+        art: StateArt.done,
         title: l10n.scannerDoneTitle(state.addedCount),
         message: l10n.scannerDoneMessage,
         actionLabel: l10n.cookTitle,
@@ -420,7 +420,7 @@ class _FridgeScannerPageState extends State<FridgeScannerPage>
         error == FridgeVisionErrorCode.apiKeyMissing ||
         error == FridgeVisionErrorCode.unauthorized;
     return StateMessage(
-      icon: needsKey ? Icons.key_outlined : Icons.error_outline,
+      art: StateArt.failed,
       title: needsKey ? l10n.scannerKeyTitle : l10n.scannerFailedTitle,
       message: switch (error) {
         FridgeVisionErrorCode.apiKeyMissing => l10n.scannerKeyMessage,

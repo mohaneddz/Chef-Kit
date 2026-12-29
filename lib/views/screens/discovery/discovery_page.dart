@@ -108,7 +108,7 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
           }
           if (state.error != null) {
             return StateMessage(
-              icon: Icons.wifi_off_rounded,
+              art: StateArt.offline,
               title: l10n.connectionIssue,
               message: l10n.connectionIssueMessage,
               actionLabel: l10n.retry,

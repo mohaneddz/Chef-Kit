@@ -1,10 +1,32 @@
 import 'package:chefkit/common/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+/// Open Doodles drawings (CC0, opendoodles.com) in assets/images/states.
+enum StateArt {
+  offline('laying'),
+  failed('clumsy'),
+  nothingFound('sitting'),
+  emptyKitchen('unboxing'),
+  noFavourites('loving'),
+  noRecipes('reading'),
+  emptyShopping('strolling'),
+  noNotifications('meditating'),
+  camera('selfie'),
+  done('jumping'),
+  signIn('swinging');
+
+  const StateArt(this.file);
+
+  final String file;
+
+  String get asset => 'assets/images/states/$file.svg';
+}
 
 /// Shared layout for empty, error and "sign in first" states: what happened,
 /// why, and the next step.
 class StateMessage extends StatelessWidget {
-  final IconData icon;
+  final StateArt art;
   final String title;
   final String? message;
   final String? actionLabel;
@@ -15,7 +37,7 @@ class StateMessage extends StatelessWidget {
 
   const StateMessage({
     super.key,
-    required this.icon,
+    required this.art,
     required this.title,
     this.message,
     this.actionLabel,
@@ -32,14 +54,7 @@ class StateMessage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: context.brandTint,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 48, color: context.brandText),
-            ),
+            StateDrawing(art),
             const SizedBox(height: 20),
             Text(
               title,
@@ -90,4 +105,71 @@ class StateMessage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A drawing repainted in the app's colours, over a soft orange glow.
+class StateDrawing extends StatelessWidget {
+  final StateArt art;
+  final double width;
+
+  const StateDrawing(this.art, {super.key, this.width = 240});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.isDarkTheme;
+    return ExcludeSemantics(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            colors: [
+              AppColors.orange.withValues(alpha: isDark ? 0.16 : 0.22),
+              AppColors.orange.withValues(alpha: 0),
+            ],
+          ),
+        ),
+        child: SvgPicture(
+          SvgAssetLoader(
+            art.asset,
+            colorMapper: _BrandInk(
+              ink: isDark
+                  ? AppColors.creamTint.withValues(alpha: 0.82)
+                  : AppColors.browmpod.withValues(alpha: 0.88),
+              accent: AppColors.red600,
+            ),
+          ),
+          width: width,
+          height: width * 0.75,
+        ),
+      ),
+    );
+  }
+}
+
+/// The drawings use black for linework and one pink for the accent.
+@immutable
+class _BrandInk extends ColorMapper {
+  final Color ink;
+  final Color accent;
+
+  const _BrandInk({required this.ink, required this.accent});
+
+  @override
+  Color substitute(
+    String? id,
+    String elementName,
+    String attributeName,
+    Color color,
+  ) => switch (color.toARGB32()) {
+    0xFF000000 => ink,
+    0xFFFF5678 => accent,
+    _ => color,
+  };
+
+  // The loader caches by mapper, so equal colours must compare equal.
+  @override
+  bool operator ==(Object other) =>
+      other is _BrandInk && other.ink == ink && other.accent == accent;
+
+  @override
+  int get hashCode => Object.hash(ink, accent);
 }

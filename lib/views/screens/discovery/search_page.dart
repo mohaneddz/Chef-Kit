@@ -155,7 +155,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
     }
     if (state.error != null) {
       return StateMessage(
-        icon: Icons.wifi_off_rounded,
+        art: StateArt.offline,
         title: l10n.connectionIssue,
         message: l10n.connectionIssueMessage,
         actionLabel: l10n.retry,
@@ -164,7 +164,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
     }
     if (state.isEmpty) {
       return StateMessage(
-        icon: Icons.search_off,
+        art: StateArt.nothingFound,
         title: state.query.isEmpty
             ? l10n.noRecipesFound
             : l10n.noResultsFor(state.query),

@@ -67,7 +67,7 @@ class _AllHotRecipesViewState extends State<_AllHotRecipesView> {
     }
     if (state.error != null) {
       return StateMessage(
-        icon: Icons.wifi_off_rounded,
+        art: StateArt.offline,
         title: l10n.connectionIssue,
         message: l10n.connectionIssueMessage,
         actionLabel: l10n.retry,
@@ -139,7 +139,7 @@ class _AllHotRecipesViewState extends State<_AllHotRecipesView> {
           SliverFillRemaining(
             hasScrollBody: false,
             child: StateMessage(
-              icon: Icons.restaurant_menu,
+              art: StateArt.nothingFound,
               title: l10n.noRecipesFound,
               actionLabel: l10n.clearFilters,
               onAction: () {

@@ -2,6 +2,7 @@ import 'package:chefkit/blocs/inventory/inventory_bloc.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/widgets/inventory/ingredient_card.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
+import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -71,7 +72,10 @@ class _IngredientPickerState extends State<_IngredientPicker> {
             const SizedBox(height: 8),
             Expanded(
               child: shown.isEmpty
-                  ? Center(child: Text(l10n.noResultsFor(_query)))
+                  ? StateMessage(
+                      art: StateArt.nothingFound,
+                      title: l10n.noResultsFor(_query),
+                    )
                   : ListView.builder(
                       itemCount: shown.length,
                       itemBuilder: (context, index) => ListTile(

@@ -25,7 +25,7 @@ class AllChefsPage extends StatelessWidget {
           ? const Center(child: CircularProgressIndicator())
           : state.allChefs.isEmpty
           ? StateMessage(
-              icon: Icons.wifi_off,
+              art: StateArt.offline,
               title: l10n.connectionIssue,
               message: l10n.connectionIssueMessage,
               actionLabel: l10n.retry,

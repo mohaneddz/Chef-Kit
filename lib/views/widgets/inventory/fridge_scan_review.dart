@@ -61,7 +61,7 @@ class _FridgeScanReviewState extends State<FridgeScanReview> {
     final lang = context.read<InventoryBloc>().state.currentLang;
     if (state.detections.isEmpty) {
       return StateMessage(
-        icon: Icons.image_search,
+        art: StateArt.nothingFound,
         title: l10n.scannerEmptyTitle,
         message: l10n.scannerEmptyMessage,
         actionLabel: l10n.scannerRetake,
