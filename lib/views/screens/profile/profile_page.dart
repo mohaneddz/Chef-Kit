@@ -22,7 +22,6 @@ import 'package:chefkit/views/widgets/profile/user_avatar.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:chefkit/views/widgets/header_backdrop.dart';
 import 'package:chefkit/views/widgets/top_navbar.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -172,7 +171,9 @@ class _SignedInProfile extends StatelessWidget {
           ),
         ]),
         const _Preferences(),
-        if (kDebugMode) const _Section('Developer', [DeveloperTools()]),
+        // Shown only when built with --dart-define=DEV_TOOLS=true.
+        if (const bool.fromEnvironment('DEV_TOOLS'))
+          const _Section('Developer', [DeveloperTools()]),
         const SizedBox(height: 24),
         OutlinedButton.icon(
           onPressed: () => _logOut(context),
