@@ -94,9 +94,12 @@ class RecipeRepository {
     }).toList();
   }
 
-  Future<List<Recipe>> fetchAllRecipes() async {
+  /// The first hundred recipes, or the first hundred matching [query]. The
+  /// server holds far more than the app can load at once.
+  Future<List<Recipe>> fetchAllRecipes({String query = ''}) async {
+    final uri = Uri.parse('$baseUrl/api/recipes');
     final response = await http
-        .get(Uri.parse('$baseUrl/api/recipes'))
+        .get(query.isEmpty ? uri : uri.replace(queryParameters: {'q': query}))
         .timeout(const Duration(seconds: 10));
     if (response.statusCode == 200) {
       final List<dynamic> data = json.decode(response.body);
