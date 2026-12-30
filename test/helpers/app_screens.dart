@@ -326,6 +326,8 @@ final Map<String, Widget Function()> appScreens = {
   'cooking': () => CookingModePage(
     title: _recipes.first.name,
     steps: _recipes.first.instructions,
+    // The sample recipe's steps are not translated.
+    stepsLanguage: 'en',
     ingredients: _recipes.first.ingredientLines,
     voice: _SilentVoice(),
   ),
