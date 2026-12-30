@@ -330,7 +330,7 @@ States the app passed through on the way, taken during the work.
 
 <table>
 <tr><td><img src="record/history/baselineSignUp.jpg" width="200" alt="baselineSignUp"></td><td><img src="record/history/baselineDemoScreens.jpg" width="330" alt="baselineDemoScreens"></td><td><img src="record/history/firstPassCookSheet.jpg" width="200" alt="firstPassCookSheet"></td></tr>
-<tr><td>Original sign-up, 24 Dec</td><td>Original with the test server</td><td>First pass cook sheet: selected chips unreadable, fixed the same day</td></tr>
+<tr><td>Sign-up in the build tagged on 24 Dec</td><td>Original with the test server</td><td>First pass cook sheet: selected chips unreadable, fixed the same day</td></tr>
 </table>
 
 <table>
@@ -387,11 +387,11 @@ Stock photo and "thousands of recipes" became bundled ingredient pictures and an
 
 ### Sign-up
 
-Four fields became two, the name moved to the next step, Google sign-in was added.
+Four fields became two, the name moved to the next step, Google sign-in was added. The "before" picture is the original red and orange design, from the repository's `screenshots` folder; the build tagged at the start of the project already had a white version of this form (section 7.6).
 
 <table>
-<tr><td><img src="record/app/before/auth.jpg" width="230" alt="auth"></td><td><img src="record/app/after/auth.jpg" width="230" alt="auth"></td></tr>
-<tr><td>Before</td><td>After</td></tr>
+<tr><td><img src="record/history/originalSignUp.jpg" width="230" alt="auth"></td><td><img src="record/app/after/auth.jpg" width="230" alt="auth"></td></tr>
+<tr><td>Before: the original design</td><td>After</td></tr>
 </table>
 
 ### Discovery
