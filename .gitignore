@@ -91,3 +91,6 @@ plan.md
 !README.md
 docs/hci/apk/
 *.apk
+
+# Built from docs/hci/PROJECT_RECORD.md by tool/build_record_pdf.py
+docs/hci/*.pdf
