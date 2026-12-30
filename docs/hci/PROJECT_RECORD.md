@@ -421,6 +421,15 @@ Large cards with their own Add or Delete buttons became a three-column grid wher
 <tr><td>Before</td><td>After</td></tr>
 </table>
 
+### Loading
+
+The original showed four step messages that never moved past "Analyzing your ingredients", and offered no way out. The chosen ingredients now gather in a bowl, one sentence says what is happening, a message changes if the search is slow, and Cancel goes back.
+
+<table>
+<tr><td><img src="record/app/before/loading.jpg" width="230" alt="before"></td><td><img src="record/app/after/loading.jpg" width="230" alt="after"></td></tr>
+<tr><td>Before (drawn from the 24 December code)</td><td>After</td></tr>
+</table>
+
 ### Results
 
 The original put every picked ingredient in a long block above the results. It is now one line, and each result says how many of its ingredients you have.
