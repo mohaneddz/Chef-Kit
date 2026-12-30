@@ -2,14 +2,30 @@
 
 ENSIA, Human-Computer Interaction, 4th year, 2026/2027. Video due Sunday 3 January 2027.
 
-This file records what was done on the ChefKit **mobile app** from the start of the HCI project (24 December 2026) to version 1.12.1 (30 December 2026): every change, why it was made, the principle behind it and the pictures before and after. It is the source to build the video from. The website is another member's work and is not covered.
+This file records what was done on the ChefKit **mobile app** from the start of the HCI project (24 December 2026) to version 1.12.2 (30 December 2026): every change, why it was made, the principle behind it and the pictures before and after. It is the source to build the video from. The website is another member's work and is not covered.
 
 **Read this first**
 
 - Nothing in the mobile app has been tested with users yet. No participant, quote, time or score in this file was invented. Sections that need the team's research say so.
 - The one user test that exists was on the **original website** (section 5).
-- "Before" means the version tagged `hci-baseline` (commit `6b22c6a`) unless a line says otherwise.
+- "Before" means the original published design where the `screenshots` folder has the screen, otherwise the version tagged `hci-baseline` (commit `6b22c6a`). Section 8 says which is which.
 - The code was written with AI tools, directed and reviewed by Mohaned (section 11).
+
+## For my teammate
+
+Your seven tasks, where each one starts in this file and what you still have to produce. Everything in this file that is not listed as yours is done.
+
+| Your task | Read | You still need to |
+|---|---|---|
+| Heuristic evaluation | Sections 6 and 9 | Do your own pass on the current app. The audit in section 6 is the developer's, on the original app |
+| User research and surveys | Section 5 | Write the questions, ask people, note the answers |
+| Persona creation | Section 5, template | Write 2 to 4 from what you learn |
+| Usability testing | Section 5, tasks and [scanner protocol](ar/EVALUATION_PROTOCOL.md) | Run it with novices and experienced cooks, record time, success and errors |
+| Accessibility testing and tools | Section 10 | TalkBack and Accessibility Scanner on a phone, check the contrast figures |
+| Disability inclusion evaluation | Section 10, barriers table | Check each row, say which you could not test with disabled participants |
+| Feedback and results analysis | Sections 13 and 14 | Turn findings into a list by severity, send it back for fixes, finish the reflection |
+
+Test with version 1.12.2 and write that version next to every result. Do not fill any table with guesses.
 
 ## Contents
 
@@ -52,7 +68,7 @@ The app is working software, not a static mock-up.
 | Person | Tasks |
 |---|---|
 | Mohaned | UI and UX changes, documenting the HCI principles, accessibility improvements, the optional AI/AR fridge scanner |
-| Teammate | User research, usability testing, accessibility evaluation |
+| Teammate | Heuristic evaluation, persona creation, user research and surveys, usability testing, accessibility testing and tools, disability inclusion evaluation, feedback and results analysis |
 | Teammate | The website |
 
 **To fill in:** names of all four members, group leader, lab instructor.
@@ -697,17 +713,16 @@ Brand colours were restored to their exact values on 29 December. Against WCAG 1
 
 The accessibility tests no longer hold text in or on the brand red and orange to the rule. An evaluator will find this. Options: keep the identity and present High contrast as the accommodation (weaker, because users must find the setting), or darken text and button fills by default.
 
-### Open problems found while making this record
+### Problems found while making this record
 
-Seen in the drawn screens of section 8 on 30 December. Not fixed yet.
+Seen in the drawn screens on 30 December and fixed in version 1.12.2.
 
-| Screen | Problem | Guideline |
-|---|---|---|
-| Discovery, French at 160% text | "Chefs recommandés" breaks in the middle of the word | WCAG 1.4.4, resize text |
-| Inventory, French at 160% text | The search hint is cut off | WCAG 1.4.4 |
-| Cooking, Arabic | An English step keeps right-to-left punctuation, so the full stop moves to the start of the line | Internationalisation |
+| Screen | Problem | Fix | Guideline |
+|---|---|---|---|
+| Discovery, French at 160% text | "Chefs recommandés" broke in the middle of the word | "See all" moves below the title when there is no room | WCAG 1.4.4, resize text |
+| Search fields, French at 160% text | The hint was cut off | The hint may take two lines | WCAG 1.4.4 |
 
-The automated tests pass on these screens because they do not check how words wrap.
+The automated tests had passed on these screens because they do not check how words wrap.
 
 ### Not done
 
@@ -872,7 +887,7 @@ Every change request made to the AI tools for this project, rewritten in plain w
 
 ## Appendix B: every commit
 
-192 commits in the app repository from the baseline to version 1.12.1 (merge commits left out), oldest first.
+201 commits in the app repository from the baseline to version 1.12.2 (merge commits left out), oldest first.
 
 
 ### 24 Dec
@@ -1084,3 +1099,12 @@ Every change request made to the AI tools for this project, rewritten in plain w
 - `aecffeb` chore: bump version to 1.12.0
 - `064aa2d` feat(cook): step the time slider through useful times with marks under it
 - `4c3f720` chore: bump version to 1.12.1
+- `c636af3` docs(hci): add the demo chefs and what they cook
+- `2a6e983` docs(hci): retake the pictures for search, the slider and the tab headers
+- `be7cf6e` docs(hci): cover the app only, since the website is another member's work
+- `53bb45b` docs(hci): show the original red sign-up as the picture from before
+- `6e3f8f2` docs(hci): compare against the original design wherever its screenshot exists
+- `a77451c` docs(hci): compare the loading screen before and after
+- `561e990` fix(a11y): keep headings and search hints whole at large text
+- `77a3856` test(screens): draw the cooking step as the English text it is
+- `52c8a90` chore: bump version to 1.12.2
