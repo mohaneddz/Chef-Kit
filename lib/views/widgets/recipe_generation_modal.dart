@@ -29,12 +29,11 @@ class RecipeGenerationModal extends StatefulWidget {
 }
 
 class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
-  static const _shortest = 10.0;
+  /// The slider's stops. The last one means no time limit, and one hour sits
+  /// in the middle.
+  static const _stops = [15, 30, 45, 60, 90, 120, null];
 
-  /// The far end of the slider means no time limit.
-  static const _longest = 240.0;
-
-  double _minutes = 60;
+  int _stop = 3;
   late final Set<String> _selected = {...widget.availableIngredients};
 
   @override
@@ -110,23 +109,43 @@ class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
     );
   }
 
-  int? get _maxMinutes => _minutes >= _longest ? null : _minutes.round();
+  int? get _maxMinutes => _stops[_stop];
 
-  String _timeLabel(AppLocalizations l10n, double minutes) =>
-      minutes >= _longest
-      ? l10n.anyTime
-      : formatDuration(l10n, minutes.round());
+  String _timeLabel(AppLocalizations l10n, int? minutes) =>
+      minutes == null ? l10n.anyTime : formatDuration(l10n, minutes);
 
-  Widget _timeSlider(BuildContext context, AppLocalizations l10n) => Slider(
-    value: _minutes,
-    min: _shortest,
-    max: _longest,
-    // Ten minute steps.
-    divisions: (_longest - _shortest) ~/ 10,
-    activeColor: context.brandText,
-    inactiveColor: context.brandTint,
-    semanticFormatterCallback: (value) => _timeLabel(l10n, value),
-    onChanged: (value) => setState(() => _minutes = value),
+  Widget _timeSlider(BuildContext context, AppLocalizations l10n) => Column(
+    children: [
+      SliderTheme(
+        data: SliderTheme.of(context).copyWith(trackHeight: 8),
+        child: Slider(
+          value: _stop.toDouble(),
+          max: _stops.length - 1,
+          divisions: _stops.length - 1,
+          activeColor: context.brandText,
+          inactiveColor: context.brandTint,
+          semanticFormatterCallback: (value) =>
+              _timeLabel(l10n, _stops[value.round()]),
+          onChanged: (value) => setState(() => _stop = value.round()),
+        ),
+      ),
+      // The slider already reads its value out.
+      ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              for (final minutes in [_stops.first, _stops[3], _stops.last])
+                Text(
+                  _timeLabel(l10n, minutes),
+                  style: TextStyle(fontSize: 12, color: context.mutedText),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ],
   );
 
   Widget _choices(BuildContext context, AppLocalizations l10n, int total) {
@@ -140,7 +159,7 @@ class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
           children: [
             Expanded(child: Text(l10n.timeAvailable, style: heading)),
             Text(
-              _timeLabel(l10n, _minutes),
+              _timeLabel(l10n, _maxMinutes),
               style: heading.copyWith(color: context.brandText),
             ),
           ],

@@ -49,7 +49,7 @@ void main() {
     await search(drag: 800);
     await search(drag: -800);
 
-    expect(limits, [60, null, 10]);
+    expect(limits, [60, null, 15]);
   });
 
   testWidgets('use soon is saved under the English name', (tester) async {
