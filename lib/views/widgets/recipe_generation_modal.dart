@@ -29,9 +29,12 @@ class RecipeGenerationModal extends StatefulWidget {
 }
 
 class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
-  static const _timeChoices = [15, 30, 45, 60, 90, null];
+  static const _shortest = 10.0;
 
-  int? _maxMinutes = 60;
+  /// The far end of the slider means no time limit.
+  static const _longest = 240.0;
+
+  double _minutes = 60;
   late final Set<String> _selected = {...widget.availableIngredients};
 
   @override
@@ -107,6 +110,25 @@ class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
     );
   }
 
+  int? get _maxMinutes => _minutes >= _longest ? null : _minutes.round();
+
+  String _timeLabel(AppLocalizations l10n, double minutes) =>
+      minutes >= _longest
+      ? l10n.anyTime
+      : formatDuration(l10n, minutes.round());
+
+  Widget _timeSlider(BuildContext context, AppLocalizations l10n) => Slider(
+    value: _minutes,
+    min: _shortest,
+    max: _longest,
+    // Ten minute steps.
+    divisions: (_longest - _shortest) ~/ 10,
+    activeColor: context.brandText,
+    inactiveColor: context.brandTint,
+    semanticFormatterCallback: (value) => _timeLabel(l10n, value),
+    onChanged: (value) => setState(() => _minutes = value),
+  );
+
   Widget _choices(BuildContext context, AppLocalizations l10n, int total) {
     const heading = TextStyle(fontSize: 16, fontWeight: FontWeight.w600);
     final allSelected = _selected.length == total;
@@ -114,25 +136,16 @@ class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 16),
-        Text(l10n.timeAvailable, style: heading),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 8,
+        Row(
           children: [
-            for (final minutes in _timeChoices)
-              ChoiceChip(
-                label: Text(
-                  minutes == null
-                      ? l10n.anyTime
-                      : formatDuration(l10n, minutes),
-                ),
-                selected: _maxMinutes == minutes,
-                selectedColor: context.brandTint,
-                materialTapTargetSize: MaterialTapTargetSize.padded,
-                onSelected: (_) => setState(() => _maxMinutes = minutes),
-              ),
+            Expanded(child: Text(l10n.timeAvailable, style: heading)),
+            Text(
+              _timeLabel(l10n, _minutes),
+              style: heading.copyWith(color: context.brandText),
+            ),
           ],
         ),
+        _timeSlider(context, l10n),
         const SizedBox(height: 16),
         Row(
           children: [
