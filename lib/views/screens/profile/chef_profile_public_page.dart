@@ -249,8 +249,9 @@ class _ChefAbout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final bio = chef.bio ?? '';
     final story = chef.story ?? '';
-    if (story.isEmpty && chef.specialties.isEmpty) {
+    if (bio.isEmpty && story.isEmpty && chef.specialties.isEmpty) {
       return StateMessage(art: StateArt.noRecipes, title: l10n.chefHasNoStory);
     }
 
@@ -265,6 +266,12 @@ class _ChefAbout extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
+        if (bio.isNotEmpty) ...[
+          heading(l10n.bioLabel),
+          const SizedBox(height: 8),
+          Text(bio, style: const TextStyle(fontSize: 15, height: 1.6)),
+          const SizedBox(height: 24),
+        ],
         if (story.isNotEmpty) ...[
           heading(l10n.storyLabel),
           const SizedBox(height: 8),
