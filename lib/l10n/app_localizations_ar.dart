@@ -362,6 +362,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get preferences => 'التفضيلات';
 
   @override
+  String get credits => 'حقوق المحتوى';
+
+  @override
+  String get creditsDrawings => 'الرسومات';
+
+  @override
+  String get creditsDrawingsBody =>
+      'رسومات Open Doodles من إنجاز Pablo Stanley، ملكية عامة (CC0). أعيد تلوينها لـ ChefKit.';
+
+  @override
+  String get creditsPhotos => 'صور الأطباق';
+
+  @override
+  String get creditsPhotosNote => 'تم قصها وتغيير حجمها لـ ChefKit.';
+
+  @override
+  String get openSourceLicences => 'تراخيص المصادر المفتوحة';
+
+  @override
   String get language => 'اللغة';
 
   @override
@@ -703,7 +722,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scannerModelDeviceDetail =>
-      'خاص ويعمل دون اتصال. يعرف 30 طعامًا ويفوّت الكثير.';
+      'خاص ويعمل دون اتصال. يعرف 65 طعامًا ويفوّت الكثير.';
 
   @override
   String get continueWithGoogle => 'المتابعة باستخدام Google';
@@ -876,22 +895,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changeSearch => 'تعديل البحث';
 
   @override
-  String get bestMatchesFirst => 'الأكثر تطابقًا أولًا';
-
-  @override
   String withinTime(String time) {
     return 'حتى $time';
-  }
-
-  @override
-  String ingredientsUsed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'باستخدام $count مكونات',
-      one: 'باستخدام مكون واحد',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -1377,31 +1382,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nextPage => 'الصفحة التالية';
 
   @override
-  String bowlSummary(int ready, int close) {
-    String _temp0 = intl.Intl.pluralLogic(
-      ready,
-      locale: localeName,
-      other: '$ready وصفة جاهزة',
-      few: '$ready وصفات جاهزة',
-      two: 'وصفتان جاهزتان',
-      one: 'وصفة جاهزة',
-      zero: 'لا شيء جاهز',
-    );
-    return '$_temp0، $close قريبة';
-  }
-
-  @override
-  String bowlLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'وعاؤك، $count مكونات',
-      one: 'وعاؤك، مكوّن واحد',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get startCooking => 'اطبخ دون استعمال اليدين';
 
   @override
@@ -1411,7 +1391,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get readStepsAloud => 'قراءة الخطوات بصوت عالٍ';
 
   @override
-  String get listeningHint => 'أنا أستمع. قل التالي، رجوع، عاود أو توقف';
+  String get listeningHint => 'قل: قدم، ارجع، عاود';
+
+  @override
+  String get listeningSoon => 'أقرأ…';
 
   @override
   String get useVoice => 'استعمل صوتي';
@@ -1599,15 +1582,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get askPrivacy =>
-      'يُرسل سؤالك وهذه الوصفة إلى Google Gemini. قد تخطئ الأجوبة، فتحقق مما يخص الحساسية وسلامة الغذاء.';
+      'يُرسل سؤالك وهذه الوصفة إلى خادم ChefKit الذي يستعين بخدمة الذكاء الاصطناعي Groq. قد تخطئ الأجوبة، فتحقق مما يخص الحساسية وسلامة الغذاء.';
 
   @override
-  String get askNeedsKey =>
-      'أضف مفتاح Gemini أولًا: افتح ماسح الثلاجة واضغط على المفتاح.';
+  String get askFailed => 'لم يصل جواب. حاول مجددًا.';
 
   @override
-  String get askFailed =>
-      'لم يصل جواب. تحقق من الاتصال والمفتاح ثم حاول مجددًا.';
+  String get askOffline =>
+      'تعذّر الاتصال بـ ChefKit. تحقق من الإنترنت ثم حاول مجددًا.';
+
+  @override
+  String get askUnavailable => 'مساعد الطبخ غير متاح حاليًا.';
+
+  @override
+  String get askBusy => 'الأسئلة كثيرة الآن. انتظر قليلًا ثم حاول مجددًا.';
+
+  @override
+  String get askRetry => 'إعادة المحاولة';
+
+  @override
+  String get askThinking => 'في انتظار الجواب';
+
+  @override
+  String get askSpeak => 'اسأل بصوتك';
+
+  @override
+  String get askStopListening => 'أوقف الاستماع';
+
+  @override
+  String get askStopReading => 'أوقف قراءة الجواب';
+
+  @override
+  String get askMicUnavailable =>
+      'الميكروفون غير متاح. اسمح به من إعدادات الهاتف، أو اكتب سؤالك.';
 
   @override
   String get heroTitle => 'اطبخ مثل الشيف المحترف';
@@ -1617,4 +1624,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get heroAction => 'اعثر على طبقي';
+
+  @override
+  String get recommendedChefs => 'طهاة نوصي بهم';
+
+  @override
+  String get searchChefs => 'ابحث عن طاهٍ';
+
+  @override
+  String get noChefsYet => 'لا يوجد طهاة بعد';
+
+  @override
+  String get moreRecipes => 'اكتشف المزيد';
+
+  @override
+  String get endOfRecipes => 'لقد شاهدت كل الوصفات';
+
+  @override
+  String get categoryBreakfast => 'فطور الصباح';
+
+  @override
+  String get categoryChicken => 'دجاج';
+
+  @override
+  String get categoryVegetables => 'خضروات';
+
+  @override
+  String get categoryDesserts => 'حلويات';
+
+  @override
+  String get categoryBreads => 'خبز';
+
+  @override
+  String get categoryHealthy => 'أكل صحي';
+
+  @override
+  String get categoryAlgerian => 'أطباق جزائرية';
+
+  @override
+  String get categoryAsian => 'أطباق آسيوية';
+
+  @override
+  String get todaysPick => 'اختيار اليوم';
+
+  @override
+  String get tipOfTheDay => 'نصيحة اليوم';
+
+  @override
+  String get surpriseMe => 'فاجئني';
+
+  @override
+  String get surpriseMeHint => 'افتح وصفة مختارة عشوائيًا';
+
+  @override
+  String get tipSalt => 'أضف الملح إلى ماء المعكرونة حتى يصبح طعمه كحساء خفيف.';
+
+  @override
+  String get tipRest => 'اترك اللحم يرتاح بضع دقائق قبل تقطيعه ليبقى طريًا.';
+
+  @override
+  String get tipHotPan => 'سخّن المقلاة قبل وضع الطعام لتحصل على قشرة ذهبية.';
+
+  @override
+  String get tipRead => 'اقرأ الوصفة كاملة مرة واحدة قبل أن تبدأ الطبخ.';
+
+  @override
+  String get tipHerbs => 'أضف الأعشاب الطرية في النهاية لتحتفظ بنكهتها.';
 }

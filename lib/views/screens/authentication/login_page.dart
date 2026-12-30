@@ -177,7 +177,7 @@ class _LoginPageState extends State<LoginPage> {
                                 );
                               },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.brandDeep,
+                          backgroundColor: AppColors.red600,
                           foregroundColor: Colors.white,
                           elevation: 0,
                         ),

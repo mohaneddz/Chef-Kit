@@ -2,12 +2,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../common/favorites_cache_service.dart';
 import '../../domain/local_recipe_catalogue.dart';
 import '../../domain/models/recipe.dart';
+import '../../domain/recipe_category.dart';
 import '../../domain/repositories/chef_repository.dart';
 import '../../domain/repositories/recipe_repository.dart';
 import 'discovery_events.dart';
 import 'discovery_state.dart';
 
 class DiscoveryBloc extends Bloc<DiscoveryEvent, DiscoveryState> {
+  static const _shelfSize = 10;
+
   final ChefRepository chefRepository;
   final RecipeRepository recipeRepository;
   final LocalRecipeCatalogue catalogue;
@@ -51,7 +54,7 @@ class DiscoveryBloc extends Bloc<DiscoveryEvent, DiscoveryState> {
     }
 
     final (chefs, hot, seasonal) = await (
-      attempt(chefRepository.fetchChefsOnFire),
+      attempt(chefRepository.fetchRecommendedChefs),
       attempt(recipeRepository.fetchHotRecipes),
       attempt(recipeRepository.fetchSeasonalRecipes),
     ).wait;
@@ -61,11 +64,25 @@ class DiscoveryBloc extends Bloc<DiscoveryEvent, DiscoveryState> {
         state.copyWith(
           loading: false,
           isOffline: false,
-          chefsOnFire: chefs ?? state.chefsOnFire,
+          chefs: chefs ?? state.chefs,
           hotRecipes: hot,
           seasonalRecipes: seasonal ?? state.seasonalRecipes,
         ),
       );
+      await Future.wait([
+        for (final category in RecipeCategory.shelves)
+          attempt(
+            () => recipeRepository.fetchRecipePage(
+              category: category,
+              limit: _shelfSize,
+            ),
+          ).then((recipes) {
+            if (recipes == null) return;
+            emit(
+              state.copyWith(shelves: {...state.shelves, category: recipes}),
+            );
+          }),
+      ]);
       return;
     }
 
@@ -80,9 +97,13 @@ class DiscoveryBloc extends Bloc<DiscoveryEvent, DiscoveryState> {
         state.copyWith(
           loading: false,
           isOffline: true,
-          chefsOnFire: chefs ?? const [],
+          chefs: chefs ?? const [],
           hotRecipes: saved,
           seasonalRecipes: const [],
+          shelves: {
+            for (final category in RecipeCategory.shelves)
+              category: saved.where(category.matches).take(_shelfSize).toList(),
+          },
         ),
       );
     } catch (e) {
@@ -103,6 +124,10 @@ class DiscoveryBloc extends Bloc<DiscoveryEvent, DiscoveryState> {
         state.copyWith(
           hotRecipes: mapped(state.hotRecipes),
           seasonalRecipes: mapped(state.seasonalRecipes),
+          shelves: {
+            for (final MapEntry(:key, :value) in state.shelves.entries)
+              key: mapped(value),
+          },
           syncError: syncError,
         ),
       );

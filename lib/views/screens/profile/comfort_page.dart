@@ -22,7 +22,7 @@ class ComfortPage extends StatelessWidget {
       title: Text(title),
       subtitle: Text(detail, style: TextStyle(color: context.mutedText)),
       value: value,
-      activeTrackColor: AppColors.brandDeep,
+      activeTrackColor: AppColors.red600,
       activeThumbColor: Colors.white,
       onChanged: (value) => cubit.change(change(value)),
     );

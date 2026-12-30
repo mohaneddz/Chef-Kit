@@ -12,6 +12,7 @@ import 'package:chefkit/domain/repositories/profile_repository.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/authentication/login_page.dart';
 import 'package:chefkit/views/screens/profile/comfort_page.dart';
+import 'package:chefkit/views/screens/profile/credits_page.dart';
 import 'package:chefkit/views/screens/profile/personal_info_page.dart';
 import 'package:chefkit/views/screens/profile/security_page.dart';
 import 'package:chefkit/views/screens/recipe/my_recipes_page.dart';
@@ -19,8 +20,8 @@ import 'package:chefkit/views/widgets/profile/developer_tools.dart';
 import 'package:chefkit/views/widgets/profile/profile_stats.dart';
 import 'package:chefkit/views/widgets/profile/user_avatar.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
+import 'package:chefkit/views/widgets/header_backdrop.dart';
 import 'package:chefkit/views/widgets/top_navbar.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -36,6 +37,7 @@ class ProfilePage extends StatelessWidget {
       appBar: TopNavBar(
         title: l10n.profileTitle,
         subtitle: l10n.profileSubtitle,
+        art: HeaderArt.chefHat,
       ),
       body: userId == null
           ? const _GuestProfile()
@@ -95,7 +97,7 @@ class _SignedInProfile extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         }
         return StateMessage(
-          icon: Icons.wifi_off,
+          art: StateArt.offline,
           title: l10n.errorLoadingProfile,
           message: l10n.connectionIssueMessage,
           actionLabel: l10n.retry,
@@ -169,7 +171,9 @@ class _SignedInProfile extends StatelessWidget {
           ),
         ]),
         const _Preferences(),
-        if (kDebugMode) const _Section('Developer', [DeveloperTools()]),
+        // Shown only when built with --dart-define=DEV_TOOLS=true.
+        if (const bool.fromEnvironment('DEV_TOOLS'))
+          const _Section('Developer', [DeveloperTools()]),
         const SizedBox(height: 24),
         OutlinedButton.icon(
           onPressed: () => _logOut(context),
@@ -247,15 +251,17 @@ class _Preferences extends StatelessWidget {
         value: context.watch<ThemeCubit>().state == ThemeMode.dark,
         onChanged: (_) => context.read<ThemeCubit>().toggleTheme(),
         secondary: const Icon(Icons.dark_mode_outlined),
-        activeTrackColor: AppColors.brandDeep,
+        activeTrackColor: AppColors.red600,
         activeThumbColor: Colors.white,
         title: Text(l10n.darkMode),
       ),
       _MenuItem(
         icon: Icons.description_outlined,
-        title: MaterialLocalizations.of(context).licensesPageTitle,
-        onTap: () =>
-            showLicensePage(context: context, applicationName: 'ChefKit'),
+        title: l10n.credits,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const CreditsPage()),
+        ),
       ),
     ]);
   }

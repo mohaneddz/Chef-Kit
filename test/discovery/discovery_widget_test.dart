@@ -1,3 +1,4 @@
+import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,6 +14,11 @@ import 'package:chefkit/blocs/notifications/notifications_state.dart';
 import 'package:chefkit/views/screens/discovery/discovery_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
+
+import 'package:chefkit/domain/repositories/recipe_repository.dart';
+
+import '../helpers/find_drawing.dart';
+import '../helpers/mocks.dart';
 
 class MockDiscoveryBloc extends MockBloc<DiscoveryEvent, DiscoveryState>
     implements DiscoveryBloc {}
@@ -43,10 +49,13 @@ void main() {
       supportedLocales: const [Locale('en')],
       home: MultiBlocProvider(
         providers: [
+          RepositoryProvider<RecipeRepository>(
+            create: (_) => MockRecipeRepository(),
+          ),
           BlocProvider<DiscoveryBloc>.value(value: mockDiscoveryBloc),
           BlocProvider<NotificationsBloc>.value(value: mockNotificationsBloc),
         ],
-        child: const RecipeDiscoveryScreen(),
+        child: RecipeDiscoveryScreen(onChooseIngredients: () {}),
       ),
     );
   }
@@ -63,7 +72,7 @@ void main() {
         buildWidget(DiscoveryState(error: 'Network error')),
       );
       await tester.pump();
-      expect(find.byIcon(Icons.wifi_off_rounded), findsOneWidget);
+      expect(findDrawing(StateArt.offline), findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);
     });
   });

@@ -1,8 +1,10 @@
+import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
 import 'package:chefkit/common/constants.dart';
 import 'package:chefkit/common/recipe_text.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The "What can I cook?" sheet: how much time, and which ingredients.
 class RecipeGenerationModal extends StatefulWidget {
@@ -11,11 +13,15 @@ class RecipeGenerationModal extends StatefulWidget {
   final void Function(int? maxMinutes, List<String> selected) onProceed;
   final VoidCallback onChooseIngredients;
 
+  /// Display name to English name, which "use soon" is saved under.
+  final Map<String, String> englishNames;
+
   const RecipeGenerationModal({
     super.key,
     required this.availableIngredients,
     required this.onProceed,
     required this.onChooseIngredients,
+    this.englishNames = const {},
   });
 
   @override
@@ -43,7 +49,7 @@ class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: total == 0
               ? StateMessage(
-                  icon: Icons.kitchen_outlined,
+                  art: StateArt.emptyKitchen,
                   title: l10n.pantryEmptyTitle,
                   message: l10n.pantryEmptyMessage,
                   actionLabel: l10n.chooseIngredients,
@@ -159,6 +165,48 @@ class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
                 materialTapTargetSize: MaterialTapTargetSize.padded,
                 onSelected: (selected) => setState(
                   () => selected ? _selected.add(name) : _selected.remove(name),
+                ),
+              ),
+          ],
+        ),
+        _useSoon(context, l10n),
+      ],
+    );
+  }
+
+  /// Which of the chosen ingredients should be cooked before they spoil.
+  Widget _useSoon(BuildContext context, AppLocalizations l10n) {
+    final chosen = context.watch<UseSoonCubit?>()?.state;
+    final names = [
+      for (final name in widget.availableIngredients)
+        if (_selected.contains(name) && widget.englishNames[name] != null) name,
+    ];
+    if (chosen == null || names.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 16),
+        Text(
+          l10n.useSoonTitle,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 4),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final name in names)
+              FilterChip(
+                key: ValueKey('useSoon $name'),
+                avatar: chosen.contains(widget.englishNames[name])
+                    ? null
+                    : const Icon(Icons.schedule, size: 18),
+                label: Text(name),
+                selected: chosen.contains(widget.englishNames[name]),
+                selectedColor: context.brandTint,
+                checkmarkColor: context.brandText,
+                materialTapTargetSize: MaterialTapTargetSize.padded,
+                onSelected: (_) => context.read<UseSoonCubit>().toggle(
+                  widget.englishNames[name]!,
                 ),
               ),
           ],

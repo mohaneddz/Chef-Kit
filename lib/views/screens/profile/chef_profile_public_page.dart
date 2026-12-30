@@ -50,9 +50,9 @@ class _ChefProfilePublicPageState extends State<ChefProfilePublicPage> {
         body: state.loading
             ? const Center(child: CircularProgressIndicator())
             : state.error == null
-            ? StateMessage(icon: Icons.person_off, title: l10n.chefNotFound)
+            ? StateMessage(art: StateArt.nothingFound, title: l10n.chefNotFound)
             : StateMessage(
-                icon: Icons.wifi_off,
+                art: StateArt.offline,
                 title: l10n.connectionIssue,
                 message: l10n.connectionIssueMessage,
                 actionLabel: l10n.retry,
@@ -138,7 +138,7 @@ class _ChefHeader extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: AppColors.brandDeep,
+                    color: AppColors.red600,
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: Theme.of(context).scaffoldBackgroundColor,
@@ -217,7 +217,7 @@ class _ChefRecipes extends StatelessWidget {
     final shown = context.suitable(recipes);
     if (shown.isEmpty) {
       return StateMessage(
-        icon: Icons.menu_book_outlined,
+        art: StateArt.noRecipes,
         title: AppLocalizations.of(context)!.chefHasNoRecipes,
       );
     }
@@ -251,10 +251,7 @@ class _ChefAbout extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final story = chef.story ?? '';
     if (story.isEmpty && chef.specialties.isEmpty) {
-      return StateMessage(
-        icon: Icons.person_outline,
-        title: l10n.chefHasNoStory,
-      );
+      return StateMessage(art: StateArt.noRecipes, title: l10n.chefHasNoStory);
     }
 
     Widget heading(String text) => Semantics(

@@ -4,24 +4,28 @@ import 'package:chefkit/domain/models/recipe.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/widgets/recipe/favorite_button.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_cover.dart';
+import 'package:chefkit/views/widgets/wave_edge.dart';
 import 'package:chefkit/domain/recipe_level.dart';
 import 'package:flutter/material.dart';
 
 const _photoHeight = 148.0;
+
+/// Grows with the user's text size.
+double recipeCardHeight(BuildContext context, {bool showsMatch = false}) =>
+    _photoHeight +
+    24 +
+    MediaQuery.textScalerOf(context).scale(showsMatch ? 98 : 74);
 
 /// Two-column grid whose rows grow with the user's text size.
 SliverGridDelegate recipeGridDelegate(
   BuildContext context, {
   bool showsMatch = false,
 }) {
-  final textHeight = MediaQuery.textScalerOf(
-    context,
-  ).scale(showsMatch ? 98 : 74);
   return SliverGridDelegateWithMaxCrossAxisExtent(
     maxCrossAxisExtent: 240,
     crossAxisSpacing: 16,
     mainAxisSpacing: 16,
-    mainAxisExtent: _photoHeight + 24 + textHeight,
+    mainAxisExtent: recipeCardHeight(context, showsMatch: showsMatch),
   );
 }
 
@@ -67,8 +71,14 @@ class RecipeCardWidget extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   heroTag == null ? cover : Hero(tag: heroTag!, child: cover),
+                  Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: WaveEdge(color: context.cardSurface),
+                  ),
                   PositionedDirectional(
-                    bottom: 8,
+                    bottom: 16,
                     start: 8,
                     end: 8,
                     child: Align(
@@ -111,7 +121,7 @@ class RecipeCardWidget extends StatelessWidget {
                       _CardDetail(
                         icon: Icons.kitchen_outlined,
                         label: matchLabel!,
-                        color: context.ownedText,
+                        color: context.brandText,
                       ),
                     if (recipe.totalMinutes > 0)
                       _CardDetail(
@@ -137,14 +147,9 @@ class _LevelBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colour = switch (level) {
-      RecipeLevel.easy => const Color(0xFF17703A),
-      RecipeLevel.medium => const Color(0xFFB8430A),
-      RecipeLevel.takesCare => const Color(0xFFC9283A),
-    };
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colour,
+        color: context.cardSurface,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Padding(
@@ -153,10 +158,10 @@ class _LevelBadge extends StatelessWidget {
           levelName(AppLocalizations.of(context)!, level),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: Colors.white,
+            color: context.brandText,
           ),
         ),
       ),

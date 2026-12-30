@@ -7,6 +7,7 @@ import 'package:chefkit/blocs/favourites/favourites_events.dart';
 import 'package:chefkit/blocs/favourites/favourites_state.dart';
 import 'package:chefkit/blocs/auth/auth_cubit.dart';
 import 'package:chefkit/views/widgets/search_bar_widget.dart';
+import 'package:chefkit/views/widgets/header_backdrop.dart';
 import 'package:chefkit/views/widgets/top_navbar.dart';
 import 'package:chefkit/views/screens/authentication/singup_page.dart';
 import 'package:flutter/material.dart';
@@ -74,6 +75,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
       appBar: TopNavBar(
         title: AppLocalizations.of(context)!.favouritesTitle,
         subtitle: AppLocalizations.of(context)!.favouritesSubtitle,
+        art: HeaderArt.recipeBook,
       ),
       body: BlocListener<FavouritesBloc, FavouritesState>(
         listenWhen: (prev, curr) =>
@@ -87,7 +89,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
             final l10n = AppLocalizations.of(context)!;
             if (state.error != null) {
               return StateMessage(
-                icon: Icons.wifi_off_rounded,
+                art: StateArt.offline,
                 title: l10n.favouritesLoadFailed,
                 message: l10n.connectionIssueMessage,
                 actionLabel: l10n.retry,
@@ -107,7 +109,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: StateMessage(
-                        icon: Icons.favorite_border,
+                        art: StateArt.noFavourites,
                         title: l10n.noFavouritesYet,
                         message: l10n.noFavouritesMessage,
                       ),
@@ -137,12 +139,12 @@ class _FavouritesPageState extends State<FavouritesPage> {
                       padding: const EdgeInsets.symmetric(vertical: 40),
                       child: state.searchQuery.isEmpty
                           ? StateMessage(
-                              icon: Icons.bookmark_border,
+                              art: StateArt.noFavourites,
                               title: l10n.noSavedItems,
                               message: l10n.startSavingRecipes,
                             )
                           : StateMessage(
-                              icon: Icons.search_off,
+                              art: StateArt.nothingFound,
                               title: l10n.noMatchingRecipes,
                               message: l10n.tryDifferentSearch,
                             ),
@@ -196,9 +198,10 @@ class _FavouritesPageState extends State<FavouritesPage> {
       appBar: TopNavBar(
         title: loc.favouritesTitle,
         subtitle: loc.favouritesSubtitle,
+        art: HeaderArt.recipeBook,
       ),
       body: StateMessage(
-        icon: Icons.favorite_rounded,
+        art: StateArt.signIn,
         title: loc.loginRequiredTitle,
         message: loc.loginRequiredFavorites,
         actionLabel: loc.signUp,

@@ -28,8 +28,8 @@ class _HomePageState extends State<HomePage> {
     _selectedIndex = widget.initialIndex;
   }
 
-  final List<Widget> _screens = [
-    RecipeDiscoveryScreen(),
+  late final List<Widget> _screens = [
+    RecipeDiscoveryScreen(onChooseIngredients: () => _selectTab(1)),
     InventoryPage(),
     const SizedBox.shrink(), // The Cook action opens a sheet, not a tab.
     FavouritesPage(),

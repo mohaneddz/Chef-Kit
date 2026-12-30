@@ -7,9 +7,8 @@ import 'package:chefkit/common/recipe_text.dart';
 import 'package:chefkit/domain/repositories/chef_repository.dart';
 import 'package:chefkit/domain/repositories/recipe_repository.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
-import 'package:chefkit/views/screens/profile/chef_profile_public_page.dart';
 import 'package:chefkit/views/screens/recipe/recipe_details_page.dart';
-import 'package:chefkit/views/widgets/profile/chef_card_widget.dart';
+import 'package:chefkit/views/widgets/profile/chef_row.dart';
 import 'package:chefkit/views/widgets/recipe/recipe_card_widget.dart';
 import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:chefkit/common/suitable_recipes.dart';
@@ -155,7 +154,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
     }
     if (state.error != null) {
       return StateMessage(
-        icon: Icons.wifi_off_rounded,
+        art: StateArt.offline,
         title: l10n.connectionIssue,
         message: l10n.connectionIssueMessage,
         actionLabel: l10n.retry,
@@ -164,7 +163,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
     }
     if (state.isEmpty) {
       return StateMessage(
-        icon: Icons.search_off,
+        art: StateArt.nothingFound,
         title: state.query.isEmpty
             ? l10n.noRecipesFound
             : l10n.noResultsFor(state.query),
@@ -179,6 +178,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
     final suggestions = _suggestions(
       Localizations.localeOf(context).languageCode,
     );
+    final chefs = context.read<DiscoveryBloc>().state.chefs;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -202,6 +202,15 @@ class _SearchPageContentState extends State<_SearchPageContent> {
                 ),
             ],
           ),
+          const SizedBox(height: 24),
+        ],
+        if (chefs.isNotEmpty) ...[
+          Text(
+            l10n.recommendedChefs,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 12),
+          ChefRow(chefs: chefs),
         ],
       ],
     );
@@ -220,28 +229,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
               children: [
                 Text(l10n.chefs, style: heading),
                 const SizedBox(height: 12),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 16,
-                    children: [
-                      for (final chef in state.chefs)
-                        ChefCardWidget(
-                          name: chef.name,
-                          imageUrl: chef.imageUrl,
-                          isOnFire: chef.isOnFire,
-                          onTap: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  ChefProfilePublicPage(chefId: chef.id),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+                ChefRow(chefs: state.chefs),
               ],
             ),
           ),

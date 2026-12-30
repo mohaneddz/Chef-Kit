@@ -48,7 +48,7 @@ class ChefCardWidget extends StatelessWidget {
                 if (isOnFire)
                   const CircleAvatar(
                     radius: 12,
-                    backgroundColor: AppColors.brandDeep,
+                    backgroundColor: AppColors.red600,
                     child: Icon(
                       Icons.local_fire_department,
                       size: 15,

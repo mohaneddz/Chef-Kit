@@ -236,7 +236,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get inventoryTitle => 'My Kitchen Inventory';
+  String get inventoryTitle => 'My Inventory';
 
   @override
   String get inventorySubtitle => 'Manage your ingredients';
@@ -365,6 +365,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get preferences => 'Preferences';
+
+  @override
+  String get credits => 'Credits';
+
+  @override
+  String get creditsDrawings => 'Drawings';
+
+  @override
+  String get creditsDrawingsBody =>
+      'Open Doodles by Pablo Stanley, public domain (CC0). Recoloured for ChefKit.';
+
+  @override
+  String get creditsPhotos => 'Dish photos';
+
+  @override
+  String get creditsPhotosNote => 'Cropped and resized for ChefKit.';
+
+  @override
+  String get openSourceLicences => 'Open-source licences';
 
   @override
   String get language => 'Language';
@@ -705,7 +724,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scannerModelDeviceDetail =>
-      'Private and works offline. Knows 30 foods and misses many.';
+      'Private and works offline. Knows 65 foods and misses many.';
 
   @override
   String get continueWithGoogle => 'Continue with Google';
@@ -879,22 +898,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeSearch => 'Change my search';
 
   @override
-  String get bestMatchesFirst => 'Best matches first';
-
-  @override
   String withinTime(String time) {
     return 'Up to $time';
-  }
-
-  @override
-  String ingredientsUsed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Using $count ingredients',
-      one: 'Using 1 ingredient',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -1382,22 +1387,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextPage => 'Next page';
 
   @override
-  String bowlSummary(int ready, int close) {
-    return '$ready ready, $close close';
-  }
-
-  @override
-  String bowlLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Your bowl, $count ingredients',
-      one: 'Your bowl, 1 ingredient',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get startCooking => 'Cook hands-free';
 
   @override
@@ -1407,7 +1396,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readStepsAloud => 'Read steps aloud';
 
   @override
-  String get listeningHint => 'Listening. Say next, back, repeat or stop';
+  String get listeningHint => 'Say next, back or repeat';
+
+  @override
+  String get listeningSoon => 'Reading…';
 
   @override
   String get useVoice => 'Use my voice';
@@ -1596,15 +1588,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askPrivacy =>
-      'Your question and this recipe are sent to Google Gemini. Answers can be wrong, so check anything about allergies or food safety.';
+      'Your question and this recipe are sent to the ChefKit server, which asks the AI service Groq. Answers can be wrong, so check anything about allergies or food safety.';
 
   @override
-  String get askNeedsKey =>
-      'Add your Gemini key first: open the fridge scanner and tap the key.';
+  String get askFailed => 'No answer came back. Please try again.';
 
   @override
-  String get askFailed =>
-      'No answer came back. Check your connection and key, then try again.';
+  String get askOffline =>
+      'No connection to ChefKit. Check your internet and try again.';
+
+  @override
+  String get askUnavailable =>
+      'The cooking assistant is not available right now.';
+
+  @override
+  String get askBusy =>
+      'Too many questions right now. Wait a moment, then try again.';
+
+  @override
+  String get askRetry => 'Try again';
+
+  @override
+  String get askThinking => 'Waiting for the answer';
+
+  @override
+  String get askSpeak => 'Ask by voice';
+
+  @override
+  String get askStopListening => 'Stop listening';
+
+  @override
+  String get askStopReading => 'Stop reading the answer';
+
+  @override
+  String get askMicUnavailable =>
+      'The microphone is not available. Allow it in the phone settings, or type your question.';
 
   @override
   String get heroTitle => 'Cook like a master chef';
@@ -1615,4 +1633,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get heroAction => 'Find my dish';
+
+  @override
+  String get recommendedChefs => 'Recommended Chefs';
+
+  @override
+  String get searchChefs => 'Search chefs';
+
+  @override
+  String get noChefsYet => 'No chefs yet';
+
+  @override
+  String get moreRecipes => 'More to Explore';
+
+  @override
+  String get endOfRecipes => 'You have seen them all';
+
+  @override
+  String get categoryBreakfast => 'Breakfast';
+
+  @override
+  String get categoryChicken => 'Chicken';
+
+  @override
+  String get categoryVegetables => 'Vegetables';
+
+  @override
+  String get categoryDesserts => 'Desserts';
+
+  @override
+  String get categoryBreads => 'Breads';
+
+  @override
+  String get categoryHealthy => 'Healthy';
+
+  @override
+  String get categoryAlgerian => 'Algerian Dishes';
+
+  @override
+  String get categoryAsian => 'Asian Dishes';
+
+  @override
+  String get todaysPick => 'Today\'s pick';
+
+  @override
+  String get tipOfTheDay => 'Tip of the day';
+
+  @override
+  String get surpriseMe => 'Surprise me';
+
+  @override
+  String get surpriseMeHint => 'Open a recipe picked at random';
+
+  @override
+  String get tipSalt => 'Salt pasta water until it tastes like a light soup.';
+
+  @override
+  String get tipRest =>
+      'Let meat rest a few minutes before cutting, so it stays juicy.';
+
+  @override
+  String get tipHotPan =>
+      'Heat the pan before adding food to get a golden crust.';
+
+  @override
+  String get tipRead => 'Read the whole recipe once before you start cooking.';
+
+  @override
+  String get tipHerbs => 'Add soft herbs at the end so they keep their taste.';
 }

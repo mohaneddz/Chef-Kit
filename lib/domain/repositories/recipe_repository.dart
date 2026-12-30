@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io' show SocketException;
 import 'package:http/http.dart' as http;
 import '../models/recipe.dart';
+import '../recipe_category.dart';
 // unused foundation import removed
 import '../../common/config.dart';
 import '../../common/token_storage.dart';
@@ -94,9 +95,12 @@ class RecipeRepository {
     }).toList();
   }
 
-  Future<List<Recipe>> fetchAllRecipes() async {
+  /// The first hundred recipes, or the first hundred matching [query]. The
+  /// server holds far more than the app can load at once.
+  Future<List<Recipe>> fetchAllRecipes({String query = ''}) async {
+    final uri = Uri.parse('$baseUrl/api/recipes');
     final response = await http
-        .get(Uri.parse('$baseUrl/api/recipes'))
+        .get(query.isEmpty ? uri : uri.replace(queryParameters: {'q': query}))
         .timeout(const Duration(seconds: 10));
     if (response.statusCode == 200) {
       final List<dynamic> data = json.decode(response.body);
@@ -104,6 +108,29 @@ class RecipeRepository {
       return _processRecipes(recipes);
     }
     throw Exception('Failed to load all recipes');
+  }
+
+  Future<List<Recipe>> fetchRecipePage({
+    RecipeCategory? category,
+    int offset = 0,
+    int limit = 20,
+  }) async {
+    final response = await _httpGetWithRetry(
+      Uri.parse('$baseUrl/api/recipes').replace(
+        queryParameters: {
+          'limit': '$limit',
+          'offset': '$offset',
+          if (category != null) 'tag': category.tag,
+        },
+      ),
+    );
+    if (response.statusCode != 200) {
+      throw Exception('Failed to load recipes: ${response.statusCode}');
+    }
+    return _processRecipes([
+      for (final entry in json.decode(response.body) as List)
+        Recipe.fromJson(entry as Map<String, dynamic>),
+    ]);
   }
 
   Future<List<Recipe>> fetchRecipesResult(List<String> ingredients) async {

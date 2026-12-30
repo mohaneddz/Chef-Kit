@@ -1,6 +1,54 @@
 {
  "changes": "Photos were cropped and resized for ChefKit.",
  "photos": {
+  "3_ingredient_peanut_butter_oatmeal_cookies.webp": {
+   "dish": "3-Ingredient Peanut Butter Oatmeal Cookies",
+   "work": "3-Ingredient Peanut Butter Oatmeal Cookies photo",
+   "author": "Owner not named, found on vargasavourrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://vargasavourrecipes.com/3-ingredient-peanut-butter-oatmeal-cookies/",
+   "source": "https://vargasavourrecipes.com/3-ingredient-peanut-butter-oatmeal-cookies/"
+  },
+  "7_layer_dip.webp": {
+   "dish": "7-Layer Dip",
+   "work": "7-Layer Dip photo",
+   "author": "Owner not named, found on thespruceeats.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.thespruceeats.com/classic-7-layer-dip-recipe-7559424",
+   "source": "https://www.thespruceeats.com/classic-7-layer-dip-recipe-7559424"
+  },
+  "apple_blackberry_pie.webp": {
+   "dish": "Apple Blackberry Pie",
+   "work": "Apple Blackberry Pie photo",
+   "author": "Owner not named, found on aboutyogurt.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.aboutyogurt.com/recipes/blackberry-and-apple-pie-recipe/",
+   "source": "https://www.aboutyogurt.com/recipes/blackberry-and-apple-pie-recipe/"
+  },
+  "apple_funnel_cake.webp": {
+   "dish": "Apple Funnel Cake",
+   "work": "Apple Funnel Cake photo",
+   "author": "Owner not named, found on mashed.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.mashed.com/31264/caramel-apple-funnel-cake-recipe/",
+   "source": "https://www.mashed.com/31264/caramel-apple-funnel-cake-recipe/"
+  },
+  "apple_jicama_coleslaw.webp": {
+   "dish": "Apple Jicama Coleslaw",
+   "work": "Apple Jicama Coleslaw photo",
+   "author": "Owner not named, found on teresasrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://teresasrecipes.com/recipe/jicama-and-apple-slaw",
+   "source": "https://teresasrecipes.com/recipe/jicama-and-apple-slaw"
+  },
+  "apple_pie_filling.webp": {
+   "dish": "Apple Pie Filling",
+   "work": "Apple Pie Filling photo",
+   "author": "Owner not named, found on fdgroupsrl.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://fdgroupsrl.com/meals/apple-pie-filling-recipe-allrecipes",
+   "source": "https://fdgroupsrl.com/meals/apple-pie-filling-recipe-allrecipes"
+  },
   "avocado_eggs.webp": {
    "dish": "Avocado toast with egg",
    "work": "Avocado toast with eggs (28508171495)",
@@ -9,6 +57,14 @@
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Avocado_toast_with_eggs_(28508171495).jpg"
   },
+  "avocado_salad.webp": {
+   "dish": "Avocado Salad",
+   "work": "Avocado Salad photo",
+   "author": "Owner not named, found on bensrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://bensrecipes.com/22-avocado-egg-salad-recipes/",
+   "source": "https://bensrecipes.com/22-avocado-egg-salad-recipes/"
+  },
   "baghrir.webp": {
    "dish": "Baghrir, thousand-hole pancakes",
    "work": "Baghrir 1",
@@ -16,6 +72,30 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Baghrir_1.jpg"
+  },
+  "baked_beans_from_scratch.webp": {
+   "dish": "Baked Beans from Scratch",
+   "work": "Baked Beans from Scratch photo",
+   "author": "Owner not named, found on getrecipecart.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://getrecipecart.com/recipe/baked-beans-from-scratch/66d072e11257e33d4d56f502",
+   "source": "https://getrecipecart.com/recipe/baked-beans-from-scratch/66d072e11257e33d4d56f502"
+  },
+  "baked_white_fish.webp": {
+   "dish": "Baked White Fish",
+   "work": "Baked White Fish photo",
+   "author": "Owner not named, found on yum.familyfreshrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://yum.familyfreshrecipes.com/wp/2025/05/10/lemon-garlic-butter-baked-white-fish/",
+   "source": "https://yum.familyfreshrecipes.com/wp/2025/05/10/lemon-garlic-butter-baked-white-fish/"
+  },
+  "banana_bread.webp": {
+   "dish": "Banana Bread",
+   "work": "Banana Bread photo",
+   "author": "Owner not named, found on woodestinations.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://woodestinations.com/brown-sugar-banana-bread-recipe/",
+   "source": "https://woodestinations.com/brown-sugar-banana-bread-recipe/"
   },
   "basbousa.webp": {
    "dish": "Basbousa, semolina cake",
@@ -28,6 +108,70 @@
   "bastilla.jpg": {
    "note": "Author, source and licence are not recorded."
   },
+  "beef_and_broccoli.webp": {
+   "dish": "Beef and Broccoli",
+   "work": "Beef and Broccoli photo",
+   "author": "Owner not named, found on dinnerwithcrayons.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.dinnerwithcrayons.com/recipes/crockpot-beef-and-broccoli-recipe-7931633/",
+   "source": "https://www.dinnerwithcrayons.com/recipes/crockpot-beef-and-broccoli-recipe-7931633/"
+  },
+  "beef_chili.webp": {
+   "dish": "Beef Chili",
+   "work": "Beef Chili photo",
+   "author": "Owner not named, found on natashaskitchen.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://natashaskitchen.com/beef-chili-recipe/",
+   "source": "https://natashaskitchen.com/beef-chili-recipe/"
+  },
+  "beef_lasagna.webp": {
+   "dish": "Beef Lasagna",
+   "work": "Beef Lasagna photo",
+   "author": "Owner not named, found on thescranline.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://thescranline.com/beef-lasagna/",
+   "source": "https://thescranline.com/beef-lasagna/"
+  },
+  "beef_tinaktak.webp": {
+   "dish": "Beef Tinaktak",
+   "work": "Beef Tinaktak photo",
+   "author": "Owner not named, found on juliescafebakery.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://juliescafebakery.com/delicious-recipes-with-coconut-milk-for-dinner/",
+   "source": "https://juliescafebakery.com/delicious-recipes-with-coconut-milk-for-dinner/"
+  },
+  "berkoukes.webp": {
+   "dish": "Berkoukes",
+   "work": "Berkoukes photo",
+   "author": "Owner not named, found on auvertaveclili.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://auvertaveclili.fr/berkoukes-algerien-la-recette-reconfortante-et-authentique-du-chef-mohamed-cheick/",
+   "source": "https://auvertaveclili.fr/berkoukes-algerien-la-recette-reconfortante-et-authentique-du-chef-mohamed-cheick/"
+  },
+  "better_than_taco_bell_mexican_pizza.webp": {
+   "dish": "Better-Than-Taco Bell Mexican Pizza",
+   "work": "Better-Than-Taco Bell Mexican Pizza photo",
+   "author": "Owner not named, found on recipesbykeira.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.recipesbykeira.com/better-than-taco-bell-mexican-pizza-recipe-in-30-minutes/",
+   "source": "https://www.recipesbykeira.com/better-than-taco-bell-mexican-pizza-recipe-in-30-minutes/"
+  },
+  "black_bean_quesadillas.webp": {
+   "dish": "Black Bean Quesadillas",
+   "work": "Black Bean Quesadillas photo",
+   "author": "Owner not named, found on budgetbytes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.budgetbytes.com/hearty-black-bean-quesadillas/",
+   "source": "https://www.budgetbytes.com/hearty-black-bean-quesadillas/"
+  },
+  "blue_cheese_dip.webp": {
+   "dish": "Blue Cheese Dip",
+   "work": "Blue Cheese Dip photo",
+   "author": "Owner not named, found on dailycookingrecipe.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://dailycookingrecipe.com/buffalos-cafe-blue-cheese-recipe/",
+   "source": "https://dailycookingrecipe.com/buffalos-cafe-blue-cheese-recipe/"
+  },
   "bolognese.webp": {
    "dish": "Spaghetti bolognese",
    "work": "Rectorini Bolognese",
@@ -36,6 +180,14 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Rectorini_Bolognese.jpg"
   },
+  "bourek.webp": {
+   "dish": "Bourek",
+   "work": "Bourek photo",
+   "author": "Owner not named, found on cuisinedz.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://cuisinedz.fr/le-chef-mohamed-cheikh-partage-sa-recette-de-bourek-a-la-viande/",
+   "source": "https://cuisinedz.fr/le-chef-mohamed-cheikh-partage-sa-recette-de-bourek-a-la-viande/"
+  },
   "broccoli_pasta.webp": {
    "dish": "Creamy broccoli pasta",
    "work": "broccoli salad",
@@ -43,6 +195,14 @@
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
    "source": "https://www.flickr.com/photos/70098064@N00/5578642179"
+  },
+  "broiled_lobster_tails.webp": {
+   "dish": "Broiled Lobster Tails",
+   "work": "Broiled Lobster Tails photo",
+   "author": "Owner not named, found on easydinerecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://easydinerecipes.com/valentines-day-garlic-butter-steak-and-lobster-tails-for-two/",
+   "source": "https://easydinerecipes.com/valentines-day-garlic-butter-steak-and-lobster-tails-for-two/"
   },
   "carrot_soup.webp": {
    "dish": "Creamy carrot soup",
@@ -68,6 +228,70 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
   },
+  "chakhchoukha.webp": {
+   "dish": "Chakhchoukha",
+   "work": "Chakhchoukha photo",
+   "author": "Owner not named, found on theodehlicious.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://theodehlicious.com/algerian-chakhchoukha-recipe/",
+   "source": "https://theodehlicious.com/algerian-chakhchoukha-recipe/"
+  },
+  "cheese_stuffed_tater_tots.webp": {
+   "dish": "Cheese-Stuffed Tater Tots",
+   "work": "Cheese-Stuffed Tater Tots photo",
+   "author": "Owner not named, found on yummyrecipes.woochiens.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://yummyrecipes.woochiens.com/2025/07/08/bacon-and-cheese-stuffed-tater-tots/",
+   "source": "https://yummyrecipes.woochiens.com/2025/07/08/bacon-and-cheese-stuffed-tater-tots/"
+  },
+  "cheesy_kale_chips.webp": {
+   "dish": "Cheesy Kale Chips",
+   "work": "Cheesy Kale Chips photo",
+   "author": "Owner not named, found on minimalistbaker.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://minimalistbaker.com/30-minute-cheesy-kale-chips/",
+   "source": "https://minimalistbaker.com/30-minute-cheesy-kale-chips/"
+  },
+  "cherbet.webp": {
+   "dish": "Cherbet",
+   "work": "Cherbet photo",
+   "author": "Owner not named, found on lacasbahdesdelices.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://lacasbahdesdelices.com/2014-06-cherbet-karess-citronnade-algerienne/",
+   "source": "https://lacasbahdesdelices.com/2014-06-cherbet-karess-citronnade-algerienne/"
+  },
+  "chicken_alfredo.webp": {
+   "dish": "Chicken Alfredo",
+   "work": "Chicken Alfredo photo",
+   "author": "Owner not named, found on wittmannsbio.de",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://wittmannsbio.de/microwave-chicken-fettuccine-alfredo-pasta-bake/",
+   "source": "https://wittmannsbio.de/microwave-chicken-fettuccine-alfredo-pasta-bake/"
+  },
+  "chicken_curry.webp": {
+   "dish": "Chicken Curry",
+   "work": "Chicken Curry photo",
+   "author": "Owner not named, found on lovetexthub.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://lovetexthub.com/curry-chicken-recipes/",
+   "source": "https://lovetexthub.com/curry-chicken-recipes/"
+  },
+  "chicken_fried_rice.webp": {
+   "dish": "Chicken Fried Rice",
+   "work": "Chicken Fried Rice photo",
+   "author": "Owner not named, found on deliciouslysprinkled.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://deliciouslysprinkled.com/easy-chicken-fried-rice-recipe/",
+   "source": "https://deliciouslysprinkled.com/easy-chicken-fried-rice-recipe/"
+  },
+  "chicken_noodle_soup.webp": {
+   "dish": "Chicken Noodle Soup",
+   "work": "Chicken Noodle Soup photo",
+   "author": "Owner not named, found on thesoulfeel.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://thesoulfeel.com/chicken-noodle-soup-recipes/",
+   "source": "https://thesoulfeel.com/chicken-noodle-soup-recipes/"
+  },
   "chicken_potato_tray.webp": {
    "dish": "Oven chicken and potatoes",
    "work": "Oven roasted chicken",
@@ -75,6 +299,14 @@
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
    "source": "https://www.flickr.com/photos/21829280@N02/3690907546"
+  },
+  "chicken_shawarma.webp": {
+   "dish": "Chicken Shawarma",
+   "work": "Chicken Shawarma photo",
+   "author": "Owner not named, found on allyumcooks.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://allyumcooks.com/chicken-shawarma-recipe/",
+   "source": "https://allyumcooks.com/chicken-shawarma-recipe/"
   },
   "chicken_skewers.webp": {
    "dish": "Lemon yogurt chicken skewers",
@@ -84,6 +316,78 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Grill_2.jpg"
   },
+  "chicken_tacos.webp": {
+   "dish": "Chicken Tacos",
+   "work": "Chicken Tacos photo",
+   "author": "Owner not named, found on familytablevibes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://familytablevibes.com/shredded-chicken-tacos-recipe/",
+   "source": "https://familytablevibes.com/shredded-chicken-tacos-recipe/"
+  },
+  "chickpea_spinach_curry.webp": {
+   "dish": "Chickpea Spinach Curry",
+   "work": "Chickpea Spinach Curry photo",
+   "author": "Owner not named, found on zazacook.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://zazacook.com/chickpea-and-spinach-curry/",
+   "source": "https://zazacook.com/chickpea-and-spinach-curry/"
+  },
+  "chinese_garlic_green_beans.webp": {
+   "dish": "Chinese Garlic Green Beans",
+   "work": "Chinese Garlic Green Beans photo",
+   "author": "Owner not named, found on quickrecipecook.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://quickrecipecook.com/chinese-garlic-green-beans-recipe/",
+   "source": "https://quickrecipecook.com/chinese-garlic-green-beans-recipe/"
+  },
+  "chocolate_covered_caramels.webp": {
+   "dish": "Chocolate Covered Caramels",
+   "work": "Chocolate Covered Caramels photo",
+   "author": "Owner not named, found on msn.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.msn.com/en-us/foodanddrink/recipes/dark-chocolate-covered-salted-caramels-recipe/vi-AA24blBo",
+   "source": "https://www.msn.com/en-us/foodanddrink/recipes/dark-chocolate-covered-salted-caramels-recipe/vi-AA24blBo"
+  },
+  "chocolate_mousse.webp": {
+   "dish": "Chocolate Mousse",
+   "work": "Chocolate Mousse photo",
+   "author": "Owner not named, found on goodhealthrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://goodhealthrecipes.com/easy-chocolate-mousse-recipes/",
+   "source": "https://goodhealthrecipes.com/easy-chocolate-mousse-recipes/"
+  },
+  "chocolate_popcorn.webp": {
+   "dish": "Chocolate Popcorn",
+   "work": "Chocolate Popcorn photo",
+   "author": "Owner not named, found on justlovecooking.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://justlovecooking.com/chocolate-and-popcorn-recipe/",
+   "source": "https://justlovecooking.com/chocolate-and-popcorn-recipe/"
+  },
+  "chorba_frik.webp": {
+   "dish": "Chorba frik",
+   "work": "Chorba frik photo",
+   "author": "Owner not named, found on cuisineculinaire.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.cuisineculinaire.com/chorba-frik-algerienne/chorba-frik-algerienne-1-680/",
+   "source": "https://www.cuisineculinaire.com/chorba-frik-algerienne/chorba-frik-algerienne-1-680/"
+  },
+  "churro_bites.webp": {
+   "dish": "Churro Bites",
+   "work": "Churro Bites photo",
+   "author": "Owner not named, found on strecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://strecipes.com/easy-baked-churro-bites/",
+   "source": "https://strecipes.com/easy-baked-churro-bites/"
+  },
+  "classic_beef_burger.webp": {
+   "dish": "Classic Beef Burger",
+   "work": "Classic Beef Burger photo",
+   "author": "Owner not named, found on teresasrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://teresasrecipes.com/recipe/classic-beef-burger",
+   "source": "https://teresasrecipes.com/recipe/classic-beef-burger"
+  },
   "cocoa_cake.webp": {
    "dish": "Easy cocoa cake",
    "work": "'001 Fallen Chocolate Cake",
@@ -92,8 +396,128 @@
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:%27001_Fallen_Chocolate_Cake.jpg"
   },
+  "coconut_cream_meringue_pie.webp": {
+   "dish": "Coconut Cream Meringue Pie",
+   "work": "Coconut Cream Meringue Pie photo",
+   "author": "Owner not named, found on violarecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://violarecipes.com/coconut-cream-meringue-pie/",
+   "source": "https://violarecipes.com/coconut-cream-meringue-pie/"
+  },
+  "copycat_chipotle_cilantro_lime_brown_rice.webp": {
+   "dish": "Copycat Chipotle Cilantro Lime Brown Rice",
+   "work": "Copycat Chipotle Cilantro Lime Brown Rice photo",
+   "author": "Owner not named, found on insanelygoodrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://insanelygoodrecipes.com/chipotle-cilantro-lime-rice/",
+   "source": "https://insanelygoodrecipes.com/chipotle-cilantro-lime-rice/"
+  },
   "couscous.jpg": {
    "note": "Author, source and licence are not recorded."
+  },
+  "cranberry_salad.webp": {
+   "dish": "Cranberry Salad",
+   "work": "Cranberry Salad photo",
+   "author": "Owner not named, found on dinneratthezoo.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.dinneratthezoo.com/cranberry-salad/",
+   "source": "https://www.dinneratthezoo.com/cranberry-salad/"
+  },
+  "creamy_apple_slaw.webp": {
+   "dish": "Creamy Apple Slaw",
+   "work": "Creamy Apple Slaw photo",
+   "author": "Owner not named, found on yummfully.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://yummfully.com/creamy-apple-slaw-recipe/",
+   "source": "https://yummfully.com/creamy-apple-slaw-recipe/"
+  },
+  "creamy_mushroom_pasta.webp": {
+   "dish": "Creamy Mushroom Pasta",
+   "work": "Creamy Mushroom Pasta photo",
+   "author": "Owner not named, found on s3.amazonaws.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://s3.amazonaws.com/awsorihtqcam/creamy-mushroom-pasta-sauce-olive-garden.html",
+   "source": "https://s3.amazonaws.com/awsorihtqcam/creamy-mushroom-pasta-sauce-olive-garden.html"
+  },
+  "crepes.webp": {
+   "dish": "Crepes",
+   "work": "Crepes photo",
+   "author": "Owner not named, found on seniorenresidenz-tensfeld.de",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://seniorenresidenz-tensfeld.de/french-crepes-recipe-french-crepe-recipe-basic-french-crepes/",
+   "source": "https://seniorenresidenz-tensfeld.de/french-crepes-recipe-french-crepe-recipe-basic-french-crepes/"
+  },
+  "crisp_pickled_green_beans.webp": {
+   "dish": "Crisp Pickled Green Beans",
+   "work": "Crisp Pickled Green Beans photo",
+   "author": "Owner not named, found on theultimatehomestead.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://theultimatehomestead.com/crisp-pickled-green-beans-recipe/",
+   "source": "https://theultimatehomestead.com/crisp-pickled-green-beans-recipe/"
+  },
+  "crispy_chicken_wings.webp": {
+   "dish": "Crispy Chicken Wings",
+   "work": "Crispy Chicken Wings photo",
+   "author": "Owner not named, found on masonrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://masonrecipes.com/crispy-baked-chicken-wings/",
+   "source": "https://masonrecipes.com/crispy-baked-chicken-wings/"
+  },
+  "crispy_vegetable_pakoras.webp": {
+   "dish": "Crispy Vegetable Pakoras",
+   "work": "Crispy Vegetable Pakoras photo",
+   "author": "Owner not named, found on yummyyield.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://yummyyield.com/crispy-vegetable-pakoras-recipe/",
+   "source": "https://yummyyield.com/crispy-vegetable-pakoras-recipe/"
+  },
+  "crunchy_radish_and_two_bean_salad.webp": {
+   "dish": "Crunchy Radish and Two-Bean Salad",
+   "work": "Crunchy Radish and Two-Bean Salad photo",
+   "author": "Owner not named, found on allcookscorner.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://allcookscorner.com/crunchy-radish-and-two-bean-salad/",
+   "source": "https://allcookscorner.com/crunchy-radish-and-two-bean-salad/"
+  },
+  "date_balls.webp": {
+   "dish": "Date energy balls",
+   "work": "Date energy balls photo",
+   "author": "Owner not named, found on recettesdelices.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://recettesdelices.com/boules-denergie-dattes-cacao/",
+   "source": "https://recettesdelices.com/boules-denergie-dattes-cacao/"
+  },
+  "dolma.webp": {
+   "dish": "Dolma, stuffed vegetables",
+   "work": "Dolma, stuffed vegetables photo",
+   "author": "Owner not named, found on thearmeniankitchen.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://thearmeniankitchen.com/dolma-armenian-meal-in-vegetable/",
+   "source": "https://thearmeniankitchen.com/dolma-armenian-meal-in-vegetable/"
+  },
+  "easy_chicken_and_gnocchi_soup.webp": {
+   "dish": "Easy Chicken and Gnocchi Soup",
+   "work": "Easy Chicken and Gnocchi Soup photo",
+   "author": "Owner not named, found on manysimplerecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://manysimplerecipes.com/olive-garden-chicken-gnocchi-soup/",
+   "source": "https://manysimplerecipes.com/olive-garden-chicken-gnocchi-soup/"
+  },
+  "easy_guacamole.webp": {
+   "dish": "Easy Guacamole",
+   "work": "Easy Guacamole photo",
+   "author": "Owner not named, found on everydayeasyeats.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.everydayeasyeats.com/guacamole/",
+   "source": "https://www.everydayeasyeats.com/guacamole/"
+  },
+  "easy_low_sugar_pear_butter.webp": {
+   "dish": "Easy, Low-Sugar Pear Butter",
+   "work": "Easy, Low-Sugar Pear Butter photo",
+   "author": "Owner not named, found on marginmakingmom.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://marginmakingmom.com/easy-pear-butter-recipe/",
+   "source": "https://marginmakingmom.com/easy-pear-butter-recipe/"
   },
   "egg_fried_rice.webp": {
    "dish": "Egg fried rice",
@@ -103,6 +527,38 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Eggs_and_Green_peppers_fried_rice_(9123923411).jpg"
   },
+  "falafel.webp": {
+   "dish": "Falafel",
+   "work": "Falafel photo",
+   "author": "Owner not named, found on seasonsinthekitchen.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://seasonsinthekitchen.com/easy-falafel-recipe/",
+   "source": "https://seasonsinthekitchen.com/easy-falafel-recipe/"
+  },
+  "fattoush.webp": {
+   "dish": "Fattoush",
+   "work": "Fattoush photo",
+   "author": "Owner not named, found on amazingfoodanddrink.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://amazingfoodanddrink.com/recipes/lebanese-authentic-fattoush-recipe/",
+   "source": "https://amazingfoodanddrink.com/recipes/lebanese-authentic-fattoush-recipe/"
+  },
+  "fluffy_whole_wheat_biscuits.webp": {
+   "dish": "Fluffy Whole Wheat Biscuits",
+   "work": "Fluffy Whole Wheat Biscuits photo",
+   "author": "Owner not named, found on yummyolk.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://yummyolk.com/whole-wheat-biscuits/",
+   "source": "https://yummyolk.com/whole-wheat-biscuits/"
+  },
+  "french_omelette.webp": {
+   "dish": "French Omelette",
+   "work": "French Omelette photo",
+   "author": "Owner not named, found on pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.pinterest.com/pin/french-omelette--361625045093644417/",
+   "source": "https://www.pinterest.com/pin/french-omelette--361625045093644417/"
+  },
   "french_toast.webp": {
    "dish": "Cinnamon French toast",
    "work": "French Toast (16251867289)",
@@ -110,6 +566,22 @@
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:French_Toast_(16251867289).jpg"
+  },
+  "fried_empanadas.webp": {
+   "dish": "Fried Empanadas",
+   "work": "Fried Empanadas photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/recipe/71805/fried-empanadas/",
+   "source": "https://www.allrecipes.com/recipe/71805/fried-empanadas/"
+  },
+  "fruit_salad.webp": {
+   "dish": "Fruit Salad",
+   "work": "Fruit Salad photo",
+   "author": "Owner not named, found on tastesbetterfromscratch.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://tastesbetterfromscratch.com/fresh-fruit-salad/",
+   "source": "https://tastesbetterfromscratch.com/fresh-fruit-salad/"
   },
   "garlic_chicken_rice.webp": {
    "dish": "Garlic chicken and rice",
@@ -119,6 +591,86 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
    "source": "https://commons.wikimedia.org/wiki/File:Arroz-con-Pollo.jpg"
   },
+  "garlic_shrimp.webp": {
+   "dish": "Garlic Shrimp",
+   "work": "Garlic Shrimp photo",
+   "author": "Owner not named, found on honeyglowkitchen.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://honeyglowkitchen.com/honey-garlic-shrimp-recipe/",
+   "source": "https://honeyglowkitchen.com/honey-garlic-shrimp-recipe/"
+  },
+  "ginger_bars.webp": {
+   "dish": "Ginger Bars",
+   "work": "Ginger Bars photo",
+   "author": "Owner not named, found on aboutyogurt.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.aboutyogurt.com/recipes/chewy-gingerbread-bars-recipe/",
+   "source": "https://www.aboutyogurt.com/recipes/chewy-gingerbread-bars-recipe/"
+  },
+  "ginger_cinnamon_cranberry_sauce.webp": {
+   "dish": "Ginger-Cinnamon Cranberry Sauce",
+   "work": "Ginger-Cinnamon Cranberry Sauce photo",
+   "author": "Owner not named, found on mommafeeds.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://mommafeeds.com/cranberry-ginger-sauce/",
+   "source": "https://mommafeeds.com/cranberry-ginger-sauce/"
+  },
+  "gingerbread_biscotti.webp": {
+   "dish": "Gingerbread Biscotti",
+   "work": "Gingerbread Biscotti photo",
+   "author": "Owner not named, found on abbysrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://abbysrecipes.com/gingerbread-biscotti/",
+   "source": "https://abbysrecipes.com/gingerbread-biscotti/"
+  },
+  "gluten_free_holiday_bliss_cookie_bars.webp": {
+   "dish": "Gluten-Free Holiday Bliss Cookie Bars",
+   "work": "Gluten-Free Holiday Bliss Cookie Bars photo",
+   "author": "Owner not named, found on recipesvilla.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://recipesvilla.com/gluten-free-holiday-bliss-cookie-bars/",
+   "source": "https://recipesvilla.com/gluten-free-holiday-bliss-cookie-bars/"
+  },
+  "granola_oatmeal_cookies.webp": {
+   "dish": "Granola Oatmeal Cookies",
+   "work": "Granola Oatmeal Cookies photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/recipe/8489191/granola-oatmeal-cookies/",
+   "source": "https://www.allrecipes.com/recipe/8489191/granola-oatmeal-cookies/"
+  },
+  "greek_chicken.webp": {
+   "dish": "Greek Chicken",
+   "work": "Greek Chicken photo",
+   "author": "Owner not named, found on doodlecharm.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://doodlecharm.com/printable-recipe/air-fryer-greek-chicken-and-potatoes/",
+   "source": "https://doodlecharm.com/printable-recipe/air-fryer-greek-chicken-and-potatoes/"
+  },
+  "greek_salad.webp": {
+   "dish": "Greek Salad",
+   "work": "Greek Salad photo",
+   "author": "Owner not named, found on fdgroupsrl.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://fdgroupsrl.com/recipes/the-best-greek-salad-recipe-ever",
+   "source": "https://fdgroupsrl.com/recipes/the-best-greek-salad-recipe-ever"
+  },
+  "grilled_tomahawk_steak.webp": {
+   "dish": "Grilled Tomahawk Steak",
+   "work": "Grilled Tomahawk Steak photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/ultimate-tomahawk-steak-recipe-7550363",
+   "source": "https://www.allrecipes.com/ultimate-tomahawk-steak-recipe-7550363"
+  },
+  "half_and_halfs.webp": {
+   "dish": "Half and Halfs",
+   "work": "Half and Halfs photo",
+   "author": "Owner not named, found on recipes.net",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://recipes.net/dessert/cookies/half-chocolate-half-vanilla-cookies-recipe/",
+   "source": "https://recipes.net/dessert/cookies/half-chocolate-half-vanilla-cookies-recipe/"
+  },
   "hmiss.webp": {
    "dish": "Hmiss, grilled pepper salad",
    "work": "سلاطة مشوية، مع الزيتون الاخضر، تونس 2020",
@@ -126,6 +678,14 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:%D8%B3%D9%84%D8%A7%D8%B7%D8%A9_%D9%85%D8%B4%D9%88%D9%8A%D8%A9%D8%8C_%D9%85%D8%B9_%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86_%D8%A7%D9%84%D8%A7%D8%AE%D8%B6%D8%B1%D8%8C_%D8%AA%D9%88%D9%86%D8%B3_2020.jpg"
+  },
+  "homemade_cherry_ice_cream.webp": {
+   "dish": "Homemade Cherry Ice Cream",
+   "work": "Homemade Cherry Ice Cream photo",
+   "author": "Owner not named, found on shebasrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.shebasrecipes.com/cherry-ice-cream-recipe/",
+   "source": "https://www.shebasrecipes.com/cherry-ice-cream-recipe/"
   },
   "honey_oats.webp": {
    "dish": "Warm honey oats",
@@ -138,6 +698,38 @@
   "hrira.jpg": {
    "note": "Author, source and licence are not recorded."
   },
+  "hummus.webp": {
+   "dish": "Hummus",
+   "work": "Hummus photo",
+   "author": "Owner not named, found on emilyquickdinners.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://emilyquickdinners.com/homemade-hummus-recipe/",
+   "source": "https://emilyquickdinners.com/homemade-hummus-recipe/"
+  },
+  "hummus_iii.webp": {
+   "dish": "Hummus III",
+   "work": "Hummus III photo",
+   "author": "Owner not named, found on inspiredtaste.net",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.inspiredtaste.net/29065/5-easy-hummus-recipes/",
+   "source": "https://www.inspiredtaste.net/29065/5-easy-hummus-recipes/"
+  },
+  "jalapeno_cheddar_cornbread_muffins.webp": {
+   "dish": "Jalapeno Cheddar Cornbread Muffins",
+   "work": "Jalapeno Cheddar Cornbread Muffins photo",
+   "author": "Owner not named, found on maricruzavalos.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.maricruzavalos.com/jalapeno-cheddar-cornbread-muffins/",
+   "source": "https://www.maricruzavalos.com/jalapeno-cheddar-cornbread-muffins/"
+  },
+  "kalamata_olive_tapenade.webp": {
+   "dish": "Kalamata Olive Tapenade",
+   "work": "Kalamata Olive Tapenade photo",
+   "author": "Owner not named, found on katelynrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://katelynrecipes.com/kalamata-olive-tapenade/",
+   "source": "https://katelynrecipes.com/kalamata-olive-tapenade/"
+  },
   "kefta_tomato.webp": {
    "dish": "Kefta in tomato sauce",
    "work": "Greek Keftedes Meatballs with Turkish Bread and Mint Yoghurt - Cafe Stax AUD13.90",
@@ -145,6 +737,22 @@
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
    "source": "https://www.flickr.com/photos/10559879@N00/3716096437"
+  },
+  "kesra.webp": {
+   "dish": "Kesra",
+   "work": "Kesra photo",
+   "author": "Owner not named, found on fr.pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://fr.pinterest.com/pin/328903579056342321/",
+   "source": "https://fr.pinterest.com/pin/328903579056342321/"
+  },
+  "kofta_kebab.webp": {
+   "dish": "Kofta Kebab",
+   "work": "Kofta Kebab photo",
+   "author": "Owner not named, found on simplebitesrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://simplebitesrecipes.com/beef-kofta-kebabs-2/",
+   "source": "https://simplebitesrecipes.com/beef-kofta-kebabs-2/"
   },
   "lemon_salmon.webp": {
    "dish": "Lemon salmon with potatoes",
@@ -154,6 +762,14 @@
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Atlantic_Salmon_3of6_with_Tarragon_and_Pepper_Crust_(8736284258).jpg"
   },
+  "lentil_salad.webp": {
+   "dish": "Lentil Salad",
+   "work": "Lentil Salad photo",
+   "author": "Owner not named, found on theplantbasedschool.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://theplantbasedschool.com/lentil-salad/",
+   "source": "https://theplantbasedschool.com/lentil-salad/"
+  },
   "lentil_soup.webp": {
    "dish": "Lentil soup",
    "work": "Catalan lentil soup",
@@ -161,6 +777,14 @@
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Catalan_lentil_soup.JPG"
+  },
+  "lham_lahlou.webp": {
+   "dish": "Lham lahlou",
+   "work": "Lham lahlou photo",
+   "author": "Owner not named, found on dzerietmag.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://dzerietmag.com/lham-lahlou-le-tajine-algerien-couronne-par-tasteatlas/",
+   "source": "https://dzerietmag.com/lham-lahlou-le-tajine-algerien-couronne-par-tasteatlas/"
   },
   "loubia.webp": {
    "dish": "Loubia, white bean stew",
@@ -170,6 +794,22 @@
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Kuru_Fasulye...JPG"
   },
+  "loukoumades.webp": {
+   "dish": "Loukoumades",
+   "work": "Loukoumades photo",
+   "author": "Owner not named, found on mygreekdish.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.mygreekdish.com/recipe/lenten-greek-honey-puffs-recipe-loukoumades/",
+   "source": "https://www.mygreekdish.com/recipe/lenten-greek-honey-puffs-recipe-loukoumades/"
+  },
+  "maakouda.webp": {
+   "dish": "Maakouda",
+   "work": "Maakouda photo",
+   "author": "Owner not named, found on algerie360.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.algerie360.com/recette-de-maakouda-galette-de-pomme-de-terre/",
+   "source": "https://www.algerie360.com/recette-de-maakouda-galette-de-pomme-de-terre/"
+  },
   "mac_cheese.webp": {
    "dish": "Macaroni cheese",
    "work": "7323Cuisine of Bulacan 17",
@@ -177,6 +817,62 @@
    "licence": "CC0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:7323Cuisine_of_Bulacan_17.jpg"
+  },
+  "makrout.webp": {
+   "dish": "Makrout",
+   "work": "Makrout photo",
+   "author": "Owner not named, found on gourmandiseries.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.gourmandiseries.fr/makrout-datte-miel-patisserie-orientale/",
+   "source": "https://www.gourmandiseries.fr/makrout-datte-miel-patisserie-orientale/"
+  },
+  "mango_chutney.webp": {
+   "dish": "Mango Chutney",
+   "work": "Mango Chutney photo",
+   "author": "Owner not named, found on therecipecritic.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://therecipecritic.com/mango-chutney/",
+   "source": "https://therecipecritic.com/mango-chutney/"
+  },
+  "mango_pineapple_chutney.webp": {
+   "dish": "Mango-Pineapple Chutney",
+   "work": "Mango-Pineapple Chutney photo",
+   "author": "Owner not named, found on kitchenenvy.ca",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://kitchenenvy.ca/blogs/recipes/pineapple-mango-chutney",
+   "source": "https://kitchenenvy.ca/blogs/recipes/pineapple-mango-chutney"
+  },
+  "mango_smoothie_bowl.webp": {
+   "dish": "Mango Smoothie Bowl",
+   "work": "Mango Smoothie Bowl photo",
+   "author": "Owner not named, found on crisptastes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://crisptastes.com/mango-smoothie-bowl-recipe-refreshing-breakfast-snack/",
+   "source": "https://crisptastes.com/mango-smoothie-bowl-recipe-refreshing-breakfast-snack/"
+  },
+  "matlouh.webp": {
+   "dish": "Matlouh",
+   "work": "Matlouh photo",
+   "author": "Owner not named, found on auxdelicesdupalais.net",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.auxdelicesdupalais.net/matlouh-pain-algerien-moelleux-a-la-creme-fraiche.html",
+   "source": "https://www.auxdelicesdupalais.net/matlouh-pain-algerien-moelleux-a-la-creme-fraiche.html"
+  },
+  "meatballs_olives.webp": {
+   "dish": "Meatballs with olives",
+   "work": "Meatballs with olives photo",
+   "author": "Owner not named, found on pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.pinterest.com/pin/789678115927092572/",
+   "source": "https://www.pinterest.com/pin/789678115927092572/"
+  },
+  "meatless_grain_bowl.webp": {
+   "dish": "Meatless Grain Bowl",
+   "work": "Meatless Grain Bowl photo",
+   "author": "Owner not named, found on velmarecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://velmarecipes.com/meatless-grain-bowl-recipe/",
+   "source": "https://velmarecipes.com/meatless-grain-bowl-recipe/"
   },
   "merguez_sandwich.webp": {
    "dish": "Merguez sandwich",
@@ -186,6 +882,158 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Charles_Lamb,_Islington,_London_(7794380038).jpg"
   },
+  "mesfouf.webp": {
+   "dish": "Mesfouf",
+   "work": "Mesfouf photo",
+   "author": "Owner not named, found on cuisinezavecdjouza.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://cuisinezavecdjouza.fr/mesfouf-algerien-couscous-aux-raisins/",
+   "source": "https://cuisinezavecdjouza.fr/mesfouf-algerien-couscous-aux-raisins/"
+  },
+  "mexican_sour_cream_rice.webp": {
+   "dish": "Mexican Sour Cream Rice",
+   "work": "Mexican Sour Cream Rice photo",
+   "author": "Owner not named, found on saratasty.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://saratasty.com/mexican-sour-cream-rice/",
+   "source": "https://saratasty.com/mexican-sour-cream-rice/"
+  },
+  "mexican_turkey_burgers.webp": {
+   "dish": "Mexican Turkey Burgers",
+   "work": "Mexican Turkey Burgers photo",
+   "author": "Owner not named, found on riversidefoods.co.uk",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://riversidefoods.co.uk/recipe/mexican-style-turkey-burger-with-salsa-and-spicy-mayo/",
+   "source": "https://riversidefoods.co.uk/recipe/mexican-style-turkey-burger-with-salsa-and-spicy-mayo/"
+  },
+  "mhalbi.webp": {
+   "dish": "Mhalbi",
+   "work": "Mhalbi photo",
+   "author": "Owner not named, found on chefspencil.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.chefspencil.com/algerian-desserts/",
+   "source": "https://www.chefspencil.com/algerian-desserts/"
+  },
+  "michelles_soft_sugar_cookies.webp": {
+   "dish": "Michelle's Soft Sugar Cookies",
+   "work": "Michelle's Soft Sugar Cookies photo",
+   "author": "Owner not named, found on eatingonadime.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.eatingonadime.com/soft-sugar-cookie-recipe/",
+   "source": "https://www.eatingonadime.com/soft-sugar-cookie-recipe/"
+  },
+  "microwave_caramel_popcorn.webp": {
+   "dish": "Microwave Caramel Popcorn",
+   "work": "Microwave Caramel Popcorn photo",
+   "author": "Owner not named, found on meaningfuleats.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://meaningfuleats.com/microwave-caramel-popcorn/",
+   "source": "https://meaningfuleats.com/microwave-caramel-popcorn/"
+  },
+  "mint_tea.webp": {
+   "dish": "Mint tea",
+   "work": "Mint tea photo",
+   "author": "Owner not named, found on fr.pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://fr.pinterest.com/pin/349169777381277269/",
+   "source": "https://fr.pinterest.com/pin/349169777381277269/"
+  },
+  "modern_watergate_salad.webp": {
+   "dish": "Modern Watergate Salad",
+   "work": "Modern Watergate Salad photo",
+   "author": "Owner not named, found on theforkedspoon.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://theforkedspoon.com/watergate-salad/",
+   "source": "https://theforkedspoon.com/watergate-salad/"
+  },
+  "moist_apple_crisp.webp": {
+   "dish": "Moist Apple Crisp",
+   "work": "Moist Apple Crisp photo",
+   "author": "Owner not named, found on justlovecooking.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://justlovecooking.com/apple-crisp-recipes/",
+   "source": "https://justlovecooking.com/apple-crisp-recipes/"
+  },
+  "moist_spicy_turkey_burgers.webp": {
+   "dish": "Moist Spicy Turkey Burgers",
+   "work": "Moist Spicy Turkey Burgers photo",
+   "author": "Owner not named, found on justlovecooking.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://justlovecooking.com/moist-juicy-turkey-burger-recipe/",
+   "source": "https://justlovecooking.com/moist-juicy-turkey-burger-recipe/"
+  },
+  "morgans_waldorf_salad.webp": {
+   "dish": "Morgan's Waldorf Salad",
+   "work": "Morgan's Waldorf Salad photo",
+   "author": "Owner not named, found on healthyfitnessmeals.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://healthyfitnessmeals.com/waldorf-salad-recipe/",
+   "source": "https://healthyfitnessmeals.com/waldorf-salad-recipe/"
+  },
+  "msemen.webp": {
+   "dish": "Msemen",
+   "work": "Msemen photo",
+   "author": "Owner not named, found on tasteofmaroc.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://tasteofmaroc.com/category/moroccan-food/moroccan-recipes/moroccan-breads/",
+   "source": "https://tasteofmaroc.com/category/moroccan-food/moroccan-recipes/moroccan-breads/"
+  },
+  "mtewem.webp": {
+   "dish": "Mtewem",
+   "work": "Mtewem photo",
+   "author": "Owner not named, found on pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.pinterest.com/pin/85779567896181487/",
+   "source": "https://www.pinterest.com/pin/85779567896181487/"
+  },
+  "mujadara.webp": {
+   "dish": "Mujadara",
+   "work": "Mujadara photo",
+   "author": "Owner not named, found on cooking.nytimes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://cooking.nytimes.com/recipes/1026528-mujadara-lentils-and-rice-with-fried-onions",
+   "source": "https://cooking.nytimes.com/recipes/1026528-mujadara-lentils-and-rice-with-fried-onions"
+  },
+  "newfie_goulash.webp": {
+   "dish": "Newfie Goulash",
+   "work": "Newfie Goulash photo",
+   "author": "Owner not named, found on heavenlyrecipe.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.heavenlyrecipe.com/deliciously-cozy-goulash-your-new-family-favorite-meal/",
+   "source": "https://www.heavenlyrecipe.com/deliciously-cozy-goulash-your-new-family-favorite-meal/"
+  },
+  "no_cook_applesauce.webp": {
+   "dish": "No Cook Applesauce",
+   "work": "No Cook Applesauce photo",
+   "author": "Owner not named, found on unpeeledjournal.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://unpeeledjournal.com/no-sugar-applesauce/",
+   "source": "https://unpeeledjournal.com/no-sugar-applesauce/"
+  },
+  "noodle_kugel_dairy.webp": {
+   "dish": "Noodle Kugel (Dairy)",
+   "work": "Noodle Kugel (Dairy) photo",
+   "author": "Owner not named, found on thespruceeats.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.thespruceeats.com/passover-noodle-kugel-2122137",
+   "source": "https://www.thespruceeats.com/passover-noodle-kugel-2122137"
+  },
+  "old_fashioned_apple_pie.webp": {
+   "dish": "Old-Fashioned Apple Pie",
+   "work": "Old-Fashioned Apple Pie photo",
+   "author": "Owner not named, found on bakerrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://bakerrecipes.com/best-old-fashioned-apple-pie-recipe/",
+   "source": "https://bakerrecipes.com/best-old-fashioned-apple-pie-recipe/"
+  },
+  "old_fashioned_pineapple_upside_down_cake.webp": {
+   "dish": "Old Fashioned Pineapple Upside-Down Cake",
+   "work": "Old Fashioned Pineapple Upside-Down Cake photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/old-fashioned-cake-recipes-11978723",
+   "source": "https://www.allrecipes.com/old-fashioned-cake-recipes-11978723"
+  },
   "olive_chicken.webp": {
    "dish": "Chicken with olives",
    "work": "Chicken Tajine 1",
@@ -193,6 +1041,30 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Tajine_1.jpg"
+  },
+  "oven_bbq_chicken_drumsticks.webp": {
+   "dish": "Oven BBQ Chicken Drumsticks",
+   "work": "Oven BBQ Chicken Drumsticks photo",
+   "author": "Owner not named, found on emilyquickdinners.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://emilyquickdinners.com/oven-baked-bbq-chicken-drumsticks-recipe/",
+   "source": "https://emilyquickdinners.com/oven-baked-bbq-chicken-drumsticks-recipe/"
+  },
+  "overnight_oats.webp": {
+   "dish": "Overnight Oats",
+   "work": "Overnight Oats photo",
+   "author": "Owner not named, found on kierasrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://kierasrecipes.com/vegan-overnight-oats-recipe/",
+   "source": "https://kierasrecipes.com/vegan-overnight-oats-recipe/"
+  },
+  "pan_fried_wild_salmon.webp": {
+   "dish": "Pan-Fried Wild Salmon",
+   "work": "Pan-Fried Wild Salmon photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/recipe/219756/pan-fried-wild-salmon/",
+   "source": "https://www.allrecipes.com/recipe/219756/pan-fried-wild-salmon/"
   },
   "pancakes.webp": {
    "dish": "Fluffy pancakes",
@@ -210,6 +1082,62 @@
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
    "source": "https://www.flickr.com/photos/7927684@N03/14620878743"
   },
+  "peach_and_raspberry_crumble.webp": {
+   "dish": "Peach and Raspberry Crumble",
+   "work": "Peach and Raspberry Crumble photo",
+   "author": "Owner not named, found on recipefact.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://recipefact.com/peach-and-raspberry-crumble-recipe/",
+   "source": "https://recipefact.com/peach-and-raspberry-crumble-recipe/"
+  },
+  "peanut_noodles.webp": {
+   "dish": "Peanut Noodles",
+   "work": "Peanut Noodles photo",
+   "author": "Owner not named, found on mexfoody.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://mexfoody.com/thai-peanut-noodles-recipes/",
+   "source": "https://mexfoody.com/thai-peanut-noodles-recipes/"
+  },
+  "pecan_pie_cheese_ball.webp": {
+   "dish": "Pecan Pie Cheese Ball",
+   "work": "Pecan Pie Cheese Ball photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/pecan-pie-cheese-ball-recipe-8732389",
+   "source": "https://www.allrecipes.com/pecan-pie-cheese-ball-recipe-8732389"
+  },
+  "penne_arrabbiata.webp": {
+   "dish": "Penne Arrabbiata",
+   "work": "Penne Arrabbiata photo",
+   "author": "Owner not named, found on tasteofhome.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.tasteofhome.com/recipes/penne-allarrabbiata/",
+   "source": "https://www.tasteofhome.com/recipes/penne-allarrabbiata/"
+  },
+  "pesto_pasta_with_chicken.webp": {
+   "dish": "Pesto Pasta with Chicken",
+   "work": "Pesto Pasta with Chicken photo",
+   "author": "Owner not named, found on insanelygoodrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://insanelygoodrecipes.com/chicken-pesto-pasta/",
+   "source": "https://insanelygoodrecipes.com/chicken-pesto-pasta/"
+  },
+  "philadelphia_double_chocolate_cheesecake.webp": {
+   "dish": "Philadelphia Double-Chocolate Cheesecake",
+   "work": "Philadelphia Double-Chocolate Cheesecake photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/recipe/194346/philadelphia-double-chocolate-cheesecake/",
+   "source": "https://www.allrecipes.com/recipe/194346/philadelphia-double-chocolate-cheesecake/"
+  },
+  "pierogies.webp": {
+   "dish": "Pierogies",
+   "work": "Pierogies photo",
+   "author": "Owner not named, found on pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.pinterest.com/pin/855332154261971155/",
+   "source": "https://www.pinterest.com/pin/855332154261971155/"
+  },
   "pizza.webp": {
    "dish": "Homemade cheese pizza",
    "work": "Eq it-na pizza-margherita sep2005 sml",
@@ -217,6 +1145,22 @@
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "source": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg"
+  },
+  "pizza_crust_for_bread_machine.webp": {
+   "dish": "Pizza Crust for Bread Machine",
+   "work": "Pizza Crust for Bread Machine photo",
+   "author": "Owner not named, found on baker.recipes",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://baker.recipes/recipes/effortless-bread-machine-pizza-dough/",
+   "source": "https://baker.recipes/recipes/effortless-bread-machine-pizza-dough/"
+  },
+  "poke_cake_ii.webp": {
+   "dish": "Poke Cake II",
+   "work": "Poke Cake II photo",
+   "author": "Owner not named, found on garrisonconfections.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.garrisonconfections.com/recipes/raspberry-zinger-poke-cake-recipe-2271006/",
+   "source": "https://www.garrisonconfections.com/recipes/raspberry-zinger-poke-cake-recipe-2271006/"
   },
   "potato_gratin.webp": {
    "dish": "Potato and cheese gratin",
@@ -234,6 +1178,62 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg"
   },
+  "puerto_rican_tostones_fried_plantains.webp": {
+   "dish": "Puerto Rican Tostones (Fried Plantains)",
+   "work": "Puerto Rican Tostones (Fried Plantains) photo",
+   "author": "Owner not named, found on daringgourmet.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.daringgourmet.com/tostones-recipe/",
+   "source": "https://www.daringgourmet.com/tostones-recipe/"
+  },
+  "pumpkin_chili.webp": {
+   "dish": "Pumpkin Chili",
+   "work": "Pumpkin Chili photo",
+   "author": "Owner not named, found on bonappetit.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.bonappetit.com/recipe/weeknight-pumpkin-chili",
+   "source": "https://www.bonappetit.com/recipe/weeknight-pumpkin-chili"
+  },
+  "pumpkin_pecan_pie.webp": {
+   "dish": "Pumpkin Pecan Pie",
+   "work": "Pumpkin Pecan Pie photo",
+   "author": "Owner not named, found on classic-recipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://classic-recipes.com/pumpkin-pecan-pie-recipe/",
+   "source": "https://classic-recipes.com/pumpkin-pecan-pie-recipe/"
+  },
+  "pumpkin_soup.webp": {
+   "dish": "Pumpkin Soup",
+   "work": "Pumpkin Soup photo",
+   "author": "Owner not named, found on toprecipelist.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://toprecipelist.com/pumpkin-soup-recipe/",
+   "source": "https://toprecipelist.com/pumpkin-soup-recipe/"
+  },
+  "pumpkin_tacos.webp": {
+   "dish": "Pumpkin Tacos",
+   "work": "Pumpkin Tacos photo",
+   "author": "Owner not named, found on tastediary.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.tastediary.com/easy-pumpkin-pie-tacos-pumpkin-spices-baking-fall-delight/",
+   "source": "https://www.tastediary.com/easy-pumpkin-pie-tacos-pumpkin-spices-baking-fall-delight/"
+  },
+  "quick_and_easy_home_fries.webp": {
+   "dish": "Quick and Easy Home Fries",
+   "work": "Quick and Easy Home Fries photo",
+   "author": "Owner not named, found on insanelygoodrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://insanelygoodrecipes.com/home-fries/",
+   "source": "https://insanelygoodrecipes.com/home-fries/"
+  },
+  "quinoa_tabbouleh.webp": {
+   "dish": "Quinoa Tabbouleh",
+   "work": "Quinoa Tabbouleh photo",
+   "author": "Owner not named, found on foolproofliving.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://foolproofliving.com/quinoa-tabbouleh/",
+   "source": "https://foolproofliving.com/quinoa-tabbouleh/"
+  },
   "ratatouille.webp": {
    "dish": "Ratatouille",
    "work": "Ratatouille - Flickr - odako1",
@@ -241,6 +1241,14 @@
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_-_Flickr_-_odako1.jpg"
+  },
+  "rechta.webp": {
+   "dish": "Rechta with chicken",
+   "work": "Rechta with chicken photo",
+   "author": "Owner not named, found on pinterest.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.pinterest.com/pin/253397916526006728/",
+   "source": "https://www.pinterest.com/pin/253397916526006728/"
   },
   "rice_pudding.webp": {
    "dish": "Cinnamon rice pudding",
@@ -250,8 +1258,48 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Bol_de_riz_au_lait.jpg"
   },
+  "roasted_winter_squash_seeds.webp": {
+   "dish": "Roasted Winter Squash Seeds",
+   "work": "Roasted Winter Squash Seeds photo",
+   "author": "Owner not named, found on thesophisticatedcaveman.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.thesophisticatedcaveman.com/how-to-roast-squash-seeds/",
+   "source": "https://www.thesophisticatedcaveman.com/how-to-roast-squash-seeds/"
+  },
   "roqaq.jpg": {
    "note": "Author, source and licence are not recorded."
+  },
+  "salmon_puffs.webp": {
+   "dish": "Salmon Puffs",
+   "work": "Salmon Puffs photo",
+   "author": "Owner not named, found on alfredorecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://alfredorecipes.com/smoked-salmon-cream-puffs/",
+   "source": "https://alfredorecipes.com/smoked-salmon-cream-puffs/"
+  },
+  "salty_cumin_lassi.webp": {
+   "dish": "Salty Cumin Lassi",
+   "work": "Salty Cumin Lassi photo",
+   "author": "Owner not named, found on teresasrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://teresasrecipes.com/recipe/salted-lassi",
+   "source": "https://teresasrecipes.com/recipe/salted-lassi"
+  },
+  "sardines_chermoula.webp": {
+   "dish": "Sardines with chermoula",
+   "work": "Sardines with chermoula photo",
+   "author": "Owner not named, found on agadirmichelterrier.wordpress.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://agadirmichelterrier.wordpress.com/2021/04/03/exceptionnel-menu-de-la-mer-le-9-avril-2021-au-restaurant-du-yacht-club-sur-le-port-dagadir/",
+   "source": "https://agadirmichelterrier.wordpress.com/2021/04/03/exceptionnel-menu-de-la-mer-le-9-avril-2021-au-restaurant-du-yacht-club-sur-le-port-dagadir/"
+  },
+  "sfenj.webp": {
+   "dish": "Sfenj",
+   "work": "Sfenj photo",
+   "author": "Owner not named, found on gourmandiseassia.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://gourmandiseassia.fr/sfenj-ou-beignets-algeriens-a-la-semoule/",
+   "source": "https://gourmandiseassia.fr/sfenj-ou-beignets-algeriens-a-la-semoule/"
   },
   "shepherds_pie.webp": {
    "dish": "Minced beef and potato pie",
@@ -261,6 +1309,62 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
    "source": "https://commons.wikimedia.org/wiki/File:ShepherdsPie-closeup.jpg"
   },
+  "sher_a_punjab_onion_chutney.webp": {
+   "dish": "Sher-a-Punjab Onion Chutney",
+   "work": "Sher-a-Punjab Onion Chutney photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/recipe/237761/sher-a-punjab-onion-chutney/",
+   "source": "https://www.allrecipes.com/recipe/237761/sher-a-punjab-onion-chutney/"
+  },
+  "shrimp_fajita_rice_casserole.webp": {
+   "dish": "Shrimp Fajita Rice Casserole",
+   "work": "Shrimp Fajita Rice Casserole photo",
+   "author": "Owner not named, found on recipesbylucy.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.recipesbylucy.com/zesty-shrimp-fajita-rice-bake/",
+   "source": "https://www.recipesbylucy.com/zesty-shrimp-fajita-rice-bake/"
+  },
+  "simple_mexican_coleslaw.webp": {
+   "dish": "Simple Mexican Coleslaw",
+   "work": "Simple Mexican Coleslaw photo",
+   "author": "Owner not named, found on beardandbonnet.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.beardandbonnet.com/recipes/simple-mexican-coleslaw-recipe/",
+   "source": "https://www.beardandbonnet.com/recipes/simple-mexican-coleslaw-recipe/"
+  },
+  "smoky_avocado_fajitas_meatless.webp": {
+   "dish": "Smoky Avocado Fajitas (Meatless)",
+   "work": "Smoky Avocado Fajitas (Meatless) photo",
+   "author": "Owner not named, found on allcookscorner.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://allcookscorner.com/smoky-avocado-fajitas-meatless-a-flavorful-and-satisfying-mexican-dish/",
+   "source": "https://allcookscorner.com/smoky-avocado-fajitas-meatless-a-flavorful-and-satisfying-mexican-dish/"
+  },
+  "soft_molasses_cookies_iii.webp": {
+   "dish": "Soft Molasses Cookies III",
+   "work": "Soft Molasses Cookies III photo",
+   "author": "Owner not named, found on littlespoonbites.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://littlespoonbites.com/chewy-molasses-cookies-recipe/",
+   "source": "https://littlespoonbites.com/chewy-molasses-cookies-recipe/"
+  },
+  "sonnys_waldorf_turkey_salad.webp": {
+   "dish": "Sonny's Waldorf Turkey Salad",
+   "work": "Sonny's Waldorf Turkey Salad photo",
+   "author": "Owner not named, found on foodguides.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://foodguides.com/blogs/recipes/fall-gerd-friendly-waldorf-salad-with-turkey-recipe",
+   "source": "https://foodguides.com/blogs/recipes/fall-gerd-friendly-waldorf-salad-with-turkey-recipe"
+  },
+  "spaghetti_aglio_e_olio.webp": {
+   "dish": "Spaghetti Aglio e Olio",
+   "work": "Spaghetti Aglio e Olio photo",
+   "author": "Owner not named, found on s3.amazonaws.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://s3.amazonaws.com/awsusihgzxqj/aglio-olio-dip-selber-machen.html",
+   "source": "https://s3.amazonaws.com/awsusihgzxqj/aglio-olio-dip-selber-machen.html"
+  },
   "spinach_rice.webp": {
    "dish": "Spinach and tomato rice",
    "work": "Σπανακόρυζο Spanakorizo (Las Siete Orillas project) (2)",
@@ -268,6 +1372,22 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:%CE%A3%CF%80%CE%B1%CE%BD%CE%B1%CE%BA%CF%8C%CF%81%CF%85%CE%B6%CE%BF_Spanakorizo_(Las_Siete_Orillas_project)_(2).jpg"
+  },
+  "strawberry_cupcakes_with_lemon_zest_cream_cheese_icing.webp": {
+   "dish": "Strawberry Cupcakes with Lemon Zest Cream Cheese Icing",
+   "work": "Strawberry Cupcakes with Lemon Zest Cream Cheese Icing photo",
+   "author": "Owner not named, found on theyummymuffin.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.theyummymuffin.com/single-post/lemon-cupcakes-with-strawberry-cream-cheese-frosting",
+   "source": "https://www.theyummymuffin.com/single-post/lemon-cupcakes-with-strawberry-cream-cheese-frosting"
+  },
+  "strawberry_smoothie.webp": {
+   "dish": "Strawberry Smoothie",
+   "work": "Strawberry Smoothie photo",
+   "author": "Owner not named, found on recipes4day.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://recipes4day.com/strawberry-smoothie-4-ingredients-only/",
+   "source": "https://recipes4day.com/strawberry-smoothie-4-ingredients-only/"
   },
   "stuffed_peppers.webp": {
    "dish": "Stuffed peppers",
@@ -285,8 +1405,64 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Sweet_%26_sour_chicken_Tajine_-_Morocco.JPG"
   },
+  "tabbouleh.webp": {
+   "dish": "Tabbouleh",
+   "work": "Tabbouleh photo",
+   "author": "Owner not named, found on cookingclassy.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.cookingclassy.com/tabbouleh/",
+   "source": "https://www.cookingclassy.com/tabbouleh/"
+  },
+  "taco_seasoning.webp": {
+   "dish": "Taco Seasoning",
+   "work": "Taco Seasoning photo",
+   "author": "Owner not named, found on 50krecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://50krecipes.com/simple-taco-seasoning-recipe/",
+   "source": "https://50krecipes.com/simple-taco-seasoning-recipe/"
+  },
   "tagine.jpg": {
    "note": "Author, source and licence are not recorded."
+  },
+  "tamina.webp": {
+   "dish": "Tamina",
+   "work": "Tamina photo",
+   "author": "Owner not named, found on lesbonnesrecettes.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://lesbonnesrecettes.fr/recette/tamina-delicieuse-douceur-algerienne-au-miel-et-semoule-5888",
+   "source": "https://lesbonnesrecettes.fr/recette/tamina-delicieuse-douceur-algerienne-au-miel-et-semoule-5888"
+  },
+  "teriyaki_steak_quesadillas.webp": {
+   "dish": "Teriyaki Steak Quesadillas",
+   "work": "Teriyaki Steak Quesadillas photo",
+   "author": "Owner not named, found on simplyfamilyrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://simplyfamilyrecipes.com/steak-quesadilla-recipes/",
+   "source": "https://simplyfamilyrecipes.com/steak-quesadilla-recipes/"
+  },
+  "the_best_chicken_fried_steak.webp": {
+   "dish": "The Best Chicken Fried Steak",
+   "work": "The Best Chicken Fried Steak photo",
+   "author": "Owner not named, found on wholesomecove.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.wholesomecove.com/chicken-fried-steak-recipe/",
+   "source": "https://www.wholesomecove.com/chicken-fried-steak-recipe/"
+  },
+  "tomato_basil_soup.webp": {
+   "dish": "Tomato Basil Soup",
+   "work": "Tomato Basil Soup photo",
+   "author": "Owner not named, found on yusrarecipe.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://yusrarecipe.com/homemade-roasted-tomato-basil-soup/",
+   "source": "https://yusrarecipe.com/homemade-roasted-tomato-basil-soup/"
+  },
+  "traditional_blackberry_cobbler.webp": {
+   "dish": "Traditional Blackberry Cobbler",
+   "work": "Traditional Blackberry Cobbler photo",
+   "author": "Owner not named, found on langschocolates.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://langschocolates.com/blackberry-cobbler-recipe/",
+   "source": "https://langschocolates.com/blackberry-cobbler-recipe/"
   },
   "tuna_pasta.webp": {
    "dish": "Tuna and egg pasta salad",
@@ -296,8 +1472,72 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Tuna_pasta_salad.jpg"
   },
+  "tuna_salad.webp": {
+   "dish": "Tuna Salad",
+   "work": "Tuna Salad photo",
+   "author": "Owner not named, found on gustomeadow.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://gustomeadow.com/tuna-egg-potato-salad/",
+   "source": "https://gustomeadow.com/tuna-egg-potato-salad/"
+  },
+  "ukrainian_goulash.webp": {
+   "dish": "Ukrainian Goulash",
+   "work": "Ukrainian Goulash photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/recipe/230334/ukrainian-goulash/",
+   "source": "https://www.allrecipes.com/recipe/230334/ukrainian-goulash/"
+  },
   "vegetable_couscous.webp": {
    "note": "Author, source and licence are not recorded."
+  },
+  "vegetable_risotto.webp": {
+   "dish": "Vegetable Risotto",
+   "work": "Vegetable Risotto photo",
+   "author": "Owner not named, found on simplelivinggems.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://simplelivinggems.com/printable-recipe/one-pot-coconut-vegetable-risotto/",
+   "source": "https://simplelivinggems.com/printable-recipe/one-pot-coconut-vegetable-risotto/"
+  },
+  "vegetable_soup.webp": {
+   "dish": "Vegetable Soup",
+   "work": "Vegetable Soup photo",
+   "author": "Owner not named, found on helenbackcafe.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.helenbackcafe.com/best-vegetable-soup/",
+   "source": "https://www.helenbackcafe.com/best-vegetable-soup/"
+  },
+  "vegetable_stir_fry.webp": {
+   "dish": "Vegetable Stir Fry",
+   "work": "Vegetable Stir Fry photo",
+   "author": "Owner not named, found on happymuncher.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://happymuncher.com/27-recipes-everyone-should-know/",
+   "source": "https://happymuncher.com/27-recipes-everyone-should-know/"
+  },
+  "watermelon_salad.webp": {
+   "dish": "Watermelon Salad",
+   "work": "Watermelon Salad photo",
+   "author": "Owner not named, found on thefamilycooking.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://thefamilycooking.com/watermelon-feta-salad-recipe/",
+   "source": "https://thefamilycooking.com/watermelon-feta-salad-recipe/"
+  },
+  "white_chicken_chili_pot_pie.webp": {
+   "dish": "White Chicken Chili Pot Pie",
+   "work": "White Chicken Chili Pot Pie photo",
+   "author": "Owner not named, found on allrecipes.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://www.allrecipes.com/white-chicken-chili-pot-pie-recipe-8711649",
+   "source": "https://www.allrecipes.com/white-chicken-chili-pot-pie-recipe-8711649"
+  },
+  "white_chili.webp": {
+   "dish": "White Chili",
+   "work": "White Chili photo",
+   "author": "Owner not named, found on therecipemom.com",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://therecipemom.com/recipe/white-chicken-chili-recipe/",
+   "source": "https://therecipemom.com/recipe/white-chicken-chili-recipe/"
   },
   "yogurt_cake.webp": {
    "dish": "Yogurt cake",
@@ -315,6 +1555,14 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Zaalouk-01.JPG"
   },
+  "zesty_tuna_salad.webp": {
+   "dish": "Zesty Tuna Salad",
+   "work": "Zesty Tuna Salad photo",
+   "author": "Owner not named, found on itsonly.recipes",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://itsonly.recipes/view/zesty-tuna-salad-with-avocado",
+   "source": "https://itsonly.recipes/view/zesty-tuna-salad-with-avocado"
+  },
   "zucchini_fritters.webp": {
    "dish": "Courgette fritters",
    "work": "Zucchini Fritters - Lunch at Yanyali Fehmi Lokantasi (6421047753)",
@@ -322,6 +1570,14 @@
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Zucchini_Fritters_-_Lunch_at_Yanyali_Fehmi_Lokantasi_(6421047753).jpg"
+  },
+  "zviti.webp": {
+   "dish": "Zviti",
+   "work": "Zviti photo",
+   "author": "Owner not named, found on dumplingsandmore.fr",
+   "licence": "No open licence, used for a non-commercial school project",
+   "licenceUrl": "https://dumplingsandmore.fr/post/zviti-recette-algerienne/",
+   "source": "https://dumplingsandmore.fr/post/zviti-recette-algerienne/"
   }
  }
 }

@@ -73,11 +73,11 @@ Backend:
 - Step timers, ingredient swaps and a shopping list
 - Add ingredients by voice
 - Make it yours: text size, high contrast, less movement, timer flash, simple layout, foods to avoid, hand-wave control
-- Difficulty levels, "use soon" marks, and a cooking companion that uses your Gemini key
+- Difficulty levels, "use soon" marks, and a cooking assistant you can type or speak to from cooking mode, answered through the ChefKit server
 - Chef profiles with follow support
 - Authentication flow with OTP
 - Multilingual support (English, Arabic RTL, French)
-- The website's Outfit and Tajawal typefaces, and its dish photos bundled for offline use, shown for recipes titled as the dish pictured. Their authors and licences are in `assets/images/dishes/credits.json` and on the app's licences page (Profile)
+- The website's Outfit and Tajawal typefaces, and its dish photos bundled for offline use, shown for recipes titled as the dish pictured. Their authors and licences are in `assets/images/dishes/credits.json` and in the app under Profile, Credits
 
 ---
 
@@ -121,15 +121,13 @@ flutter run --dart-define=BASE_URL=http://localhost:5000
 
 ## Google sign-in
 
-The button appears only in builds given the web client ID, and needs the real backend:
+The button works in normal builds against the hosted backend. The web client ID is the default in `lib/common/google_identity.dart`. It must also be listed in Supabase under Authentication, Sign In / Providers, Google.
 
-```bash
-flutter run --dart-define=BASE_URL=http://localhost:8000 --dart-define=GOOGLE_WEB_CLIENT_ID=823860022392-2kiulhl8l75gj5uovflhpb4a6h0kddt2.apps.googleusercontent.com
-```
+Google checks the package name and signing key, so a build signed with another key needs its own Android client in the ChefKit Google Cloud project. While that project is in testing, only its listed test users can sign in.
 
 ## Fridge scanner
 
-Inventory, Scan. The chip button picks Gemini or the smaller model on the phone, which knows 30 foods, misses many and needs no key. The sample photo works without any setup. Real photos need a free Gemini API key from aistudio.google.com: enter it with the key button in the scanner. It is stored on the phone. Photos are sent to Google only after you agree.
+Inventory, Scan. The chip button picks Gemini or the smaller models on the phone, which know 65 foods, miss many and need no key. The sample photo works without any setup. Real photos need a free Gemini API key from aistudio.google.com: enter it with the key button in the scanner. It is stored on the phone. Photos are sent to Google only after you agree.
 
 The UI/UX work for the HCI course is documented in [docs/hci](docs/hci/HCI_CHANGES.md).
 

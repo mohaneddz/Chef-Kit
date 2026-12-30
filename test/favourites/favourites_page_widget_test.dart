@@ -12,10 +12,13 @@ import 'package:chefkit/blocs/notifications/notifications_state.dart';
 import 'package:chefkit/domain/models/recipe.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/favourite/favourites_page.dart';
+import 'package:chefkit/views/widgets/state_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../helpers/find_drawing.dart';
 
 final TestWidgetsFlutterBinding binding =
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -205,7 +208,7 @@ void main() {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
-    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+    expect(findDrawing(StateArt.noFavourites), findsOneWidget);
     expect(find.text('No Favourites Yet'), findsOneWidget);
   });
 
@@ -344,7 +347,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.byIcon(Icons.search_off), findsOneWidget);
+    expect(findDrawing(StateArt.nothingFound), findsOneWidget);
   });
 
   testWidgets('tapping favorite icon dispatches ToggleFavoriteRecipe', (
@@ -439,6 +442,6 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.byIcon(Icons.bookmark_border), findsOneWidget);
+    expect(findDrawing(StateArt.noFavourites), findsOneWidget);
   });
 }

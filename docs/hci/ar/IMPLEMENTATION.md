@@ -25,7 +25,7 @@ The user takes or picks one photo. A vision model returns food names with 2D box
 
 ## Decisions
 
-- **Model:** `gemini-3.8-flash`, then `gemini-3.5-flash-lite` if the first is busy or retired. The benchmark in `BENCHMARKS.md` ruled out the small local models. It named Gemini 2.5 Flash, which has since been retired.
+- **Model:** `gemini-3.8-flash`, then `gemini-3.5-flash-lite` if the first is busy or retired. The benchmarks in `BENCHMARKS.md` show the on-device models miss far more, so they are the offline option. It named Gemini 2.5 Flash, which has since been retired.
 - **No percentages.** The model answers certain or not certain. "87%" would suggest a precision nobody has measured.
 - **Labels avoid each other** and stay off the food when there is room, with a line to the item.
 

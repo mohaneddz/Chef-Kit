@@ -211,7 +211,7 @@ class _FridgeSpatialOverlayState extends State<FridgeSpatialOverlay>
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: mark.item.id == widget.focusedId
-                      ? AppColors.brandDeep
+                      ? AppColors.red600
                       : const Color(0xE6141414),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: _accent(mark.item), width: 1.5),
@@ -249,8 +249,8 @@ class _FridgeSpatialOverlayState extends State<FridgeSpatialOverlay>
 
   static Color _accent(DetectedIngredient item) {
     if (item.isOwned) return const Color(0xFFCBD5E1);
-    if (item.needsCheck) return const Color(0xFFFFB35C);
-    return item.isSelected ? const Color(0xFF4ADE80) : const Color(0xFFCBD5E1);
+    if (item.needsCheck) return AppColors.orange;
+    return item.isSelected ? AppColors.red600 : const Color(0xFFCBD5E1);
   }
 
   static IconData _icon(DetectedIngredient item) {
@@ -382,7 +382,7 @@ class _BeamPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final y = photo.top + photo.height * progress;
     final glow = Rect.fromLTRB(photo.left, y - 28, photo.right, y + 28);
-    const color = AppColors.brandSoft;
+    const color = AppColors.red600;
     canvas
       ..clipRect(photo)
       ..drawRect(

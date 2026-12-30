@@ -1,3 +1,51 @@
+# Second round: the on-device models (December 2026)
+
+The app now runs two models together: a YOLO11n trained on fridge photos, plus YOLO-World v2-S for the foods the first one does not know. Sections 1 to 5 below describe the first round, on a different set of 8 photos.
+
+## Method
+
+36 fridge photos from Wikimedia Commons, listed with their labels in [`FRIDGE_TEST_PHOTOS.md`](FRIDGE_TEST_PHOTOS.md). Every other one is a validation photo (18, 53 ingredients) and the rest are test photos (18, 49 ingredients). Each model's score threshold, and the choice between models, used the validation photos only. A prediction is scored once per ingredient per photo.
+
+## Result, through the app's own code
+
+The photos went through the app's Dart preprocessing and decoding, with ONNX Runtime run from Python on a PC.
+
+| On-device scanner | Test precision | Test recall | Test F1 | All 36: precision / recall | Model files | CPU time, PC |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Before: YOLO-World v2-S, 30 foods | 0.22 | 0.16 | 0.19 | 0.27 / 0.18 | 51.3 MB | 91 ms |
+| Now: fridge YOLO11n + YOLO-World v2-S, 65 foods | 0.44 | 0.33 | 0.38 | 0.52 / 0.41 | 62.0 MB | 117 ms |
+
+On the test photos that is 16 right and 20 wrong, against 8 right and 29 wrong before. The F1 gain has a 95% bootstrap interval of 0.01 to 0.34: real, but 18 photos cannot say how large. On `assets/images/sample_fridge.jpg`, which is one of the test photos, it finds tomato, lemon and orange with one wrong guess (apple); before, it found tomato with two wrong guesses.
+
+It still misses two ingredients in three. The online model remains the better choice.
+
+## Candidates
+
+All run with the same Ultralytics preprocessing, so compare these with each other rather than with the table above. "Wide" is a list of 62 fridge foods, "30" the previous list.
+
+| Model | Test precision | Test recall | Test F1 | Validation F1 | ONNX size |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| YOLO-World v2-S, 30 (previous) | 0.21 | 0.33 | 0.25 | 0.36 | 51 MB |
+| YOLO-World v2-S, wide | 0.29 | 0.20 | 0.24 | 0.40 | 51 MB |
+| Fridge YOLO11n (30 classes) | 0.42 | 0.29 | 0.34 | 0.41 | 11 MB |
+| YOLO-World v2-M, wide | 0.25 | 0.33 | 0.29 | 0.51 | 114 MB |
+| YOLO-World v2-L, wide | 0.28 | 0.51 | 0.37 | 0.50 | 188 MB |
+| YOLO-World v2-X, wide | 0.26 | 0.49 | 0.34 | 0.51 | 292 MB |
+| YOLOE-11s, names, 30 | 0.31 | 0.29 | 0.30 | 0.34 | 41 MB |
+| YOLOE-11m, names, wide | 0.28 | 0.37 | 0.32 | 0.47 | 90 MB |
+| YOLOv8s Open Images V7 | 0.60 | 0.12 | 0.20 | 0.28 | 46 MB |
+| YOLOE, ingredient pictures as prompts (11s, 11m, 26x; best of six runs) | 0.23 | 0.10 | 0.14 | 0.13 | |
+| **Fridge YOLO11n + YOLO-World v2-S, wide (chosen)** | 0.45 | 0.39 | 0.42 | 0.52 | 62 MB |
+| Fridge YOLO11n + YOLO-World v2-X, wide | 0.49 | 0.45 | 0.47 | 0.53 | 302 MB |
+
+- The pair with YOLO-World v2-X scored a little higher, at about five times the size.
+- The pictures in `assets/images/ingredients/` do not work as visual prompts: one clean studio shot looks too little like the same food in a fridge.
+- YOLOE-26x was tried with picture prompts only.
+- Nothing has been timed or run on a phone.
+- A detector fine-tuned on fridge photos that cover ChefKit's catalog, condiments included, is the next thing to try.
+
+---
+
 # Phase 2 — Empirical Benchmarks on Realistic Refrigerator Images
 
 > Written before the scanner was rebuilt. Gemini 2.5 Flash was retired on 1 December 2026, so the app uses Gemini 3.8 Flash. Gemini itself was never benchmarked. See `IMPLEMENTATION.md` for what the app does now.

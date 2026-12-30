@@ -1,21 +1,39 @@
-"""Filter Food.com recipes to halal ones with photos and translate them.
+"""Pick the best rated Food.com recipes with photos, without pork or alcohol, and translate them.
 
-Usage: python -I tool/import_foodcom.py <recipes.csv> <nllb model dir>
+Runs as a Kaggle script with the dataset attached and two T4 GPUs. It writes
+recipes.jsonl.gz first, then one file of translations per language, so a run
+that hits the time limit still leaves usable output.
 
-Source: huggingface.co/datasets/AkashPS11/recipes_data_food.com
+Source: kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews
 Model: huggingface.co/facebook/nllb-200-distilled-1.3B (CC BY NC 4.0)
 """
+import ctypes
+import gzip
 import json
 import re
+import subprocess
 import sys
+import sysconfig
+import time
 import uuid
 from pathlib import Path
 
 import pandas as pd
-import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-OUTPUT = Path(__file__).resolve().parent / "foodcom_recipes.json"
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "ctranslate2", "nvidia-cublas-cu12"], check=True)
+# CTranslate2 is built for CUDA 12, which the image may not ship, and only finds
+# these libraries if they are already loaded.
+LIBRARIES = Path(sysconfig.get_path("purelib")) / "nvidia"
+for name in ("libcublasLt.so.12", "libcublas.so.12"):
+    ctypes.CDLL(str(next(LIBRARIES.rglob(name))), mode=ctypes.RTLD_GLOBAL)
+import ctranslate2
+from transformers import AutoTokenizer
+
+WANTED = 40_000
+MODEL = "facebook/nllb-200-distilled-1.3B"
+WORK = Path("/kaggle/working")
+STARTED = time.time()
+DEADLINE = 11.3 * 3600
 
 # Word matching only, not a halal certification.
 EXCLUDED = re.compile(
@@ -44,9 +62,16 @@ def number(raw, fallback):
 
 
 def read(path):
+    frame = pd.read_csv(path, low_memory=False).dropna(subset=["Name"])
+    ratings = frame.AggregatedRating.fillna(0)
+    reviews = frame.ReviewCount.fillna(0)
+    # A rating only counts as much as the number of people behind it.
+    frame["score"] = (ratings * reviews + ratings.mean() * 5) / (reviews + 5)
     seen = set()
-    for row in pd.read_csv(path, low_memory=False).dropna(subset=["Name"]).itertuples():
+    for row in frame.sort_values(["score", "ReviewCount"], ascending=False).itertuples():
         photos = [url for url in strings(row.Images) if url.startswith("https://")]
+        if not photos and str(row.Images).startswith('"https://'):
+            photos = [str(row.Images).strip('"')]
         if not photos and str(row.Images).startswith("https://"):
             photos = [row.Images]
         steps = [step for step in strings(row.RecipeInstructions) if step]
@@ -54,16 +79,15 @@ def read(path):
         name = " ".join(str(row.Name).replace("&amp;", "&").replace("&quot;", '"').split())
         keywords = strings(row.Keywords)
         text = " ".join([name, str(row.RecipeCategory), *keywords, *ingredients, *steps])
-        if not (photos and steps and ingredients) or name in seen or EXCLUDED.search(text):
+        if not (photos and steps and ingredients) or name.lower() in seen or EXCLUDED.search(text):
             continue
-        seen.add(name)
+        seen.add(name.lower())
         category = [] if pd.isna(row.RecipeCategory) else [row.RecipeCategory]
         yield {
             "recipe_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"foodcom/{int(row.RecipeId)}")),
             "recipe_name": name,
             "recipe_description": "",
             "recipe_image_url": photos[0],
-            "recipe_owner": "",
             "recipe_servings_count": number(row.RecipeServings, 4),
             "recipe_prep_time": minutes(row.PrepTime),
             "recipe_cook_time": minutes(row.CookTime),
@@ -72,47 +96,69 @@ def read(path):
             "recipe_instructions": steps,
             "recipe_tags": list(dict.fromkeys(category + keywords))[:4],
         }
+        if len(seen) == WANTED:
+            return
 
 
-def translator(tokenizer, model, language):
-    target = tokenizer.convert_tokens_to_ids(language)
+def sentences(text):
+    """NLLB drops text when given several sentences at once."""
+    return re.split(r"(?<=[.!?])\s+", text)
 
-    def translate(texts):
-        # NLLB drops text when given several sentences at once.
-        split = [re.split(r"(?<=[.!?])\s+", text) for text in texts]
-        unique = sorted({sentence for parts in split for sentence in parts}, key=len)
-        result = {}
-        for start in range(0, len(unique), 32):
-            batch = unique[start : start + 32]
-            inputs = tokenizer(batch, return_tensors="pt", padding=True, truncation=True).to("cuda")
-            with torch.inference_mode():
-                output = model.generate(
-                    **inputs,
-                    forced_bos_token_id=target,
-                    num_beams=4,
-                    max_length=400,
-                    no_repeat_ngram_size=4,
-                )
-            result.update(zip(batch, tokenizer.batch_decode(output, skip_special_tokens=True)))
-        return [" ".join(result[sentence] for sentence in parts) for parts in split]
 
-    return translate
+def translate(translator, tokenizer, texts, language):
+    tokens = [tokenizer.convert_ids_to_tokens(tokenizer.encode(text, truncation=True, max_length=256)) for text in texts]
+    results = translator.translate_batch(
+        tokens,
+        target_prefix=[[language]] * len(tokens),
+        max_batch_size=4096,
+        batch_type="tokens",
+        beam_size=2,
+        max_decoding_length=320,
+        no_repeat_ngram_size=4,
+    )
+    return [
+        tokenizer.decode(tokenizer.convert_tokens_to_ids(result.hypotheses[0][1:]), skip_special_tokens=True)
+        for result in results
+    ]
 
 
 def main():
-    source, folder = sys.argv[1:3]
+    source = next(Path("/kaggle/input").rglob("recipes.csv"))
     recipes = list(read(source))
-    tokenizer = AutoTokenizer.from_pretrained(folder, src_lang="eng_Latn")
-    model = AutoModelForSeq2SeqLM.from_pretrained(folder).half().to("cuda").eval()
+    with gzip.open(WORK / "recipes.jsonl.gz", "wt", encoding="utf-8") as out:
+        out.writelines(json.dumps(recipe, ensure_ascii=False) + "\n" for recipe in recipes)
+    print(len(recipes), "recipes chosen", flush=True)
+
+    subprocess.run(
+        ["ct2-transformers-converter", "--model", MODEL, "--output_dir", "/tmp/nllb", "--quantization", "int8_float16"],
+        check=True,
+    )
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, src_lang="eng_Latn")
+    gpus = list(range(ctranslate2.get_cuda_device_count()))
+    translator = ctranslate2.Translator("/tmp/nllb", device="cuda", device_index=gpus, compute_type="int8_float16")
+    print("GPUs", gpus, flush=True)
+
     for code, language in (("fr", "fra_Latn"), ("ar", "arb_Arab")):
-        translate = translator(tokenizer, model, language)
-        titles = translate([recipe["recipe_name"] for recipe in recipes])
-        steps = iter(translate([step for recipe in recipes for step in recipe["recipe_instructions"]]))
-        for recipe, title in zip(recipes, titles):
-            recipe[f"title_{code}"] = title
-            recipe[f"steps_{code}"] = [next(steps) for _ in recipe["recipe_instructions"]]
-    OUTPUT.write_text(json.dumps(recipes, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(recipes)} recipes written")
+        done = {}
+        with gzip.open(WORK / f"{code}.jsonl.gz", "wt", encoding="utf-8") as out:
+            # Best rated first, in blocks, so an unfinished run keeps the recipes that matter most.
+            for start in range(0, len(recipes), 2000):
+                if time.time() - STARTED > DEADLINE:
+                    print(code, "stopped at", start, flush=True)
+                    break
+                block = recipes[start : start + 2000]
+                wanted = {s for r in block for text in [r["recipe_name"], *r["recipe_instructions"]] for s in sentences(text)}
+                new = sorted(wanted - done.keys(), key=len)
+                done.update(zip(new, translate(translator, tokenizer, new, language)))
+                for recipe in block:
+                    title, *steps = [
+                        " ".join(done[s] for s in sentences(text))
+                        for text in [recipe["recipe_name"], *recipe["recipe_instructions"]]
+                    ]
+                    row = {"recipe_id": recipe["recipe_id"], f"title_{code}": title, f"steps_{code}": steps}
+                    out.write(json.dumps(row, ensure_ascii=False) + "\n")
+                out.flush()
+                print(code, start + len(block), f"{(time.time() - STARTED) / 3600:.2f} h", flush=True)
 
 
 if __name__ == "__main__":

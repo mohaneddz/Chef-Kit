@@ -183,7 +183,7 @@ void main() {
     expect(find.text('Tomato'), findsNothing);
   });
 
-  testWidgets('tapping a tile adds or removes, with undo', (tester) async {
+  testWidgets('tapping a tile adds or removes, without a popup', (tester) async {
     await tester.pumpWidget(_buildPage());
     await tester.pump();
 
@@ -196,14 +196,9 @@ void main() {
     verify(
       () => mockInventoryBloc.add(any(that: isA<RemoveIngredientEvent>())),
     ).called(1);
-    // Long enough for the snack bar to arrive, not to time out.
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-
-    await tester.tap(find.text('Undo'));
-    verify(
-      () => mockInventoryBloc.add(any(that: isA<AddIngredientEvent>())),
-    ).called(1);
+    // The tile shows the change itself, so no bar gets in the way.
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsNothing);
   });
 
   testWidgets('a search with no match offers a way back', (tester) async {
@@ -230,6 +225,8 @@ void main() {
       browse: [
         _ingredient('tomato', 'Tomato', 'Vegetables'),
         _ingredient('chicken', 'Chicken', 'Protein'),
+        for (var i = 0; i < 11; i++)
+          _ingredient('veg$i', 'Vegetable $i', 'Vegetables'),
       ],
     );
     when(() => mockInventoryBloc.state).thenReturn(typedState);
@@ -247,6 +244,16 @@ void main() {
 
     expect(find.text('Chicken'), findsOneWidget);
     expect(find.text('Tomato'), findsNothing);
+  });
+
+  testWidgets('both tabs keep the category chips', (tester) async {
+    await tester.pumpWidget(_buildPage());
+    await tester.pump();
+    expect(find.byType(ChoiceChip), findsWidgets);
+
+    await tester.tap(find.text('In my kitchen (1)'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChoiceChip), findsWidgets);
   });
 
   testWidgets('reloads inventory when locale changes', (tester) async {

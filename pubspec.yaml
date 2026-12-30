@@ -1,7 +1,7 @@
 name: chefkit
 description: "A new Flutter project."
 publish_to: "none"
-version: 1.0.0
+version: 1.11.0+27
 
 environment:
   sdk: ^3.8.1
@@ -41,6 +41,7 @@ dependencies:
   speech_to_text: ^7.4.0
   google_sign_in: ^7.2.0
   flutter_onnxruntime: ^1.10.0
+  flutter_svg: ^2.3.4
 
 dev_dependencies:
   flutter_test:
@@ -57,6 +58,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/models/fridge_yolo_foods.onnx
     - assets/models/fridge_yolo_world.onnx
     - .env
     - assets/data/
@@ -65,6 +67,8 @@ flutter:
     - assets/images/dishes/
     - assets/images/chefs/
     - assets/images/icon/
+    - assets/images/states/
+    - assets/images/header/
     - assets/images/
 
   fonts:

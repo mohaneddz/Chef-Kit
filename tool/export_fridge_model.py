@@ -1,9 +1,12 @@
-"""Exports the on-device fridge scanner model.
+"""Exports the wider of the two on-device fridge scanner models.
 
     python tool/export_fridge_model.py path/to/yolov8s-worldv2.pt
 
-Needs ultralytics with CLIP. The names must stay in the order of
-localModelLabels in lib/domain/fridge_scanner/local_fridge_vision_service.dart.
+Needs ultralytics with CLIP. The names must stay in the order of worldLabels in
+lib/domain/fridge_scanner/local_fridge_vision_service.dart.
+
+The other model, fridge_yolo_foods.onnx, is used as published; see
+assets/models/README.md.
 """
 
 import shutil
@@ -17,7 +20,12 @@ PROMPTS = [
     "potato", "onion", "garlic", "carrot", "broccoli", "spinach", "bell pepper",
     "lemon", "avocado", "milk", "butter", "cheese", "bread", "rice", "pasta",
     "yogurt", "sour cream", "cream cheese", "honey", "ketchup", "mustard",
-    "mayonnaise", "soy sauce", "hot sauce",
+    "mayonnaise", "soy sauce", "hot sauce", "apple", "orange", "lime", "banana",
+    "strawberry", "grapes", "watermelon", "cucumber", "zucchini", "eggplant",
+    "lettuce", "cabbage", "cauliflower", "celery", "mushrooms", "peas",
+    "green chili", "olives", "parsley", "turkey", "shrimp", "fish", "lamb",
+    "margarine", "mozzarella", "parmesan", "feta cheese", "heavy cream",
+    "vegetable oil", "olive oil", "water", "tomato sauce",
 ]
 
 model = YOLO(sys.argv[1])

@@ -7,7 +7,9 @@ import 'package:chefkit/domain/recipe_matcher.dart';
 import 'package:chefkit/domain/repositories/recipe_repository.dart';
 import 'package:chefkit/l10n/app_localizations.dart';
 import 'package:chefkit/views/screens/recipe/recipe_results_page.dart';
+import 'package:chefkit/blocs/inventory/inventory_bloc.dart';
 import 'package:chefkit/blocs/shopping/use_soon_cubit.dart';
+import 'package:chefkit/views/widgets/inventory/kitchen_bowl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -51,6 +53,8 @@ class _RecipeLoadingPageState extends State<RecipeLoadingPage> {
   }
 
   Future<void> _search() async {
+    // Long enough to see the search, even when it answers at once.
+    final shownFor = Future<void>.delayed(const Duration(milliseconds: 1200));
     final repository = context.read<RecipeRepository>();
     List<Recipe> recipes;
     var isOffline = false;
@@ -78,6 +82,7 @@ class _RecipeLoadingPageState extends State<RecipeLoadingPage> {
       ).take(10).toList();
     }
 
+    await shownFor;
     if (!mounted) return;
     recipes = useSoonFirst(
       recipes,
@@ -105,6 +110,13 @@ class _RecipeLoadingPageState extends State<RecipeLoadingPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final selected = widget.selectedIngredients.toSet();
+    final pictures = [
+      for (final item
+          in context.read<InventoryBloc?>()?.state.available ??
+              const <Map<String, String>>[])
+        if (selected.contains(item['key'])) item['imageUrl']!,
+    ];
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -114,7 +126,7 @@ class _RecipeLoadingPageState extends State<RecipeLoadingPage> {
               liveRegion: true,
               child: Column(
                 children: [
-                  CircularProgressIndicator(color: context.brandText),
+                  KitchenBowl(pictures: pictures),
                   const SizedBox(height: 32),
                   Text(
                     l10n.findingRecipes,

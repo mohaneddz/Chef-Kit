@@ -109,8 +109,8 @@ class AccentTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final cut = text.lastIndexOf(' ') + 1;
     final colours = context.isDarkTheme
-        ? const [AppColors.brandSoft, AppColors.orange]
-        : const [Color(0xFFE0263A), Color(0xFFCF4A08)];
+        ? const [AppColors.red600, AppColors.orange]
+        : const [AppColors.red600, AppColors.orange];
     final style = TextStyle(
       fontSize: size,
       height: 1.2,

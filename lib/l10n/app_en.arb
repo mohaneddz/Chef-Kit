@@ -159,7 +159,7 @@
       }
     }
   },
-  "inventoryTitle": "My Kitchen Inventory",
+  "inventoryTitle": "My Inventory",
   "inventorySubtitle": "Manage your ingredients",
   "availableIngredientsTitle": "Available Ingredients",
   "availableIngredientsSubtitle": "Your current pantry items",
@@ -215,6 +215,12 @@
   "personalInfo": "Personal Info",
   "security": "Security",
   "preferences": "Preferences",
+  "credits": "Credits",
+  "creditsDrawings": "Drawings",
+  "creditsDrawingsBody": "Open Doodles by Pablo Stanley, public domain (CC0). Recoloured for ChefKit.",
+  "creditsPhotos": "Dish photos",
+  "creditsPhotosNote": "Cropped and resized for ChefKit.",
+  "openSourceLicences": "Open-source licences",
   "language": "Language",
   "darkMode": "Dark Mode",
   "logOut": "Log Out",
@@ -353,7 +359,7 @@
   "scannerModelOnline": "Online (Gemini)",
   "scannerModelOnlineDetail": "More accurate. Needs your key and sends the photo to Google.",
   "scannerModelDevice": "On this phone",
-  "scannerModelDeviceDetail": "Private and works offline. Knows 30 foods and misses many.",
+  "scannerModelDeviceDetail": "Private and works offline. Knows 65 foods and misses many.",
   "continueWithGoogle": "Continue with Google",
   "whatIsYourName": "What's your name?",
   "confirmPassword": "Confirm Password",
@@ -499,20 +505,11 @@
   "noMatchesTitle": "No recipe fits yet",
   "noMatchesMessage": "Allow more time, or add more ingredients.",
   "changeSearch": "Change my search",
-  "bestMatchesFirst": "Best matches first",
   "withinTime": "Up to {time}",
   "@withinTime": {
     "placeholders": {
       "time": {
         "type": "String"
-      }
-    }
-  },
-  "ingredientsUsed": "{count, plural, =1{Using 1 ingredient} other{Using {count} ingredients}}",
-  "@ingredientsUsed": {
-    "placeholders": {
-      "count": {
-        "type": "int"
       }
     }
   },
@@ -751,14 +748,11 @@
   "hidePassword": "Hide password",
   "previousPage": "Previous page",
   "nextPage": "Next page",
-  "bowlSummary": "{ready} ready, {close} close",
-  "@bowlSummary": {"placeholders": {"ready": {"type": "int"}, "close": {"type": "int"}}},
-  "bowlLabel": "{count, plural, =1{Your bowl, 1 ingredient} other{Your bowl, {count} ingredients}}",
-  "@bowlLabel": {"placeholders": {"count": {"type": "int"}}},
   "startCooking": "Cook hands-free",
   "muteSteps": "Stop reading steps aloud",
   "readStepsAloud": "Read steps aloud",
-  "listeningHint": "Listening. Say next, back, repeat or stop",
+  "listeningHint": "Say next, back or repeat",
+  "listeningSoon": "Reading…",
   "useVoice": "Use my voice",
   "previousStep": "Back",
   "nextStep": "Next",
@@ -821,10 +815,40 @@
   "askChefKit": "Ask ChefKit",
   "askHint": "Ask about this dish",
   "askSend": "Send",
-  "askPrivacy": "Your question and this recipe are sent to Google Gemini. Answers can be wrong, so check anything about allergies or food safety.",
-  "askNeedsKey": "Add your Gemini key first: open the fridge scanner and tap the key.",
-  "askFailed": "No answer came back. Check your connection and key, then try again.",
+  "askPrivacy": "Your question and this recipe are sent to the ChefKit server, which asks the AI service Groq. Answers can be wrong, so check anything about allergies or food safety.",
+  "askFailed": "No answer came back. Please try again.",
+  "askOffline": "No connection to ChefKit. Check your internet and try again.",
+  "askUnavailable": "The cooking assistant is not available right now.",
+  "askBusy": "Too many questions right now. Wait a moment, then try again.",
+  "askRetry": "Try again",
+  "askThinking": "Waiting for the answer",
+  "askSpeak": "Ask by voice",
+  "askStopListening": "Stop listening",
+  "askStopReading": "Stop reading the answer",
+  "askMicUnavailable": "The microphone is not available. Allow it in the phone settings, or type your question.",
   "heroTitle": "Cook like a master\u00a0chef",
   "heroText": "Tap what you have. ChefKit finds the dish, then cooks it with you.",
-  "heroAction": "Find my dish"
+  "heroAction": "Find my dish",
+  "recommendedChefs": "Recommended Chefs",
+  "searchChefs": "Search chefs",
+  "noChefsYet": "No chefs yet",
+  "moreRecipes": "More to Explore",
+  "endOfRecipes": "You have seen them all",
+  "categoryBreakfast": "Breakfast",
+  "categoryChicken": "Chicken",
+  "categoryVegetables": "Vegetables",
+  "categoryDesserts": "Desserts",
+  "categoryBreads": "Breads",
+  "categoryHealthy": "Healthy",
+  "categoryAlgerian": "Algerian Dishes",
+  "categoryAsian": "Asian Dishes",
+  "todaysPick": "Today's pick",
+  "tipOfTheDay": "Tip of the day",
+  "surpriseMe": "Surprise me",
+  "surpriseMeHint": "Open a recipe picked at random",
+  "tipSalt": "Salt pasta water until it tastes like a light soup.",
+  "tipRest": "Let meat rest a few minutes before cutting, so it stays juicy.",
+  "tipHotPan": "Heat the pan before adding food to get a golden crust.",
+  "tipRead": "Read the whole recipe once before you start cooking.",
+  "tipHerbs": "Add soft herbs at the end so they keep their taste."
 }

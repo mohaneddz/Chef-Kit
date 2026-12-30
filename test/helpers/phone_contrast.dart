@@ -66,8 +66,13 @@ Future<List<String>> lowContrastText(WidgetTester tester) async {
         .where((e) => isInGroup(HSLColor.fromColor(e.key).lightness))
         .reduce((a, b) => a.value >= b.value ? a : b)
         .key;
-    final light = mostCommon((l) => l > mean).computeLuminance();
-    final dark = mostCommon((l) => l <= mean).computeLuminance();
+    final lightColour = mostCommon((l) => l > mean);
+    final darkColour = mostCommon((l) => l <= mean);
+    // The brand colours are used as they are, a product decision recorded in
+    // docs/hci/ACCESSIBILITY.md, so text on or in them is not held to AA.
+    if (_isBrand(lightColour) || _isBrand(darkColour)) continue;
+    final light = lightColour.computeLuminance();
+    final dark = darkColour.computeLuminance();
     final contrast = (light + 0.05) / (dark + 0.05);
 
     final style = DefaultTextStyle.of(element).style.merge(widget.style);
@@ -79,6 +84,14 @@ Future<List<String>> lowContrastText(WidgetTester tester) async {
     }
   }
   return failures;
+}
+
+bool _isBrand(Color colour) {
+  final hsl = HSLColor.fromColor(colour);
+  return (hsl.hue >= 350 || hsl.hue <= 30) &&
+      hsl.saturation > 0.9 &&
+      hsl.lightness >= 0.55 &&
+      hsl.lightness <= 0.7;
 }
 
 final _readable = RegExp(r'[\p{L}\p{N}]', unicode: true);

@@ -15,6 +15,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
 
   Future<List<Chef>>? _chefs;
   Future<List<Recipe>>? _recipes;
+  String _recipesQuery = '';
 
   SearchBloc({
     required this.chefRepository,
@@ -30,13 +31,14 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     try {
       return await chefRepository.fetchAllChefs();
     } catch (_) {
+      _chefs = null;
       return const [];
     }
   }
 
-  Future<List<Recipe>> _loadRecipes() async {
+  Future<List<Recipe>> _loadRecipes(String query) async {
     try {
-      return await recipeRepository.fetchAllRecipes();
+      return await recipeRepository.fetchAllRecipes(query: query);
     } catch (_) {
       return catalogue.load();
     }
@@ -75,17 +77,20 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     if (isStale()) return;
 
     try {
-      final recipes = await (_recipes ??= _loadRecipes());
+      if (query != _recipesQuery) {
+        _recipes = null;
+        _recipesQuery = query;
+      }
+      final recipes = await (_recipes ??= _loadRecipes(query));
       final chefs = await (_chefs ??= _loadChefs());
       if (isStale()) return;
-      final needle = query.toLowerCase();
       emit(
         state.copyWith(
           loading: false,
           chefs: [
             if (query.isNotEmpty)
               for (final chef in chefs)
-                if (chef.name.toLowerCase().contains(needle)) chef,
+                if (chef.matches(query)) chef,
           ],
           recipes: [
             for (final recipe in recipes)

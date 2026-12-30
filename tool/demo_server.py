@@ -17,6 +17,7 @@ import time
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 RECIPES = json.loads((ROOT / "assets/data/recipes.json").read_text(encoding="utf-8"))
@@ -102,6 +103,17 @@ def cook(payload):
     return {"recipes": sorted(scored, key=lambda entry: -entry["score"])[:10]}
 
 
+def recipe_page(query):
+    tag = query.get("tag", [None])[0]
+    words = query.get("q", [""])[0].lower()
+    found = [
+        recipe for recipe in CATALOGUE
+        if (not tag or tag in recipe["recipe_tags"]) and words in recipe["recipe_name"].lower()
+    ]
+    offset = int(query.get("offset", [0])[0])
+    return found[offset:offset + int(query.get("limit", [100])[0])]
+
+
 def notifications():
     created = datetime.now() - timedelta(hours=3)
     return [
@@ -160,7 +172,7 @@ class Handler(BaseHTTPRequestHandler):
             "/auth/login": session,
             "/auth/refresh": session,
             "/auth/logout": {"message": "ok"},
-            "/api/recipes": CATALOGUE,
+            "/api/recipes": recipe_page(parse_qs(urlsplit(self.path).query)),
             "/api/recipes/trending": [recipe for recipe in CATALOGUE if recipe["recipe_is_trending"]],
             "/api/recipes/seasonal": [recipe for recipe in CATALOGUE if recipe["recipe_is_seasonal"]],
             "/api/chefs/on-fire": [entry for entry in CHEFS if entry["user_is_on_fire"]],
