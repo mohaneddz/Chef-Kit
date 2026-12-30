@@ -11,6 +11,7 @@ from pathlib import Path
 import markdown
 
 HCI = Path(__file__).resolve().parent.parent / "docs/hci"
+DOCS_URL = "https://github.com/mohaneddz/Chef-Kit/blob/main/docs/hci"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 STYLE = """
 @page { size: A4; margin: 14mm 12mm; }
@@ -42,6 +43,8 @@ def main():
 
     body = markdown.markdown(text, extensions=["tables", "toc", "sane_lists"])
     body = PICTURE_SECTION.sub(r'<div style="break-inside: avoid">\1</div>', body)
+    # The PDF travels on its own, so links to other documents go to the repository.
+    body = re.sub(r'href="(?!#|https?:)([^"]+)"', rf'href="{DOCS_URL}/\1"', body)
     pdf = HCI / "ChefKit_HCI_Project_Record.pdf"
     page = HCI / "_record.html"
     page.write_text(
