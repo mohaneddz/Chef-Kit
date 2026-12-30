@@ -14,7 +14,7 @@ Paths are under `lib/views/` unless they start with `lib/` or `test/`. Pictures 
 | 4. Consistency and standards | One theme for both modes (`lib/common/constants.dart`); Outfit and Tajawal as on the team's website; same layout for guest and member profile | `profile_light.png`; "every text style falls back to Tajawal for Arabic" |
 | 5. Error prevention | Asks before discarding an edited recipe (`screens/recipe/add_edit_recipe_page.dart`); unsure scan results start unticked; time limit enforced on results | "rankByPantry honours the time limit and puts best matches first", "sample photo to kitchen, unsure items left out" |
 | 6. Recognition rather than recall | Ingredient pictures, dish photos, labelled "Cook" button, scanner labels on the photo, saved pantry (`lib/common/pantry_store.dart`) | `inventory_light.png`, `scannerDone_light.png`; "saves the pantry so it survives a restart" |
-| 7. Flexibility and efficiency | Time chips, add by voice, hands-free cooking, hand-wave control, simple layout, expert mode | "reads each step and moves on by voice", "picks every ingredient out of a spoken sentence" |
+| 7. Flexibility and efficiency | A stepped time slider, add by voice, hands-free cooking, hand-wave control, simple layout, expert mode | "reads each step and moves on by voice", "picks every ingredient out of a spoken sentence" |
 | 8. Aesthetic and minimalist design | Unknown values are hidden; dead buttons removed; one accent word per heading | `recipeDetails_light.png`; `HCI_AUDIT.md` rows 6 and 11 |
 | 9. Recovering from errors | Failed favourite reverts with a message; scanner failures each have a message and keep the photo | "ToggleFavorite reverts state on failure", "a failure keeps the photo so it can be retried" |
 | 10. Help and documentation | Cooking words explained for beginners, ingredient swaps, "Ask ChefKit" | "explains the cooking words in a step", "offers a stand-in for the right ingredient" |
@@ -34,7 +34,7 @@ Paths are under `lib/views/` unless they start with `lib/` or `test/`. Pictures 
 | Principle | Where | Evidence |
 |---|---|---|
 | Fitts's law | The whole ingredient tile is the toggle; buttons are at least 48 by 48 dp; "Cook" is large and central | "the whole tile adds the ingredient"; the tap target guideline on every screen |
-| Hick's law | Preset time chips replace a 23 stop slider | `HCI_AUDIT.md` row 10, `evidence/before`, `evidence/after/04_cook_sheet.png` |
+| Hick's law | A slider over seven useful times replaces 23 ten minute stops | `HCI_AUDIT.md` row 10, `evidence/before`, `evidence/after/04_cook_sheet.png` |
 | Cognitive load | One step at a time when cooking; steps can be ticked off | `cooking_light.png` |
 
 ## Feedback and affordance

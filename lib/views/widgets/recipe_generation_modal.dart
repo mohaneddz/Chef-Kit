@@ -29,9 +29,11 @@ class RecipeGenerationModal extends StatefulWidget {
 }
 
 class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
-  static const _timeChoices = [15, 30, 45, 60, 90, null];
+  /// The slider's stops. The last one means no time limit, and one hour sits
+  /// in the middle.
+  static const _stops = [15, 30, 45, 60, 90, 120, null];
 
-  int? _maxMinutes = 60;
+  int _stop = 3;
   late final Set<String> _selected = {...widget.availableIngredients};
 
   @override
@@ -107,6 +109,45 @@ class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
     );
   }
 
+  int? get _maxMinutes => _stops[_stop];
+
+  String _timeLabel(AppLocalizations l10n, int? minutes) =>
+      minutes == null ? l10n.anyTime : formatDuration(l10n, minutes);
+
+  Widget _timeSlider(BuildContext context, AppLocalizations l10n) => Column(
+    children: [
+      SliderTheme(
+        data: SliderTheme.of(context).copyWith(trackHeight: 8),
+        child: Slider(
+          value: _stop.toDouble(),
+          max: _stops.length - 1,
+          divisions: _stops.length - 1,
+          activeColor: context.brandText,
+          inactiveColor: context.brandTint,
+          semanticFormatterCallback: (value) =>
+              _timeLabel(l10n, _stops[value.round()]),
+          onChanged: (value) => setState(() => _stop = value.round()),
+        ),
+      ),
+      // The slider already reads its value out.
+      ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              for (final minutes in [_stops.first, _stops[3], _stops.last])
+                Text(
+                  _timeLabel(l10n, minutes),
+                  style: TextStyle(fontSize: 12, color: context.mutedText),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+
   Widget _choices(BuildContext context, AppLocalizations l10n, int total) {
     const heading = TextStyle(fontSize: 16, fontWeight: FontWeight.w600);
     final allSelected = _selected.length == total;
@@ -114,25 +155,16 @@ class _RecipeGenerationModalState extends State<RecipeGenerationModal> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 16),
-        Text(l10n.timeAvailable, style: heading),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 8,
+        Row(
           children: [
-            for (final minutes in _timeChoices)
-              ChoiceChip(
-                label: Text(
-                  minutes == null
-                      ? l10n.anyTime
-                      : formatDuration(l10n, minutes),
-                ),
-                selected: _maxMinutes == minutes,
-                selectedColor: context.brandTint,
-                materialTapTargetSize: MaterialTapTargetSize.padded,
-                onSelected: (_) => setState(() => _maxMinutes = minutes),
-              ),
+            Expanded(child: Text(l10n.timeAvailable, style: heading)),
+            Text(
+              _timeLabel(l10n, _maxMinutes),
+              style: heading.copyWith(color: context.brandText),
+            ),
           ],
         ),
+        _timeSlider(context, l10n),
         const SizedBox(height: 16),
         Row(
           children: [
