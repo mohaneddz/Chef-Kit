@@ -374,7 +374,7 @@ States the app passed through on the way, taken during the work.
 
 ## 8. Screen by screen, before and after
 
-"Before" is the original app, run on an emulator with a test server, as a guest. "After" is the app on 30 December: most shots are version 1.11.0 with the same test server, and Discovery, the cook sheet and the chefs are version 1.12.1 with the live server. Pictures marked *drawn* come from the app's code through the test renderer (`test/helpers/render_screens.dart`) with sample data, not from a device.
+"Before" is the original published design, from the repository's `screenshots` folder, where it has the screen. For onboarding, the cook sheet, search, recipe steps, favourites and notifications it is the build tagged on 24 December, run on an emulator with a test server. "After" is the app on 30 December: most shots are version 1.11.0 with the same test server, and Discovery, the cook sheet and the chefs are version 1.12.1 with the live server. Pictures marked *drawn* come from the app's code through the test renderer (`test/helpers/render_screens.dart`) with sample data, not from a device.
 
 ### Onboarding
 
@@ -396,19 +396,19 @@ Four fields became two, the name moved to the next step, Google sign-in was adde
 
 ### Discovery
 
-Search first, then chefs, categories, several recipe rows and an endless list replace a chef strip and one grid. Cards show a picture, a real time and a level.
+Search first, then chefs, categories, several recipe rows and an endless list replace a chef strip and two short rows. Cards show a picture, a real time and a level.
 
 <table>
-<tr><td><img src="record/app/before/discovery.jpg" width="230" alt="discovery"></td><td><img src="record/app/after/discovery.jpg" width="230" alt="discovery"></td><td><img src="record/app/after/discoveryEndless.jpg" width="230" alt="discoveryEndless"></td><td><img src="record/app/after/discoveryMore.jpg" width="230" alt="discoveryMore"></td></tr>
+<tr><td><img src="record/original/discovery.jpg" width="230" alt="discovery"></td><td><img src="record/app/after/discovery.jpg" width="230" alt="discovery"></td><td><img src="record/app/after/discoveryEndless.jpg" width="230" alt="discoveryEndless"></td><td><img src="record/app/after/discoveryMore.jpg" width="230" alt="discoveryMore"></td></tr>
 <tr><td>Before</td><td>After</td><td>Further down</td><td>Endless list</td></tr>
 </table>
 
 ### Inventory
 
-Large cards with their own Add buttons became a three-column grid where the whole tile toggles. Voice, shopping list, category icons and the scanner are reachable from here.
+Large cards with their own Add or Delete buttons became a three-column grid where the whole tile toggles. Voice, shopping list, category icons and the scanner are reachable from here.
 
 <table>
-<tr><td><img src="record/app/before/inventory.jpg" width="230" alt="inventory"></td><td><img src="record/app/after/inventory.jpg" width="230" alt="inventory"></td><td><img src="record/app/after/inventoryOwned.jpg" width="230" alt="inventoryOwned"></td></tr>
+<tr><td><img src="record/original/inventory.jpg" width="230" alt="inventory"></td><td><img src="record/app/after/inventory.jpg" width="230" alt="inventory"></td><td><img src="record/app/after/inventoryOwned.jpg" width="230" alt="inventoryOwned"></td></tr>
 <tr><td>Before</td><td>After</td><td>Four items added</td></tr>
 </table>
 
@@ -423,19 +423,19 @@ Large cards with their own Add buttons became a three-column grid where the whol
 
 ### Results
 
-No picture of the original: no ingredients had been added in that walk, so its button stayed disabled. Each result now says how many of its ingredients you have.
+The original put every picked ingredient in a long block above the results. It is now one line, and each result says how many of its ingredients you have.
 
 <table>
-<tr><td><img src="record/app/after/results.jpg" width="230" alt="results"></td></tr>
-<tr><td>After</td></tr>
+<tr><td><img src="record/original/results.jpg" width="230" alt="before"></td><td><img src="record/app/after/results.jpg" width="230" alt="after"></td></tr>
+<tr><td>Before</td><td>After</td></tr>
 </table>
 
 ### Recipe
 
-Empty picture, "90m" and "0 calories" became a photo, readable durations, a level and one panel of facts.
+"14m" and "0 calories" became readable durations, a level and one panel of facts.
 
 <table>
-<tr><td><img src="record/app/before/recipe.jpg" width="230" alt="recipe"></td><td><img src="record/app/after/recipe.jpg" width="230" alt="recipe"></td></tr>
+<tr><td><img src="record/original/recipe.jpg" width="230" alt="recipe"></td><td><img src="record/app/after/recipe.jpg" width="230" alt="recipe"></td></tr>
 <tr><td>Before</td><td>After</td></tr>
 </table>
 
@@ -471,8 +471,8 @@ The empty state gained a drawing and the page shares the tab header.
 Settings are grouped in one card; "Make it yours" and Credits are new.
 
 <table>
-<tr><td><img src="record/app/before/profile.jpg" width="230" alt="profile"></td><td><img src="record/app/after/profile.jpg" width="230" alt="profile"></td></tr>
-<tr><td>Before</td><td>After</td></tr>
+<tr><td><img src="record/original/profile.jpg" width="230" alt="profile"></td><td><img src="record/render/profile.jpg" width="230" alt="profile"></td></tr>
+<tr><td>Before</td><td>After (drawn, signed in)</td></tr>
 </table>
 
 ### Notifications
@@ -480,6 +480,33 @@ Settings are grouped in one card; "Make it yours" and Credits are new.
 <table>
 <tr><td><img src="record/app/before/notifications.jpg" width="230" alt="notifications"></td><td><img src="record/render/notifications.jpg" width="230" alt="notifications"></td></tr>
 <tr><td>Before</td><td>After (drawn, signed in)</td></tr>
+</table>
+
+### Chef page
+
+The "verified" badge that every chef had is gone, and the page follows the new identity.
+
+<table>
+<tr><td><img src="record/original/chefPage.jpg" width="230" alt="before"></td><td><img src="record/chefs/gordonRamsalt.jpg" width="230" alt="after"></td></tr>
+<tr><td>Before</td><td>After</td></tr>
+</table>
+
+### Email code
+
+The full red screen became the same light layout as the rest, translated and readable.
+
+<table>
+<tr><td><img src="record/original/emailCode.jpg" width="230" alt="before"></td><td><img src="record/render/verifyEmail.jpg" width="230" alt="after"></td></tr>
+<tr><td>Before</td><td>After (drawn)</td></tr>
+</table>
+
+### Inventory in Arabic
+
+The buttons still said "Add" in English; the screen is now fully translated and mirrored.
+
+<table>
+<tr><td><img src="record/original/arabic.jpg" width="230" alt="before"></td><td><img src="record/render/inventory_arabicDark.jpg" width="230" alt="after"></td></tr>
+<tr><td>Before</td><td>After (drawn, dark mode)</td></tr>
 </table>
 
 ### Screens that did not exist before
