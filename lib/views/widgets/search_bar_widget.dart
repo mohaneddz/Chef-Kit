@@ -55,6 +55,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
         style: const TextStyle(fontSize: 16),
         decoration: InputDecoration(
           hintText: widget.hintText,
+          hintMaxLines: 2,
           hintStyle: TextStyle(color: context.mutedText),
           filled: false,
           border: InputBorder.none,
