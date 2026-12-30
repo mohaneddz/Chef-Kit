@@ -2,14 +2,14 @@
 
 ENSIA, Human-Computer Interaction, 4th year, 2026/2027. Video due Sunday 3 January 2027.
 
-This file records what was done on ChefKit from the start of the HCI project (22 December 2026) to version 1.11.0 (30 December 2026): every change, why it was made, the principle behind it and the pictures before and after. It is the source to build the video from.
+This file records what was done on the ChefKit **mobile app** from the start of the HCI project (24 December 2026) to version 1.12.1 (30 December 2026): every change, why it was made, the principle behind it and the pictures before and after. It is the source to build the video from. The website is another member's work and is not covered.
 
 **Read this first**
 
 - Nothing in the mobile app has been tested with users yet. No participant, quote, time or score in this file was invented. Sections that need the team's research say so.
 - The one user test that exists was on the **original website** (section 5).
 - "Before" means the version tagged `hci-baseline` (commit `6b22c6a`) unless a line says otherwise.
-- The code was written with AI tools, directed and reviewed by Mohaned (section 12).
+- The code was written with AI tools, directed and reviewed by Mohaned (section 11).
 
 ## Contents
 
@@ -21,19 +21,18 @@ This file records what was done on ChefKit from the start of the HCI project (22
 6. [The starting point](#6-the-starting-point)
 7. [Every change to the app](#7-every-change-to-the-app)
 8. [Screen by screen, before and after](#8-screen-by-screen-before-and-after)
-9. [The website](#9-the-website)
-10. [HCI principles and disciplines](#10-hci-principles-and-disciplines)
-11. [Accessibility and people with disabilities](#11-accessibility-and-people-with-disabilities)
-12. [AI tools](#12-ai-tools)
-13. [The advanced feature: fridge scanner](#13-the-advanced-feature-fridge-scanner)
-14. [Reflection](#14-reflection)
-15. [Course checklist and what is left](#15-course-checklist-and-what-is-left)
-16. [Appendix A: every request and its result](#appendix-a-every-request-and-its-result)
-17. [Appendix B: every commit](#appendix-b-every-commit)
+9. [HCI principles and disciplines](#9-hci-principles-and-disciplines)
+10. [Accessibility and people with disabilities](#10-accessibility-and-people-with-disabilities)
+11. [AI tools](#11-ai-tools)
+12. [The advanced feature: fridge scanner](#12-the-advanced-feature-fridge-scanner)
+13. [Reflection](#13-reflection)
+14. [Course checklist and what is left](#14-course-checklist-and-what-is-left)
+15. [Appendix A: every request and its result](#appendix-a-every-request-and-its-result)
+16. [Appendix B: every commit](#appendix-b-every-commit)
 
 ## 1. The project
 
-**ChefKit** helps a person decide what to cook from the food they already have. The app (Flutter, Android) and the website (Next.js) keep a list of ingredients, suggest recipes that use them and guide the cooking.
+**ChefKit** helps a person decide what to cook from the food they already have. The app (Flutter, Android) keeps a list of ingredients, suggests recipes that use them and guides the cooking. The team also has a website, made by another member.
 
 **Problem.** People have ingredients at home but do not know what to make with them. Food is forgotten and spoils, and following a recipe on a phone is awkward with wet or dirty hands.
 
@@ -42,12 +41,11 @@ This file records what was done on ChefKit from the start of the HCI project (22
 | Part | Technology |
 |---|---|
 | App | Flutter and Dart, BLoC state management, local SQLite, English, French and Arabic |
-| Website | Next.js |
 | Server | Flask, hosted on Vercel, database and sign-in on Supabase |
 | Recognition | Google Gemini (online), YOLO11n with YOLO-World (on the phone) |
 | Assistant | Groq, through our own server |
 
-Both prototypes are working software, not static mock-ups: the app runs on Android and the website is online.
+The app is working software, not a static mock-up.
 
 ## 2. Who does what
 
@@ -55,7 +53,7 @@ Both prototypes are working software, not static mock-ups: the app runs on Andro
 |---|---|
 | Mohaned | UI and UX changes, documenting the HCI principles, accessibility improvements, the optional AI/AR fridge scanner |
 | Teammate | User research, usability testing, accessibility evaluation |
-| Teammate | The new website design that the site now uses (section 9) |
+| Teammate | The website |
 
 **To fill in:** names of all four members, group leader, lab instructor.
 
@@ -63,13 +61,12 @@ Both prototypes are working software, not static mock-ups: the app runs on Andro
 
 | Date | What happened |
 |---|---|
-| 22–23 Dec | Website: front end and back end joined in one repository, live web app added at `/app`, landing pages polished |
 | 24 Dec | Baseline tagged. Heuristic audit of 19 problems. First redesign pass. Recipe data grown from 97 to 479. Fridge scanner researched, benchmarked and built |
 | 25 Dec | Ingredient bowl, hands-free cooking with voice commands |
 | 26 Dec | Website's evaluation carried into the app (settings, timers, swaps, shopping list, assistant). Warmer visual identity, website fonts and dish photos. Accessibility tests in Arabic. Walk through on an emulator |
 | 28 Dec | Shorter sign-up, Google sign-in, real ingredient pictures, on-phone scanner model, tried on a real phone |
-| 29 Dec | New website deployed with our own server. Drawings for empty states, assistant through the server, 40,234 recipes with French and Arabic, many small interface fixes, new Discovery page |
-| 30 Dec | Discovery leads with chefs and breaks up the recipe grids (version 1.11.0); demo chefs added to the live database |
+| 29 Dec | Our own server, drawings for empty states, assistant through the server, 40,234 recipes with French and Arabic, many small interface fixes, new Discovery page |
+| 30 Dec | Discovery leads with search and chefs, time slider back, chef bios shown, demo chefs on the live database (version 1.12.1) |
 
 ## 4. User-centred design process
 
@@ -79,13 +76,13 @@ The course asks for user-centred design (ISO 9241-210). This is where each step 
 |---|---|---|
 | 1. Understand the context of use | Problem statement, review of the original app, the team's website test with five people | Interviews or a survey for the app |
 | 2. Specify user requirements | 19 audited problems, website findings, hypotheses to test | Two to four personas from real data |
-| 3. Produce design solutions | Redesign of the app and website, described below | |
+| 3. Produce design solutions | Redesign of the app, described below | |
 | 4. Evaluate against requirements | Heuristic review, automated accessibility tests, developer review on emulator and phone | Usability test of the new app with novices and experienced cooks |
 | Iterate | Several rounds after developer review (Appendix A) | A round driven by user test results |
 
 ## 5. User research and evaluation so far
 
-### Website test and evaluation (team)
+### Research input: the team's website test
 
 From the team's summary "ChefKit: problems and changes": five people tried four tasks on the original website and completed **11 of 20**. An AI-assisted heuristic evaluation then listed **48 problems**.
 
@@ -123,7 +120,7 @@ Record for each: success, time, errors, help given and ease from 1 to 7. A proto
 
 - People understand "Cook" as "find recipes from my kitchen".
 - One grid with two tabs is faster than two stacked lists.
-- Time chips are enough without a slider.
+- Seven stops on the time slider are enough.
 - Guests want to save recipes without an account.
 - The warmer look and the movement are liked and do not distract.
 - Removing Undo after deleting an ingredient does not cause mistakes.
@@ -157,8 +154,8 @@ Severity: 0 none, 4 blocks the task or misleads. No users took part.
 | 6 | Search | Heart and search icon did nothing, no time filter | Affordance, efficiency | 3 | Dead controls removed, time chips |
 | 7 | Inventory | 4 of 15 categories, 86×23 px buttons, no undo | Fitts's law, error prevention | 3 | Whole tile toggles, all categories |
 | 8 | Bottom bar | Centre button unlabelled and pulsing forever | Recognition, contrast | 3 | Labelled "Cook", no pulsing |
-| 9 | Colours | White on red 3.26:1, grey text 2.68:1 | WCAG 1.4.3 | 3 | Grey text fixed. **Red is still 3.26:1** (section 11) |
-| 10 | Cook sheet | "Generate Recipe" though it only matches, 23-stop slider | Match with the real world, Hick's law | 2 | "Find recipes", time chips |
+| 9 | Colours | White on red 3.26:1, grey text 2.68:1 | WCAG 1.4.3 | 3 | Grey text fixed. **Red is still 3.26:1** (section 10) |
+| 10 | Cook sheet | "Generate Recipe" though it only matches, 23-stop slider | Match with the real world, Hick's law | 2 | "Find recipes", stepped time slider |
 | 11 | Details | "0" calories, "90m", steps could not be marked | Consistency, memory load | 2 | Unknowns hidden, steps ticked |
 | 12 | Onboarding | English only, "thousands of recipes", needed network | Match, honesty | 2 | Three languages, offline |
 | 13 | Login | "Forgot password" did nothing, guest "Sign Up" opened Login | Consistency | 2 | Removed and relabelled |
@@ -177,8 +174,8 @@ Grouped from the biggest to the smallest. Appendix B lists each commit.
 
 | Feature | What it does | Principle | Picture |
 |---|---|---|---|
-| Fridge scanner | Photo of the fridge, food is boxed and listed, the user confirms before anything is added | Recognition over recall, error prevention, user control | section 13 |
-| On-phone recognition | The same scan without internet or a key, chosen per phone | Flexibility, privacy | section 13 |
+| Fridge scanner | Photo of the fridge, food is boxed and listed, the user confirms before anything is added | Recognition over recall, error prevention, user control | section 12 |
+| On-phone recognition | The same scan without internet or a key, chosen per phone | Flexibility, privacy | section 12 |
 | Hands-free cooking | One step at a time in large text, read aloud; "next", "back", "repeat", "stop", "finish" by voice in three languages, including Algerian words | Flexibility, inclusive design | below |
 | Hand-wave control | A wave over the front camera moves to the next step. Frames stay on the phone | Inclusive design (dirty or limited hands) | |
 | Step timers | Keep running, alert by voice, vibration and an optional screen flash | Visibility of status, more than one sense | |
@@ -191,7 +188,7 @@ Grouped from the biggest to the smallest. Appendix B lists each commit.
 | Google sign-in | One tap instead of typing an email and password | Efficiency, error prevention | section 8 |
 | Offline use | 479 bundled recipes and a clear notice when the server is unreachable | Error recovery | |
 | Large catalogue | 40,234 recipes searched by the server, names and steps in French and Arabic | Match with the user's language | below |
-| New Discovery page | Chefs first, category chips, several recipe rows, a daily pick, a tip, a random recipe, endless list | Information architecture, aesthetic design | section 8 |
+| New Discovery page | Search and chefs first, category chips, several recipe rows, a daily pick, a tip, a random recipe, endless list | Information architecture, aesthetic design | section 8 |
 | Credits page | Says where drawings and photos come from, in plain words | Trust | below |
 
 <table>
@@ -216,7 +213,7 @@ The first redesign was readable but plain. Mohaned's review on 26 December ("so 
 | A drawing for each tab in the header, sized to the free space | Recognition of where you are |
 | Open Doodles characters on every empty and error screen, recoloured for light and dark | Friendly error messages |
 | Raised centre flame and rounded navigation bar kept from the original, on request | Consistency for existing users |
-| Darker red and green removed so only the brand colours remain, on request | Identity, at a cost to contrast (section 11) |
+| Darker red and green removed so only the brand colours remain, on request | Identity, at a cost to contrast (section 10) |
 | Difficulty as a badge that keeps its word | Colour never carries meaning alone |
 | Movement stops after about five seconds and is off with "Less movement" | WCAG 2.2.2 and 2.3.3 |
 
@@ -258,13 +255,13 @@ The first redesign was readable but plain. Mohaned's review on 26 December ("so 
 | Inventory | Five strips of controls above the first ingredient | Search and tabs; category chips only on long lists | Minimalism, hierarchy |
 | Inventory | Pictures: photos, drawings and emoji mixed | Realistic picture for all 153 ingredients, centred | Consistency |
 | Inventory | Long names made tiles uneven | Two lines reserved for every name | Alignment |
-| Cook | Slider and "Generate Recipe" | Time chips, "Find recipes", "use soon" chosen here | Hick's law, match |
+| Cook | 23 ten-minute stops and "Generate Recipe" | A slider over seven useful times with marks, "Find recipes", "use soon" chosen here | Hick's law, match |
 | Loading | Fake steps | Chosen ingredients gather in a bowl, Cancel | Visibility of status |
 | Results | A long header of picked ingredients | One line, tap to expand | Minimalism |
 | Recipe | Picture cut off sharply, loose info cards | Wave edge, one panel with equal columns | Gestalt: common region |
 | Recipe | Recipes without a photo borrowed another dish's photo | Own photo for each bundled recipe, else its ingredients | Match with the real world |
 | Favourites | Endless sideways carousel | Category chips | Consistency, screen reader use |
-| Chefs | "Verified" on everyone, names cut off | No false badge, labelled grid with search | Honesty, recognition |
+| Chefs | "Verified" on everyone, names cut off, bio never shown | No false badge, labelled grid with search, bio under About | Honesty, recognition |
 | Recipe editor | English only, lost work on Back | Translated, asks before discarding | Error prevention |
 | Profile | Guest and member laid out differently, developer tools visible | One layout, tools hidden | Consistency, minimalism |
 | Notifications | Unclear read state | Clear unread and empty states | Visibility of status |
@@ -275,6 +272,9 @@ Each was seen by Mohaned while using the app, then fixed.
 
 <table>
 <tr><th>Reported</th><th>What was wrong</th><th>Fix</th></tr>
+<tr><td>Chef pages</td><td>The bio was stored on the server but the page never showed it</td><td>Shown under About</td></tr>
+<tr><td>Discovery</td><td>The search bar sat under the chefs</td><td>Search is first</td></tr>
+<tr><td>Cook sheet</td><td>Time chips took two rows and gave less control than the original slider</td><td>Stepped slider with 15 min, 1 h and Any marked</td></tr>
 <tr><td><img src="record/reported/navbarRequest.jpg" width="240"></td><td>The new bottom bar lost the original raised flame and round corners</td><td>Both restored, with the "Cook" label</td></tr>
 <tr><td><img src="record/reported/offlineNoticeAndHero.jpg" width="240"></td><td>Banner and server notice pushed recipes off screen, and the server was unreachable</td><td>Both can be closed; new server set up</td></tr>
 <tr><td><img src="record/reported/kitchenWithoutNavbar.jpg" width="240"></td><td>"Find my dish" opened the inventory without the navigation bar. A plus on every tile and green added a second colour</td><td>Switches to the tab; plus removed; brand red only</td></tr>
@@ -349,8 +349,8 @@ States the app passed through on the way, taken during the work.
 </table>
 
 <table>
-<tr><td><img src="record/history/handsFreeBefore.jpg" width="200" alt="handsFreeBefore"></td><td><img src="record/history/askChefKitEmpty.jpg" width="200" alt="askChefKitEmpty"></td><td><img src="record/history/categoryIconsInventory.jpg" width="200" alt="categoryIconsInventory"></td><td><img src="record/history/inventoryDark.jpg" width="220" alt="inventoryDark"></td></tr>
-<tr><td>Hands-free before the voice fixes</td><td>Assistant before a question</td><td>Two-line title with the new icons</td><td>Dark mode</td></tr>
+<tr><td><img src="record/history/handsFreeBefore.jpg" width="200" alt="handsFreeBefore"></td><td><img src="record/history/askChefKitEmpty.jpg" width="200" alt="askChefKitEmpty"></td><td><img src="record/app/after/inventoryOwned.jpg" width="200" alt="categoryIconsInventory"></td><td><img src="record/render/inventory_arabicDark.jpg" width="220" alt="inventoryDark"></td></tr>
+<tr><td>Hands-free before the voice fixes</td><td>Assistant before a question</td><td>Category icons on tiles and filters</td><td>Dark mode, Arabic</td></tr>
 </table>
 
 <table>
@@ -369,12 +369,12 @@ States the app passed through on the way, taken during the work.
 | Database tables closed to the public key | Privacy |
 | 25 demo chefs on the live database: 5 labelled parodies with cartoon avatars, 20 invented people | A full chef page for the demo without using real people's names or photos. Removable |
 | Assistant key kept on the server, not on phones | Privacy, no setup for users |
-| Automated tests grown from 78 to 280, including accessibility. All pass when run one file at a time; run together, one can fail on a locked test database | Catch regressions |
+| Automated tests grown from 78 to 281, including accessibility. All pass when run one file at a time; run together, one can fail on a locked test database | Catch regressions |
 | App version raised from 1.0.0 to 1.11.0 | So testers can tell builds apart |
 
 ## 8. Screen by screen, before and after
 
-"Before" is the original app and "After" is version 1.11.0, both run on the same emulator with the same test server on 30 December, as a guest. Pictures marked *drawn* come from the app's code through the test renderer (`test/helpers/render_screens.dart`) with sample data, not from a device.
+"Before" is the original app, run on an emulator with a test server, as a guest. "After" is the app on 30 December: most shots are version 1.11.0 with the same test server, and Discovery, the cook sheet and the chefs are version 1.12.1 with the live server. Pictures marked *drawn* come from the app's code through the test renderer (`test/helpers/render_screens.dart`) with sample data, not from a device.
 
 ### Onboarding
 
@@ -396,7 +396,7 @@ Four fields became two, the name moved to the next step, Google sign-in was adde
 
 ### Discovery
 
-Chefs, categories, several recipe rows and an endless list replace a chef strip and one grid. Cards show a picture, a real time and a level.
+Search first, then chefs, categories, several recipe rows and an endless list replace a chef strip and one grid. Cards show a picture, a real time and a level.
 
 <table>
 <tr><td><img src="record/app/before/discovery.jpg" width="230" alt="discovery"></td><td><img src="record/app/after/discovery.jpg" width="230" alt="discovery"></td><td><img src="record/app/after/discoveryEndless.jpg" width="230" alt="discoveryEndless"></td><td><img src="record/app/after/discoveryMore.jpg" width="230" alt="discoveryMore"></td></tr>
@@ -414,7 +414,7 @@ Large cards with their own Add buttons became a three-column grid where the whol
 
 ### Cook
 
-"Generate Recipe" with a slider and an unexplained grey button became "What can I cook?" with time chips, the chosen ingredients and "use soon".
+"Generate Recipe" with a slider and an unexplained grey button became "What can I cook?" with a stepped slider, the chosen ingredients and "use soon".
 
 <table>
 <tr><td><img src="record/app/before/cookSheet.jpg" width="230" alt="cookSheet"></td><td><img src="record/app/after/cookSheet.jpg" width="230" alt="cookSheet"></td></tr>
@@ -496,6 +496,20 @@ Fridge scanner (drawn, with the sample photo):
 <tr><td>Start</td><td>Review</td><td>Added</td></tr>
 </table>
 
+### The chefs and what they cook
+
+The live database has 25 demo chefs: five parodies with cartoon avatars, labelled "Parody chef", and 20 invented people. Each owns recipes that fit their speciality.
+
+<table>
+<tr><td><img src="record/chefs/allChefs.jpg" width="200" alt="allChefs"></td><td><img src="record/chefs/gordonRamsalt.jpg" width="200" alt="gordonRamsalt"></td><td><img src="record/chefs/oumWalima.jpg" width="200" alt="oumWalima"></td><td><img src="record/chefs/samiraTabkha.jpg" width="200" alt="samiraTabkha"></td></tr>
+<tr><td>All chefs</td><td>Gordon Ramsalt: steak, grills, meat</td><td>Oum Walima: Algerian, couscous</td><td>Samira Tabkha: semolina, sweets</td></tr>
+</table>
+
+<table>
+<tr><td><img src="record/chefs/jamieOlive.jpg" width="200" alt="jamieOlive"></td><td><img src="record/chefs/saltBey.jpg" width="200" alt="saltBey"></td><td><img src="record/chefs/gordonAbout.jpg" width="200" alt="gordonAbout"></td><td><img src="record/chefs/oumAbout.jpg" width="200" alt="oumAbout"></td></tr>
+<tr><td>Jamie Olive: quick dinners</td><td>Salt Bey: barbecue</td><td>Bio under About</td><td>Bio under About</td></tr>
+</table>
+
 ### Other screens in their current state (drawn)
 
 <table>
@@ -521,40 +535,9 @@ Fridge scanner (drawn, with the sample photo):
 </table>
 
 
-## 9. The website
+## 9. HCI principles and disciplines
 
-The website was changed in two steps.
-
-**22–23 December (before the baseline audit).** Front end and back end were joined into one repository keeping history, a live web app with the pantry, AI cooking, discovery and favourites was added at `/app`, ingredient and dish pictures were added, and interaction was polished (pointer cursors, timer, error pages, recipe explorer).
-
-**29 December.** The site took the team's new design, built by a teammate, which answers the problems of section 5. It was deployed with our own server, the Groq assistant was connected, robots, sitemap and social preview were added, and old addresses redirect. Pricing, help, support, contact, waitlist and download pages were left out; the team's summary gives forms that sent nothing and buttons that did nothing as the reason. User numbers and ratings shown without proof were removed.
-
-| Original | New design |
-|---|---|
-| <img src="record/web/before_home.jpg" width="380"> | <img src="record/web/after_home.jpg" width="380"> |
-| <img src="record/web/before_recipes.jpg" width="380"> | <img src="record/web/after_dishes.jpg" width="380"> |
-
-Other new pages:
-
-| Kitchen | Dish |
-|---|---|
-| <img src="record/web/after_kitchen.jpg" width="380"> | <img src="record/web/after_dish.jpg" width="380"> |
-
-| Cooking | Account app |
-|---|---|
-| <img src="record/web/after_cook.jpg" width="380"> | <img src="record/web/after_account.jpg" width="380"> |
-
-Pages that were removed:
-
-| Pricing | Help | Support | Contact |
-|---|---|---|---|
-| <img src="record/web/before_pricing.jpg" width="200"> | <img src="record/web/before_help.jpg" width="200"> | <img src="record/web/before_support.jpg" width="200"> | <img src="record/web/before_contact.jpg" width="200"> |
-
-The team reports 0 problems in 114 automatic page checks and Lighthouse accessibility 100 on four pages for the new design. Those checks were not repeated here. The team still lists testing the new website with users, a screen reader, a real phone and people with disabilities as to do.
-
-## 10. HCI principles and disciplines
-
-### 10.1 Disciplines involved
+### 9.1 Disciplines involved
 
 | Discipline | Where it shows in ChefKit |
 |---|---|
@@ -567,7 +550,7 @@ The team reports 0 problems in 114 automatic page checks and Lighthouse accessib
 | Artificial intelligence | Fridge recognition and the assistant, with the user confirming |
 | Ethics | Consent before a photo leaves the phone, honest labels, no invented ratings |
 
-### 10.2 Nielsen's ten heuristics
+### 9.2 Nielsen's ten heuristics
 
 | Heuristic | How ChefKit applies it |
 |---|---|
@@ -577,12 +560,12 @@ The team reports 0 problems in 114 automatic page checks and Lighthouse accessib
 | 4. Consistency and standards | Same header on every tab, one filter pattern, fonts and colours shared with the website |
 | 5. Error prevention | Confirm before discarding a recipe; unsure scan items start unticked; time limit enforced |
 | 6. Recognition rather than recall | Ingredient pictures, category icons, labelled "Cook", saved pantry |
-| 7. Flexibility and efficiency of use | Voice, wave, time chips, Google sign-in, beginner and expert, simple layout |
+| 7. Flexibility and efficiency of use | Voice, wave, the time slider, Google sign-in, beginner and expert, simple layout |
 | 8. Aesthetic and minimalist design | Unknown values hidden, dead buttons removed, fewer control rows |
 | 9. Help users recognise and recover from errors | Plain messages with a retry; failed favourite reverts; illustrated error screens |
 | 10. Help and documentation | Cooking words explained, swaps, Ask ChefKit |
 
-### 10.3 Shneiderman's eight golden rules
+### 9.3 Shneiderman's eight golden rules
 
 | Rule | Example |
 |---|---|
@@ -595,7 +578,7 @@ The team reports 0 problems in 114 automatic page checks and Lighthouse accessib
 | Keep users in control | Nothing is added by the AI without confirmation |
 | Reduce short-term memory load | One cooking step, ticked steps, pantry remembered |
 
-### 10.4 Norman's principles
+### 9.4 Norman's principles
 
 | Principle | Example |
 |---|---|
@@ -603,10 +586,10 @@ The team reports 0 problems in 114 automatic page checks and Lighthouse accessib
 | Feedback | Ticks, borders, vibration, spoken alerts |
 | Affordance and signifiers | Filled buttons for main actions, plus and tick marks, Google logo |
 | Mapping | Back and Next sit left and right, mirrored in Arabic |
-| Constraints | Time chips allow only sensible values; question length capped |
+| Constraints | The time slider stops only at useful times; question length capped |
 | Conceptual model | Kitchen → Cook → Recipe → Step by step |
 
-### 10.5 Gestalt and layout
+### 9.5 Gestalt and layout
 
 | Law | Example |
 |---|---|
@@ -617,17 +600,17 @@ The team reports 0 problems in 114 automatic page checks and Lighthouse accessib
 | Continuity | Wave edge leads from picture to facts; sideways rows |
 | Hierarchy | Heading, supporting line, one main button |
 
-### 10.6 Motor and cognitive laws
+### 9.6 Motor and cognitive laws
 
 | Law | Example |
 |---|---|
 | Fitts's law | The whole tile is the target; targets of at least 48 dp; large centre button |
-| Hick's law | A few time chips replaced a 23-stop slider |
+| Hick's law | Seven stops replaced 23 ten-minute stops |
 | Miller's law and chunking | Ingredients by category, recipes in named rows, steps one at a time |
 | Jakob's law | Standard bottom navigation, search field and Google button |
 | Aesthetic-usability effect | The warmer look, still to be tested |
 
-### 10.7 Usability (ISO 9241-11)
+### 9.7 Usability (ISO 9241-11)
 
 | Measure | How to measure it in the team's test |
 |---|---|
@@ -637,7 +620,7 @@ The team reports 0 problems in 114 automatic page checks and Lighthouse accessib
 
 The code paths and tests behind the principles are listed in [HCI_PRINCIPLES.md](HCI_PRINCIPLES.md). That file was written on 26 December, so its colour ratios and its mention of Undo in the inventory are older than the current app.
 
-## 11. Accessibility and people with disabilities
+## 10. Accessibility and people with disabilities
 
 ### Barriers and what the app offers
 
@@ -657,10 +640,9 @@ The code paths and tests behind the principles are listed in [HCI_PRINCIPLES.md]
 | Tool or guideline | Used for | Result |
 |---|---|---|
 | WCAG 2.1 and 2.2 | Reference for contrast, targets, labels, motion | Partial, see below |
-| Flutter accessibility guideline tests (contrast, 48 dp targets, labelled targets) | 17 screens in English light and dark and Arabic light and dark, plus Arabic at 200% | 24 December: 20 passed, 40 failed (some from the test setup); 60 passed after fixes. 30 December, version 1.11.0: all 121 accessibility tests pass |
+| Flutter accessibility guideline tests (contrast, 48 dp targets, labelled targets) | 17 screens in English light and dark and Arabic light and dark, plus Arabic at 200% | 24 December: 20 passed, 40 failed (some from the test setup); 60 passed after fixes. 30 December, version 1.11.0: all accessibility tests pass |
 | Own contrast sampler at phone resolution | Thin Arabic strokes | Added 26 December |
 | Android accessibility tree (uiautomator) on an emulator | Control names | Every control named |
-| Lighthouse and automatic page checks | Website | Reported by the team, section 9 |
 
 Passing automated checks is not WCAG conformance, and no level is claimed.
 
@@ -695,16 +677,16 @@ The automated tests pass on these screens because they do not check how words wr
 
 TalkBack and Accessibility Scanner on a phone, dark mode and large text on a phone, and any session with people with disabilities.
 
-## 12. AI tools
+## 11. AI tools
 
 The course asks which tools were used, for what, and how their output was checked and changed.
 
 | Tool | Purpose | How its output was checked or adapted |
 |---|---|---|
 | Claude Code (Anthropic) | Read the code, audit usability, implement changes, write tests and documents | Mohaned reviewed builds on an emulator and a phone and sent corrections (below); automated tests |
-| Antigravity agent | Website merge and web app; scanner research, benchmark and first version | Scanner screens, privacy steps and translations rewritten afterwards |
+| Antigravity agent | Scanner research, benchmark and first version | Scanner screens, privacy steps and translations rewritten afterwards |
 | Google Gemini (inside the app) | Recognise food in a photo | The user confirms every item. Accuracy not measured |
-| Groq (inside the app and website) | Answer cooking questions | The app warns that answers can be wrong |
+| Groq (inside the app) | Answer cooking questions | The app warns that answers can be wrong |
 | YOLO11n and YOLO-World (on the phone) | Recognition without internet | Measured on 18 held-out photos |
 | NLLB-200 on Kaggle | French and Arabic recipes | 205 of the first 303 proofread. The 40,000 are not; some are wrong |
 | AI-assisted heuristic evaluation (team, website) | List usability problems | Grouped and compared with the user test |
@@ -724,7 +706,7 @@ The course asks which tools were used, for what, and how their output was checke
 | Three rows of filters | Control rows reduced |
 | Use a computer vision model, not a large language model, on the phone | YOLO models used |
 
-## 13. The advanced feature: fridge scanner
+## 12. The advanced feature: fridge scanner
 
 The user takes or chooses one photo. A model returns food names with boxes, the app draws labels on the photo and lists them, and the user unticks, renames or adds before saving. It is augmented photo review. It is **not** live tracked AR, so do not call it that in the video.
 
@@ -752,26 +734,26 @@ It still misses about two ingredients in three, so the online option is better w
 
 Expected effort for eight items is about 50 actions by hand and 5 to 10 with the scanner. These are counts from walking through the screens, not user data.
 
-## 14. Reflection
+## 13. Reflection
 
 Draft answers from the record. The team should rewrite them in its own words.
 
-**What was most challenging?** Keeping the brand's look while meeting accessibility rules (section 11); a server and database that had stopped working before the project began; recognition on the phone that is still weak; and pictures and translations at the scale of thousands of recipes.
+**What was most challenging?** Keeping the brand's look while meeting accessibility rules (section 10); a server and database that had stopped working before the project began; recognition on the phone that is still weak; and pictures and translations at the scale of thousands of recipes.
 
 **Which heuristics and guidelines were prioritised?** Visibility of status, match with the real world, error prevention, recognition over recall and consistency, because the audit's severity 3 and 4 problems fell there, plus WCAG contrast, target size and labels.
 
 **What changed because of feedback?** From the website test: the features of section 7.3. From developer review: sections 7.2 and 7.5. From user testing of the app: nothing yet.
 
-## 15. Course checklist and what is left
+## 14. Course checklist and what is left
 
 | Checklist item | State |
 |---|---|
 | 1. Group of 4 to 6 | Four members, names to add here |
-| 2. Website, at least 3 pages | Met |
+| 2. Website, at least 3 pages | Another member's part |
 | 3. App, at least 3 screens | Met |
 | 4. Usability testing | **Website only. The app still needs it** |
 | 5. Accessibility tools | Automated tests done; phone tools still to run |
-| 6. People with disabilities | Addressed in design (section 11); no participants yet |
+| 6. People with disabilities | Addressed in design (section 10); no participants yet |
 | 7. Advanced features | Fridge scanner, voice and wave control, assistant |
 | 8. Video | To produce, 15 minutes at most |
 
@@ -785,7 +767,7 @@ Draft answers from the record. The team should rewrite them in its own words.
 | 2 to 4 personas | 5 | No |
 | Usability tests and heuristics | 5, 6, 10 | Heuristics yes, app tests no |
 | Accessibility tools | 11 | Yes |
-| Prototype demonstration | 8, 9 | Yes |
+| Prototype demonstration | 8 | App yes; website by another member |
 | Advanced features | 13, 7.1 | Yes |
 | Reflection: challenge, heuristics, changes | 14 | Draft |
 | AI tools: purpose, checking, adaptation | 12 | Yes |
@@ -808,10 +790,6 @@ Every change request made to the AI tools for this project, rewritten in plain w
 
 | Date | Request | Result |
 |---|---|---|
-| 22 Dec | Join the website's front end and back end into one repository, keeping history and stars | Done |
-| 22 Dec | Add a "try live" web version of the app with the same account | `/app` added |
-| 22 Dec | Update the README with screenshots of the website | Done |
-| 23 Dec | The website needs interaction and an overhaul; images are missing; scrollbars leave their boxes; improve page by page | Pictures, cursor and hover states, modals, timer, error pages |
 | 24 Dec | Start the HCI tasks: UI and UX, principles, accessibility, AI/AR fridge scanner | Baseline tagged, audit, first redesign merged |
 | 24 Dec | Research, benchmark and build the fridge scanner | Phases 1 to 4 in `docs/hci/ar` |
 | 24 Dec | Keep the old bar's raised centre button and round corners | Restored |
@@ -832,11 +810,11 @@ Every change request made to the AI tools for this project, rewritten in plain w
 | 28 Dec | Add close buttons to the banner and server notice; try a better scanner model; raise version numbers | All done, version 1.1.0 |
 | 28 Dec | Shorter "listening" hint; understand many more words in all languages | Done |
 | 28 Dec | Give tabs and chips the same shadow as the rest | Done |
-| 29 Dec | Why does the server still fail? Use the new database; host front and back from one repository; bring in the new design | Our own server on Vercel, new design deployed |
+| 29 Dec | Why does the server still fail? Use the new database and host our own server | Server on Vercel |
 | 29 Dec | "Find my dish" loses the navigation bar; tone down the plus; only the brand colours | Fixed in version 1.1.2 |
 | 29 Dec | Use drawn characters for errors and empty states | Open Doodles added |
 | 29 Dec | The recipe pictures do not match the recipes | Borrowed photos removed, then a real photo for each bundled recipe |
-| 29 Dec | Put the cooking assistant in the app and website with a Groq key held by the server | Done |
+| 29 Dec | Put the cooking assistant in the app with a Groq key held by the server | Done |
 | 29 Dec | The removal message pushes the Cook button | Message removed |
 | 29 Dec | The catalogue should have tens of thousands of recipes, translated, filtered, with pictures | 40,234 recipes in the database, French and Arabic |
 | 29 Dec | Three rows of filters are too much | Control rows reduced |
@@ -853,10 +831,12 @@ Every change request made to the AI tools for this project, rewritten in plain w
 | 29 Dec | Break up the run of recipe cards; put chefs first | New Discovery page |
 | 29 Dec | Add fun chef accounts | 25 demo chefs on the live database: 5 obvious parodies and 20 invented people, with an undo |
 | 30 Dec | Document everything done in the project, with pictures, and the HCI side | This file |
+| 30 Dec | Search above the chefs; keep the slider; replace pictures with the old header; leave the website out; show the chefs | Done, version 1.12.1 |
+| 30 Dec | The new chefs have no bio | Bio shown on chef pages |
 
 ## Appendix B: every commit
 
-181 commits in the app repository from the baseline to version 1.11.0 (merge commits left out), oldest first.
+192 commits in the app repository from the baseline to version 1.12.1 (merge commits left out), oldest first.
 
 
 ### 24 Dec
@@ -1057,49 +1037,14 @@ Every change request made to the AI tools for this project, rewritten in plain w
 
 - `df7bc33` feat(discovery): lead with the chefs and break up the recipe grids
 - `5a7662b` chore: bump version to 1.11.0
-
-### Website repository, 22 to 30 December (43 commits)
-
-- `db96d8a` Add 'backend/' from commit 'd8635ad475c86f32dc1e9ef641ddec1c272d31e8'
-- `abfa84b` feat(backend): add Vercel Python serverless entrypoint and config
-- `8b2034f` fix(backend): use Vercel native Flask routing for root paths
-- `38a753a` feat(web): add live ChefKit web app at /app with mobile auth, pantry, AI cook, discover, and favorites
-- `1feff72` docs(readme): document combined frontend+backend monorepo, live web app, and screenshots gallery
-- `5d9745f` fix(app): add local 100-recipe engine fallback, pantry presets, match badges, and global cursor/interactivity polish
-- `716e3cb` feat(app): add all 94 mobile ingredient images and curated dish photography
-- `8822b6c` feat(ui): fix modal scrollbar clipping, add cook timer, 404/error/loading pages, interactive /recipes explorer, stats, and toasts
-- `5fce2f4` chore: keep only the pnpm lockfile, which is the one Vercel installs from
-- `11a8f4f` fix(api): point the proxy at the backend hosted on Vercel
-- `354e406` feat(backend): serve the mobile app's API so one repo holds both front and back
-- `5f9b8e9` fix(backend): move the daily notification to Vercel Cron and require a secret, since no scheduler survives serverless and the URL is public
-- `4366a76` fix(backend): let email and password change codes verify on an instance that never saw the request
-- `d99c209` refactor(app): move the account app and its data out of the way of the new design
-- `8ea049a` chore(backend): pin Python, list the variables and keep secrets and write up files out of the deploy
-- `a457d39` chore(backend): script the production variables so secrets never pass through the repo
-- `8f456e8` docs(backend): describe the API that replaced the placeholder
-- `14726bb` fix(backend): keep emails and device tokens private and stop public lookups creating accounts
-- `d7bccde` fix(backend): let only the owner change a recipe, since the database client skips row security
-- `af47b9f` fix(backend): sign out the caller's session instead of whichever signed in last
-- `82df38b` fix(backend): stop routes calling themselves and limit notification writes to their owner
-- `cedec2d` fix(backend): keep tokens and account details out of the hosted logs
-- `f0b8a53` feat(assets): take the dish, ingredient and app pictures of the new design
-- `b8a154a` feat(data): add the trilingual recipes, matching and voice logic of the new design
-- `127da9d` feat(companion): answer open cooking questions through Groq when a key is set
-- `3208fdf` feat(ui): replace the landing site with the new design
-- `8c489e8` feat(routing): redirect addresses of the previous site
-- `7da516c` feat(legal): restyle the privacy and terms pages and say what the new site stores
-- `dc35112` fix(app): reset the recipe window by remounting it
-- `16a1916` chore: remove the components of the old landing page
-- `45eda2c` feat(seo): add robots, sitemap and social preview metadata
-- `fbdf543` docs: describe the new design and replace the screenshots
-- `13a34c2` feat(api): add a cooking assistant endpoint for the mobile app
-- `87c3f0d` chore(api): list the Groq key in the example environment
-- `7faaefc` chore(api): send the Groq key to both Vercel projects
-- `d791c30` docs(api): mention the cooking assistant and its key
-- `d94bcca` feat(api): search and ingredient matching that work on a large catalogue
-- `1f2a334` fix(api): add the ingredient results route and rank by ingredients used
-- `ae10eaf` fix(api): stop closing the connection while a recipe list is still being sent
-- `bd8bbfe` feat(api): page through recipes with limit and offset
-- `4638613` feat(web): add avatars for the demo chefs
-- `0ef2577` feat(api): add a removable set of invented and parody chefs
-- `9627a81` fix(api): give the Algerian dishes and seafood to their demo chefs
+- `3708981` docs(hci): add the same screens before and after, plus the ones drawn from code
+- `b565be1` docs(hci): add pictures of the versions in between and of each reported problem
+- `913e6ed` docs(hci): add the website before and after the new design
+- `eeb3830` docs(hci): record every change with its reason and principle for the video
+- `4813247` chore(tool): build the project record as a PDF
+- `8dd9a45` fix(discovery): put the search bar above the chefs
+- `fb40636` feat(cook): pick the time with a slider again, its end meaning any time
+- `de422b9` fix(chefs): show the bio on a chef's page
+- `aecffeb` chore: bump version to 1.12.0
+- `064aa2d` feat(cook): step the time slider through useful times with marks under it
+- `4c3f720` chore: bump version to 1.12.1
