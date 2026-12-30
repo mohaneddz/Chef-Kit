@@ -133,6 +133,11 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
   }
 
   List<Widget> _sections(AppLocalizations l10n, DiscoveryState state) => [
+    SearchBarWidget(
+      hintText: l10n.searchRecipesOrChefs,
+      onTap: () => _open(const SearchPage()),
+    ),
+    const SizedBox(height: 16),
     if (state.chefs.isNotEmpty) ...[
       SectionHeaderWidget(
         title: l10n.recommendedChefs,
@@ -143,11 +148,6 @@ class _RecipeDiscoveryScreenState extends State<RecipeDiscoveryScreen> {
       ChefRow(chefs: state.chefs.take(12).toList()),
       const SizedBox(height: 16),
     ],
-    SearchBarWidget(
-      hintText: l10n.searchRecipesOrChefs,
-      onTap: () => _open(const SearchPage()),
-    ),
-    const SizedBox(height: 16),
     if (!(context.watch<ComfortCubit?>()?.state.hasSimpleLayout ?? false)) ...[
       DiscoveryHero(
         onCook: () => showCookSheet(
